@@ -1,0 +1,633 @@
+export const brand = {
+  wordmark: 'Koh Slakèt',
+  wordmarkKm: 'កោះស្លាកែត',
+  groupName: {
+    en: 'Koh Slakèt Group',
+    km: 'ក្រុមអាជីវកម្ម កោះស្លាកែត',
+  },
+  endorsement: {
+    en: 'Part of Koh Slakèt Group',
+    km: 'ផ្នែកមួយនៃក្រុមអាជីវកម្ម កោះស្លាកែត',
+  },
+  tagline: {
+    en: 'Harmony in Life',
+    km: 'សុខដុមរមនាក្នុងជីវិត',
+  },
+  heroImage: '/images/hero-koh-slaket.jpg',
+  launchCopy: {
+    en: 'Six businesses, one shared purpose. Discover places to unwind, stories and music to enjoy, and programmes that help you learn, grow and strengthen your relationships.',
+    km: 'អាជីវកម្មប្រាំមួយ គោលបំណងរួមតែមួយ។ សូមស្វែងយល់ពីទីកន្លែងសម្រាប់សម្រាកលំហែ រឿងរ៉ាវ និងតន្ត្រីខ្មែរ ព្រមទាំងកម្មវិធីដែលជួយអ្នកឱ្យរៀនសូត្រ រីកចម្រើន និងពង្រឹងទំនាក់ទំនង។',
+  },
+  primaryCta: {
+    en: 'Explore Our Businesses',
+    km: 'ស្វែងយល់ពីអាជីវកម្មរបស់យើង',
+  },
+  groupIntro: {
+    en: 'Koh Slakèt brings together six Cambodian businesses in hospitality, wellness, film, music, relationship development and education. Our shared purpose is to help people live, learn and grow in harmony.',
+    km: 'កោះស្លាកែតប្រមូលផ្តុំអាជីវកម្មកម្ពុជាចំនួនប្រាំមួយ ក្នុងវិស័យបដិសណ្ឋារកិច្ច សុខុមាលភាព ភាពយន្ត តន្ត្រី ការអភិវឌ្ឍទំនាក់ទំនង និងការអប់រំ។ គោលបំណងរួមរបស់យើងគឺជួយឱ្យមនុស្សរស់នៅ រៀនសូត្រ និងរីកចម្រើនប្រកបដោយសុខដុមរមនា។',
+  },
+  brandIdea: {
+    en: 'Harmony in Life means making room for the things that help us live well together. At Koh Slakèt, people can rest and reconnect, celebrate with loved ones, enjoy Khmer stories and music, develop their skills and strengthen their relationships.',
+    km: '«សុខដុមរមនាក្នុងជីវិត» សំដៅលើការរស់នៅប្រកបដោយតុល្យភាព ការយល់ចិត្តគ្នា និងការរីកចម្រើនរួមគ្នា។ នៅកោះស្លាកែត មនុស្សអាចសម្រាកលំហែ ចំណាយពេលជាមួយមនុស្សជាទីស្រឡាញ់ រីករាយនឹងរឿងរ៉ាវ និងតន្ត្រីខ្មែរ ពង្រឹងទំនាក់ទំនង និងអភិវឌ្ឍចំណេះដឹងនិងជំនាញ។',
+  },
+  vision: {
+    en: 'A Cambodia where people, families and communities thrive in harmony, grounded in Khmer culture.',
+    km: 'កម្ពុជាដែលបុគ្គល គ្រួសារ និងសហគមន៍រីកចម្រើនប្រកបដោយសុខដុមរមនា ដោយឈរលើមូលដ្ឋាននៃវប្បធម៌ខ្មែរ។',
+  },
+  mission: {
+    en: 'We create welcoming places, tell Khmer stories and offer programmes that help people care for their wellbeing, strengthen their relationships and keep learning throughout life.',
+    km: 'យើងបង្កើតទីកន្លែងប្រកបដោយភាពកក់ក្តៅ ចែករំលែករឿងរ៉ាវខ្មែរ និងរៀបចំកម្មវិធីដែលជួយឱ្យមនុស្សថែទាំសុខុមាលភាព ពង្រឹងទំនាក់ទំនង និងបន្តរៀនសូត្រពេញមួយជីវិត។',
+  },
+  positioning: {
+    en: 'Koh Slakèt is a Cambodian lifestyle and human development group rooted in Khmer culture and hospitality. It brings together resort experiences, wellness, film, music, relationship development and education to help people live, learn and grow in harmony.',
+    km: 'កោះស្លាកែតជាក្រុមអាជីវកម្មកម្ពុជា ដែលផ្តោតលើរបៀបរស់នៅ និងការអភិវឌ្ឍមនុស្ស ដោយឈរលើមូលដ្ឋាននៃវប្បធម៌ និងបដិសណ្ឋារកិច្ចខ្មែរ។ ក្រុមអាជីវកម្មទាំងប្រាំមួយរួមមាន សេវារមណីយដ្ឋាន សុខុមាលភាព ភាពយន្ត តន្ត្រី ការអភិវឌ្ឍទំនាក់ទំនង និងការអប់រំ ដើម្បីជួយឱ្យមនុស្សរស់នៅ រៀនសូត្រ និងរីកចម្រើនប្រកបដោយសុខដុមរមនា។',
+  },
+  valueProposition: {
+    en: 'Make time for what matters. Rest in nature, share meaningful moments with loved ones, enjoy Khmer stories and music, and gain skills you can use in your relationships, work and daily life.',
+    km: 'ទុកពេលសម្រាប់អ្វីដែលមានតម្លៃក្នុងជីវិត។ សម្រាកលំហែកាយជាមួយធម្មជាតិ ចំណាយពេលជាមួយមនុស្សជាទីស្រឡាញ់ រីករាយនឹងរឿងរ៉ាវ និងតន្ត្រីខ្មែរ ហើយអភិវឌ្ឍជំនាញដែលអាចយកទៅប្រើក្នុងទំនាក់ទំនង ការងារ និងជីវិតប្រចាំថ្ងៃ។',
+  },
+}
+
+export const navigationItems = [
+  { to: '/about', label: { en: 'About', km: 'អំពីយើង' } },
+  { to: '/businesses', label: { en: 'Our Businesses', km: 'អាជីវកម្មរបស់យើង' } },
+  { to: '/stories', label: { en: 'Stories', km: 'រឿងរ៉ាវ' } },
+  { to: '/contact', label: { en: 'Contact', km: 'ទំនាក់ទំនង' } },
+]
+
+export const pillarCategories = [
+  {
+    id: 'all',
+    number: '00',
+    label: { en: 'All businesses', km: 'អាជីវកម្មទាំងអស់' },
+  },
+  {
+    id: 'hospitality-tourism',
+    number: '01',
+    label: { en: '1. Hospitality & Tourism', km: '១. បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
+  },
+  {
+    id: 'wellness',
+    number: '02',
+    featured: true,
+    label: { en: '2. Wellness', km: '២. សុខុមាលភាព' },
+  },
+  {
+    id: 'education',
+    number: '03',
+    featured: true,
+    label: { en: '3. Education', km: '៣. ការអប់រំ' },
+  },
+  {
+    id: 'film-media-entertainments',
+    number: '04',
+    label: { en: '4. Film, Media & Entertainments', km: '៤. ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត' },
+  },
+  {
+    id: 'harmony-center',
+    number: '05',
+    label: { en: '5. Harmony Center', km: '៥. មជ្ឈមណ្ឌលសុខដុមរមនា' },
+  },
+]
+
+export const businesses = [
+  {
+    slug: 'koh-slaket-lifestyle-resort',
+    pillarId: 'hospitality-tourism',
+    pillarNumber: '01',
+    pillarLabel: { en: 'Hospitality & Tourism', km: 'បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
+    featured: false,
+    name: 'Koh Slaket Lifestyle Resort',
+    nameKm: 'រមណីយដ្ឋាន កោះស្លាកែត',
+    image: '/images/pillar-hospitality.jpg',
+    coreOffer: {
+      en: 'Resort hospitality, dining, recreation, meetings, incentives, conferences and exhibitions.',
+      km: 'សេវារមណីយដ្ឋាន អាហារដ្ឋាន ការកម្សាន្ត កិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍។',
+    },
+    invitation: {
+      en: 'Share a meal by the water and spend the afternoon together.',
+      km: 'ចែករំលែកអាហារជុំគ្នានៅមាត់ទឹក និងចំណាយពេលរសៀលប្រកបដោយភាពកក់ក្តៅ។',
+    },
+    audience: {
+      en: 'Visitors, families and event organisers.',
+      km: 'ភ្ញៀវទេសចរ គ្រួសារ និងអ្នករៀបចំកម្មវិធី។',
+    },
+    nextAction: {
+      en: 'Plan a visit or enquire about an event',
+      km: 'រៀបចំដំណើរទស្សនកិច្ច ឬសាកសួរអំពីកម្មវិធី',
+    },
+    enquiryType: 'Plan a visit or enquire about an event',
+    offerings: [
+      {
+        code: '1.1',
+        title: { en: 'F&B', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
+        description: {
+          en: 'Riverside dining, seasonal Khmer cuisine and relaxed cafés crafted for unhurried meals together.',
+          km: 'អាហារដ្ឋានមាត់ទឹក ម្ហូបខ្មែរប្រចាំរដូវ និងហាងកាហ្វេប្រកបដោយភាពកក់ក្តៅ។',
+        },
+      },
+      {
+        code: '1.2',
+        title: { en: 'Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម (Retails)' },
+        description: {
+          en: 'Curated boutiques featuring local Cambodian artisans, heritage crafts and thoughtful keepsakes.',
+          km: 'ហាងទំនិញជ្រើសរើសដែលបង្ហាញពីស្នាដៃសិប្បករខ្មែរ និងវត្ថុអនុស្សាវរីយ៍ប្រកបដោយតម្លៃ។',
+        },
+      },
+      {
+        code: '1.3',
+        title: { en: 'Recreation', km: 'ការកម្សាន្ត និងលំហែកាយ (Recreation)' },
+        description: {
+          en: 'Open green spaces, tranquil trails and family-friendly outdoor leisure surrounded by nature.',
+          km: 'ទីធ្លាបៃតង ផ្លូវដើរកម្សាន្ត និងសកម្មភាពលំហែកាយសម្រាប់គ្រួសារជិតស្និទ្ធនឹងធម្មជាតិ។',
+        },
+      },
+      {
+        code: '1.4',
+        title: { en: 'MICE', km: 'កិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍ (MICE)' },
+        description: {
+          en: 'Meetings, incentives, conferences and exhibitions hosted in refined pavilions with warm Khmer hospitality.',
+          km: 'សាលប្រជុំ សន្និសីទ កម្មវិធីលើកទឹកចិត្ត និងពិព័រណ៍ប្រកបដោយផាសុកភាព និងស្តង់ដារ។',
+        },
+      },
+      {
+        code: '1.5',
+        title: { en: 'Commercial Photography', km: 'សេវាថតរូបពាណិជ្ជកម្ម (Commercial Photography)' },
+        description: {
+          en: 'Architectural timber pavilions, serene water gardens and natural golden light for editorial and brand shoots.',
+          km: 'ទីតាំងស្ថាបត្យកម្មប្រណីត សួនច្បារ និងទេសភាពធម្មជាតិសម្រាប់ការថតរូបពាណិជ្ជកម្ម និងសិល្បៈ។',
+        },
+      },
+      {
+        code: '1.6',
+        title: { en: 'Arts & Culture', km: 'សិល្បៈ និងវប្បធម៌ (Arts & Culture)' },
+        description: {
+          en: 'Cultural showcases, live Khmer performances and community exhibitions celebrating living heritage.',
+          km: 'ការតាំងពិព័រណ៍សិល្បៈ ការសម្តែងវប្បធម៌ខ្មែរ និងកម្មវិធីលើកតម្កើងមរតកជាតិ។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'koh-slaket-wellness',
+    pillarId: 'wellness',
+    pillarNumber: '02',
+    pillarLabel: { en: 'Wellness', km: 'សុខុមាលភាព' },
+    featured: true,
+    featuredLabel: { en: 'Priority Pillar', km: 'វិស័យអាទិភាព' },
+    name: 'Koh Slaket Wellness',
+    nameKm: 'មជ្ឈមណ្ឌលសុខុមាលភាព កោះស្លាកែត',
+    image: '/images/pillar-wellness.jpg',
+    coreOffer: {
+      en: 'A wellness sanctuary for rest and renewal.',
+      km: 'ទីជម្រកសុខុមាលភាពសម្រាប់ការសម្រាកលំហែ និងការស្តារថាមពលឡើងវិញ។',
+    },
+    invitation: {
+      en: 'Take time to rest and recharge in a quiet natural setting.',
+      km: 'ទុកពេលសម្រាក និងបំពេញថាមពលឡើងវិញក្នុងបរិយាកាសធម្មជាតិដ៏ស្ងប់ស្ងាត់។',
+    },
+    audience: {
+      en: 'Wellness guests seeking calm restoration and holistic care.',
+      km: 'ភ្ញៀវដែលស្វែងរកការថែទាំសុខភាពផ្លូវកាយ និងផ្លូវចិត្ត។',
+    },
+    nextAction: {
+      en: 'Explore an experience or book',
+      km: 'ស្វែងយល់ពីបទពិសោធន៍ ឬកក់ទុក',
+    },
+    enquiryType: 'Explore a wellness experience or book',
+    offerings: [
+      {
+        code: '2.1',
+        title: { en: 'Koh Slaket Wellness', km: 'កោះស្លាកែត សុខុមាលភាព (Koh Slaket Wellness)' },
+        description: {
+          en: 'A quiet sanctuary uniting traditional Khmer herbal care, restorative therapies, mindful breathing and nature-based rest for everyday wellbeing.',
+          km: 'ទីកន្លែងស្ងប់ស្ងាត់ដែលរួមបញ្ចូលការព្យាបាលដោយឱសថបុរាណខ្មែរ ការសម្រាកលំហែផ្លូវចិត្ត និងការថែទាំសុខុមាលភាពពេញលេញ។',
+        },
+        subItems: [
+          {
+            en: 'Holistic therapies and traditional Khmer herbal treatments',
+            km: 'ការថែទាំសុខភាពបែបធម្មជាតិ និងឱសថបុរាណខ្មែរ',
+          },
+          {
+            en: 'Guided rest, mindfulness and quiet nature retreats',
+            km: 'ការសម្រាកលំហែផ្លូវចិត្ត និងសមាធិក្នុងបរិយាកាសធម្មជាតិ',
+          },
+          {
+            en: 'Personalised wellbeing programmes for individuals and couples',
+            km: 'កម្មវិធីថែទាំសុខុមាលភាពផ្ទាល់ខ្លួនសម្រាប់បុគ្គល និងគូស្វាមីភរិយា',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'davitra-institute',
+    pillarId: 'education',
+    pillarNumber: '03',
+    pillarLabel: { en: 'Education', km: 'ការអប់រំ' },
+    featured: true,
+    featuredLabel: { en: 'Priority Pillar', km: 'វិស័យអាទិភាព' },
+    name: 'Davitra Institute',
+    nameKm: 'វិទ្យាស្ថាន ដាវីត្រា',
+    image: '/images/pillar-education.jpg',
+    coreOffer: {
+      en: 'K–12 education, associate degree programmes, vocational training and personal development.',
+      km: 'ការអប់រំពីកម្រិតមត្តេយ្យដល់ថ្នាក់ទី១២ ថ្នាក់បរិញ្ញាបត្ររង ការបណ្តុះបណ្តាលវិជ្ជាជីវៈ និងការអភិវឌ្ឍផ្ទាល់ខ្លួន។',
+    },
+    invitation: {
+      en: 'Build practical skills you can use at work and in everyday life.',
+      km: 'កសាងជំនាញជាក់ស្តែងដែលអ្នកអាចយកទៅប្រើក្នុងការងារ និងជីវិតប្រចាំថ្ងៃ។',
+    },
+    audience: {
+      en: 'Parents, students and adult learners.',
+      km: 'មាតាបិតា សិស្សានុសិស្ស និងអ្នកសិក្សាពេញវ័យ។',
+    },
+    nextAction: {
+      en: 'Explore a programme or enquire about admission',
+      km: 'ស្វែងយល់ពីកម្មវិធីសិក្សា ឬសាកសួរអំពីការចុះឈ្មោះ',
+    },
+    enquiryType: 'Explore an education programme or admission',
+    note: {
+      en: 'Programme availability, qualification details and enrolment dates are confirmed directly with Davitra Institute.',
+      km: 'ព័ត៌មានលម្អិតអំពីកម្មវិធីសិក្សា សញ្ញាបត្រ និងកាលបរិច្ឆេទចុះឈ្មោះ សូមបញ្ជាក់ផ្ទាល់ជាមួយវិទ្យាស្ថាន ដាវីត្រា។',
+    },
+    offerings: [
+      {
+        code: '3.1.1',
+        title: { en: 'Nursery', km: 'ថ្នាក់ទារកដ្ឋាន និងមត្តេយ្យ (Nursery)' },
+        description: {
+          en: 'Warm, nurturing early childhood care that encourages curiosity, gentle social habits and joyful discovery.',
+          km: 'ការថែទាំ និងអប់រំកុមារតូចប្រកបដោយភាពកក់ក្តៅ ដើម្បីបណ្តុះភាពចង់ដឹង និងទម្លាប់ល្អពីក្មេង។',
+        },
+      },
+      {
+        code: '3.1.2',
+        title: { en: 'K1–K12', km: 'ចំណេះដឹងទូទៅ K1–K12' },
+        description: {
+          en: 'Structured primary and secondary education balancing strong academic foundations, Khmer cultural grounding and character development.',
+          km: 'កម្មវិធីសិក្សាបឋម និងមធ្យមសិក្សាដែលរួមបញ្ចូលចំណេះដឹងរឹងមាំ វប្បធម៌ខ្មែរ និងសីលធម៌រស់នៅ។',
+        },
+      },
+      {
+        code: '3.1.3',
+        title: { en: 'Associate Degree', km: 'ថ្នាក់បរិញ្ញាបត្ររង (Associate Degree)' },
+        description: {
+          en: 'Applied higher-education programmes preparing graduates with career-ready knowledge and practical confidence.',
+          km: 'កម្មវិធីឧត្តមសិក្សាជាក់ស្តែងដែលផ្តល់ចំណេះដឹង និងសមត្ថភាពត្រៀមខ្លួនសម្រាប់ទីផ្សារការងារ។',
+        },
+      },
+      {
+        code: '3.1.4',
+        title: { en: 'Vocational Training', km: 'ការបណ្តុះបណ្តាលវិជ្ជាជីវៈ (Vocational Training)' },
+        description: {
+          en: 'Hands-on skills training and personal development courses built for real workplaces and sustainable local careers.',
+          km: 'វគ្គបណ្តុះបណ្តាលជំនាញវិជ្ជាជីវៈផ្ទាល់ដៃ និងការអភិវឌ្ឍសមត្ថភាពសម្រាប់អាជីពប្រកបដោយចីរភាព។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'koh-slaket-studios',
+    pillarId: 'film-media-entertainments',
+    pillarNumber: '04',
+    pillarLabel: { en: 'Film, Media & Entertainments', km: 'ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត' },
+    featured: false,
+    name: 'Koh Slaket Studios',
+    nameKm: 'ស្ទូឌីយោ កោះស្លាកែត',
+    image: '/images/pillar-film-media.jpg',
+    coreOffer: {
+      en: 'Film, storytelling, media and entertainment.',
+      km: 'ភាពយន្ត ការនិទានរឿង ប្រព័ន្ធផ្សព្វផ្សាយ និងការកម្សាន្ត។',
+    },
+    invitation: {
+      en: 'Enjoy original Khmer stories crafted with care for audiences at home and abroad.',
+      km: 'រីករាយនឹងភាពយន្ត និងរឿងរ៉ាវខ្មែរដែលផលិតឡើងដោយយកចិត្តទុកដាក់ និងគោរពតម្លៃវប្បធម៌។',
+    },
+    audience: {
+      en: 'Audiences and production partners.',
+      km: 'ទស្សនិកជន និងដៃគូផលិតភាពយន្ត។',
+    },
+    nextAction: {
+      en: 'Watch a release or enquire about production',
+      km: 'ទស្សនាស្នាដៃ ឬសាកសួរអំពីការផលិត',
+    },
+    enquiryType: 'Enquire about film production or releases',
+    offerings: [
+      {
+        code: '4.1.1',
+        title: { en: 'Movies', km: 'ភាពយន្តខ្នាតធំ និងស្នាដៃសិល្បៈ (Movies)' },
+        description: {
+          en: 'Feature films and screen storytelling that keep Khmer talent, contemporary life and cultural traditions visible.',
+          km: 'ការផលិតភាពយន្ត និងសាច់រឿងដែលលើកតម្កើងទេពកោសល្យ ជីវភាព និងប្រពៃណីវប្បធម៌ខ្មែរ។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'davitra-media',
+    pillarId: 'film-media-entertainments',
+    pillarNumber: '04',
+    pillarLabel: { en: 'Film, Media & Entertainments', km: 'ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត' },
+    featured: false,
+    name: 'Davitra Media',
+    nameKm: 'ដាវីត្រា មេឌា',
+    image: '/images/business-davitra-media.jpg',
+    coreOffer: {
+      en: 'Music production, original songs, recordings and short educational movies.',
+      km: 'ការផលិតតន្ត្រី ចម្រៀងដើម ការថតសំឡេង និងភាពយន្តអប់រំខ្លីៗ។',
+    },
+    invitation: {
+      en: 'Listen to original Khmer music and explore short educational films made for families and learners.',
+      km: 'ស្តាប់បទចម្រៀងខ្មែរដើម និងទស្សនាភាពយន្តអប់រំខ្លីៗដែលផលិតឡើងសម្រាប់គ្រួសារ និងអ្នកសិក្សា។',
+    },
+    audience: {
+      en: 'Listeners, artists, learners and music partners.',
+      km: 'អ្នកស្តាប់ សិល្បករ អ្នកសិក្សា និងដៃគូតន្ត្រី។',
+    },
+    nextAction: {
+      en: 'Listen or enquire about production',
+      km: 'ស្តាប់ស្នាដៃ ឬសាកសួរអំពីការផលិត',
+    },
+    enquiryType: 'Enquire about music or educational media production',
+    offerings: [
+      {
+        code: '4.2.1',
+        title: { en: 'Short Educational Movies', km: 'ភាពយន្តអប់រំខ្លីៗ (Short Educational Movies)' },
+        description: {
+          en: 'Accessible short films sharing life skills, Khmer culture, values and practical knowledge for everyday growth.',
+          km: 'ភាពយន្តខ្លីដែលចែករំលែកចំណេះដឹង ជំនាញជីវិត សីលធម៌ និងវប្បធម៌ខ្មែរប្រកបដោយភាពងាយយល់។',
+        },
+      },
+      {
+        code: '4.2.2',
+        title: { en: 'Music Production & Original Songs', km: 'ការផលិតតន្ត្រី និងចម្រៀងដើម' },
+        description: {
+          en: 'Studio recording, original Khmer compositions and collaborative music production celebrating local artists.',
+          km: 'សេវាថតសំឡេង ការនិពន្ធបទចម្រៀងខ្មែរដើម និងការគាំទ្រសិល្បករតន្ត្រីក្នុងស្រុក។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'kouprengpret-harmony-development-center',
+    pillarId: 'harmony-center',
+    pillarNumber: '05',
+    pillarLabel: { en: 'Harmony Center', km: 'មជ្ឈមណ្ឌលសុខដុមរមនា' },
+    featured: false,
+    name: 'KouPrenGPret – Harmony Development Center',
+    nameKm: 'គូព្រេងប្រៀត – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
+    image: '/images/pillar-harmony.jpg',
+    coreOffer: {
+      en: 'Harmony Development Center for Couple, Career and Family.',
+      km: 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា សម្រាប់ជីវិតគូ អាជីព និងគ្រួសារ។',
+    },
+    invitation: {
+      en: 'Practise ways to listen, talk through differences and plan your next steps together.',
+      km: 'ហ្វឹកហាត់វិធីស្តាប់គ្នា ពិភាក្សាដោះស្រាយភាពខុសគ្នា និងរៀបចំផែនការអនាគតរួមគ្នា។',
+    },
+    audience: {
+      en: 'Couples, individuals and families.',
+      km: 'គូស្វាមីភរិយា បុគ្គល និងគ្រួសារ។',
+    },
+    nextAction: {
+      en: 'Explore a programme or register',
+      km: 'ស្វែងយល់ពីកម្មវិធី ឬចុះឈ្មោះ',
+    },
+    enquiryType: 'Explore a Harmony Center programme or register',
+    offerings: [
+      {
+        code: '5.1.1',
+        title: { en: 'Couple Harmony', km: 'សុខដុមរមនាជីវិតគូ (Couple)' },
+        description: {
+          en: 'Guided dialogues and workshops helping couples deepen empathy, communicate clearly and navigate change together.',
+          km: 'កម្មវិធីសន្ទនា និងសិក្ខាសាលាដែលជួយគូស្វាមីភរិយាពង្រឹងការយល់ចិត្តគ្នា និងការទំនាក់ទំនងប្រកបដោយសេចក្តីគោរព។',
+        },
+      },
+      {
+        code: '5.1.2',
+        title: { en: 'Career & Personal Growth', km: 'អាជីព និងការអភិវឌ្ឍខ្លួន (Career)' },
+        description: {
+          en: 'Applied coaching and skill-building programmes supporting purpose, collaboration and ethical leadership at work.',
+          km: 'កម្មវិធីបណ្តុះបណ្តាលជំនាញ និងការណែនាំអាជីព ដើម្បីរីកចម្រើនប្រកបដោយតុល្យភាពក្នុងការងារ។',
+        },
+      },
+      {
+        code: '5.1.3',
+        title: { en: 'Family Wellbeing', km: 'សុខដុមរមនាគ្រួសារ (Family)' },
+        description: {
+          en: 'Practical family sessions that strengthen trust across generations and nurture warm, supportive homes.',
+          km: 'សិក្ខាសាលាគ្រួសារដែលជួយពង្រឹងទំនាក់ទំនងរវាងជំនាន់ និងកសាងគ្រួសារប្រកបដោយភាពកក់ក្តៅ។',
+        },
+      },
+    ],
+  },
+]
+
+export const coreValues = [
+  {
+    title: { en: 'Harmony', km: 'សុខដុមរមនា' },
+    behaviour: {
+      en: 'Listen to different perspectives and resolve disagreements with respect.',
+      km: 'ស្តាប់ទស្សនៈផ្សេងៗគ្នា និងដោះស្រាយការខ្វែងគំនិតគ្នាប្រកបដោយការគោរព។',
+    },
+  },
+  {
+    title: { en: 'Khmer cultural pride', km: 'មោទនភាពចំពោះវប្បធម៌ខ្មែរ' },
+    behaviour: {
+      en: 'Represent Khmer traditions with care and credit the people who carry them forward.',
+      km: 'បង្ហាញប្រពៃណីវប្បធម៌ខ្មែរដោយយកចិត្តទុកដាក់ និងផ្តល់តម្លៃដល់អ្នកបន្តវេន។',
+    },
+  },
+  {
+    title: { en: 'Care and hospitality', km: 'ការយកចិត្តទុកដាក់ និងបដិសណ្ឋារកិច្ច' },
+    behaviour: {
+      en: 'Welcome people warmly, respond to their needs and follow through.',
+      km: 'ស្វាគមន៍ភ្ញៀវប្រកបដោយភាពកក់ក្តៅ ឆ្លើយតបតម្រូវការ និងតាមដានយកចិត្តទុកដាក់។',
+    },
+  },
+  {
+    title: { en: 'Integrity', km: 'សុចរិតភាព' },
+    behaviour: {
+      en: 'Keep commitments, communicate prices and terms clearly, and protect confidential information.',
+      km: 'គោរពការសន្យា បង្ហាញតម្លៃ និងលក្ខខណ្ឌច្បាស់លាស់ និងរក្សាការសម្ងាត់របស់អតិថិជន។',
+    },
+  },
+  {
+    title: { en: 'Creativity', km: 'ភាពច្នៃប្រឌិត' },
+    behaviour: {
+      en: 'Develop original ideas that serve the audience and respect the cultural context.',
+      km: 'បង្កើតគំនិតថ្មីៗដែលមានប្រយោជន៍ដល់ទស្សនិកជន និងគោរពបរិបទវប្បធម៌។',
+    },
+  },
+  {
+    title: { en: 'Continuous learning', km: 'ការរៀនសូត្រជាបន្តបន្ទាប់' },
+    behaviour: {
+      en: 'Seek feedback, practise new skills and share what works across teams.',
+      km: 'ស្វែងរកមតិកែលម្អ ហ្វឹកហាត់ជំនាញថ្មីៗ និងចែករំលែកបទពិសោធន៍ល្អៗរួមគ្នា។',
+    },
+  },
+]
+
+export const strategicGoals = [
+  {
+    goal: { en: 'Unite the six businesses', km: 'បង្កើតអត្តសញ្ញាណរួម' },
+    outcome: {
+      en: 'People understand what Koh Slakèt stands for and can find the business they need.',
+      km: 'សាធារណជនយល់ច្បាស់ពីតម្លៃរបស់កោះស្លាកែត និងអាចស្វែងរកសេវាកម្មដែលខ្លួនត្រូវការបានងាយស្រួល។',
+    },
+  },
+  {
+    goal: { en: 'Earn repeat participation', km: 'បង្កើនការចូលរួមជាបន្ត' },
+    outcome: {
+      en: 'Guests, clients and learners return, recommend an experience or join another programme.',
+      km: 'ភ្ញៀវ អតិថិជន និងអ្នកសិក្សាត្រឡប់មកវិញ ណែនាំបន្ត ឬចូលរួមកម្មវិធីផ្សេងទៀតរបស់ក្រុមហ៊ុន។',
+    },
+  },
+  {
+    goal: { en: 'Keep Khmer culture visible', km: 'លើកតម្កើងវប្បធម៌ខ្មែរ' },
+    outcome: {
+      en: 'Film, music, hospitality and events feature Khmer talent, stories and traditions.',
+      km: 'ភាពយន្ត តន្ត្រី បដិសណ្ឋារកិច្ច និងកម្មវិធីនានាបង្ហាញពីទេពកោសល្យ រឿងរ៉ាវ និងប្រពៃណីខ្មែរ។',
+    },
+  },
+  {
+    goal: { en: 'Support Couple, Career and Family', km: 'គាំទ្រជីវិតគូ អាជីព និងគ្រួសារ' },
+    outcome: {
+      en: 'Participants can name skills they gained and explain how they apply them.',
+      km: 'អ្នកចូលរួមទទួលបានជំនាញជាក់ស្តែង និងអាចយកទៅអនុវត្តក្នុងជីវិតប្រចាំថ្ងៃបាន។',
+    },
+  },
+  {
+    goal: { en: 'Create sustainable local opportunities', km: 'បង្កើតឱកាសក្នុងស្រុកប្រកបដោយចីរភាព' },
+    outcome: {
+      en: 'Businesses track performance and opportunities for local employees, creators and suppliers.',
+      km: 'បង្កើតការងារ និងឱកាសប្រកបដោយចីរភាពសម្រាប់បុគ្គលិក សិល្បករ និងអ្នកផ្គត់ផ្គង់ក្នុងស្រុក។',
+    },
+  },
+]
+
+export const brandInvitations = [
+  {
+    situation: { en: 'Resort invitation', km: 'ការអញ្ជើញមកកាន់រមណីយដ្ឋាន' },
+    businessSlug: 'koh-slaket-lifestyle-resort',
+    businessName: 'Koh Slaket Lifestyle Resort',
+    text: {
+      en: 'Share a meal by the water and spend the afternoon together.',
+      km: 'ចែករំលែកអាហារជុំគ្នានៅមាត់ទឹក និងចំណាយពេលរសៀលប្រកបដោយភាពកក់ក្តៅ។',
+    },
+  },
+  {
+    situation: { en: 'Wellness invitation', km: 'ការអញ្ជើញសម្រាប់សុខុមាលភាព' },
+    businessSlug: 'koh-slaket-wellness',
+    businessName: 'Koh Slaket Wellness',
+    text: {
+      en: 'Take time to rest and recharge in a quiet natural setting.',
+      km: 'ទុកពេលសម្រាក និងបំពេញថាមពលឡើងវិញក្នុងបរិយាកាសធម្មជាតិដ៏ស្ងប់ស្ងាត់។',
+    },
+  },
+  {
+    situation: { en: 'Relationship programme', km: 'កម្មវិធីអភិវឌ្ឍន៍ទំនាក់ទំនង' },
+    businessSlug: 'kouprengpret-harmony-development-center',
+    businessName: 'KouPrenGPret – Harmony Development Center',
+    text: {
+      en: 'Practise ways to listen, talk through differences and plan your next steps together.',
+      km: 'ហ្វឹកហាត់វិធីស្តាប់គ្នា ពិភាក្សាដោះស្រាយភាពខុសគ្នា និងរៀបចំផែនការអនាគតរួមគ្នា។',
+    },
+  },
+  {
+    situation: { en: 'Education programme', km: 'កម្មវិធីអប់រំ និងជំនាញ' },
+    businessSlug: 'davitra-institute',
+    businessName: 'Davitra Institute',
+    text: {
+      en: 'Build practical skills you can use at work and in everyday life.',
+      km: 'កសាងជំនាញជាក់ស្តែងដែលអ្នកអាចយកទៅប្រើក្នុងការងារ និងជីវិតប្រចាំថ្ងៃ។',
+    },
+  },
+]
+
+export const stories = [
+  {
+    id: 'meal-by-the-water',
+    businessSlug: 'koh-slaket-lifestyle-resort',
+    businessName: 'Koh Slaket Lifestyle Resort',
+    category: { en: 'Hospitality & Culture', km: 'បដិសណ្ឋារកិច្ច និងវប្បធម៌' },
+    date: { en: 'November 2026', km: 'វិច្ឆិកា ២០២៦' },
+    image: '/images/pillar-hospitality.jpg',
+    title: {
+      en: 'A meal by the water: welcoming families into the rhythm of Koh Slakèt',
+      km: 'អាហារជុំគ្រួសារនៅមាត់ទឹក៖ ស្វាគមន៍ភ្ញៀវចូលទៅក្នុងបរិយាកាសសុខដុមរមនានៃកោះស្លាកែត',
+    },
+    excerpt: {
+      en: 'From seasonal riverside dining and curated local craft boutiques to cultural showcases, every visit is shaped around warm Khmer hospitality.',
+      km: 'ចាប់ពីអាហារមាត់ទឹក ហាងសិប្បកម្មក្នុងស្រុក រហូតដល់ការសម្តែងវប្បធម៌ ដំណើរទស្សនកិច្ចនីមួយៗពោរពេញដោយភាពកក់ក្តៅនៃបដិសណ្ឋារកិច្ចខ្មែរ។',
+    },
+  },
+  {
+    id: 'quiet-restoration-wellness',
+    businessSlug: 'koh-slaket-wellness',
+    businessName: 'Koh Slaket Wellness',
+    category: { en: 'Wellness', km: 'សុខុមាលភាព' },
+    date: { en: 'November 2026', km: 'វិច្ឆិកា ២០២៦' },
+    image: '/images/pillar-wellness.jpg',
+    title: {
+      en: 'Making room to rest: holistic care rooted in calm nature',
+      km: 'ទុកពេលសម្រាប់ការសម្រាក៖ ការថែទាំសុខុមាលភាពក្នុងបរិយាកាសធម្មជាតិដ៏ស្ងប់ស្ងាត់',
+    },
+    excerpt: {
+      en: 'Discover how gentle herbal care, quiet water gardens and unhurried wellness rituals help guests recharge body and mind.',
+      km: 'ស្វែងយល់ពីការថែទាំដោយឱសថធម្មជាតិ សួនទឹកស្ងប់ស្ងាត់ និងទម្លាប់សម្រាកលំហែដែលជួយស្តារថាមពលផ្លូវកាយ និងផ្លូវចិត្ត។',
+    },
+  },
+  {
+    id: 'davitra-lifelong-learning',
+    businessSlug: 'davitra-institute',
+    businessName: 'Davitra Institute',
+    category: { en: 'Education', km: 'ការអប់រំ' },
+    date: { en: 'October 2026', km: 'តុលា ២០២៦' },
+    image: '/images/pillar-education.jpg',
+    title: {
+      en: 'From Nursery to Vocational Training: practical pathways at Davitra Institute',
+      km: 'ពីថ្នាក់មត្តេយ្យដល់ការបណ្តុះបណ្តាលវិជ្ជាជីវៈ៖ ផ្លូវសិក្សាជាក់ស្តែងនៅវិទ្យាស្ថាន ដាវីត្រា',
+    },
+    excerpt: {
+      en: 'One connected campus supporting early learners, K1–K12 students, associate degree candidates and vocational trainees with real-world skills.',
+      km: 'បរិវេណសិក្សាតែមួយដែលគាំទ្រសិស្សពីកុមារភាព K1–K12 ថ្នាក់បរិញ្ញាបត្ររង និងវគ្គវិជ្ជាជីវៈជាមួយជំនាញជាក់ស្តែង។',
+    },
+  },
+  {
+    id: 'khmer-cinema-and-music',
+    businessSlug: 'koh-slaket-studios',
+    businessName: 'Koh Slaket Studios & Davitra Media',
+    category: { en: 'Film & Music', km: 'ភាពយន្ត និងតន្ត្រី' },
+    date: { en: 'October 2026', km: 'តុលា ២០២៦' },
+    image: '/images/business-davitra-media.jpg',
+    title: {
+      en: 'Keeping Khmer stories and original music visible across generations',
+      km: 'លើកតម្កើងភាពយន្ត និងតន្ត្រីខ្មែរដើមឆ្លងកាត់គ្រប់ជំនាន់',
+    },
+    excerpt: {
+      en: 'Koh Slaket Studios leads feature films while Davitra Media crafts original songs and short educational movies — uniting creative craft with cultural pride.',
+      km: 'ស្ទូឌីយោ កោះស្លាកែត ផលិតភាពយន្តខ្នាតធំ ចំណែកដាវីត្រា មេឌា ផលិតបទចម្រៀងដើម និងភាពយន្តអប់រំខ្លីៗប្រកបដោយមោទនភាពវប្បធម៌។',
+    },
+  },
+  {
+    id: 'harmony-for-couples-families',
+    businessSlug: 'kouprengpret-harmony-development-center',
+    businessName: 'KouPrenGPret – Harmony Development Center',
+    category: { en: 'Harmony Center', km: 'មជ្ឈមណ្ឌលសុខដុមរមនា' },
+    date: { en: 'September 2026', km: 'កញ្ញា ២០២៦' },
+    image: '/images/pillar-harmony.jpg',
+    title: {
+      en: 'Listening with care: workshops for Couple, Career and Family',
+      km: 'ការស្តាប់គ្នាដោយការយកចិត្តទុកដាក់៖ សិក្ខាសាលាសម្រាប់ជីវិតគូ អាជីព និងគ្រួសារ',
+    },
+    excerpt: {
+      en: 'Inside KouPrenGPret – Harmony Development Center, participants practise respectful dialogue and leave with clear tools they apply at home and work.',
+      km: 'នៅគូព្រេងប្រៀត – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា អ្នកចូលរួមហ្វឹកហាត់ការសន្ទនាដោយការគោរព និងទទួលបានជំនាញអនុវត្តជាក់ស្តែង។',
+    },
+  },
+]
+
+export function getBusinessBySlug(slug) {
+  return businesses.find((b) => b.slug === slug)
+}

@@ -1,0 +1,285 @@
+:root {
+  /* Official Koh Slakèt Group Palette (Brand Guidelines v1.0, p. 6) */
+  --brand-burgundy: #481d29;
+  --brand-burgundy-deep: #36141e;
+  --brand-burgundy-soft: #5c2736;
+  --brand-gold: #a67c35;
+  --brand-gold-light: #c9a15a;
+  --brand-gold-tint: #f3ead8;
+  --brand-ivory: #f7f2e8;
+  --brand-ivory-light: #fcfaf5;
+  --brand-ivory-deep: #ede4d4;
+  --brand-charcoal: #272024;
+  --brand-charcoal-muted: #5b5055;
+  --brand-border: #dfd3be;
+  --brand-border-strong: #cbb897;
+
+  /* Official Typography Stacks (Brand Guidelines v1.0, p. 6) */
+  --font-display-en: 'Butler', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body-en: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display-km: 'Khmer OS Muol Light', 'Moul', 'Noto Sans Khmer', serif;
+  --font-body-km: 'Chantrea SR UI Low', 'Noto Sans Khmer', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 12px 32px rgba(72, 29, 41, 0.08);
+  --shadow-hover: 0 18px 44px rgba(72, 29, 41, 0.15);
+  --container-max: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body-en);
+  color: var(--brand-charcoal);
+  background-color: var(--brand-ivory);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+html[lang='km'] body {
+  font-family: var(--font-body-km);
+  line-height: 1.85;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display-en);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+html[lang='km'] h1,
+html[lang='km'] h2,
+html[lang='km'] h3,
+html[lang='km'] .font-display-km {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.font-km {
+  font-family: var(--font-body-km);
+}
+
+.font-km-display {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background-color: var(--brand-gold);
+}
+
+html[lang='km'] .eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+/* Official Double-Line Gold Frame Motif (Brand Guidelines p. 1 & 6) */
+.ceremonial-frame {
+  position: relative;
+  background-color: var(--brand-burgundy);
+  color: var(--brand-ivory);
+  padding: 16px;
+}
+
+.ceremonial-frame-outer {
+  border: 1px solid rgba(166, 124, 53, 0.75);
+  padding: 6px;
+}
+
+.ceremonial-frame-inner {
+  border: 1px solid rgba(166, 124, 53, 0.45);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background-color: var(--brand-gold);
+  color: var(--brand-ivory);
+  border-color: var(--brand-gold);
+}
+
+.btn-gold:hover {
+  background-color: var(--brand-gold-light);
+  border-color: var(--brand-gold-light);
+  color: var(--brand-burgundy-deep);
+  box-shadow: 0 10px 24px rgba(166, 124, 53, 0.28);
+}
+
+.btn-burgundy {
+  background-color: var(--brand-burgundy);
+  color: var(--brand-ivory);
+  border-color: var(--brand-burgundy);
+}
+
+.btn-burgundy:hover {
+  background-color: var(--brand-burgundy-soft);
+  box-shadow: 0 10px 24px rgba(72, 29, 41, 0.22);
+}
+
+.btn-outline-ivory {
+  background-color: transparent;
+  color: var(--brand-ivory);
+  border-color: rgba(247, 242, 232, 0.55);
+}
+
+.btn-outline-ivory:hover {
+  background-color: rgba(247, 242, 232, 0.12);
+  border-color: var(--brand-ivory);
+}
+
+.btn-outline-burgundy {
+  background-color: transparent;
+  color: var(--brand-burgundy);
+  border-color: var(--brand-burgundy);
+}
+
+.btn-outline-burgundy:hover {
+  background-color: var(--brand-burgundy);
+  color: var(--brand-ivory);
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--brand-gold-tint);
+  color: var(--brand-burgundy);
+  border: 1px solid var(--brand-gold);
+}
+
+.priority-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--brand-gold);
+}
+
+html[lang='km'] .priority-badge {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.page-hero {
+  background-color: var(--brand-burgundy);
+  color: var(--brand-ivory);
+  padding: 136px 0 72px;
+  position: relative;
+  border-bottom: 3px solid var(--brand-gold);
+}
+
+.page-hero h1 {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  color: var(--brand-ivory);
+  margin: 14px 0 16px;
+}
+
+.page-hero .lead {
+  max-width: 720px;
+  color: rgba(247, 242, 232, 0.88);
+  font-size: 1.02rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .page-hero {
+    padding: 118px 0 54px;
+  }
+}
