@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
+const MicrositeView = () => import('../views/MicrositeView.vue')
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -8,7 +10,47 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+      meta: { standalone: true },
     },
+    /* 5 INDEPENDENT WEBSITES — Each with its own custom Navbar, Theme, Pages & Footer */
+    {
+      path: '/koh-slaket/:section?',
+      name: 'site-koh-slaket',
+      component: MicrositeView,
+      props: { siteId: 'koh-slaket' },
+      meta: { standalone: true },
+    },
+    {
+      path: '/davitra-institute/:section?',
+      name: 'site-davitra-institute',
+      component: MicrositeView,
+      props: { siteId: 'davitra-institute' },
+      meta: { standalone: true },
+    },
+    {
+      path: '/koh-slaket-studios/:section?',
+      name: 'site-koh-slaket-studios',
+      component: MicrositeView,
+      props: { siteId: 'koh-slaket-studios' },
+      meta: { standalone: true },
+    },
+    {
+      path: '/davitra-media/:section?',
+      name: 'site-davitra-media',
+      component: MicrositeView,
+      props: { siteId: 'davitra-media' },
+      meta: { standalone: true },
+    },
+    {
+      path: '/kouprengpret/:section?',
+      name: 'site-kouprengpret',
+      beforeEnter() {
+        window.location.href = 'https://www.kouprengpret.com/'
+        return false
+      },
+      component: HomeView,
+    },
+    /* Legacy group pages preserved */
     {
       path: '/about',
       name: 'about',

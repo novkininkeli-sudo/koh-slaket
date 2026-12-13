@@ -1,3 +1,8 @@
+import logoDavitraMedia from '@/assets/images/image1.png'
+import logoKouprengpret from '@/assets/images/logo-kouprengpret.jpg'
+import logoDavitraInstitute from '@/assets/images/image8.png'
+import logoKohSlaketStudios from '@/assets/images/image9.png'
+
 export const brand = {
   wordmark: 'Koh Slakèt',
   wordmarkKm: 'កោះស្លាកែត',
@@ -229,6 +234,8 @@ export const businesses = [
     featuredLabel: { en: 'Priority Pillar', km: 'វិស័យអាទិភាព' },
     name: 'Davitra Institute',
     nameKm: 'វិទ្យាស្ថាន ដាវីត្រា',
+    logo: logoDavitraInstitute,
+    logoSurface: 'light',
     image: '/images/pillar-education.jpg',
     coreOffer: {
       en: 'K–12 education, associate degree programmes, vocational training and personal development.',
@@ -294,6 +301,8 @@ export const businesses = [
     featured: false,
     name: 'Koh Slaket Studios',
     nameKm: 'ស្ទូឌីយោ កោះស្លាកែត',
+    logo: logoKohSlaketStudios,
+    logoSurface: 'light',
     image: '/images/pillar-film-media.jpg',
     coreOffer: {
       en: 'Film, storytelling, media and entertainment.',
@@ -331,6 +340,8 @@ export const businesses = [
     featured: false,
     name: 'Davitra Media',
     nameKm: 'ដាវីត្រា មេឌា',
+    logo: logoDavitraMedia,
+    logoSurface: 'light',
     image: '/images/business-davitra-media.jpg',
     coreOffer: {
       en: 'Music production, original songs, recordings and short educational movies.',
@@ -375,7 +386,9 @@ export const businesses = [
     pillarLabel: { en: 'Harmony Center', km: 'មជ្ឈមណ្ឌលសុខដុមរមនា' },
     featured: false,
     name: 'KouPrenGPret – Harmony Development Center',
-    nameKm: 'គូព្រេងប្រៀត – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
+    nameKm: 'គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
+    logo: logoKouprengpret,
+    logoSurface: 'light',
     image: '/images/pillar-harmony.jpg',
     coreOffer: {
       en: 'Harmony Development Center for Couple, Career and Family.',
@@ -625,6 +638,111 @@ export const stories = [
       en: 'Inside KouPrenGPret – Harmony Development Center, participants practise respectful dialogue and leave with clear tools they apply at home and work.',
       km: 'នៅគូព្រេងប្រៀត – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា អ្នកចូលរួមហ្វឹកហាត់ការសន្ទនាដោយការគោរព និងទទួលបានជំនាញអនុវត្តជាក់ស្តែង។',
     },
+  },
+]
+
+export const mainPortalSite = {
+  id: 'koh-slaket-main',
+  slug: 'koh-slaket-lifestyle-resort',
+  to: '/koh-slaket',
+  externalUrl: null,
+  domain: 'kohslaket.com',
+  badge: { en: 'Main Flagship Website', km: 'គេហទំព័រមេ (Main)' },
+  name: { en: 'Koh Slakèt', km: 'កោះស្លាកែត' },
+  fullName: { en: 'Koh Slakèt Lifestyle Resort', km: 'រមណីយដ្ឋាន កោះស្លាកែត' },
+  subtitle: {
+    en: 'Hospitality · Dining · Arts & Culture · MICE',
+    km: 'បដិសណ្ឋារកិច្ច · អាហារដ្ឋាន · វប្បធម៌ · សន្និសីទ',
+  },
+  cta: { en: 'Enter Main Website', km: 'ចូលគេហទំព័រមេ' },
+  image: '/images/hero-koh-slaket.jpg',
+  accentColor: '#3f1422',
+}
+
+export const childPortalSites = [
+  {
+    id: 'education',
+    slug: 'davitra-institute',
+    to: '/davitra-institute',
+    externalUrl: null,
+    domain: 'davitra.edu.kh',
+    position: 'top-left',
+    number: '01',
+    accentColor: '#1338be',
+    logoBg: '#ffffff',
+    logoSurface: 'light',
+    logo: logoDavitraInstitute,
+    name: { en: 'Davitra Institute', km: 'វិទ្យាស្ថាន ដាវីត្រា' },
+    shortMeta: { en: 'K–12 · Degree · Vocational', km: 'ការអប់រំ · បណ្តុះបណ្តាល' },
+    description: {
+      en: 'Nursery, K1–K12, associate degree programmes and hands-on vocational training.',
+      km: 'ថ្នាក់មត្តេយ្យ K1–K12 ថ្នាក់បរិញ្ញាបត្ររង និងការបណ្តុះបណ្តាលជំនាញវិជ្ជាជីវៈ។',
+    },
+    cta: { en: 'Visit Site', km: 'ចូលមើល' },
+    image: '/images/pillar-education.jpg',
+  },
+  {
+    id: 'studios',
+    slug: 'koh-slaket-studios',
+    to: '/koh-slaket-studios',
+    externalUrl: null,
+    domain: 'studios.kohslaket.com',
+    position: 'top-right',
+    number: '02',
+    accentColor: '#b85b0c',
+    logoBg: '#ffffff',
+    logoSurface: 'light',
+    logo: logoKohSlaketStudios,
+    name: { en: 'Koh Slakèt Studios', km: 'ស្ទូឌីយោ កោះស្លាកែត' },
+    shortMeta: { en: 'Khmer Film · Storytelling', km: 'ភាពយន្ត · ការនិទានរឿងខ្មែរ' },
+    description: {
+      en: 'Original Khmer feature films and cinematic storytelling celebrating local talent.',
+      km: 'ផលិតភាពយន្តខ្មែរខ្នាតធំ និងស្នាដៃសិល្បៈដែលលើកតម្កើងទេពកោសល្យ និងវប្បធម៌ខ្មែរ។',
+    },
+    cta: { en: 'Visit Site', km: 'ចូលមើល' },
+    image: '/images/pillar-film-media.jpg',
+  },
+  {
+    id: 'media',
+    slug: 'davitra-media',
+    to: '/davitra-media',
+    externalUrl: null,
+    domain: 'media.davitra.com',
+    position: 'bottom-left',
+    number: '03',
+    accentColor: '#b51e22',
+    logoBg: '#ffffff',
+    logoSurface: 'light',
+    logo: logoDavitraMedia,
+    name: { en: 'Davitra Media', km: 'ដាវីត្រា មេឌា' },
+    shortMeta: { en: 'Original Music · Short Films', km: 'តន្ត្រីដើម · ភាពយន្តអប់រំខ្លី' },
+    description: {
+      en: 'Music production, original Khmer songs, recordings and short educational movies.',
+      km: 'ការផលិតតន្ត្រី បទចម្រៀងដើម ការថតសំឡេង និងភាពយន្តអប់រំខ្លីៗ។',
+    },
+    cta: { en: 'Visit Site', km: 'ចូលមើល' },
+    image: '/images/business-davitra-media.jpg',
+  },
+  {
+    id: 'harmony',
+    slug: 'kouprengpret-harmony-development-center',
+    to: '/kouprengpret',
+    externalUrl: 'https://www.kouprengpret.com/',
+    domain: 'www.kouprengpret.com',
+    position: 'bottom-right',
+    number: '04',
+    accentColor: '#e5b85c',
+    logoBg: '#ffffff',
+    logoSurface: 'light',
+    logo: logoKouprengpret,
+    name: { en: 'KouPrenGPret Harmony', km: 'គូព្រេងព្រឹទ្ធ' },
+    shortMeta: { en: 'Couple · Career · Family', km: 'ជីវិតគូ · អាជីព · គ្រួសារ' },
+    description: {
+      en: 'Workshops and coaching programmes strengthening couples, careers and family wellbeing.',
+      km: 'សិក្ខាសាលា និងកម្មវិធីអភិវឌ្ឍន៍សម្រាប់ជីវិតគូ អាជីព និងសុខដុមរមនាគ្រួសារ។',
+    },
+    cta: { en: 'Visit Site', km: 'ចូលមើល' },
+    image: '/images/pillar-harmony.jpg',
   },
 ]
 

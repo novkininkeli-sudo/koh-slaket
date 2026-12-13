@@ -10,7 +10,7 @@ const isScrolled = ref(false)
 const mobileOpen = ref(false)
 
 function handleScroll() {
-  isScrolled.value = window.scrollY > 24
+  isScrolled.value = window.scrollY > 18
 }
 
 watch(
@@ -33,13 +33,19 @@ onUnmounted(() => {
 <template>
   <header class="site-header" :class="{ scrolled: isScrolled || mobileOpen }">
     <div class="container header-inner">
-      <!-- Approved wordmark-only variant at small header sizes (Brand Guidelines p. 6) -->
       <RouterLink to="/" class="brand-lockup" aria-label="Koh Slakèt Group Home">
-        <span class="wordmark">{{ brand.wordmark }}</span>
-        <span class="wordmark-sub">{{ lang === 'km' ? brand.wordmarkKm : 'Group' }}</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 16c2.5-6 6-9 10-9 2.8 0 4.8 1.5 6 4" stroke-linecap="round" />
+            <circle cx="15.5" cy="11.5" r="2" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="wordmark">{{ brand.wordmark }}</span>
+          <span class="wordmark-sub">{{ lang === 'km' ? brand.wordmarkKm : 'Group' }}</span>
+        </span>
       </RouterLink>
 
-      <!-- Exact 4 main navigation items required by Brand Guidelines p. 7 -->
       <nav class="desktop-nav" aria-label="Main navigation">
         <RouterLink
           v-for="item in navigationItems"
@@ -61,7 +67,6 @@ onUnmounted(() => {
           >
             ខ្មែរ
           </button>
-          <span class="lang-sep" aria-hidden="true">|</span>
           <button
             type="button"
             class="lang-btn"
@@ -71,6 +76,10 @@ onUnmounted(() => {
             EN
           </button>
         </div>
+
+        <RouterLink to="/businesses" class="header-cta">
+          {{ lang === 'km' ? 'គេហទំព័រទាំងអស់' : 'Explore Portals' }}
+        </RouterLink>
 
         <button
           type="button"
@@ -99,6 +108,9 @@ onUnmounted(() => {
           >
             {{ t(item.label) }}
           </RouterLink>
+          <RouterLink to="/businesses" class="btn btn-burgundy mobile-cta">
+            {{ lang === 'km' ? 'ស្វែងយល់ពីគេហទំព័រទាំងអស់' : 'Explore All Portals' }}
+          </RouterLink>
         </div>
       </div>
     </transition>
@@ -112,78 +124,107 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   z-index: 60;
-  padding: 16px 0;
-  background-color: rgba(72, 29, 41, 0.92);
-  backdrop-filter: blur(12px);
-  color: var(--brand-ivory);
-  border-bottom: 1px solid rgba(166, 124, 53, 0.35);
+  padding: 14px 0;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  color: var(--brand-burgundy-deep);
+  border-bottom: 1px solid var(--brand-border);
   transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .site-header.scrolled {
-  padding: 11px 0;
-  background-color: rgba(72, 29, 41, 0.98);
-  box-shadow: 0 8px 28px rgba(39, 32, 36, 0.24);
+  padding: 10px 0;
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 28px rgba(38, 11, 20, 0.08);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
-/* Preserving generous clear space around the wordmark */
 .brand-lockup {
   display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 4px 8px 4px 0;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 6px 2px 0;
   flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-cta) 0%, var(--brand-burgundy) 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(184, 74, 39, 0.28);
+}
+
+.brand-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+.brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .wordmark {
   font-family: var(--font-display-en);
-  font-size: 1.65rem;
+  font-size: 1.48rem;
   font-weight: 700;
-  color: var(--brand-gold-light);
-  letter-spacing: 0.01em;
+  color: var(--brand-burgundy-deep);
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 
 .wordmark-sub {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(247, 242, 232, 0.75);
+  color: var(--brand-gold);
 }
 
 html[lang='km'] .wordmark-sub {
   font-family: var(--font-body-km);
   letter-spacing: 0;
   text-transform: none;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
 }
 
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .nav-link {
-  padding: 8px 16px;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: rgba(247, 242, 232, 0.88);
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-charcoal);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.nav-link:hover,
+.nav-link:hover {
+  color: var(--brand-burgundy-deep);
+  background-color: var(--brand-ivory);
+}
+
 .nav-link.router-link-active {
-  color: var(--brand-ivory);
-  border-bottom-color: var(--brand-gold);
+  color: var(--brand-burgundy-deep);
+  background-color: var(--brand-gold-tint);
 }
 
 .header-actions {
@@ -195,31 +236,50 @@ html[lang='km'] .wordmark-sub {
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid rgba(166, 124, 53, 0.55);
-  border-radius: 4px;
-  background-color: rgba(54, 20, 30, 0.55);
+  padding: 3px;
+  border: 1px solid var(--brand-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-ivory);
 }
 
 .lang-btn {
   border: none;
   background: transparent;
-  color: rgba(247, 242, 232, 0.68);
+  color: var(--brand-charcoal-muted);
   font-size: 0.78rem;
-  font-weight: 600;
-  padding: 2px 5px;
-  transition: color 0.2s ease;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.lang-btn.active,
 .lang-btn:hover {
-  color: var(--brand-gold-light);
+  color: var(--brand-burgundy-deep);
 }
 
-.lang-sep {
-  color: rgba(166, 124, 53, 0.45);
-  font-size: 0.75rem;
+.lang-btn.active {
+  background-color: var(--brand-burgundy-deep);
+  color: #ffffff;
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-burgundy-deep);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header-cta:hover {
+  background-color: var(--brand-burgundy);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(38, 11, 20, 0.22);
 }
 
 .menu-toggle {
@@ -227,55 +287,63 @@ html[lang='km'] .wordmark-sub {
   flex-direction: column;
   justify-content: center;
   gap: 6px;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   padding: 0 9px;
-  border: 1px solid rgba(166, 124, 53, 0.65);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--brand-ivory);
+  border: 1.5px solid var(--brand-border-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--brand-burgundy-deep);
 }
 
 .bar {
   display: block;
-  height: 1.5px;
+  height: 2px;
   width: 100%;
   background-color: currentColor;
+  border-radius: 2px;
   transition: transform 0.25s ease;
 }
 
 .bar.open:first-child {
-  transform: translateY(3.75px) rotate(45deg);
+  transform: translateY(4px) rotate(45deg);
 }
 
 .bar.open:last-child {
-  transform: translateY(-3.75px) rotate(-45deg);
+  transform: translateY(-4px) rotate(-45deg);
 }
 
 .mobile-drawer {
-  background-color: var(--brand-burgundy-deep);
-  border-top: 1px solid rgba(166, 124, 53, 0.35);
-  margin-top: 11px;
-  padding: 14px 0 22px;
+  background-color: #ffffff;
+  border-top: 1px solid var(--brand-border);
+  margin-top: 10px;
+  padding: 16px 0 22px;
+  box-shadow: 0 18px 40px rgba(38, 11, 20, 0.12);
 }
 
 .mobile-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .mobile-link {
   padding: 12px 14px;
-  border-radius: 4px;
-  font-size: 0.96rem;
-  color: var(--brand-ivory);
+  border-radius: 8px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--brand-charcoal);
 }
 
 .mobile-link:hover,
 .mobile-link.router-link-active {
-  background-color: rgba(166, 124, 53, 0.16);
-  color: var(--brand-gold-light);
+  background-color: var(--brand-gold-tint);
+  color: var(--brand-burgundy-deep);
+}
+
+.mobile-cta {
+  margin-top: 8px;
+  width: 100%;
 }
 
 .fade-slide-enter-active,
@@ -289,8 +357,9 @@ html[lang='km'] .wordmark-sub {
   transform: translateY(-6px);
 }
 
-@media (max-width: 860px) {
-  .desktop-nav {
+@media (max-width: 1040px) {
+  .desktop-nav,
+  .header-cta {
     display: none;
   }
 

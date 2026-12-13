@@ -221,8 +221,8 @@ watchEffect(() => {
 }
 
 .val-desc {
-  font-size: 0.9rem;
-  color: rgba(247, 242, 232, 0.84);
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .goals-section {

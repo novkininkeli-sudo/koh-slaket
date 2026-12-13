@@ -1,31 +1,47 @@
 :root {
-  /* Official Koh Slakèt Group Palette (Brand Guidelines v1.0, p. 6) */
-  --brand-burgundy: #481d29;
-  --brand-burgundy-deep: #36141e;
-  --brand-burgundy-soft: #5c2736;
-  --brand-gold: #a67c35;
-  --brand-gold-light: #c9a15a;
-  --brand-gold-tint: #f3ead8;
-  --brand-ivory: #f7f2e8;
-  --brand-ivory-light: #fcfaf5;
-  --brand-ivory-deep: #ede4d4;
-  --brand-charcoal: #272024;
-  --brand-charcoal-muted: #5b5055;
-  --brand-border: #dfd3be;
-  --brand-border-strong: #cbb897;
+  /* High-Contrast Koh Slakèt Group Palette (WCAG AA/AAA verified) */
+  --brand-burgundy: #3f1422;
+  --brand-burgundy-deep: #260b14;
+  --brand-burgundy-soft: #591f32;
+  --brand-burgundy-tint: #f8eff2;
 
-  /* Official Typography Stacks (Brand Guidelines v1.0, p. 6) */
+  /* Split gold tokens by surface so every text & badge meets >= 4.5:1 contrast */
+  --brand-gold: #85530d; /* 6.48:1 on white, 6.00:1 on alabaster */
+  --brand-gold-accent: #c58a2b; /* decorative rules & borders */
+  --brand-gold-btn: #e5b85c; /* button fill with deep burgundy ink (9.95:1) */
+  --brand-gold-light: #f2cc78; /* 10.25:1 on burgundy, 12.0:1 on deep burgundy */
+  --brand-gold-tint: #faf1de;
+
+  /* Warm high-contrast coral-terracotta accent (5.19:1 with white text) */
+  --brand-cta: #b84a27;
+  --brand-cta-hover: #99391b;
+  --brand-cta-tint: #fdf0eb;
+
+  /* Crisp studio light surfaces */
+  --brand-ivory: #f8f6f2;
+  --brand-ivory-light: #ffffff;
+  --brand-ivory-deep: #efe9df;
+
+  /* High-contrast neutral inks & borders */
+  --brand-charcoal: #1e171a; /* 16.31:1 on alabaster */
+  --brand-charcoal-muted: #4b3f44; /* 9.29:1 on alabaster, 10.03:1 on white */
+  --brand-border: #d8cdbc;
+  --brand-border-strong: #9e8c73;
+
+  /* Official Typography Stacks */
   --font-display-en: 'Butler', 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body-en: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display-km: 'Khmer OS Muol Light', 'Moul', 'Noto Sans Khmer', serif;
   --font-body-km: 'Chantrea SR UI Low', 'Noto Sans Khmer', sans-serif;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --shadow-soft: 0 12px 32px rgba(72, 29, 41, 0.08);
-  --shadow-hover: 0 18px 44px rgba(72, 29, 41, 0.15);
-  --container-max: 1200px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 28px rgba(38, 11, 20, 0.07);
+  --shadow-card: 0 14px 36px rgba(38, 11, 20, 0.1);
+  --shadow-hover: 0 20px 48px rgba(38, 11, 20, 0.16);
+  --container-max: 1220px;
 }
 
 *,
@@ -65,6 +81,15 @@ a {
   text-decoration: none;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-cta);
+  outline-offset: 2px;
+}
+
 button,
 input,
 select,
@@ -83,7 +108,7 @@ h4,
 .font-display {
   font-family: var(--font-display-en);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 html[lang='km'] h1,
@@ -118,122 +143,155 @@ html[lang='km'] .font-display-km {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brand-gold);
 }
 
 .eyebrow::before {
   content: '';
-  width: 28px;
-  height: 1px;
-  background-color: var(--brand-gold);
+  width: 24px;
+  height: 2px;
+  background-color: var(--brand-gold-accent);
+  border-radius: 2px;
 }
 
 html[lang='km'] .eyebrow {
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: none;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
 }
 
-/* Official Double-Line Gold Frame Motif (Brand Guidelines p. 1 & 6) */
+/* Automatic high-contrast eyebrow on dark burgundy surfaces */
+.page-hero .eyebrow,
+.ceremonial-frame .eyebrow,
+.invitations-section .eyebrow,
+.values-section .eyebrow {
+  color: var(--brand-gold-light);
+}
+
+.page-hero .eyebrow::before,
+.ceremonial-frame .eyebrow::before,
+.invitations-section .eyebrow::before,
+.values-section .eyebrow::before {
+  background-color: var(--brand-gold-light);
+}
+
+/* Official Double-Line Gold Frame Motif */
 .ceremonial-frame {
   position: relative;
-  background-color: var(--brand-burgundy);
-  color: var(--brand-ivory);
+  background-color: var(--brand-burgundy-deep);
+  color: #ffffff;
   padding: 16px;
+  border-radius: var(--radius-md);
 }
 
 .ceremonial-frame-outer {
-  border: 1px solid rgba(166, 124, 53, 0.75);
+  border: 1px solid rgba(242, 204, 120, 0.55);
+  border-radius: calc(var(--radius-md) - 4px);
   padding: 6px;
 }
 
 .ceremonial-frame-inner {
-  border: 1px solid rgba(166, 124, 53, 0.45);
+  border: 1px solid rgba(242, 204, 120, 0.32);
+  border-radius: calc(var(--radius-md) - 8px);
 }
 
-/* Buttons */
+/* High-Contrast Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   padding: 13px 26px;
-  border-radius: 4px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  border: 1px solid transparent;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease,
-    transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1.5px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
 }
 
+.btn-cta {
+  background-color: var(--brand-cta);
+  color: #ffffff;
+  border-color: var(--brand-cta);
+}
+
+.btn-cta:hover {
+  background-color: var(--brand-cta-hover);
+  border-color: var(--brand-cta-hover);
+  box-shadow: 0 10px 24px rgba(184, 74, 39, 0.3);
+}
+
 .btn-gold {
-  background-color: var(--brand-gold);
-  color: var(--brand-ivory);
-  border-color: var(--brand-gold);
+  background-color: var(--brand-gold-btn);
+  color: var(--brand-burgundy-deep);
+  border-color: var(--brand-gold-btn);
 }
 
 .btn-gold:hover {
   background-color: var(--brand-gold-light);
   border-color: var(--brand-gold-light);
   color: var(--brand-burgundy-deep);
-  box-shadow: 0 10px 24px rgba(166, 124, 53, 0.28);
+  box-shadow: 0 10px 24px rgba(229, 184, 92, 0.34);
 }
 
 .btn-burgundy {
-  background-color: var(--brand-burgundy);
-  color: var(--brand-ivory);
-  border-color: var(--brand-burgundy);
+  background-color: var(--brand-burgundy-deep);
+  color: #ffffff;
+  border-color: var(--brand-burgundy-deep);
 }
 
 .btn-burgundy:hover {
-  background-color: var(--brand-burgundy-soft);
-  box-shadow: 0 10px 24px rgba(72, 29, 41, 0.22);
+  background-color: var(--brand-burgundy);
+  border-color: var(--brand-burgundy);
+  box-shadow: 0 10px 24px rgba(38, 11, 20, 0.24);
 }
 
 .btn-outline-ivory {
   background-color: transparent;
-  color: var(--brand-ivory);
-  border-color: rgba(247, 242, 232, 0.55);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.72);
 }
 
 .btn-outline-ivory:hover {
-  background-color: rgba(247, 242, 232, 0.12);
-  border-color: var(--brand-ivory);
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
 }
 
 .btn-outline-burgundy {
-  background-color: transparent;
-  color: var(--brand-burgundy);
+  background-color: #ffffff;
+  color: var(--brand-burgundy-deep);
   border-color: var(--brand-burgundy);
 }
 
 .btn-outline-burgundy:hover {
-  background-color: var(--brand-burgundy);
-  color: var(--brand-ivory);
+  background-color: var(--brand-burgundy-deep);
+  border-color: var(--brand-burgundy-deep);
+  color: #ffffff;
 }
 
 .priority-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 11px;
-  border-radius: 3px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   background-color: var(--brand-gold-tint);
-  color: var(--brand-burgundy);
+  color: var(--brand-burgundy-deep);
   border: 1px solid var(--brand-gold);
 }
 
@@ -242,32 +300,40 @@ html[lang='km'] .eyebrow {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--brand-gold);
+  background-color: var(--brand-cta);
 }
 
 html[lang='km'] .priority-badge {
   text-transform: none;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .page-hero {
-  background-color: var(--brand-burgundy);
-  color: var(--brand-ivory);
-  padding: 136px 0 72px;
+  background: linear-gradient(135deg, var(--brand-burgundy-deep) 0%, var(--brand-burgundy) 100%);
+  color: #ffffff;
+  padding: 132px 0 72px;
   position: relative;
-  border-bottom: 3px solid var(--brand-gold);
+  border-bottom: 3px solid var(--brand-gold-btn);
 }
 
 .page-hero h1 {
   font-size: clamp(2.2rem, 4.6vw, 3.6rem);
-  color: var(--brand-ivory);
+  color: #ffffff;
   margin: 14px 0 16px;
 }
 
 .page-hero .lead {
   max-width: 720px;
-  color: rgba(247, 242, 232, 0.88);
-  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.04rem;
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .priority-badge,
+  .ceremonial-frame {
+    border: 2px solid ButtonText;
+  }
 }
 
 @media (max-width: 768px) {
@@ -280,6 +346,6 @@ html[lang='km'] .priority-badge {
   }
 
   .page-hero {
-    padding: 118px 0 54px;
+    padding: 112px 0 54px;
   }
 }
