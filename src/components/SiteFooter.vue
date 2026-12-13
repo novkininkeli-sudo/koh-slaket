@@ -58,8 +58,8 @@ const { lang, t } = useLanguage()
 <style scoped>
 .site-footer {
   background-color: var(--brand-burgundy);
-  color: var(--brand-ivory);
-  border-top: 3px solid var(--brand-gold);
+  color: #ffffff;
+  border-top: 3px solid var(--brand-gold-btn);
   padding-top: 68px;
 }
 
@@ -93,17 +93,17 @@ const { lang, t } = useLanguage()
   font-family: var(--font-display-en);
   font-size: 0.98rem;
   letter-spacing: 0.14em;
-  color: var(--brand-ivory);
+  color: #ffffff;
 }
 
 .tagline-km {
   font-size: 0.92rem;
-  color: rgba(247, 242, 232, 0.85);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .footer-intro {
-  color: rgba(247, 242, 232, 0.8);
-  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.94rem;
   max-width: 400px;
 }
 
@@ -132,8 +132,8 @@ html[lang='km'] .footer-col h4 {
 }
 
 .footer-col a {
-  font-size: 0.9rem;
-  color: rgba(247, 242, 232, 0.84);
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
   transition: color 0.2s ease;
 }
 
@@ -143,10 +143,10 @@ html[lang='km'] .footer-col h4 {
 
 .footer-bottom {
   background-color: var(--brand-burgundy-deep);
-  border-top: 1px solid rgba(166, 124, 53, 0.3);
+  border-top: 1px solid rgba(242, 204, 120, 0.35);
   padding: 18px 0;
-  font-size: 0.82rem;
-  color: rgba(247, 242, 232, 0.72);
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .bottom-inner {

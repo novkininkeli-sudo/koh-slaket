@@ -1,10 +1,84 @@
 <script setup>
-import { watchEffect } from 'vue'
+import { ref, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
-import { brand, businesses, brandInvitations, stories } from '@/data/kohSlaket'
+import { brand, mainPortalSite, childPortalSites } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
 
-const { lang, t } = useLanguage()
+const { lang, setLanguage, t } = useLanguage()
+
+const hoveredSiteId = ref(null)
+const manuallyPaused = ref(false)
+
+const orbitAngles = {
+  'top-left': '-135deg',
+  'top-right': '-45deg',
+  'bottom-right': '45deg',
+  'bottom-left': '135deg',
+}
+
+// Curated celestial sparkles & micro-stars balanced across left & right flanks
+const sparkleStars = [
+  // Left flank sparkles
+  { x: 6, y: 16, size: 15, delay: 0, duration: 4.8 },
+  { x: 14, y: 31, size: 11, delay: 1.4, duration: 5.6 },
+  { x: 9, y: 54, size: 17, delay: 2.2, duration: 6.2 },
+  { x: 20, y: 74, size: 13, delay: 0.7, duration: 5.1 },
+  { x: 7, y: 84, size: 12, delay: 3.1, duration: 6.5 },
+  { x: 24, y: 19, size: 10, delay: 1.9, duration: 4.6 },
+  { x: 17, y: 44, size: 9, delay: 2.8, duration: 5.4 },
+  // Right flank sparkles
+  { x: 93, y: 18, size: 16, delay: 0.6, duration: 5.2 },
+  { x: 84, y: 29, size: 12, delay: 2.1, duration: 6.0 },
+  { x: 91, y: 49, size: 18, delay: 1.1, duration: 5.8 },
+  { x: 79, y: 69, size: 13, delay: 3.4, duration: 4.9 },
+  { x: 90, y: 79, size: 11, delay: 0.3, duration: 6.4 },
+  { x: 76, y: 15, size: 10, delay: 2.6, duration: 5.3 },
+  { x: 86, y: 60, size: 9, delay: 1.7, duration: 4.7 },
+]
+
+const starDots = [
+  // Left side micro-stars
+  { x: 4, y: 26, size: 3, delay: 0.2, duration: 3.8 },
+  { x: 11, y: 11, size: 2.5, delay: 1.5, duration: 4.4 },
+  { x: 19, y: 24, size: 2, delay: 2.4, duration: 3.6 },
+  { x: 5, y: 42, size: 3.5, delay: 0.9, duration: 5.2 },
+  { x: 15, y: 63, size: 2.5, delay: 1.8, duration: 4.1 },
+  { x: 11, y: 73, size: 3, delay: 2.9, duration: 4.9 },
+  { x: 23, y: 88, size: 2.5, delay: 0.5, duration: 4.3 },
+  { x: 3, y: 66, size: 2, delay: 3.3, duration: 5.0 },
+  { x: 26, y: 38, size: 2.5, delay: 1.2, duration: 4.6 },
+  { x: 13, y: 90, size: 3, delay: 2.1, duration: 5.5 },
+  // Right side micro-stars
+  { x: 96, y: 28, size: 3, delay: 0.8, duration: 4.2 },
+  { x: 88, y: 12, size: 2.5, delay: 2.0, duration: 4.8 },
+  { x: 80, y: 22, size: 2, delay: 1.1, duration: 3.7 },
+  { x: 95, y: 62, size: 3.5, delay: 2.7, duration: 5.1 },
+  { x: 83, y: 44, size: 2.5, delay: 0.4, duration: 4.5 },
+  { x: 87, y: 88, size: 3, delay: 1.9, duration: 4.9 },
+  { x: 75, y: 84, size: 2.5, delay: 3.1, duration: 4.0 },
+  { x: 94, y: 38, size: 2, delay: 1.6, duration: 5.3 },
+  { x: 73, y: 34, size: 2.5, delay: 2.5, duration: 4.4 },
+  { x: 97, y: 73, size: 2.5, delay: 0.7, duration: 4.7 },
+]
+
+// Soft rising golden dust / firefly motes on the sides
+const floatingMotes = [
+  { x: 8, y: 78, size: 5, delay: 0, duration: 11 },
+  { x: 16, y: 88, size: 4, delay: 3.2, duration: 13 },
+  { x: 22, y: 62, size: 6, delay: 5.5, duration: 14 },
+  { x: 12, y: 48, size: 4, delay: 1.8, duration: 12 },
+  { x: 92, y: 74, size: 5, delay: 1.2, duration: 12 },
+  { x: 84, y: 86, size: 4, delay: 4.4, duration: 14 },
+  { x: 78, y: 58, size: 6, delay: 2.6, duration: 13 },
+  { x: 88, y: 42, size: 4, delay: 6.1, duration: 11 },
+]
+
+function getSiteHrefProps(site) {
+  if (site.externalUrl) {
+    return { is: 'a', href: site.externalUrl, target: '_blank', rel: 'noopener noreferrer' }
+  }
+  return { is: RouterLink, to: site.to }
+}
 
 watchEffect(() => {
   document.title =
@@ -15,759 +89,1094 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="home-page">
-    <!-- OFFICIAL FRAMED CEREMONIAL HERO (Brand Guidelines p. 1, 5, 6, 7) -->
-    <section class="hero">
-      <div class="hero-photo" aria-hidden="true">
-        <img :src="brand.heroImage" alt="" />
-        <div class="hero-scrim"></div>
+  <section
+    class="orbit-hero"
+    :class="{ 'orbit-paused': manuallyPaused || hoveredSiteId !== null }"
+    aria-label="Koh Slakèt Portal Hub"
+  >
+    <!-- AMBIENT FULL-BLEED KOH SLAKÈT RESORT BACKDROP -->
+    <div class="hero-backdrop" aria-hidden="true">
+      <img :src="brand.heroImage" alt="" class="hero-backdrop-img" />
+      <div class="hero-backdrop-scrim"></div>
+      <div class="hero-ambient-glow"></div>
+      <div class="side-glow side-glow-left"></div>
+      <div class="side-glow side-glow-right"></div>
+
+      <!-- SUBTLE SIDE CELESTIAL ARCS -->
+      <svg class="side-arcs" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <circle cx="-120" cy="450" r="390" stroke="rgba(242,204,120,0.14)" stroke-width="1" stroke-dasharray="6 10" />
+        <circle cx="-120" cy="450" r="290" stroke="rgba(242,204,120,0.09)" stroke-width="1" />
+        <circle cx="1560" cy="450" r="390" stroke="rgba(242,204,120,0.14)" stroke-width="1" stroke-dasharray="6 10" />
+        <circle cx="1560" cy="450" r="290" stroke="rgba(242,204,120,0.09)" stroke-width="1" />
+      </svg>
+
+      <!-- AMBIENT TWINKLING STARS & FLOATING GOLDEN MOTES -->
+      <div class="celestial-field">
+        <span
+          v-for="(star, idx) in sparkleStars"
+          :key="`sparkle-${idx}`"
+          class="sparkle-star"
+          :style="{
+            left: `${star.x}%`,
+            top: `${star.y}%`,
+            width: `${star.size}px`,
+            height: `${star.size}px`,
+            animationDelay: `${star.delay}s`,
+            animationDuration: `${star.duration}s`,
+          }"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+          </svg>
+        </span>
+
+        <span
+          v-for="(dot, idx) in starDots"
+          :key="`dot-${idx}`"
+          class="star-dot"
+          :style="{
+            left: `${dot.x}%`,
+            top: `${dot.y}%`,
+            width: `${dot.size}px`,
+            height: `${dot.size}px`,
+            animationDelay: `${dot.delay}s`,
+            animationDuration: `${dot.duration}s`,
+          }"
+        ></span>
+
+        <span
+          v-for="(mote, idx) in floatingMotes"
+          :key="`mote-${idx}`"
+          class="floating-mote"
+          :style="{
+            left: `${mote.x}%`,
+            top: `${mote.y}%`,
+            width: `${mote.size}px`,
+            height: `${mote.size}px`,
+            animationDelay: `${mote.delay}s`,
+            animationDuration: `${mote.duration}s`,
+          }"
+        ></span>
+
+        <!-- Gentle occasional shooting stars on the left & right flanks -->
+        <span class="shooting-star shooting-left"></span>
+        <span class="shooting-star shooting-right"></span>
+      </div>
+    </div>
+
+    <div class="orbit-stage">
+      <!-- DEAD-CENTER LUMINOUS GOLDEN ORBIT RINGS -->
+      <div class="ring-anchor ring-outer-anchor" aria-hidden="true">
+        <div class="orbit-ring ring-outer"></div>
+      </div>
+      <div class="ring-anchor ring-mid-anchor" aria-hidden="true">
+        <div class="orbit-ring ring-mid"></div>
+      </div>
+      <div class="ring-anchor ring-inner-anchor" aria-hidden="true">
+        <div class="orbit-ring ring-inner"></div>
       </div>
 
-      <div class="container hero-container">
-        <div class="ceremonial-frame hero-frame">
-          <div class="ceremonial-frame-outer">
-            <div class="ceremonial-frame-inner hero-inner">
-              <!-- Master lockup with generous clear space -->
-              <div class="master-wordmark">{{ brand.wordmark }}</div>
+      <!-- ROTATING GOLDEN SPOKES (Behind center orb & logo cards) -->
+      <div class="orbit-rotor orbit-spokes-rotor" aria-hidden="true">
+        <svg class="spokes-svg" viewBox="-320 -320 640 640" fill="none">
+          <circle cx="0" cy="0" r="290" class="track-circle" />
+          <line
+            x1="0"
+            y1="0"
+            x2="-205"
+            y2="-205"
+            class="spoke-line"
+            :class="{ active: hoveredSiteId === 'education' }"
+          />
+          <line
+            x1="0"
+            y1="0"
+            x2="205"
+            y2="-205"
+            class="spoke-line"
+            :class="{ active: hoveredSiteId === 'studios' }"
+          />
+          <line
+            x1="0"
+            y1="0"
+            x2="205"
+            y2="205"
+            class="spoke-line"
+            :class="{ active: hoveredSiteId === 'harmony' }"
+          />
+          <line
+            x1="0"
+            y1="0"
+            x2="-205"
+            y2="205"
+            class="spoke-line"
+            :class="{ active: hoveredSiteId === 'media' }"
+          />
 
-              <!-- Homepage headline: Harmony in Life / សុខដុមរមនាក្នុងជីវិត on separate lines -->
-              <h1 class="hero-headline">
-                <template v-if="lang === 'km'">
-                  <span class="headline-primary font-km-display">{{ brand.tagline.km }}</span>
-                  <span class="headline-secondary">{{ brand.tagline.en }}</span>
-                </template>
-                <template v-else>
-                  <span class="headline-primary">{{ brand.tagline.en }}</span>
-                  <span class="headline-secondary font-km">{{ brand.tagline.km }}</span>
-                </template>
-              </h1>
-
-              <div class="gold-rule" aria-hidden="true"></div>
-
-              <!-- Official Group Launch Copy (Brand Guidelines p. 7) -->
-              <p class="hero-copy">{{ t(brand.launchCopy) }}</p>
-
-              <!-- Required Primary CTA: Explore Our Businesses -->
-              <div class="hero-actions">
-                <RouterLink to="/businesses" class="btn btn-gold">
-                  {{ t(brand.primaryCta) }}
-                </RouterLink>
-                <RouterLink to="/about" class="btn btn-outline-ivory">
-                  {{ lang === 'km' ? 'អំពីក្រុមអាជីវកម្ម' : 'About Koh Slakèt Group' }}
-                </RouterLink>
-              </div>
-            </div>
-          </div>
-        </div>
+          <circle
+            cx="-112"
+            cy="-112"
+            r="6"
+            class="spoke-dot"
+            :class="{ active: hoveredSiteId === 'education' }"
+          />
+          <circle
+            cx="112"
+            cy="-112"
+            r="6"
+            class="spoke-dot"
+            :class="{ active: hoveredSiteId === 'studios' }"
+          />
+          <circle
+            cx="112"
+            cy="112"
+            r="6"
+            class="spoke-dot"
+            :class="{ active: hoveredSiteId === 'harmony' }"
+          />
+          <circle
+            cx="-112"
+            cy="112"
+            r="6"
+            class="spoke-dot"
+            :class="{ active: hoveredSiteId === 'media' }"
+          />
+        </svg>
       </div>
-    </section>
 
-    <!-- GROUP INTRODUCTION & VALUE PROPOSITION -->
-    <section class="section intro-section">
-      <div class="container intro-grid">
-        <div class="intro-left">
-          <span class="eyebrow">
-            {{ lang === 'km' ? 'អត្តសញ្ញាណម៉ាក' : 'Our Shared Purpose' }}
+      <!-- BIG CENTRAL ORB: KOH SLAKÈT MAIN WEBSITE -->
+      <component
+        :is="getSiteHrefProps(mainPortalSite).is"
+        v-bind="getSiteHrefProps(mainPortalSite)"
+        class="hub-orb"
+        :class="{ active: hoveredSiteId === mainPortalSite.id }"
+        :aria-label="`${t(mainPortalSite.fullName)} — ${t(mainPortalSite.cta)}`"
+        @mouseenter="hoveredSiteId = mainPortalSite.id"
+        @mouseleave="hoveredSiteId = null"
+        @focus="hoveredSiteId = mainPortalSite.id"
+        @blur="hoveredSiteId = null"
+      >
+        <img
+          :src="mainPortalSite.image"
+          :alt="t(mainPortalSite.fullName)"
+          class="hub-orb-photo"
+          fetchpriority="high"
+        />
+        <div class="hub-orb-overlay" aria-hidden="true"></div>
+        <div class="hub-orb-ring-outer" aria-hidden="true"></div>
+        <div class="hub-orb-ring-inner" aria-hidden="true"></div>
+
+        <div class="hub-center-content">
+          <span class="hub-main-tag">{{ t(mainPortalSite.badge) }}</span>
+          <h1 class="hub-main-title">
+            {{ lang === 'km' ? brand.wordmarkKm : brand.wordmark }}
+          </h1>
+          <span class="hub-main-sub">
+            {{ lang === 'km' ? brand.tagline.km : brand.tagline.en }}
           </span>
-          <h2>
-            {{ lang === 'km' ? 'ទុកពេលសម្រាប់អ្វីដែលមានតម្លៃក្នុងជីវិត' : 'Make time for what matters' }}
-          </h2>
-          <p class="intro-lead">{{ t(brand.groupIntro) }}</p>
+          <span class="hub-main-cta">
+            {{ t(mainPortalSite.cta) }} →
+          </span>
         </div>
+      </component>
 
-        <div class="intro-card">
-          <div class="intro-block">
-            <span class="block-label">{{ lang === 'km' ? 'ចក្ខុវិស័យ' : 'Vision' }}</span>
-            <p>{{ t(brand.vision) }}</p>
-          </div>
-          <div class="intro-divider"></div>
-          <div class="intro-block">
-            <span class="block-label">{{ lang === 'km' ? 'បេសកកម្ម' : 'Mission' }}</span>
-            <p>{{ t(brand.mission) }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <!-- 4 SLEEK LOGO-ONLY CARDS ORBITING KOH SLAKÈT -->
+      <div class="orbit-rotor orbit-cards-rotor">
+        <div
+          v-for="site in childPortalSites"
+          :key="site.id"
+          class="orbit-arm"
+          :style="{ '--angle': orbitAngles[site.position] }"
+        >
+          <div class="orbit-counter">
+            <component
+              :is="getSiteHrefProps(site).is"
+              v-bind="getSiteHrefProps(site)"
+              class="logo-card-link"
+              :class="{ active: hoveredSiteId === site.id }"
+              :aria-label="`${t(site.name)} — ${t(site.cta)}`"
+              @mouseenter="hoveredSiteId = site.id"
+              @mouseleave="hoveredSiteId = null"
+              @focus="hoveredSiteId = site.id"
+              @blur="hoveredSiteId = null"
+            >
+              <div
+                class="logo-card"
+                :class="[`surface-${site.logoSurface}`, `logo-${site.id}`]"
+              >
+                <img
+                  :src="site.logo"
+                  :alt="t(site.name)"
+                  class="card-logo-img"
+                />
+              </div>
 
-    <!-- SIX BUSINESSES ACROSS FIVE PILLARS -->
-    <section class="section businesses-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">
-              {{ lang === 'km' ? 'អាជីវកម្មទាំងប្រាំមួយ' : 'Brand Architecture' }}
-            </span>
-            <h2>
-              {{
-                lang === 'km'
-                  ? 'អាជីវកម្មទាំង ៦ ក្រោមដំបូលកោះស្លាកែត'
-                  : 'Six businesses, one shared purpose'
-              }}
-            </h2>
-          </div>
-          <RouterLink to="/businesses" class="btn btn-outline-burgundy">
-            {{ t(brand.primaryCta) }} →
-          </RouterLink>
-        </div>
-
-        <div class="biz-grid">
-          <article
-            v-for="biz in businesses"
-            :key="biz.slug"
-            class="biz-card"
-            :class="{ featured: biz.featured }"
-          >
-            <RouterLink :to="`/businesses/${biz.slug}`" class="biz-media">
-              <img :src="biz.image" :alt="biz.name" loading="lazy" />
-              <span class="pillar-chip">{{ biz.pillarNumber }} · {{ t(biz.pillarLabel) }}</span>
-              <span v-if="biz.featured" class="priority-badge card-priority">
-                {{ t(biz.featuredLabel) }}
+              <!-- Subtle dark-gold tooltip on hover/focus only -->
+              <span class="logo-hover-pill" aria-hidden="true">
+                {{ t(site.name) }} →
               </span>
-            </RouterLink>
-
-            <div class="biz-body">
-              <div class="biz-heading">
-                <h3>
-                  <RouterLink :to="`/businesses/${biz.slug}`">{{ biz.name }}</RouterLink>
-                </h3>
-                <p v-if="lang === 'km'" class="biz-name-km">{{ biz.nameKm }}</p>
-              </div>
-
-              <p class="biz-offer">{{ t(biz.coreOffer) }}</p>
-
-              <div class="offering-chips">
-                <span v-for="off in biz.offerings" :key="off.code" class="offering-chip">
-                  {{ t(off.title) }}
-                </span>
-              </div>
-
-              <div class="biz-footer">
-                <RouterLink :to="`/businesses/${biz.slug}`" class="biz-action">
-                  <span>{{ t(biz.nextAction) }}</span>
-                  <span aria-hidden="true">→</span>
-                </RouterLink>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- WARM REAL-LIFE INVITATIONS (Brand Guidelines p. 5) -->
-    <section class="section invitations-section">
-      <div class="container">
-        <div class="invitations-head">
-          <span class="eyebrow">
-            {{ lang === 'km' ? 'បទពិសោធន៍ជាក់ស្តែង' : 'Experience Koh Slakèt' }}
-          </span>
-          <h2>{{ t(brand.valueProposition) }}</h2>
-        </div>
-
-        <div class="invitations-grid">
-          <RouterLink
-            v-for="inv in brandInvitations"
-            :key="inv.businessSlug"
-            :to="`/businesses/${inv.businessSlug}`"
-            class="invitation-card"
-          >
-            <span class="inv-label">{{ t(inv.situation) }}</span>
-            <p class="inv-quote">“{{ t(inv.text) }}”</p>
-            <span class="inv-biz">{{ inv.businessName }} →</span>
-          </RouterLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- STORIES PREVIEW -->
-    <section class="section stories-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">{{ lang === 'km' ? 'រឿងរ៉ាវ និងវប្បធម៌' : 'Stories' }}</span>
-            <h2>
-              {{
-                lang === 'km'
-                  ? 'រឿងរ៉ាវពីអាជីវកម្ម និងសហគមន៍របស់យើង'
-                  : 'Stories grounded in Khmer culture'
-              }}
-            </h2>
-          </div>
-          <RouterLink to="/stories" class="btn btn-outline-burgundy">
-            {{ lang === 'km' ? 'មើលរឿងរ៉ាវទាំងអស់' : 'View all stories' }} →
-          </RouterLink>
-        </div>
-
-        <div class="stories-grid">
-          <article v-for="story in stories.slice(0, 3)" :key="story.id" class="story-card">
-            <div class="story-media">
-              <img :src="story.image" :alt="t(story.title)" loading="lazy" />
-            </div>
-            <div class="story-body">
-              <div class="story-meta">
-                <span>{{ t(story.category) }}</span>
-                <span>·</span>
-                <span>{{ t(story.date) }}</span>
-              </div>
-              <h3>{{ t(story.title) }}</h3>
-              <p>{{ t(story.excerpt) }}</p>
-              <RouterLink :to="`/businesses/${story.businessSlug}`" class="story-link">
-                {{ story.businessName }} →
-              </RouterLink>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT CALLOUT -->
-    <section class="section cta-band">
-      <div class="container">
-        <div class="ceremonial-frame cta-frame">
-          <div class="ceremonial-frame-outer">
-            <div class="ceremonial-frame-inner cta-inner">
-              <div>
-                <span class="eyebrow">
-                  {{ lang === 'km' ? 'ទំនាក់ទំនងមកយើង' : 'Connect with Koh Slakèt Group' }}
-                </span>
-                <h2>
-                  {{
-                    lang === 'km'
-                      ? 'ត្រៀមខ្លួនសម្រាប់ដំណើរទស្សនកិច្ច កម្មវិធី ឬកិច្ចសហការហើយឬនៅ?'
-                      : 'Plan a visit, join a programme or partner with us'
-                  }}
-                </h2>
-                <p>
-                  {{
-                    lang === 'km'
-                      ? 'ក្រុមការងាររបស់យើងរីករាយនឹងណែនាំអ្នកទៅកាន់អាជីវកម្មដែលសមស្របតាមតម្រូវការរបស់អ្នក។'
-                      : 'Tell us what you are looking for and our team will connect you directly with the right business.'
-                  }}
-                </p>
-              </div>
-              <RouterLink to="/contact" class="btn btn-gold">
-                {{ lang === 'km' ? 'ទាក់ទងមកយើង' : 'Contact us' }}
-              </RouterLink>
-            </div>
+            </component>
           </div>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+
+    <!-- DISCREET FLOATING CONTROLS -->
+    <div class="orbit-controls">
+      <button
+        type="button"
+        class="orbit-toggle-btn"
+        :aria-pressed="manuallyPaused"
+        @click="manuallyPaused = !manuallyPaused"
+      >
+        <span aria-hidden="true">{{ manuallyPaused ? '▶' : '❚❚' }}</span>
+        <span>
+          {{
+            manuallyPaused
+              ? lang === 'km'
+                ? 'បន្តបង្វិល'
+                : 'Play'
+              : lang === 'km'
+                ? 'ផ្អាក'
+                : 'Pause'
+          }}
+        </span>
+      </button>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button
+          type="button"
+          class="lang-btn"
+          :class="{ active: lang === 'km' }"
+          @click="setLanguage('km')"
+        >
+          ខ្មែរ
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          :class="{ active: lang === 'en' }"
+          @click="setLanguage('en')"
+        >
+          EN
+        </button>
+      </div>
+    </div>
+  </section>
 </template>
 
 <style scoped>
-/* HERO */
-.hero {
+/* ==========================================================================
+   LUXURY FULL-SCREEN ORBITAL HERO BANNER (PURE LOGO CARDS AROUND KOH SLAKÈT)
+   ========================================================================== */
+.orbit-hero {
+  --orbit-r: clamp(256px, 34.5dvh, 322px);
+  --orb-size: clamp(262px, 33dvh, 326px);
+  --card-w: clamp(206px, 26dvh, 248px);
+  --card-h: clamp(118px, 14.8dvh, 142px);
+  --orbit-duration: 52s;
+
   position: relative;
-  min-height: 92vh;
-  display: flex;
-  align-items: center;
-  padding: 120px 0 72px;
-  background-color: var(--brand-burgundy);
-  overflow: hidden;
-}
-
-.hero-photo {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-photo img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.34;
-}
-
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at center,
-    rgba(72, 29, 41, 0.72) 0%,
-    rgba(54, 20, 30, 0.92) 100%
-  );
-}
-
-.hero-container {
-  position: relative;
-  z-index: 2;
-}
-
-.hero-frame {
-  max-width: 920px;
-  margin: 0 auto;
-  background-color: rgba(72, 29, 41, 0.88);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 24px 64px rgba(24, 9, 14, 0.45);
-}
-
-.hero-inner {
-  padding: 58px 48px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.master-wordmark {
-  font-family: var(--font-display-en);
-  font-size: clamp(2.8rem, 6vw, 4.75rem);
-  font-weight: 700;
-  color: var(--brand-gold-light);
-  letter-spacing: 0.015em;
-  line-height: 1.05;
-  margin-bottom: 14px;
-}
-
-.hero-headline {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.headline-primary {
-  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-  color: var(--brand-ivory);
-  letter-spacing: 0.06em;
-  font-weight: 600;
-}
-
-.headline-secondary {
-  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
-  color: rgba(247, 242, 232, 0.84);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-}
-
-.gold-rule {
-  width: 72px;
-  height: 1px;
-  background-color: var(--brand-gold);
-  margin-bottom: 24px;
-}
-
-.hero-copy {
-  max-width: 650px;
-  font-size: 1.02rem;
-  color: rgba(247, 242, 232, 0.9);
-  margin-bottom: 32px;
-}
-
-.hero-actions {
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-/* INTRO */
-.intro-section {
-  background-color: var(--brand-ivory);
-  border-bottom: 1px solid var(--brand-border);
-}
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.intro-left h2 {
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-  color: var(--brand-burgundy);
-  margin: 12px 0 18px;
-}
-
-.intro-lead {
-  color: var(--brand-charcoal);
-  font-size: 1rem;
-}
-
-.intro-card {
-  background-color: var(--brand-ivory-light);
-  border: 1px solid var(--brand-border-strong);
-  border-top: 3px solid var(--brand-gold);
-  border-radius: var(--radius-sm);
-  padding: 32px 34px;
-  box-shadow: var(--shadow-soft);
-}
-
-.block-label {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand-gold);
-  margin-bottom: 8px;
-}
-
-html[lang='km'] .block-label {
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 0.86rem;
-}
-
-.intro-block p {
-  font-size: 0.95rem;
-  color: var(--brand-charcoal);
-}
-
-.intro-divider {
-  height: 1px;
-  background-color: var(--brand-border);
-  margin: 22px 0;
-}
-
-/* BUSINESSES */
-.businesses-section {
-  background-color: var(--brand-ivory-light);
-}
-
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-bottom: 44px;
-  flex-wrap: wrap;
-}
-
-.section-head h2 {
-  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
-  color: var(--brand-burgundy);
-  margin-top: 10px;
-}
-
-.biz-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-}
-
-.biz-card {
-  background-color: var(--brand-ivory);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-md);
+  padding: 24px;
+  background-color: #1c070f;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.biz-card.featured {
-  border-color: var(--brand-gold);
-}
-
-.biz-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--brand-gold);
-}
-
-.biz-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
+/* AMBIENT RESORT BACKDROP */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   overflow: hidden;
-  background-color: var(--brand-burgundy);
 }
 
-.biz-media img {
+.hero-backdrop-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.55s ease;
+  opacity: 0.28;
+  filter: blur(5px) saturate(1.1);
+  transform: scale(1.06);
 }
 
-.biz-card:hover .biz-media img {
-  transform: scale(1.04);
-}
-
-.pillar-chip {
+.hero-backdrop-scrim {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
-  padding: 5px 10px;
-  border-radius: 3px;
-  background-color: rgba(72, 29, 41, 0.88);
-  color: var(--brand-ivory);
-  font-size: 0.72rem;
-  font-weight: 600;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(82, 24, 44, 0.72) 0%,
+    rgba(38, 10, 20, 0.9) 58%,
+    rgba(20, 5, 11, 0.97) 100%
+  );
+}
+
+.hero-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(86vw, 760px);
+  height: min(86vw, 760px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 204, 120, 0.2) 0%,
+    rgba(200, 120, 52, 0.08) 42%,
+    rgba(28, 7, 15, 0) 72%
+  );
+}
+
+/* AMBIENT SIDE NEBULA GLOWS & CELESTIAL ARCS */
+.side-glow {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.45;
+  animation: sideBreathe 12s ease-in-out infinite;
+}
+
+.side-glow-left {
+  left: -110px;
+  top: 22%;
+  background: radial-gradient(
+    circle,
+    rgba(218, 154, 62, 0.28) 0%,
+    rgba(138, 42, 72, 0.16) 45%,
+    transparent 74%
+  );
+}
+
+.side-glow-right {
+  right: -110px;
+  bottom: 14%;
+  animation-delay: -6s;
+  background: radial-gradient(
+    circle,
+    rgba(218, 154, 62, 0.26) 0%,
+    rgba(138, 42, 72, 0.16) 45%,
+    transparent 74%
+  );
+}
+
+.side-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+/* CELESTIAL STARFIELD & FLOATING GOLDEN MOTES */
+.celestial-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sparkle-star {
+  position: absolute;
+  color: #f7d98e;
+  opacity: 0.25;
+  filter: drop-shadow(0 0 8px rgba(242, 204, 120, 0.75));
+  animation: starTwinkle 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.sparkle-star svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #ffefc2;
+  box-shadow: 0 0 10px rgba(242, 204, 120, 0.85);
+  opacity: 0.2;
+  animation: dotPulse 4.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.floating-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 166, 0.95) 0%, rgba(242, 204, 120, 0) 72%);
+  opacity: 0;
+  animation: moteRise 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(255, 238, 190, 0) 0%, rgba(242, 204, 120, 0.9) 100%);
+  border-radius: 999px;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(242, 204, 120, 0.85));
+}
+
+.shooting-left {
+  top: 16%;
+  left: 4%;
+  transform: rotate(24deg);
+  animation: shootLeft 13s ease-out infinite;
+  animation-delay: 2s;
+}
+
+.shooting-right {
+  top: 22%;
+  right: 5%;
+  transform: rotate(154deg);
+  animation: shootRight 16s ease-out infinite;
+  animation-delay: 7.5s;
+}
+
+.orbit-stage {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 960px);
+  height: calc(var(--orbit-r) * 2 + var(--card-h) + 36px);
+  max-height: calc(100dvh - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* DEAD-CENTER LUMINOUS GOLDEN ORBIT RINGS */
+.ring-anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ring-outer-anchor {
+  width: calc(var(--orbit-r) * 2 + var(--card-h) + 54px);
+  height: calc(var(--orbit-r) * 2 + var(--card-h) + 54px);
+}
+
+.ring-mid-anchor {
+  width: calc(var(--orbit-r) * 2);
+  height: calc(var(--orbit-r) * 2);
+}
+
+.ring-inner-anchor {
+  width: calc(var(--orb-size) + 46px);
+  height: calc(var(--orb-size) + 46px);
+}
+
+.orbit-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.ring-outer {
+  border: 1px dashed rgba(242, 204, 120, 0.24);
+  animation: orbitCounterSpin 110s linear infinite;
+}
+
+.ring-mid {
+  border: 1.5px solid rgba(242, 204, 120, 0.34);
+  box-shadow: 0 0 40px rgba(242, 204, 120, 0.08);
+}
+
+.ring-inner {
+  border: 1px dashed rgba(242, 204, 120, 0.42);
+  animation: orbitSpin 76s linear infinite;
+}
+
+/* SHARED ROTORS */
+.orbit-rotor {
+  position: absolute;
+  inset: 0;
+  animation: orbitSpin var(--orbit-duration) linear infinite;
+  will-change: transform;
+}
+
+.orbit-spokes-rotor {
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spokes-svg {
+  width: calc(var(--orbit-r) * 2.2069);
+  height: calc(var(--orbit-r) * 2.2069);
+  overflow: visible;
+}
+
+.track-circle {
+  stroke: rgba(242, 204, 120, 0.22);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 10;
+}
+
+.spoke-line {
+  stroke: rgba(242, 204, 120, 0.58);
+  stroke-width: 2;
+  stroke-dasharray: 7 7;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+}
+
+.spoke-line.active {
+  stroke: #ffe09a;
+  stroke-width: 3.2;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 8px rgba(242, 204, 120, 0.8));
+}
+
+.spoke-dot {
+  fill: #f2cc78;
+  stroke: #260b14;
+  stroke-width: 2.5;
+  transition: fill 0.2s ease, transform 0.2s ease;
+}
+
+.spoke-dot.active {
+  fill: #ffffff;
+  stroke: #f2cc78;
+}
+
+/* BIG CENTRAL ORB: KOH SLAKÈT */
+.hub-orb {
+  position: relative;
+  z-index: 3;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 28%, #6d2139 0%, #3d1120 58%, #210810 100%);
+  box-shadow:
+    0 0 80px rgba(242, 204, 120, 0.24),
+    0 28px 68px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px rgba(242, 204, 120, 0.78);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hub-orb:hover,
+.hub-orb.active {
+  transform: scale(1.045);
+  box-shadow:
+    0 0 110px rgba(242, 204, 120, 0.38),
+    0 34px 80px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 3px #ffe29e;
+}
+
+.hub-orb-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.44;
+  transition: transform 0.6s ease, opacity 0.35s ease;
+}
+
+.hub-orb:hover .hub-orb-photo {
+  transform: scale(1.08);
+  opacity: 0.56;
+}
+
+.hub-orb-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(68, 20, 36, 0.56) 0%,
+    rgba(36, 9, 19, 0.84) 70%,
+    rgba(20, 5, 11, 0.95) 100%
+  );
+}
+
+.hub-orb-ring-outer {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(242, 204, 120, 0.6);
+  pointer-events: none;
+}
+
+.hub-orb-ring-inner {
+  position: absolute;
+  inset: 17px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 204, 120, 0.3);
+  pointer-events: none;
+}
+
+.hub-center-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 0 28px;
+}
+
+.hub-main-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-gold-light);
+}
+
+html[lang='km'] .hub-main-tag {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+.hub-main-title {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.85rem, 3.3dvh, 2.35rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.08;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+html[lang='km'] .hub-main-title {
+  font-family: var(--font-display-km);
+  font-size: clamp(1.55rem, 2.9dvh, 1.95rem);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.hub-main-sub {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
   letter-spacing: 0.04em;
 }
 
-.card-priority {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+.hub-main-cta {
+  margin-top: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #f2cc78 0%, #dca848 100%);
+  color: var(--brand-burgundy-deep);
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
 }
 
-.biz-body {
-  padding: 24px;
+/* 4 SLEEK LANDSCAPE LOGO-ONLY CARDS */
+.orbit-cards-rotor {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.orbit-arm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--angle)) translateX(var(--orbit-r)) rotate(calc(-1 * var(--angle)));
+}
+
+.orbit-counter {
+  animation: orbitCounterSpin var(--orbit-duration) linear infinite;
+  will-change: transform;
+}
+
+.logo-card-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
-  flex: 1;
+  align-items: center;
+  pointer-events: auto;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.biz-heading h3 {
-  font-size: 1.45rem;
-  color: var(--brand-burgundy);
-  margin-bottom: 4px;
+.logo-card-link:hover,
+.logo-card-link.active {
+  transform: translate(-50%, -50%) scale(1.09);
+  z-index: 12;
 }
 
-.biz-name-km {
-  font-size: 0.86rem;
-  color: var(--brand-gold);
-  margin-bottom: 6px;
-}
-
-.biz-offer {
-  font-size: 0.9rem;
-  color: var(--brand-charcoal-muted);
-  margin: 8px 0 16px;
-}
-
-.offering-chips {
+.logo-card {
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 20px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 22px;
+  background: linear-gradient(160deg, #ffffff 0%, #f8f4ec 100%);
+  border: 2px solid rgba(242, 204, 120, 0.65);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.44),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.offering-chip {
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 4px 9px;
-  border-radius: 3px;
-  background-color: var(--brand-ivory-light);
-  border: 1px solid var(--brand-border);
-  color: var(--brand-charcoal);
+.logo-card.surface-dark {
+  background: linear-gradient(155deg, #4b182a 0%, #240913 100%);
+  border-color: rgba(242, 204, 120, 0.8);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(242, 204, 120, 0.25) inset;
 }
 
-.biz-footer {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--brand-border);
+/* Per-logo framing for crisp visual weight parity */
+.logo-card.logo-studios {
+  padding: 10px 18px;
 }
 
-.biz-action {
+.logo-card.logo-education {
+  padding: 10px 18px;
+}
+
+.logo-card.logo-media {
+  padding: 18px 24px;
+}
+
+.logo-card.logo-harmony {
+  padding: 6px 14px;
+  background: #ffffff;
+}
+
+.logo-card.logo-harmony .card-logo-img {
+  filter: none;
+}
+
+.logo-card-link:hover .logo-card,
+.logo-card-link.active .logo-card {
+  border-color: #ffe29e;
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.58),
+    0 0 32px rgba(242, 204, 120, 0.36);
+}
+
+.card-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(38, 11, 20, 0.14));
+}
+
+/* CLEAN HOVER TOOLTIP PILL */
+.logo-hover-pill {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  background-color: #f2cc78;
+  color: var(--brand-burgundy-deep);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.logo-card-link:hover .logo-hover-pill,
+.logo-card-link:focus-visible .logo-hover-pill {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* PAUSE ALL SYNCHRONIZED ROTATIONS ON HOVER/PAUSE */
+.orbit-hero.orbit-paused .orbit-rotor,
+.orbit-hero.orbit-paused .orbit-counter,
+.orbit-hero.orbit-paused .orbit-ring {
+  animation-play-state: paused;
+}
+
+/* DISCREET BOTTOM-RIGHT FLOATING CONTROLS */
+.orbit-controls {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 20;
+}
+
+.orbit-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--brand-burgundy);
-  transition: color 0.2s ease;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(242, 204, 120, 0.45);
+  background-color: rgba(28, 7, 15, 0.8);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.biz-action:hover {
-  color: var(--brand-gold);
+.orbit-toggle-btn:hover {
+  background-color: var(--brand-gold-btn);
+  border-color: var(--brand-gold-btn);
+  color: var(--brand-burgundy-deep);
 }
 
-/* INVITATIONS */
-.invitations-section {
-  background-color: var(--brand-burgundy);
-  color: var(--brand-ivory);
-}
-
-.invitations-head {
-  max-width: 780px;
-  margin-bottom: 42px;
-}
-
-.invitations-head h2 {
-  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-  color: var(--brand-ivory);
-  margin-top: 14px;
-  font-weight: 500;
-  line-height: 1.45;
-}
-
-.invitations-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.invitation-card {
-  background-color: rgba(54, 20, 30, 0.65);
-  border: 1px solid rgba(166, 124, 53, 0.42);
-  border-radius: var(--radius-sm);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
-}
-
-.invitation-card:hover {
-  border-color: var(--brand-gold-light);
-  background-color: rgba(92, 39, 54, 0.55);
-  transform: translateY(-4px);
-}
-
-.inv-label {
-  font-size: 0.74rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--brand-gold-light);
-}
-
-html[lang='km'] .inv-label {
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 0.84rem;
-}
-
-.inv-quote {
-  font-family: var(--font-display-en);
-  font-size: 1.15rem;
-  line-height: 1.5;
-  color: var(--brand-ivory);
-}
-
-html[lang='km'] .inv-quote {
-  font-family: var(--font-body-km);
-  font-size: 0.96rem;
-}
-
-.inv-biz {
-  margin-top: auto;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--brand-gold-light);
-}
-
-/* STORIES */
-.stories-section {
-  background-color: var(--brand-ivory);
-}
-
-.stories-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-}
-
-.story-card {
-  background-color: var(--brand-ivory-light);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.story-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.story-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.story-body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.story-meta {
-  display: flex;
-  gap: 8px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--brand-gold);
-  margin-bottom: 10px;
-}
-
-.story-body h3 {
-  font-size: 1.3rem;
-  color: var(--brand-burgundy);
-  margin-bottom: 10px;
-  line-height: 1.35;
-}
-
-.story-body p {
-  font-size: 0.9rem;
-  color: var(--brand-charcoal-muted);
-  margin-bottom: 18px;
-}
-
-.story-link {
-  margin-top: auto;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--brand-burgundy);
-}
-
-.story-link:hover {
-  color: var(--brand-gold);
-}
-
-/* CTA BAND */
-.cta-band {
-  background-color: var(--brand-ivory-deep);
-}
-
-.cta-inner {
-  padding: 44px 48px;
-  display: flex;
+.lang-switch {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  flex-wrap: wrap;
+  padding: 3px;
+  border: 1px solid rgba(242, 204, 120, 0.45);
+  border-radius: var(--radius-pill);
+  background-color: rgba(28, 7, 15, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
-.cta-inner h2 {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  color: var(--brand-ivory);
-  margin: 12px 0 10px;
-  max-width: 660px;
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.cta-inner p {
-  color: rgba(247, 242, 232, 0.84);
-  max-width: 600px;
-  font-size: 0.95rem;
+.lang-btn:hover {
+  color: #ffffff;
 }
 
-@media (max-width: 1024px) {
-  .biz-grid,
-  .stories-grid {
+.lang-btn.active {
+  background-color: var(--brand-gold-btn);
+  color: var(--brand-burgundy-deep);
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.78) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.16) rotate(18deg);
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes moteRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -170px, 0) scale(1.15);
+  }
+}
+
+@keyframes sideBreathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shootLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, -20px, 0) rotate(24deg) scaleX(0.5);
+  }
+  4% {
+    opacity: 0.85;
+  }
+  14% {
+    opacity: 0;
+    transform: translate3d(220px, 98px, 0) rotate(24deg) scaleX(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(220px, 98px, 0) rotate(24deg) scaleX(1.15);
+  }
+}
+
+@keyframes shootRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(40px, -20px, 0) rotate(154deg) scaleX(0.5);
+  }
+  4% {
+    opacity: 0.85;
+  }
+  14% {
+    opacity: 0;
+    transform: translate3d(-220px, 108px, 0) rotate(154deg) scaleX(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-220px, 108px, 0) rotate(154deg) scaleX(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-rotor,
+  .orbit-counter,
+  .orbit-ring,
+  .sparkle-star,
+  .star-dot,
+  .floating-mote,
+  .side-glow,
+  .shooting-star {
+    animation: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .orbit-hero {
+    --orbit-r: clamp(216px, 30dvh, 260px);
+    --orb-size: clamp(220px, 28dvh, 262px);
+    --card-w: clamp(180px, 22dvh, 210px);
+    --card-h: clamp(104px, 13dvh, 122px);
+  }
+}
+
+@media (max-width: 680px) {
+  .orbit-hero {
+    padding: 36px 20px 92px;
+    overflow-y: auto;
+  }
+
+  .orbit-stage {
+    height: auto;
+    max-height: none;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .ring-anchor,
+  .orbit-spokes-rotor,
+  .orbit-toggle-btn {
+    display: none;
+  }
+
+  .hub-orb {
+    width: 260px;
+    height: 260px;
+  }
+
+  .orbit-cards-rotor {
+    position: static;
+    animation: none;
+    pointer-events: auto;
+    width: 100%;
+    max-width: 440px;
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
 
-  .invitations-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .hero-inner {
-    padding: 36px 22px;
+  .orbit-arm {
+    position: static;
+    width: 100%;
+    height: auto;
+    transform: none;
   }
 
-  .intro-grid,
-  .biz-grid,
-  .invitations-grid,
-  .stories-grid {
-    grid-template-columns: 1fr;
+  .orbit-counter {
+    animation: none;
   }
 
-  .cta-inner {
-    padding: 32px 24px;
+  .logo-card-link {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+
+  .logo-card-link:hover,
+  .logo-card-link.active {
+    transform: translateY(-4px);
+  }
+
+  .logo-card {
+    width: 100%;
+    height: 112px;
+  }
+
+  .logo-hover-pill {
+    display: none;
+  }
+
+  .orbit-controls {
+    right: 50%;
+    transform: translateX(50%);
   }
 }
 </style>

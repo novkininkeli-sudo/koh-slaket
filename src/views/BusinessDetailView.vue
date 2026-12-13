@@ -31,12 +31,20 @@ watchEffect(() => {
 
       <div class="container detail-hero-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
+          <RouterLink to="/">
+            {{ lang === 'km' ? '← ទំព័រដើម កោះស្លាកែត' : '← Koh Slakèt Hub' }}
+          </RouterLink>
+          <span>/</span>
           <RouterLink to="/businesses">
             {{ lang === 'km' ? 'អាជីវកម្មរបស់យើង' : 'Our Businesses' }}
           </RouterLink>
           <span>/</span>
           <span>{{ biz.pillarNumber }} · {{ t(biz.pillarLabel) }}</span>
         </nav>
+
+        <div v-if="biz.logo" class="detail-brand-logo" :class="`surface-${biz.logoSurface || 'light'}`">
+          <img :src="biz.logo" :alt="`${biz.name} logo`" />
+        </div>
 
         <div class="hero-badges">
           <span class="endorsement-pill">{{ t(brand.endorsement) }}</span>
@@ -194,14 +202,41 @@ watchEffect(() => {
 
 .breadcrumb {
   display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.82rem;
-  color: rgba(247, 242, 232, 0.78);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 16px;
 }
 
 .breadcrumb a:hover {
   color: var(--brand-gold-light);
+}
+
+.detail-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(242, 204, 120, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  margin-bottom: 18px;
+}
+
+.detail-brand-logo.surface-dark {
+  background-color: rgba(36, 9, 19, 0.92);
+}
+
+.detail-brand-logo img {
+  max-height: 62px;
+  max-width: 210px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .hero-badges {
@@ -237,7 +272,7 @@ watchEffect(() => {
 
 .hero-offer {
   font-size: 1.06rem;
-  color: rgba(247, 242, 232, 0.9);
+  color: rgba(255, 255, 255, 0.94);
   max-width: 680px;
   margin-bottom: 26px;
 }
@@ -400,7 +435,7 @@ html[lang='km'] .bar-quote {
 }
 
 .next-action-inner p {
-  color: rgba(247, 242, 232, 0.85);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .other-section h3 {

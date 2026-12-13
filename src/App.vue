@@ -1,11 +1,13 @@
 <script setup>
-import { onMounted } from 'vue'
-import { RouterView } from 'vue-router'
+import { computed, onMounted } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { useLanguage } from './composables/useLanguage'
 
+const route = useRoute()
 const { lang } = useLanguage()
+const isStandalone = computed(() => Boolean(route.meta?.standalone))
 
 onMounted(() => {
   document.documentElement.lang = lang.value === 'km' ? 'km' : 'en'
@@ -14,11 +16,11 @@ onMounted(() => {
 
 <template>
   <div class="app-shell">
-    <SiteHeader />
+    <SiteHeader v-if="!isStandalone" />
     <main class="app-main">
       <RouterView />
     </main>
-    <SiteFooter />
+    <SiteFooter v-if="!isStandalone" />
   </div>
 </template>
 
