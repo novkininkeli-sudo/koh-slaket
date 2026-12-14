@@ -14,7 +14,7 @@ const router = createRouter({
     },
     /* 5 INDEPENDENT WEBSITES — Each with its own custom Navbar, Theme, Pages & Footer */
     {
-      path: '/koh-slaket/:section?',
+      path: '/koh-slaket/:section?/:subpage?',
       name: 'site-koh-slaket',
       component: MicrositeView,
       props: { siteId: 'koh-slaket' },

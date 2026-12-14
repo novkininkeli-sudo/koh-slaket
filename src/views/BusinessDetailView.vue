@@ -1,8 +1,10 @@
 <script setup>
 import { computed, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { BaseBreadcrumb, BaseSectionHeader } from '@/components/base'
 import { brand, businesses, getBusinessBySlug } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
+import { setDocumentTitle } from '@/utils/theme'
 
 const route = useRoute()
 const { lang, t } = useLanguage()
@@ -15,7 +17,7 @@ const siblingBusinesses = computed(() =>
 
 watchEffect(() => {
   if (biz.value) {
-    document.title = `${biz.value.name} — ${brand.wordmark} Group`
+    setDocumentTitle([biz.value.name, `${brand.wordmark} Group`])
   }
 })
 </script>
@@ -30,17 +32,14 @@ watchEffect(() => {
       </div>
 
       <div class="container detail-hero-inner">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <RouterLink to="/">
-            {{ lang === 'km' ? '← ទំព័រដើម កោះស្លាកែត' : '← Koh Slakèt Hub' }}
-          </RouterLink>
-          <span>/</span>
-          <RouterLink to="/businesses">
-            {{ lang === 'km' ? 'អាជីវកម្មរបស់យើង' : 'Our Businesses' }}
-          </RouterLink>
-          <span>/</span>
-          <span>{{ biz.pillarNumber }} · {{ t(biz.pillarLabel) }}</span>
-        </nav>
+        <BaseBreadcrumb
+          :items="[
+            { label: lang === 'km' ? '← ទំព័រដើម កោះស្លាកែត' : '← Koh Slakèt Hub', to: '/' },
+            { label: lang === 'km' ? 'អាជីវកម្មរបស់យើង' : 'Our Businesses', to: '/businesses' },
+            { label: `${biz.pillarNumber} · ${t(biz.pillarLabel)}` },
+          ]"
+          variant="dark"
+        />
 
         <div v-if="biz.logo" class="detail-brand-logo" :class="`surface-${biz.logoSurface || 'light'}`">
           <img :src="biz.logo" :alt="`${biz.name} logo`" />
@@ -85,16 +84,14 @@ watchEffect(() => {
     <!-- OFFERINGS & PROGRAMMES -->
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">{{ biz.pillarNumber }} · {{ t(biz.pillarLabel) }}</span>
-          <h2>
-            {{
-              lang === 'km'
-                ? 'សេវាកម្ម និងកម្មវិធីសំខាន់ៗ'
-                : 'Key offerings and programmes'
-            }}
-          </h2>
-        </div>
+        <BaseSectionHeader
+          :eyebrow="`${biz.pillarNumber} · ${t(biz.pillarLabel)}`"
+          :title="
+            lang === 'km'
+              ? 'សេវាកម្ម និងកម្មវិធីសំខាន់ៗ'
+              : 'Key offerings and programmes'
+          "
+        />
 
         <div
           class="offerings-detail-grid"
@@ -198,21 +195,6 @@ watchEffect(() => {
   position: relative;
   z-index: 2;
   max-width: 820px;
-}
-
-.breadcrumb {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 16px;
-}
-
-.breadcrumb a:hover {
-  color: var(--brand-gold-light);
 }
 
 .detail-brand-logo {
@@ -320,16 +302,6 @@ html[lang='km'] .bar-quote {
 .bar-audience {
   color: var(--brand-charcoal);
   font-size: 0.96rem;
-}
-
-.section-head {
-  margin-bottom: 36px;
-}
-
-.section-head h2 {
-  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-  color: var(--brand-burgundy);
-  margin-top: 10px;
 }
 
 .offerings-detail-grid {
@@ -493,13 +465,36 @@ html[lang='km'] .other-pillar {
 @media (max-width: 900px) {
   .inv-bar-grid,
   .offerings-detail-grid,
-  .offerings-detail-grid.two,
-  .other-grid {
+  .offerings-detail-grid.two {
     grid-template-columns: 1fr;
+  }
+
+  .other-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .next-action-inner {
     padding: 26px 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-hero {
+    padding: 112px 0 56px;
+  }
+
+  .detail-brand-logo img {
+    max-height: 48px;
+  }
+
+  .detail-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .other-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

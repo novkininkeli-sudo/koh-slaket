@@ -163,4 +163,15 @@ html[lang='km'] .footer-col h4 {
     gap: 32px;
   }
 }
+
+@media (max-width: 640px) {
+  .site-footer {
+    padding-top: 48px;
+  }
+
+  .bottom-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
 </style>

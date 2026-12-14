@@ -15,30 +15,154 @@ export const microsites = {
     logoSurface: 'dark',
     theme: {
       isDark: false,
-      primary: '#3f1422',
-      primaryDeep: '#260b14',
-      accent: '#b84a27',
-      accentSoft: '#e5b85c',
-      accentOnDark: '#f2cc78',
-      ctaBg: '#e5b85c',
-      ctaInk: '#260b14',
-      headerBg: 'rgba(38, 11, 20, 0.96)',
-      headerText: '#ffffff',
-      headerMuted: 'rgba(255, 255, 255, 0.84)',
-      headerBorder: 'rgba(242, 204, 120, 0.35)',
-      pageBg: '#f8f6f2',
-      cardBg: '#ffffff',
-      altBg: '#efe9df',
-      ink: '#1e171a',
-      inkMuted: '#4b3f44',
-      border: '#d8cdbc',
-      eyebrow: '#85530d',
+      primary: '#481D29',
+      primaryDeep: '#481D29',
+      accent: '#7A202E',
+      accentSoft: '#A67C35',
+      accentOnDark: '#E2BE76',
+      ctaBg: '#7A202E',
+      ctaInk: '#FFFFFF',
+      ctaOnDarkBg: '#F7F2E8',
+      ctaOnDarkInk: '#481D29',
+      headerBg: 'rgba(255, 255, 255, 0.95)',
+      headerText: '#272024',
+      headerMuted: '#5A5256',
+      headerBorder: 'rgba(72, 29, 41, 0.1)',
+      pageBg: '#FFFFFF',
+      cardBg: '#FFFFFF',
+      altBg: '#F7F2E8',
+      ink: '#272024',
+      inkMuted: '#5A5256',
+      border: '#EAE2D5',
+      eyebrow: '#7A202E',
     },
     nav: [
-      { key: 'home', path: '', label: { en: 'Home', km: 'ទំព័រដើម' } },
-      { key: 'experiences', path: '/experiences', label: { en: 'Resort & Dining', km: 'រមណីយដ្ឋាន និងអាហារ' } },
-      { key: 'wellness', path: '/wellness', label: { en: 'Wellness Sanctuary', km: 'សុខុមាលភាព' } },
-      { key: 'visit', path: '/visit', label: { en: 'Plan a Visit', km: 'រៀបចំដំណើរទស្សនកិច្ច' } },
+      {
+        key: 'hospitality-tourism',
+        path: '/hospitality-tourism',
+        label: { en: 'Hospitality & Tourism', km: 'បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
+        dropdownAlign: 'left',
+        dropdownLayout: 'two-col',
+        secondaryColTitle: { en: 'Experiences & Services', km: 'សេវាកម្ម និងសកម្មភាពផ្សេងៗ' },
+        children: [
+          {
+            key: 'fb',
+            path: '/fb',
+            label: { en: 'F&B', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
+            desc: { en: '6 lakeside cafés & signature dining venues', km: 'ភោជនីយដ្ឋាន និងកាហ្វេមាត់ទឹកទាំង ៦ កន្លែង' },
+            items: [
+              { key: 'the-shore-cafe', path: '/fb/the-shore-cafe', label: { en: 'The Shore Cafe', km: 'The Shore Cafe' } },
+              { key: 'lotuspond-restaurant', path: '/fb/lotuspond-restaurant', label: { en: 'LotusPond Restaurant', km: 'LotusPond Restaurant' } },
+              { key: 'lertek', path: '/fb/lertek', label: { en: 'LERTEK', km: 'LERTEK' } },
+              { key: 'kampingpouy-ler', path: '/fb/kampingpouy-ler', label: { en: 'Kampingpouy Ler', km: 'កំពីងពួយលើ (Kampingpouy Ler)' } },
+              { key: 'kampingpouy-krom', path: '/fb/kampingpouy-krom', label: { en: 'Kampingpouy Krom', km: 'កំពីងពួយក្រោម (Kampingpouy Krom)' } },
+              { key: 'bokleak', path: '/fb/bokleak', label: { en: 'Bokleak', km: 'បុកលាក់ (Bokleak)' } },
+            ],
+          },
+          {
+            key: 'retails',
+            path: '/retails',
+            label: { en: 'Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម' },
+            desc: { en: 'Curated Khmer crafts, gifts & resort boutiques', km: 'ហាងសិប្បកម្ម វត្ថុអនុស្សាវរីយ៍ និងទំនិញជ្រើសរើស' },
+          },
+          {
+            key: 'recreation',
+            path: '/recreation',
+            label: { en: 'Recreation', km: 'ការកម្សាន្ត និងលំហែកាយ' },
+            desc: { en: 'Lakeside cycling, boating & family leisure', km: 'ជិះកង់ ជិះទូក និងសកម្មភាពលំហែគ្រួសារ' },
+          },
+          {
+            key: 'mice',
+            path: '/mice',
+            label: { en: 'MICE', km: 'កិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍ (MICE)' },
+            desc: { en: 'Conferences, executive retreats & banquets', km: 'សន្និសីទ កិច្ចប្រជុំ និងពិធីជប់លៀងធំៗ' },
+          },
+          {
+            key: 'commercial-photography',
+            path: '/commercial-photography',
+            label: { en: 'Commercial Photography', km: 'សេវាថតរូបពាណិជ្ជកម្ម' },
+            desc: { en: 'Architectural & editorial resort shoot venues', km: 'ទីតាំងថតរូបពាណិជ្ជកម្ម និងស្ពតផ្សព្វផ្សាយ' },
+          },
+          {
+            key: 'arts-culture',
+            path: '/arts-culture',
+            label: { en: 'Arts & Culture', km: 'សិល្បៈ និងវប្បធម៌' },
+            desc: { en: 'Exhibitions, galleries & Khmer performances', km: 'ពិព័រណ៍សិល្បៈ និងការសម្តែងវប្បធម៌ខ្មែរ' },
+          },
+        ],
+      },
+      {
+        key: 'wellness',
+        path: '/wellness',
+        label: { en: 'Wellness', km: 'សុខុមាលភាព' },
+        children: [
+          {
+            key: 'koh-slaket-wellness',
+            path: '/wellness',
+            label: { en: 'Koh Slakét Wellness', km: 'កោះស្លាកែត សុខុមាលភាព' },
+            desc: { en: 'Traditional Khmer herbal spa & lakeside retreats', km: 'ស្ប៉ាឱសថបុរាណខ្មែរ និងការសម្រាកស្ដារសុខភាព' },
+          },
+        ],
+      },
+      {
+        key: 'education',
+        path: '/education',
+        label: { en: 'Education', km: 'ការអប់រំ' },
+        children: [
+          {
+            key: 'davitra-institute',
+            path: '/education',
+            label: { en: 'Davitra Institute', km: 'វិទ្យាស្ថាន ដាវីត្រា' },
+            desc: { en: 'Nursery through Associate Degree & vocational tracks', km: 'ពីថ្នាក់មត្តេយ្យ ដល់បរិញ្ញាបត្ររង និងវិជ្ជាជីវៈ' },
+            items: [
+              { key: 'nursery', path: '/education#nursery', label: { en: 'Nursery', km: 'ថ្នាក់ទារកដ្ឋាន និងមត្តេយ្យ (Nursery)' } },
+              { key: 'k1-k12', path: '/education#k1-k12', label: { en: 'K1–K12', km: 'ចំណេះដឹងទូទៅ K1–K12' } },
+              { key: 'associate-degree', path: '/education#associate-degree', label: { en: 'Associate Degree', km: 'ថ្នាក់បរិញ្ញាបត្ររង (Associate Degree)' } },
+              { key: 'vocational-training', path: '/education#vocational-training', label: { en: 'Vocational Training', km: 'ការបណ្តុះបណ្តាលវិជ្ជាជីវៈ' } },
+            ],
+          },
+        ],
+      },
+      {
+        key: 'film-media-entertainments',
+        path: '/film-media-entertainments',
+        label: { en: 'Film, Media & Entertainments', km: 'ភាពយន្ត និងកម្សាន្ត' },
+        dropdownAlign: 'right',
+        children: [
+          {
+            key: 'koh-slaket-studios',
+            path: '/film-media-entertainments#koh-slaket-studios',
+            label: { en: 'Koh Slakét Studios', km: 'ស្ទូឌីយោ កោះស្លាកែត' },
+            desc: { en: 'Feature film production & theatrical storytelling', km: 'ផលិតកម្មភាពយន្តខ្នាតធំ និងសិល្បៈភាពយន្ត' },
+            items: [
+              { key: 'movies', path: '/film-media-entertainments#movies', label: { en: 'Movies', km: 'ភាពយន្តខ្នាតធំ (Movies)' } },
+            ],
+          },
+          {
+            key: 'davitra-media',
+            path: '/film-media-entertainments#davitra-media',
+            label: { en: 'Davitra Media', km: 'ដាវីត្រា មេឌា' },
+            desc: { en: 'Short educational films & cultural media', km: 'ភាពយន្តអប់រំខ្លីៗ និងមាតិកាផ្សព្វផ្សាយ' },
+            items: [
+              { key: 'short-educational-movies', path: '/film-media-entertainments#short-educational-movies', label: { en: 'Short Educational Movies', km: 'ភាពយន្តអប់រំខ្លីៗ' } },
+            ],
+          },
+        ],
+      },
+      {
+        key: 'harmony-center',
+        path: '/harmony-center',
+        label: { en: 'Harmony Center', km: 'មជ្ឈមណ្ឌលសុខដុមរមនា' },
+        dropdownAlign: 'right',
+        children: [
+          {
+            key: 'kouprengpret',
+            path: '/harmony-center',
+            label: { en: 'KouPrenGPret – Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
+            desc: { en: 'Human potential, mentorship & harmony programs', km: 'កម្មវិធីអភិវឌ្ឍន៍សក្តានុពល និងភាពសុខដុមរមនា' },
+          },
+        ],
+      },
     ],
     ctaButton: {
       to: '/koh-slaket/visit',
@@ -55,9 +179,63 @@ export const microsites = {
         km: 'កោះស្លាកែតប្រមូលផ្តុំបដិសណ្ឋារកិច្ចខ្មែរ អាហារដ្ឋានមាត់ទឹក មជ្ឈមណ្ឌលសុខុមាលភាព សិល្បៈវប្បធម៌ និងសាលសន្និសីទប្រណីត។',
       },
       image: '/images/hero-koh-slaket.jpg',
-      primaryAction: { to: '/koh-slaket/experiences', label: { en: 'Explore Resort Offerings', km: 'ស្វែងយល់ពីសេវារមណីយដ្ឋាន' } },
+      primaryAction: { to: '/koh-slaket/hospitality-tourism', label: { en: 'Explore Resort Offerings', km: 'ស្វែងយល់ពីសេវារមណីយដ្ឋាន' } },
       secondaryAction: { to: '/koh-slaket/wellness', label: { en: 'Discover Wellness', km: 'មជ្ឈមណ្ឌលសុខុមាលភាព' } },
     },
+    showcaseSlides: [
+      {
+        id: 'resort',
+        image: '/images/hero-koh-slaket.jpg',
+        title: {
+          en: 'Koh Slakèt Lifestyle Resort',
+          km: 'រមណីយដ្ឋាន កោះស្លាកែត',
+        },
+        description: {
+          en: 'Koh Slakèt Lifestyle Resort unites serene lakeside Khmer timber pavilions, seasonal riverside dining, tranquil water gardens, and refined MICE spaces. Designed around the philosophy of Harmony in Life, the destination invites families, travellers, and event hosts to rest, gather, and celebrate surrounded by calm nature.',
+          km: 'រមណីយដ្ឋាន កោះស្លាកែត ប្រមូលផ្តុំសាលាឈើខ្មែរមាត់ទឹក អាហារដ្ឋានប្រចាំរដូវ សួនទឹកធម្មជាតិ និងសាលសន្និសីទប្រណីត។ រចនាឡើងក្រោមទស្សនវិជ្ជា «សុខដុមរមនាក្នុងជីវិត» ដើម្បីស្វាគមន៍គ្រួសារ ភ្ញៀវទេសចរ និងកម្មវិធីផ្សេងៗក្នុងបរិយាកាសស្ងប់ស្ងាត់។',
+        },
+        to: '/koh-slaket/hospitality-tourism',
+      },
+      {
+        id: 'dining',
+        image: '/images/pillar-hospitality.jpg',
+        title: {
+          en: 'Riverside Dining & Pavilions',
+          km: 'អាហារដ្ឋានមាត់ទឹក និងបដិសណ្ឋារកិច្ច',
+        },
+        description: {
+          en: 'Set beside tranquil lotus ponds beneath handcrafted woven lanterns and open timber eaves, our lakeside dining pavilions celebrate seasonal Khmer cuisine and unhurried hospitality. Share a meal by the water with family, friends, or conference guests in warm golden light.',
+          km: 'ស្ថិតនៅជាប់ស្រះឈូកដ៏ស្ងប់ស្ងាត់ក្រោមដំបូលឈើ និងចង្កៀងឫស្សីប្រពៃណី អាហារដ្ឋានមាត់ទឹករបស់យើងបម្រើម្ហូបខ្មែរប្រចាំរដូវប្រកបដោយភាពកក់ក្តៅ សម្រាប់ការជួបជុំគ្រួសារ មិត្តភក្តិ និងភ្ញៀវកម្មវិធី។',
+        },
+        to: '/koh-slaket/fb',
+      },
+      {
+        id: 'wellness',
+        image: '/images/pillar-wellness.jpg',
+        title: {
+          en: 'Koh Slakèt Wellness Sanctuary',
+          km: 'ទីជម្រកសុខុមាលភាព កោះស្លាកែត',
+        },
+        description: {
+          en: 'Surrounded by emerald water and swaying bamboo groves, Koh Slakèt Wellness Sanctuary offers traditional Khmer herbal care, restorative bodywork, and guided mindfulness retreats. Take quiet time to pause, breathe, and restore balance for body and mind.',
+          km: 'ហ៊ុមព័ទ្ធដោយផ្ទៃទឹកថ្លា និងដើមឫស្សីបៃតង ទីជម្រកសុខុមាលភាព កោះស្លាកែត ផ្តល់សេវាថែទាំដោយឱសថបុរាណខ្មែរ ការម៉ាស្សាសម្រួលសរសៃ និងការសម្រាកលំហែផ្លូវចិត្តដើម្បីស្តារតុល្យភាពជីវិត។',
+        },
+        to: '/koh-slaket/wellness',
+      },
+      {
+        id: 'courtyard',
+        image: '/images/pillar-harmony.jpg',
+        title: {
+          en: 'Water Courtyard & Cultural Gatherings',
+          km: 'ទីធ្លាសួនទឹក និងកម្មវិធីសិល្បៈវប្បធម៌',
+        },
+        description: {
+          en: 'Anchored by a circular timber-and-stone courtyard embracing a living reflection pool and ancient shade trees, our cultural sanctuary hosts intimate arts showcases, mindfulness dialogues, private celebrations, and editorial photography rooted in living Khmer heritage.',
+          km: 'ទីធ្លាសាលារាងមូលធ្វើពីឈើ និងថ្មធម្មជាតិ ហ៊ុមព័ទ្ធស្រះទឹក និងដើមឈើធំៗ ជាកន្លែងសម្រាប់រៀបចំការតាំងពិព័រណ៍សិល្បៈ ការសម្តែងវប្បធម៌ខ្មែរ កម្មវិធីជួបជុំ និងការថតរូបពាណិជ្ជកម្មប្រណីត។',
+        },
+        to: '/koh-slaket/arts-culture',
+      },
+    ],
     stats: [
       { value: '6', label: { en: 'Resort Pillars', km: 'សេវារមណីយដ្ឋានសំខាន់ៗ' } },
       { value: '100%', label: { en: 'Khmer Heritage Grounded', km: 'ឈរលើមូលដ្ឋានវប្បធម៌ខ្មែរ' } },
@@ -65,26 +243,56 @@ export const microsites = {
       { value: '365', label: { en: 'Days of Calm Nature', km: 'បរិយាកាសធម្មជាតិស្ងប់ស្ងាត់' } },
     ],
     sections: {
-      experiences: {
-        eyebrow: { en: 'Hospitality & Tourism', km: 'បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
+      'hospitality-tourism': {
+        homePreview: true,
+        eyebrow: { en: '01 · Hospitality & Tourism', km: '១ · បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
+        storyTitle: { en: 'Hospitality & Tourism', km: 'បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
         title: { en: 'Six signature experiences at Koh Slakèt Resort', km: 'បទពិសោធន៍ទាំង ៦ នៅរមណីយដ្ឋាន កោះស្លាកែត' },
         lead: {
           en: 'Share a meal by the water, discover local Khmer artisans, or host conferences and celebrations surrounded by tranquil gardens.',
           km: 'ចែករំលែកអាហារនៅមាត់ទឹក ស្វែងយល់ពីសិប្បកម្មខ្មែរ ឬរៀបចំសន្និសីទ និងកម្មវិធីផ្សេងៗកណ្តាលធម្មជាតិ។',
         },
+        story: [
+          {
+            en: 'Set along tranquil lotus waters, Koh Slakèt Resort brings together unhurried Khmer hospitality and seasonal riverside dining. Guests gather in open-air timber pavilions and relaxed cafés crafted for unhurried meals with family and friends.',
+            km: 'ស្ថិតនៅជាប់ផ្ទៃទឹកស្រះឈូកដ៏ស្ងប់ស្ងាត់ រមណីយដ្ឋាន កោះស្លាកែត រួមបញ្ចូលបដិសណ្ឋារកិច្ចខ្មែរប្រកបដោយភាពកក់ក្តៅ និងអាហារដ្ឋានមាត់ទឹកដែលបម្រើម្ហូបខ្មែរប្រចាំរដូវ សម្រាប់ការជួបជុំគ្រួសារ និងមិត្តភក្តិ។',
+          },
+          {
+            en: 'Beyond dining, curated boutiques celebrate Cambodian artisans through handwoven silk, fine ceramics, and thoughtful keepsakes, while open green lawns and quiet walking trails invite guests of every generation to enjoy nature at their own pace.',
+            km: 'ក្រៅពីអាហារ ហាងទំនិញជ្រើសរើសបង្ហាញពីស្នាដៃសិប្បករខ្មែរមានដូចជា សូត្រខ្មែរ កុលាលភាជន៍ និងវត្ថុអនុស្សាវរីយ៍មានតម្លៃ រួមជាមួយទីធ្លាបៃតង និងផ្លូវដើរកម្សាន្តកណ្តាលធម្មជាតិ។',
+          },
+          {
+            en: 'For organisations and creative teams, refined timber MICE pavilions host meetings, incentives, conferences, and exhibitions with attentive local hospitality tailored to every gathering.',
+            km: 'សម្រាប់ស្ថាប័ន និងក្រុមការងារ សាលប្រជុំឈើប្រណីតរបស់យើងត្រៀមទទួលរៀបចំកិច្ចប្រជុំ សន្និសីទ កម្មវិធីលើកទឹកចិត្ត និងពិព័រណ៍ប្រកបដោយស្តង់ដារខ្ពស់ និងសេវាកម្មយកចិត្តទុកដាក់។',
+          },
+          {
+            en: 'Architectural pavilions, lotus water gardens, and warm golden light also serve as an inspiring setting for commercial photography and editorial brand shoots throughout the year.',
+            km: 'ស្ថាបត្យកម្មសាលាឈើ សួនទឹកស្រះឈូក និងពន្លឺធម្មជាតិពេលថ្ងៃលិច ក៏ជាទីតាំងដ៏ល្អប្រណីតសម្រាប់ការថតរូបពាណិជ្ជកម្ម និងគម្រោងសិល្បៈផ្សេងៗពេញមួយឆ្នាំ។',
+          },
+          {
+            en: 'Live Khmer performances, cultural showcases, and community exhibitions keep living heritage visible, ensuring every visit feels grounded in warmth, creativity, and shared celebration.',
+            km: 'ការសម្តែងសិល្បៈខ្មែរផ្ទាល់ ការតាំងពិព័រណ៍វប្បធម៌ និងកម្មវិធីសហគមន៍ជួយលើកតម្កើងមរតកជាតិ ធ្វើឱ្យដំណើរទស្សនកិច្ចនីមួយៗពោរពេញដោយអត្ថន័យ និងភាពសុខដុមរមនា។',
+          },
+        ],
         image: '/images/pillar-hospitality.jpg',
         items: [
           {
             code: '1.1',
-            title: { en: 'F&B — Riverside Dining', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
+            id: 'fb',
+            to: '/koh-slaket/fb',
+            image: '/images/fb-the-shore-cafe.jpg',
+            title: { en: 'F&B — Food & Beverage', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
             description: {
-              en: 'Seasonal Khmer cuisine, lakeside restaurants and relaxed cafés designed for unhurried meals with family and friends.',
-              km: 'អាហារដ្ឋានមាត់ទឹក ម្ហូបខ្មែរប្រចាំរដូវ និងហាងកាហ្វេប្រកបដោយភាពកក់ក្តៅ។',
+              en: 'Six signature cafés and lakeside restaurants including The Shore Cafe, LotusPond Restaurant, LERTEK, Kampingpouy Ler, Kampingpouy Krom, and Bokleak.',
+              km: 'ហាងកាហ្វេ និងភោជនីយដ្ឋានមាត់ទឹកទាំង ៦ រួមមាន The Shore Cafe, LotusPond Restaurant, LERTEK, កំពីងពួយលើ, កំពីងពួយក្រោម និងបុកលាក់។',
             },
           },
           {
             code: '1.2',
-            title: { en: 'Curated Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម' },
+            id: 'retails',
+            to: '/koh-slaket/retails',
+            image: '/images/pillar-harmony.jpg',
+            title: { en: 'Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម' },
             description: {
               en: 'Boutiques celebrating Cambodian artisans, silk, ceramics and thoughtful keepsakes.',
               km: 'ហាងទំនិញជ្រើសរើសដែលបង្ហាញពីស្នាដៃសិប្បករខ្មែរ និងវត្ថុអនុស្សាវរីយ៍មានតម្លៃ។',
@@ -92,7 +300,10 @@ export const microsites = {
           },
           {
             code: '1.3',
-            title: { en: 'Nature Recreation', km: 'ការកម្សាន្ត និងលំហែកាយ' },
+            id: 'recreation',
+            to: '/koh-slaket/recreation',
+            image: '/images/hero-koh-slaket.jpg',
+            title: { en: 'Recreation', km: 'ការកម្សាន្ត និងលំហែកាយ' },
             description: {
               en: 'Open green lawns, quiet walking trails and family outdoor leisure immersed in nature.',
               km: 'ទីធ្លាបៃតង ផ្លូវដើរកម្សាន្ត និងសកម្មភាពលំហែកាយសម្រាប់គ្រួសារ។',
@@ -100,7 +311,10 @@ export const microsites = {
           },
           {
             code: '1.4',
-            title: { en: 'MICE & Events', km: 'កិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍ (MICE)' },
+            id: 'mice',
+            to: '/koh-slaket/mice',
+            image: '/images/pillar-education.jpg',
+            title: { en: 'MICE', km: 'កិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍ (MICE)' },
             description: {
               en: 'Meetings, incentives, conferences and exhibitions hosted in timber pavilions with attentive Khmer hospitality.',
               km: 'សាលប្រជុំ សន្និសីទ កម្មវិធីលើកទឹកចិត្ត និងពិព័រណ៍ប្រកបដោយស្តង់ដារ។',
@@ -108,6 +322,9 @@ export const microsites = {
           },
           {
             code: '1.5',
+            id: 'commercial-photography',
+            to: '/koh-slaket/commercial-photography',
+            image: '/images/pillar-film-media.jpg',
             title: { en: 'Commercial Photography', km: 'សេវាថតរូបពាណិជ្ជកម្ម' },
             description: {
               en: 'Architectural timber pavilions, lotus water gardens and golden natural light for editorial and brand shoots.',
@@ -116,6 +333,9 @@ export const microsites = {
           },
           {
             code: '1.6',
+            id: 'arts-culture',
+            to: '/koh-slaket/arts-culture',
+            image: '/images/pillar-wellness.jpg',
             title: { en: 'Arts & Culture', km: 'សិល្បៈ និងវប្បធម៌' },
             description: {
               en: 'Live Khmer performances, cultural showcases and community exhibitions keeping living heritage vibrant.',
@@ -124,17 +344,597 @@ export const microsites = {
           },
         ],
       },
+      fb: {
+        homePreview: false,
+        eyebrow: { en: '1.1 · Food & Beverage', km: '១.១ · អាហារ និងភេសជ្ជៈ (F&B)' },
+        storyTitle: { en: 'Food & Beverage', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
+        title: { en: 'Six dining & café destinations at Koh Slakèt', km: 'ភោជនីយដ្ឋាន និងហាងកាហ្វេទាំង ៦ នៅកោះស្លាកែត' },
+        lead: {
+          en: 'From artisan lakeside coffee and serene lotus-pond dining to traditional Khmer comfort dishes across six distinct venues.',
+          km: 'ចាប់ពីកាហ្វេមាត់ទឹក អាហារដ្ឋានស្រះឈូក រហូតដល់ម្ហូបខ្មែរប្រចាំតំបន់នៅទីតាំងទាំង ៦ របស់កោះស្លាកែត។',
+        },
+        story: [
+          {
+            en: 'Dining at Koh Slakèt unfolds across six distinct culinary spaces beside tranquil waters and shaded timber pavilions. Whether pausing for morning coffee overlooking the shore or sharing an unhurried family feast beside blooming lotus ponds, every table celebrates fresh Cambodian ingredients and warm Khmer hospitality.',
+            km: 'បទពិសោធន៍អាហារនៅកោះស្លាកែតរួមមានទីតាំងទាំង ៦ ដែលមានបរិយាកាសដោយឡែកពីគ្នានៅមាត់ទឹក និងក្រោមម្លប់សាលាឈើ។ មិនថាអ្នកមកផឹកកាហ្វេពេលព្រឹក ឬជួបជុំគ្រួសារនៅមាត់ស្រះឈូក គ្រប់មុខម្ហូបសុទ្ធតែប្រើគ្រឿងផ្សំស្រស់ៗ និងបដិសណ្ឋារកិច្ចខ្មែរដ៏កក់ក្តៅ។',
+          },
+          {
+            en: 'From contemporary café pours at The Shore Cafe and refined lakeside dining at LotusPond Restaurant to distinctive flavours at LERTEK, Kampingpouy Ler, Kampingpouy Krom, and Bokleak, each venue offers its own rhythm of gathering and taste.',
+            km: 'ចាប់ពី The Shore Cafe និង LotusPond Restaurant រហូតដល់ LERTEK, កំពីងពួយលើ (Kampingpouy Ler), កំពីងពួយក្រោម (Kampingpouy Krom) និងបុកលាក់ (Bokleak) កន្លែងនីមួយៗផ្តល់ជូនរសជាតិ និងបរិយាកាសដ៏គួរឱ្យចងចាំ។',
+          },
+        ],
+        image: '/images/pillar-hospitality.jpg',
+        items: [
+          {
+            code: '01',
+            id: 'the-shore-cafe',
+            to: '/koh-slaket/fb/the-shore-cafe',
+            image: '/images/fb-the-shore-cafe.jpg',
+            title: { en: 'The Shore Cafe', km: 'The Shore Cafe' },
+            description: {
+              en: 'Waterfront specialty coffee, fresh pastries, and tranquil morning breezes beside the shore.',
+              km: 'ហាងកាហ្វេមាត់ទឹកជាមួយភេសជ្ជៈពិសេស នំដុតថ្មីៗ និងខ្យល់អាកាសបរិសុទ្ធពេលព្រឹក។',
+            },
+          },
+          {
+            code: '02',
+            id: 'lotuspond-restaurant',
+            to: '/koh-slaket/fb/lotuspond-restaurant',
+            image: '/images/pillar-hospitality.jpg',
+            title: { en: 'LotusPond Restaurant', km: 'LotusPond Restaurant' },
+            description: {
+              en: 'Signature lakeside dining celebrating seasonal Khmer cuisine surrounded by blooming lotus gardens.',
+              km: 'ភោជនីយដ្ឋានសំខាន់នៅមាត់ស្រះឈូក ដែលបម្រើម្ហូបខ្មែរប្រចាំរដូវប្រកបដោយឱជារស។',
+            },
+          },
+          {
+            code: '03',
+            id: 'lertek',
+            to: '/koh-slaket/fb/lertek',
+            image: '/images/fb-lertek.jpg',
+            title: { en: 'LERTEK', km: 'LERTEK' },
+            description: {
+              en: 'Elevated dining terrace offering panoramic water views, curated refreshments, and sunset gatherings.',
+              km: 'ទីតាំងអាហារ និងភេសជ្ជៈលើផ្ទៃទឹក ដែលផ្តល់ទេសភាពថ្ងៃលិចដ៏ស្រស់ស្អាតសម្រាប់ការជួបជុំ។',
+            },
+          },
+          {
+            code: '04',
+            id: 'kampingpouy-ler',
+            to: '/koh-slaket/fb/kampingpouy-ler',
+            image: '/images/fb-kampingpouy-ler.jpg',
+            title: { en: 'Kampingpouy Ler', km: 'កំពីងពួយលើ (Kampingpouy Ler)' },
+            description: {
+              en: 'Upper-terrace Khmer culinary pavilion inspired by regional Battambang flavours and warm family meals.',
+              km: 'សាលាម្ហូបខ្មែរផ្នែកខាងលើដែលបំផុសគំនិតពីរសជាតិប្រពៃណី និងការជួបជុំគ្រួសារ។',
+            },
+          },
+          {
+            code: '05',
+            id: 'kampingpouy-krom',
+            to: '/koh-slaket/fb/kampingpouy-krom',
+            image: '/images/fb-kampingpouy-krom.jpg',
+            title: { en: 'Kampingpouy Krom', km: 'កំពីងពួយក្រោម (Kampingpouy Krom)' },
+            description: {
+              en: 'Water-edge seating designed for relaxed afternoon dishes, cool drinks, and quiet conversation.',
+              km: 'កន្លែងអង្គុយជាប់មាត់ទឹកផ្នែកខាងក្រោមសម្រាប់អាហារពេលរសៀល ភេសជ្ជៈត្រជាក់ និងការសន្ទនាកក់ក្តៅ។',
+            },
+          },
+          {
+            code: '06',
+            id: 'bokleak',
+            to: '/koh-slaket/fb/bokleak',
+            image: '/images/fb-bokleak.jpg',
+            title: { en: 'Bokleak', km: 'បុកលាក់ (Bokleak)' },
+            description: {
+              en: 'Beloved Cambodian pounded salads, bold herbs, and lively street-heritage flavours crafted fresh to order.',
+              km: 'មុខម្ហូបបុក និងញាំបែបខ្មែររសជាតិដើមប្រកបដោយជីរ និងគ្រឿងទេសស្រស់ៗធ្វើតាមការកម្ម៉ង់។',
+            },
+          },
+        ],
+      },
+      'the-shore-cafe': {
+        homePreview: false,
+        parentKey: 'fb',
+        eyebrow: { en: 'F&B · 01 · The Shore Cafe', km: 'អាហារ និងភេសជ្ជៈ · ០១ · The Shore Cafe' },
+        storyTitle: { en: 'The Shore Cafe', km: 'The Shore Cafe' },
+        title: { en: 'Waterfront coffee & morning serenity', km: 'កាហ្វេមាត់ទឹក និងបរិយាកាសស្ងប់ស្ងាត់ពេលព្រឹក' },
+        lead: {
+          en: 'Handcrafted specialty espresso, crisp artisan pastries, and tranquil morning breezes beside Koh Slakèt’s calm lakeside shore.',
+          km: 'កាហ្វេពិសេសឆុងថ្មីៗ នំដុតស្រស់ៗ និងខ្យល់អាកាសបរិសុទ្ធនាពេលព្រឹកនៅជាប់មាត់ទឹកកោះស្លាកែត។',
+        },
+        story: [
+          {
+            en: 'Set beneath warm timber eaves at the water’s edge, The Shore Cafe welcomes early risers, families, and remote creatives to pause with freshly pulled espresso, single-origin pour-overs, and flaky morning pastries baked daily.',
+            km: 'ស្ថិតនៅក្រោមដំបូលឈើដ៏កក់ក្តៅជាប់មាត់ទឹក The Shore Cafe ស្វាគមន៍ភ្ញៀវទេសចរ គ្រួសារ និងអ្នកធ្វើការងារច្នៃប្រឌិតឱ្យមកសម្រាកជាមួយកាហ្វេឆុងថ្មីៗ និងនំដុតប្រចាំថ្ងៃ។',
+          },
+          {
+            en: 'Framed by swaying palms and drifting lotus blossoms across sunlit waters, every table invites unhurried conversation, quiet reading, and gentle connection with nature from sunrise into late afternoon.',
+            km: 'ហ៊ុមព័ទ្ធដោយដើមឈើបៃតង និងស្រះឈូកក្រោមពន្លឺថ្ងៃពេលព្រឹក គ្រប់តុអង្គុយផ្តល់ភាពស្ងប់ស្ងាត់ និងផាសុកភាពសម្រាប់ការសន្ទនា ការអានសៀវភៅ និងការសម្រាកលំហែ។',
+          },
+        ],
+        image: '/images/fb-the-shore-cafe.jpg',
+        items: [
+          {
+            code: '01',
+            image: '/images/shore-cafe-coffee.jpg',
+            title: { en: 'Specialty Espresso & Pour-Overs', km: 'កាហ្វេ Espresso និង Pour-Over ពិសេស' },
+            description: {
+              en: 'Small-batch roasted beans and chilled seasonal signatures crafted with precision.',
+              km: 'គ្រាប់កាហ្វេលីងថ្មីៗ និងភេសជ្ជៈត្រជាក់ប្រចាំរដូវឆុងដោយអ្នកជំនាញ។',
+            },
+          },
+          {
+            code: '02',
+            image: '/images/shore-cafe-pastries.jpg',
+            title: { en: 'Artisan Morning Pastries', km: 'នំដុតថ្មីៗពេលព្រឹក' },
+            description: {
+              en: 'Warm croissants, tropical tarts, and savoury breakfast pairings fresh from our kitchen.',
+              km: 'នំក្រូសង់ក្តៅៗ នំផ្លែឈើស្រស់ និងអាហារពេលព្រឹកសម្រាប់ទទួលទានជាមួយកាហ្វេ។',
+            },
+          },
+          {
+            code: '03',
+            image: '/images/shore-cafe-terrace.jpg',
+            title: { en: 'Lakeside Open-Air Terrace', km: 'ទីធ្លាអង្គុយមាត់ទឹកបើកទូលាយ' },
+            description: {
+              en: 'Woven rattan seating and natural timber decks catching soft sunrise reflections.',
+              km: 'កៅអីផ្តៅ និងរានហាលឈើមាត់ទឹកដែលទទួលខ្យល់អាកាសបរិសុទ្ធពេញមួយថ្ងៃ។',
+            },
+          },
+          {
+            code: '04',
+            image: '/images/shore-cafe-corner.jpg',
+            title: { en: 'Calm Work & Social Corner', km: 'កន្លែងសន្ទនា និងធ្វើការងារស្ងប់ស្ងាត់' },
+            description: {
+              en: 'Thoughtfully paced acoustics and shaded views ideal for relaxed meetings or personal focus.',
+              km: 'បរិយាកាសស្ងប់ស្ងាត់ ស័ក្តិសមសម្រាប់ការជួបជុំមិត្តភក្តិ ឬការងារឯកជន។',
+            },
+          },
+        ],
+      },
+      'lotuspond-restaurant': {
+        homePreview: false,
+        parentKey: 'fb',
+        eyebrow: { en: 'F&B · 02 · LotusPond Restaurant', km: 'អាហារ និងភេសជ្ជៈ · ០២ · LotusPond Restaurant' },
+        storyTitle: { en: 'LotusPond Restaurant', km: 'LotusPond Restaurant' },
+        title: { en: 'Signature Khmer dining by the lotus pond', km: 'ភោជនីយដ្ឋានម្ហូបខ្មែរប្រចាំត្រកូលនៅមាត់ស្រះឈូក' },
+        lead: {
+          en: 'Celebrating seasonal Cambodian gastronomy, refined presentation, and gracious lakeside hospitality beneath lantern-lit timber pavilions.',
+          km: 'លើកតម្កើងម្ហូបខ្មែរប្រចាំរដូវប្រកបដោយឱជារស និងបដិសណ្ឋារកិច្ចកក់ក្តៅក្រោមដំបូលសាលាឈើមាត់ស្រះឈូក។',
+        },
+        story: [
+          {
+            en: 'As Koh Slakèt’s flagship culinary venue, LotusPond Restaurant honours Cambodian culinary heritage with locally harvested produce, fragrant herbs, and slow-simmered sauces prepared with refined care.',
+            km: 'ក្នុងនាមជាភោជនីយដ្ឋានសំខាន់របស់កោះស្លាកែត LotusPond Restaurant ចម្អិនម្ហូបខ្មែរបុរាណ និងសម័យដោយប្រើបន្លែស្រស់ៗ គ្រឿងទេសធម្មជាតិ និងរសជាតិដើមពិតប្រាកដ។',
+          },
+          {
+            en: 'Open teak pavilions stretch above tranquil blooming lotus ponds, illuminating each evening with soft woven lanterns for intimate dinners, family celebrations, and distinguished executive hosting.',
+            km: 'សាលាឈើប្រណីតបើកទូលាយនៅមាត់ស្រះឈូក បំភ្លឺដោយចង្កៀងខ្មែរពេលល្ងាច ធ្វើឱ្យការទទួលទានអាហារជាមួយគ្រួសារ ឬភ្ញៀវពិសេសកាន់តែមានភាពស្និទ្ធស្នាល។',
+          },
+        ],
+        image: '/images/pillar-hospitality.jpg',
+        items: [
+          {
+            code: '01',
+            image: '/images/lotuspond-menu.jpg',
+            title: { en: 'Seasonal Khmer Heritage Menu', km: 'មុខម្ហូបខ្មែរប្រចាំរដូវ' },
+            description: {
+              en: 'Signature Khmer curries, grilled river fish, and heirloom dishes plated with elegance.',
+              km: 'ម្ហូបខ្មែរប្រពៃណី ត្រីទន្លេអាំង និងសម្លប្រចាំតំបន់រៀបចំយ៉ាងប្រណីត។',
+            },
+          },
+          {
+            code: '02',
+            image: '/images/lotuspond-pavilion.jpg',
+            title: { en: 'Lotus-Pond Pavilion Dining', km: 'អាហារដ្ឋានមាត់ស្រះឈូក' },
+            description: {
+              en: 'Open timber architecture surrounded by serene water lilies and lush tropical greenery.',
+              km: 'ស្ថាបត្យកម្មឈើខ្មែរហ៊ុមព័ទ្ធដោយផ្កាឈូក និងធម្មជាតិបៃតងស្រស់បំព្រង។',
+            },
+          },
+          {
+            code: '03',
+            image: '/images/lotuspond-feast.jpg',
+            title: { en: 'Family & Group Feast Tables', km: 'តុអាហារជួបជុំគ្រួសារ និងក្រុមការងារ' },
+            description: {
+              en: 'Generous shared courses tailored for milestone family gatherings and visiting delegations.',
+              km: 'ឈុតអាហារជួបជុំសម្រាប់គ្រួសារ និងគណៈប្រតិភូប្រកបដោយភាពកក់ក្តៅ។',
+            },
+          },
+          {
+            code: '04',
+            image: '/images/lotuspond-lanterns.jpg',
+            title: { en: 'Evening Lantern Ambience', km: 'បរិយាកាសចង្កៀងភ្លើងពេលល្ងាច' },
+            description: {
+              en: 'Warm woven pendant lighting mirrored across calm lotus waters after dusk.',
+              km: 'ពន្លឺចង្កៀងផ្តៅចាំងឆ្លុះលើផ្ទៃទឹកបង្កើតភាពស្ងប់ស្ងាត់ និងរ៉ូមែនទិកពេលយប់។',
+            },
+          },
+        ],
+      },
+      lertek: {
+        homePreview: false,
+        parentKey: 'fb',
+        eyebrow: { en: 'F&B · 03 · LERTEK', km: 'អាហារ និងភេសជ្ជៈ · ០៣ · LERTEK' },
+        storyTitle: { en: 'LERTEK', km: 'LERTEK' },
+        title: { en: 'Elevated over-water terrace & sunset lounge', km: 'សាលាអាហារលើផ្ទៃទឹក និងទេសភាពថ្ងៃលិច' },
+        lead: {
+          en: 'Poised above open lake waters, LERTEK pairs panoramic golden-hour views with curated small plates and signature refreshments.',
+          km: 'ស្ថិតនៅពីលើផ្ទៃទឹកដ៏ល្វឹងល្វើយ LERTEK ផ្តល់ជូនទេសភាពថ្ងៃលិចដ៏អស្ចារ្យ ជាមួយអាហារសម្រន់ និងភេសជ្ជៈពិសេស។',
+        },
+        story: [
+          {
+            en: 'Literally rising above the water, LERTEK offers guests an uninterrupted 360-degree perspective across Koh Slakèt’s tranquil lake and sugar-palm horizon—best experienced as twilight settles in warm amber light.',
+            km: 'សាងសង់ឡើងនៅលើផ្ទៃទឹកផ្ទាល់ LERTEK ផ្តល់នូវទិដ្ឋភាពបែបប៉ាណូរ៉ាមាជុំវិញបឹងកោះស្លាកែត ជាពិសេសនៅពេលថ្ងៃលិចពណ៌មាស។',
+          },
+          {
+            en: 'Whether hosting sunset conversations, acoustic evenings, or curated tastings, this elevated timber deck blends relaxed sophistication with refreshing lake breezes.',
+            km: 'សាលានេះស័ក្តិសមបំផុតសម្រាប់ការជួបជុំពេលល្ងាច កម្មវិធីតន្ត្រីស្រទន់ៗ និងការទទួលទានភេសជ្ជៈក្រោមខ្យល់ជំនោរមាត់បឹង។',
+          },
+        ],
+        image: '/images/fb-lertek.jpg',
+        items: [
+          {
+            code: '01',
+            image: '/images/lertek-sunset.jpg',
+            title: { en: 'Over-Water Sunset Terrace', km: 'រានហាលលើផ្ទៃទឹកទស្សនាថ្ងៃលិច' },
+            description: {
+              en: 'Unobstructed lake-level views where golden sky meets tranquil water reflections.',
+              km: 'ទេសភាពបើកទូលាយគ្មានដែនកំណត់នៅកណ្តាលផ្ទៃទឹកស្ងប់ស្ងាត់។',
+            },
+          },
+          {
+            code: '02',
+            image: '/images/lertek-drinks.jpg',
+            title: { en: 'Signature Craft Refreshments', km: 'ភេសជ្ជៈ និងអាហារសម្រន់ពិសេស' },
+            description: {
+              en: 'Botanical infusions, cold-pressed tropical coolers, and shareable grilled platters.',
+              km: 'ភេសជ្ជៈរសជាតិធម្មជាតិ និងឈុតអាហារសម្រន់ប្រណីតសម្រាប់ចែករំលែក។',
+            },
+          },
+          {
+            code: '03',
+            image: '/images/lertek-lanterns.jpg',
+            title: { en: 'Woven Lantern Canopy', km: 'ពន្លឺចង្កៀងផ្តៅប្រណីត' },
+            description: {
+              en: 'Glowing Khmer lantern artistry casting gentle warmth as dusk settles.',
+              km: 'ចង្កៀងផ្តៅភ្លឺព្រឹមៗបង្កើតបរិយាកាសកក់ក្តៅ និងទាក់ទាញ។',
+            },
+          },
+          {
+            code: '04',
+            image: '/images/lertek-gatherings.jpg',
+            title: { en: 'Twilight Social Gatherings', km: 'ទីតាំងជួបជុំពេលរសៀល និងល្ងាច' },
+            description: {
+              en: 'Designed for intimate group celebrations, creative meetups, and relaxed evenings.',
+              km: 'រៀបចំឡើងសម្រាប់ការជួបជុំមិត្តភក្តិ ក្រុមការងារ និងកម្មវិធីពិសេសពេលល្ងាច។',
+            },
+          },
+        ],
+      },
+      'kampingpouy-ler': {
+        homePreview: false,
+        parentKey: 'fb',
+        eyebrow: { en: 'F&B · 04 · Kampingpouy Ler', km: 'អាហារ និងភេសជ្ជៈ · ០៤ · កំពីងពួយលើ' },
+        storyTitle: { en: 'Kampingpouy Ler', km: 'កំពីងពួយលើ (Kampingpouy Ler)' },
+        title: { en: 'Upper-terrace regional Khmer cuisine', km: 'សាលាម្ហូបខ្មែររសជាតិដើមនៅទីតាំងខាងលើ' },
+        lead: {
+          en: 'An elevated Khmer hardwood pavilion inspired by Battambang culinary traditions, heartfelt family recipes, and lush garden views.',
+          km: 'សាលាឈើខ្មែរផ្នែកខាងលើ ដែលរក្សារសជាតិម្ហូបប្រពៃណីខេត្តបាត់ដំបង និងការជួបជុំគ្រួសារដ៏កក់ក្តៅ។',
+        },
+        story: [
+          {
+            en: 'Set on the upper garden terrace, Kampingpouy Ler celebrates hearty Cambodian home-style dishes passed down through generations—highlighting roasted spices, sun-ripened produce, and wood-fired depth.',
+            km: 'តាំងនៅលើទីធ្លាសួនផ្នែកខាងលើ កំពីងពួយលើផ្តោតលើម្ហូបខ្មែររសជាតិគ្រួសារបែបប្រពៃណីដែលចម្អិនដោយយកចិត្តទុកដាក់ និងគ្រឿងផ្សំធម្មជាតិ។',
+          },
+          {
+            en: 'Surrounded by carved timber eaves and expansive treetop views toward the water, generous teak tables bring multi-generational families together in comfort and authentic Khmer warmth.',
+            km: 'ហ៊ុមព័ទ្ធដោយសិល្បៈឈើឆ្លាក់ និងទេសភាពសួនបៃតង តុឈើធំទូលាយស្វាគមន៍សមាជិកគ្រួសារគ្រប់ជំនាន់ឱ្យជួបជុំទទួលទានអាហារយ៉ាងសប្បាយរីករាយ។',
+          },
+        ],
+        image: '/images/fb-kampingpouy-ler.jpg',
+        items: [
+          {
+            code: '01',
+            image: '/images/kampingpouy-ler-recipes.jpg',
+            title: { en: 'Regional Battambang Recipes', km: 'រសជាតិម្ហូបប្រចាំតំបន់បាត់ដំបង' },
+            description: {
+              en: 'Traditional slow-cooked dishes, aromatic herbal broths, and authentic regional specialties.',
+              km: 'ម្ហូបខ្មែរចម្អិនតាមរូបមន្តប្រពៃណី និងសម្លឈ្ងុយឆ្ងាញ់ប្លែកមាត់។',
+            },
+          },
+          {
+            code: '02',
+            image: '/images/kampingpouy-ler-pavilion.jpg',
+            title: { en: 'Carved Hardwood Pavilion', km: 'សាលាឈើឆ្លាក់បែបប្រពៃណី' },
+            description: {
+              en: 'Upper-elevation Khmer timber craftsmanship cooled by cross-breezes beneath tall eaves.',
+              km: 'ស្ថាបត្យកម្មឈើប្រណីតមានខ្យល់ចេញចូលល្អ និងម្លប់ត្រជាក់ពេញមួយថ្ងៃ។',
+            },
+          },
+          {
+            code: '03',
+            image: '/images/kampingpouy-ler-platters.jpg',
+            title: { en: 'Generous Family Platters', km: 'ឈុតម្ហូបគ្រួសារដ៏សម្បូរបែប' },
+            description: {
+              en: 'Designed for shared weekend lunches and celebratory meals with loved ones.',
+              km: 'រៀបចំជាឈុតអាហារថ្ងៃត្រង់ និងល្ងាចសម្រាប់គ្រួសារទាំងមូល។',
+            },
+          },
+          {
+            code: '04',
+            image: '/images/kampingpouy-ler-outlook.jpg',
+            title: { en: 'Garden & Lake Outlook', km: 'ទិដ្ឋភាពសួនច្បារ និងផ្ទៃបឹង' },
+            description: {
+              en: 'Peaceful upper views overlooking flowering walkways and calm lakeside pavilions.',
+              km: 'ទេសភាពស្ងប់ស្ងាត់មើលពីខាងលើឃើញសួនផ្កា និងផ្ទៃបឹងដ៏ស្រស់ស្អាត។',
+            },
+          },
+        ],
+      },
+      'kampingpouy-krom': {
+        homePreview: false,
+        parentKey: 'fb',
+        eyebrow: { en: 'F&B · 05 · Kampingpouy Krom', km: 'អាហារ និងភេសជ្ជៈ · ០៥ · កំពីងពួយក្រោម' },
+        storyTitle: { en: 'Kampingpouy Krom', km: 'កំពីងពួយក្រោម (Kampingpouy Krom)' },
+        title: { en: 'Water-edge deck & relaxed afternoon dining', km: 'កន្លែងអង្គុយជាប់មាត់ទឹក និងអាហារពេលរសៀល' },
+        lead: {
+          en: 'Low lakeside timber decks shaded by bamboo and tropical trees, made for unhurried afternoon dishes, chilled drinks, and close connection.',
+          km: 'រានហាលឈើជាប់មាត់ទឹកក្រោមម្លប់ឫស្សី និងដើមឈើត្រជាក់ សម្រាប់អាហារពេលរសៀល ភេសជ្ជៈត្រជាក់ និងការសន្ទនាស្និទ្ធស្នាល។',
+        },
+        story: [
+          {
+            en: 'Nestled right beside the water’s edge below the main terrace, Kampingpouy Krom captures the quiet pleasure of lakeside living—where dappled bamboo shade and gentle ripples set an effortless afternoon pace.',
+            km: 'ស្ថិតនៅជាប់មាត់ទឹកផ្នែកខាងក្រោម កំពីងពួយក្រោមផ្តល់បរិយាកាសធម្មជាតិជិតស្និទ្ធជាមួយទឹក ក្រោមម្លប់ដើមឫស្សី និងខ្យល់ត្រជាក់ស្រួល។',
+          },
+          {
+            en: 'Guests linger over refreshing coconut and herbal coolers, seasonal fruit platters, and lighter Cambodian comfort plates alongside calm mirror-like reflections.',
+            km: 'ភ្ញៀវអាចសម្រាកទទួលទានភេសជ្ជៈត្រជាក់ ផ្លែឈើស្រស់ និងមុខម្ហូបងាយៗបែបខ្មែររួមជាមួយទេសភាពទឹកបឹងដ៏ស្ងប់ស្ងាត់។',
+          },
+        ],
+        image: '/images/fb-kampingpouy-krom.jpg',
+        items: [
+          {
+            code: '01',
+            image: '/images/kampingpouy-krom-deck.jpg',
+            title: { en: 'Water-Edge Deck Seating', km: 'កន្លែងអង្គុយជាប់ផ្ទៃទឹក' },
+            description: {
+              en: 'Intimate low timber seating positioned directly alongside tranquil water reflections.',
+              km: 'តុអង្គុយឈើជាប់មាត់ទឹកដែលផ្តល់អារម្មណ៍ត្រជាក់ស្រស់ស្រាយ។',
+            },
+          },
+          {
+            code: '02',
+            image: '/images/kampingpouy-krom-bites.jpg',
+            title: { en: 'Relaxed Afternoon Dishes', km: 'អាហារពេលរសៀលស្រាលៗ' },
+            description: {
+              en: 'Comforting light Khmer plates, savoury skewers, and crispy bites for afternoon sharing.',
+              km: 'មុខម្ហូបសម្រន់ពេលរសៀលរសជាតិឈ្ងុយឆ្ងាញ់សម្រាប់ទទួលទានជុំគ្នា។',
+            },
+          },
+          {
+            code: '03',
+            image: '/images/kampingpouy-krom-drinks.jpg',
+            title: { en: 'Chilled Botanical Drinks', km: 'ភេសជ្ជៈធម្មជាតិត្រជាក់ចិត្ត' },
+            description: {
+              en: 'Fresh coconut, palm-sugar coolers, and tropical citrus blends served ice-cold.',
+              km: 'ទឹកដូងស្រស់ ភេសជ្ជៈផ្លែឈើ និងតែធម្មជាតិត្រជាក់ៗ។',
+            },
+          },
+          {
+            code: '04',
+            image: '/images/kampingpouy-krom-bamboo.jpg',
+            title: { en: 'Bamboo-Shaded Tranquility', km: 'ម្លប់ឫស្សី និងភាពស្ងប់ស្ងាត់' },
+            description: {
+              en: 'Natural foliage shelter ideal for quiet afternoon chats away from city noise.',
+              km: 'ជម្រកម្លប់ឈើធម្មជាតិស័ក្តិសមសម្រាប់ការជជែកកម្សាន្តស្ងាត់ជ្រងំ។',
+            },
+          },
+        ],
+      },
+      bokleak: {
+        homePreview: false,
+        parentKey: 'fb',
+        eyebrow: { en: 'F&B · 06 · Bokleak', km: 'អាហារ និងភេសជ្ជៈ · ០៦ · បុកលាក់' },
+        storyTitle: { en: 'Bokleak', km: 'បុកលាក់ (Bokleak)' },
+        title: { en: 'Lively Cambodian pounded salads & bold herbs', km: 'មុខម្ហូបបុក និងញាំបែបខ្មែររសជាតិដើម' },
+        lead: {
+          en: 'Celebrating beloved Cambodian mortar-pounded salads, crisp tropical vegetables, roasted peanuts, and smoky grilled pairings crafted fresh to order.',
+          km: 'បង្ហាញពីស្នាដៃម្ហូបបុកខ្មែរដ៏ឈ្ងុយឆ្ងាញ់ បន្លែស្រស់ សណ្តែកដីលីង និងសាច់អាំងរសជាតិដើមធ្វើថ្មីៗតាមការកម្ម៉ង់។',
+        },
+        story: [
+          {
+            en: 'Named in tribute to Cambodia’s vibrant tradition of mortar-pounded salads, Bokleak pairs crisp green papaya, yardlong beans, lime, garlic, and fragrant local herbs with balanced sweet-tangy-spicy dressings made to order.',
+            km: 'បុកលាក់នាំមកនូវរសជាតិដើមនៃមុខម្ហូបបុកខ្មែរដ៏ល្បីល្បាញ ផ្សំពីល្ហុងស្រួយ សណ្តែកគួរ ក្រូចឆ្មារ ជីរ និងគ្រឿងទេសដុតបុកថ្មីៗគ្រប់ចាន។',
+          },
+          {
+            en: 'Alongside freshly pounded salads, guests enjoy smoky charcoal-grilled skewers and rustic street-heritage favourites served in handmade ceramic bowls within our serene resort gardens.',
+            km: 'បន្ថែមលើមុខម្ហូបបុក ភ្ញៀវក៏អាចទទួលទានសាច់អាំងឈ្ងុយឆ្ងាញ់ និងម្ហូបប្រពៃណីខ្មែរច្រើនមុខទៀតក្នុងបរិយាកាសសួនច្បារដ៏ស្អាតបាត។',
+          },
+        ],
+        image: '/images/fb-bokleak.jpg',
+        items: [
+          {
+            code: '01',
+            image: '/images/bokleak-salad.jpg',
+            title: { en: 'Freshly Pounded Khmer Salads', km: 'មុខម្ហូបបុកធ្វើថ្មីៗតាមការកម្ម៉ង់' },
+            description: {
+              en: 'Traditional green papaya, mango, and crisp seasonal salads pounded fresh in clay mortars.',
+              km: 'បុកល្ហុង បុកស្វាយ និងបុកផ្លែឈើស្រួយៗបុកភ្លាមៗតាមកម្រិតហឹរដែលអ្នកចូលចិត្ត។',
+            },
+          },
+          {
+            code: '02',
+            image: '/images/bokleak-herbs.jpg',
+            title: { en: 'Bold Local Herbs & Spices', km: 'ជីរ និងគ្រឿងទេសខ្មែរធម្មជាតិ' },
+            description: {
+              en: 'Fragrant garden herbs, toasted peanuts, sun-cured lime, and heirloom chilies.',
+              km: 'ជីរដាំក្នុងស្រុក សណ្តែកដីលីង ក្រូចឆ្មារ និងគ្រឿងផ្សំស្រស់ស្អាត។',
+            },
+          },
+          {
+            code: '03',
+            image: '/images/bokleak-grilled.jpg',
+            title: { en: 'Grilled Street-Heritage Pairings', km: 'សាច់អាំង និងម្ហូបបន្ទាប់បន្សំ' },
+            description: {
+              en: 'Smoky marinated skewers, sticky rice, and classic Cambodian accompaniments.',
+              km: 'សាច់អាំងរសជាតិខ្មែរ បាយដំណើប និងគ្រឿងក្លែមបែបប្រពៃណី។',
+            },
+          },
+          {
+            code: '04',
+            image: '/images/bokleak-ceramics.jpg',
+            title: { en: 'Handcrafted Resort Dining', km: 'បរិយាកាសអាហារដ្ឋានប្រណីត' },
+            description: {
+              en: 'Beloved Cambodian flavours elevated with handmade ceramics and attentive garden hospitality.',
+              km: 'ម្ហូបប្រចាំតំបន់រៀបចំយ៉ាងស្អាតបាតក្នុងចានសេរ៉ាមិចសិប្បកម្មខ្មែរ។',
+            },
+          },
+        ],
+      },
+      retails: {
+        homePreview: false,
+        eyebrow: { en: '1.2 · Retails', km: '១.២ · ហាងលក់ទំនិញ និងសិប្បកម្ម' },
+        storyTitle: { en: 'Curated Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម' },
+        title: { en: 'Cambodian craft, silk and keepsakes', km: 'ស្នាដៃសិប្បករខ្មែរ សូត្រ និងវត្ថុអនុស្សាវរីយ៍' },
+        lead: {
+          en: 'Boutiques celebrating local Cambodian artisans, handwoven textiles, ceramics, and thoughtful heritage gifts.',
+          km: 'ហាងទំនិញជ្រើសរើសដែលលើកតម្កើងស្នាដៃសិប្បករខ្មែរ ក្រណាត់សូត្រ កុលាលភាជន៍ និងវត្ថុអនុស្សាវរីយ៍មានតម្លៃ។',
+        },
+        story: [
+          {
+            en: 'Koh Slakèt’s retail boutiques bring together independent Cambodian makers, silk weavers, ceramicists, and botanical artisans under one serene roof.',
+            km: 'ហាងលក់ទំនិញនៅកោះស្លាកែតប្រមូលផ្តុំស្នាដៃសិប្បករខ្មែរ អ្នកតម្បាញសូត្រ អ្នកផលិតកុលាលភាជន៍ និងផលិតផលធម្មជាតិក្នុងស្រុក។',
+          },
+          {
+            en: 'Every object is selected for enduring quality and cultural authenticity—offering guests meaningful gifts and homewares rooted in local livelihoods.',
+            km: 'រាល់ផលិតផលត្រូវបានជ្រើសរើសដោយយកចិត្តទុកដាក់លើគុណភាព និងអត្តសញ្ញាណវប្បធម៌ខ្មែរ ដើម្បីផ្តល់ជាកាដូ និងវត្ថុប្រើប្រាស់ប្រកបដោយតម្លៃ។',
+          },
+        ],
+        image: '/images/pillar-hospitality.jpg',
+        items: [],
+      },
+      recreation: {
+        homePreview: false,
+        eyebrow: { en: '1.3 · Recreation', km: '១.៣ · ការកម្សាន្ត និងលំហែកាយ' },
+        storyTitle: { en: 'Nature Recreation', km: 'ការកម្សាន្ត និងលំហែកាយ' },
+        title: { en: 'Open lawns, trails and lakeside leisure', km: 'ទីធ្លាបៃតង ផ្លូវដើរកម្សាន្ត និងលំហែមាត់ទឹក' },
+        lead: {
+          en: 'Tranquil green spaces, waterside walkways, and wholesome outdoor activities designed for families and guests of all ages.',
+          km: 'ទីធ្លាបៃតងស្ងប់ស្ងាត់ ផ្លូវដើរមាត់ទឹក និងសកម្មភាពកម្សាន្តបែបធម្មជាតិសម្រាប់គ្រួសារគ្រប់វ័យ។',
+        },
+        story: [
+          {
+            en: 'Shaded garden pathways, lotus-lined walkways, and expansive lawns invite visitors to slow down, walk together, and breathe deeply in nature.',
+            km: 'ផ្លូវដើរក្រោមម្លប់ឈើ សួនច្បារមាត់ទឹក និងទីធ្លាបៃតងធំទូលាយ អញ្ជើញភ្ញៀវឱ្យសម្រាកលំហែ និងដើរកម្សាន្តជាមួយគ្រួសារក្នុងធម្មជាតិបរិសុទ្ធ។',
+          },
+          {
+            en: 'Whether spending a gentle weekend afternoon with children or enjoying sunset breezes by the water, recreation at Koh Slakèt centres on unhurried connection.',
+            km: 'មិនថាចំណាយពេលចុងសប្តាហ៍ជាមួយកូនៗ ឬស្រូបយកខ្យល់អាកាសពេលល្ងាចនៅមាត់ទឹក ការកម្សាន្តនៅកោះស្លាកែតផ្តោតលើសុខដុមរមនា និងភាពជិតស្និទ្ធ។',
+          },
+        ],
+        image: '/images/hero-koh-slaket.jpg',
+        items: [],
+      },
+      mice: {
+        homePreview: false,
+        eyebrow: { en: '1.4 · MICE', km: '១.៤ · កិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍ (MICE)' },
+        storyTitle: { en: 'MICE & Events', km: 'កិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍' },
+        title: { en: 'Meetings, incentives, conferences and exhibitions', km: 'សាលប្រជុំ សន្និសីទ កម្មវិធីលើកទឹកចិត្ត និងពិព័រណ៍' },
+        lead: {
+          en: 'Refined Khmer timber pavilions and tranquil lakeside grounds tailored for executive meetings, conferences, and cultural exhibitions.',
+          km: 'សាលាឈើប្រណីត និងទីធ្លាធម្មជាតិមាត់ទឹកសម្រាប់រៀបចំកិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍ប្រកបដោយស្តង់ដារខ្ពស់។',
+        },
+        story: [
+          {
+            en: 'Our MICE pavilions combine architectural Khmer timber craftsmanship with flexible seating, clear audiovisual support, and attentive hospitality for corporate retreats, conferences, and leadership summits.',
+            km: 'សាលប្រជុំ MICE របស់យើងរួមបញ្ចូលស្ថាបត្យកម្មឈើខ្មែរជាមួយបរិក្ខារទំនើប សោតទស្សន៍ច្បាស់លាស់ និងសេវាកម្មបដិសណ្ឋារកិច្ចសម្រាប់សន្និសីទ និងកិច្ចប្រជុំសំខាន់ៗ។',
+          },
+          {
+            en: 'Dedicated dining and wellness breaks allow teams to step directly onto lotus terraces, turning productive workdays into restorative shared experiences.',
+            km: 'ការរៀបចំអាហារសម្រន់ និងពេលសម្រាកនៅមាត់ទឹកជួយឱ្យក្រុមការងារទទួលបានថាមពលថ្មី និងផ្លាស់ប្តូរគំនិតប្រកបដោយប្រសិទ្ធភាព។',
+          },
+        ],
+        image: '/images/hero-koh-slaket.jpg',
+        items: [],
+      },
+      'commercial-photography': {
+        homePreview: false,
+        eyebrow: { en: '1.5 · Commercial Photography', km: '១.៥ · សេវាថតរូបពាណិជ្ជកម្ម' },
+        storyTitle: { en: 'Commercial Photography', km: 'សេវាថតរូបពាណិជ្ជកម្ម' },
+        title: { en: 'Architectural timber pavilions and golden-hour backdrops', km: 'ទីតាំងស្ថាបត្យកម្មប្រណីត និងទេសភាពសម្រាប់ការថតរូប' },
+        lead: {
+          en: 'Serene water reflections, traditional Khmer pavilions, and lush gardens curated for editorial campaigns, fashion, and brand shoots.',
+          km: 'ផ្ទៃទឹកថ្លា សាលាឈើប្រពៃណី និងសួនច្បារបៃតងសម្រាប់ការថតរូបពាណិជ្ជកម្ម ម៉ូដ និងយុទ្ធនាការម៉ាកយីហោ។',
+        },
+        story: [
+          {
+            en: 'Koh Slakèt offers photographers, production agencies, and brands access to authentic Khmer timber architecture, circular stone courtyards, and serene lotus water gardens.',
+            km: 'កោះស្លាកែតផ្តល់ជូនអ្នកថតរូប និងផលិតកម្មនូវទីតាំងស្ថាបត្យកម្មឈើខ្មែរពិតប្រាកដ ទីធ្លារាងមូល និងសួនទឹកស្រះឈូកដ៏ប្រណីត។',
+          },
+          {
+            en: 'Dedicated location coordination ensures smooth scheduling, private staging areas, and optimal natural light throughout morning and golden-hour sessions.',
+            km: 'ក្រុមការងារសម្របសម្រួលទីតាំងជួយរៀបចំពេលវេលា កន្លែងត្រៀមខ្លួនឯកជន និងពន្លឺធម្មជាតិដ៏ល្អបំផុតសម្រាប់ការថតគ្រប់ប្រភេទ។',
+          },
+        ],
+        image: '/images/pillar-harmony.jpg',
+        items: [],
+      },
+      'arts-culture': {
+        homePreview: false,
+        eyebrow: { en: '1.6 · Arts & Culture', km: '១.៦ · សិល្បៈ និងវប្បធម៌' },
+        storyTitle: { en: 'Arts & Culture', km: 'សិល្បៈ និងវប្បធម៌' },
+        title: { en: 'Celebrating living Khmer heritage and creative expression', km: 'លើកតម្កើងមរតកសិល្បៈ និងវប្បធម៌ខ្មែរ' },
+        lead: {
+          en: 'Live classical and contemporary Khmer performances, curated art showcases, and community cultural gatherings.',
+          km: 'ការសម្តែងសិល្បៈខ្មែរបុរាណ និងសហសម័យ ការតាំងពិព័រណ៍ស្នាដៃ និងកម្មវិធីវប្បធម៌សហគមន៍។',
+        },
+        story: [
+          {
+            en: 'Grounded in Khmer cultural pride, Koh Slakèt provides a welcoming stage for traditional musicians, dancers, visual artists, and storytellers across generations.',
+            km: 'ដោយឈរលើមោទនភាពវប្បធម៌ខ្មែរ កោះស្លាកែតបង្កើតវេទិកាសម្រាប់សិល្បករតន្ត្រី របាំ វិចិត្រករ និងអ្នកនិទានរឿងខ្មែរគ្រប់ជំនាន់។',
+          },
+          {
+            en: 'Seasonal exhibitions and evening performances in our water courtyard keep living heritage close to families, travellers, and young audiences.',
+            km: 'ការតាំងពិព័រណ៍តាមរដូវកាល និងការសម្តែងពេលល្ងាចនៅទីធ្លាសួនទឹកជួយរក្សា និងផ្សព្វផ្សាយមរតកវប្បធម៌ដល់គ្រួសារ ភ្ញៀវទេសចរ និងយុវជន។',
+          },
+        ],
+        image: '/images/pillar-harmony.jpg',
+        items: [],
+      },
       wellness: {
-        eyebrow: { en: 'Priority Sanctuary', km: 'មជ្ឈមណ្ឌលសុខុមាលភាពអាទិភាព' },
+        homePreview: true,
+        eyebrow: { en: '02 · Wellness', km: '២ · សុខុមាលភាព' },
+        storyTitle: { en: 'Koh Slakét Wellness', km: 'កោះស្លាកែត សុខុមាលភាព' },
         title: { en: 'Koh Slakèt Wellness Sanctuary', km: 'ទីជម្រកសុខុមាលភាព កោះស្លាកែត' },
         lead: {
           en: 'Take time to rest and recharge in a quiet natural setting uniting traditional Khmer herbal care, restorative therapies and mindful retreats.',
           km: 'ទុកពេលសម្រាក និងបំពេញថាមពលឡើងវិញក្នុងបរិយាកាសធម្មជាតិដ៏ស្ងប់ស្ងាត់ ដោយរួមបញ្ចូលឱសថបុរាណខ្មែរ និងការសម្រាកលំហែផ្លូវចិត្ត។',
         },
+        story: [
+          {
+            en: 'Nestled beside emerald waters and swaying bamboo groves, Koh Slakèt Wellness Sanctuary is a quiet refuge created for unhurried rest, gentle restoration, and everyday wellbeing.',
+            km: 'ស្ថិតនៅក្បែរផ្ទៃទឹកថ្លា និងដើមឫស្សីបៃតងដ៏ត្រជាក់ ទីជម្រកសុខុមាលភាព កោះស្លាកែត ត្រូវបានបង្កើតឡើងជាទីកន្លែងស្ងប់ស្ងាត់សម្រាប់ការសម្រាកលំហែ និងការស្តារថាមពលជីវិត។',
+          },
+          {
+            en: 'Rooted in Cambodian wellness heritage, our practitioners offer warm traditional Khmer herbal compresses, botanical steam rituals, and holistic bodywork tailored to ease tension and renew vitality.',
+            km: 'ដោយឈរលើមូលដ្ឋាននៃប្រពៃណីថែទាំសុខភាពខ្មែរ អ្នកជំនាញរបស់យើងផ្តល់ការស្អំឱសថបុរាណ ការឆ្ពុងរុក្ខជាតិធម្មជាតិ និងការម៉ាស្សាសម្រួលសរសៃ ដើម្បីកាត់បន្ថយភាពតានតឹង និងបង្កើនថាមពលរាងកាយ។',
+          },
+          {
+            en: 'Open lakeside pavilions welcome guests for guided rest, slow breathing, and mindful quiet away from daily noise, offering space to pause and reconnect with nature.',
+            km: 'សាលាស្ងប់ស្ងាត់នៅមាត់ទឹកស្វាគមន៍ភ្ញៀវសម្រាប់ការហ្វឹកហាត់ដង្ហើម សមាធិ និងការសម្រាកផ្លូវចិត្តឆ្ងាយពីភាពអ៊ូអរប្រចាំថ្ងៃ។',
+          },
+          {
+            en: 'Whether visiting for a peaceful afternoon or a multi-day retreat, personalised wellbeing programmes support lasting balance for both individuals and couples.',
+            km: 'មិនថាអ្នកមកសម្រាករយៈពេលខ្លី ឬចូលរួមកម្មវិធីថែទាំច្រើនថ្ងៃ កម្មវិធីសុខុមាលភាពផ្ទាល់ខ្លួនរបស់យើងជួយបង្កើតតុល្យភាពផ្លូវកាយ និងផ្លូវចិត្តសម្រាប់បុគ្គល និងគូស្វាមីភរិយា។',
+          },
+        ],
         image: '/images/pillar-wellness.jpg',
         items: [
           {
             code: '2.1',
+            id: 'herbal-care',
             title: { en: 'Traditional Khmer Herbal Care', km: 'ការព្យាបាលដោយឱសថបុរាណខ្មែរ' },
             description: {
               en: 'Warm herbal compresses, botanical steam rituals and holistic bodywork rooted in Cambodian wellness heritage.',
@@ -143,6 +943,7 @@ export const microsites = {
           },
           {
             code: '2.2',
+            id: 'mindfulness',
             title: { en: 'Guided Rest & Mindfulness', km: 'ការសម្រាកលំហែផ្លូវចិត្ត និងសមាធិ' },
             description: {
               en: 'Quiet lakeside pavilions designed for slow breathing, digital detox and unhurried restoration.',
@@ -151,10 +952,193 @@ export const microsites = {
           },
           {
             code: '2.3',
+            id: 'retreats',
             title: { en: 'Personal & Couple Retreats', km: 'កម្មវិធីសម្រាកសម្រាប់បុគ្គល និងគូស្វាមីភរិយា' },
             description: {
               en: 'Tailored half-day and multi-day wellness journeys supporting balance for body and mind.',
               km: 'កម្មវិធីថែទាំសុខុមាលភាពផ្ទាល់ខ្លួនសម្រាប់បុគ្គល និងគូស្វាមីភរិយា។',
+            },
+          },
+        ],
+      },
+      education: {
+        homePreview: true,
+        eyebrow: { en: '03 · Education', km: '៣ · ការអប់រំ' },
+        storyTitle: { en: 'Davitra Institute', km: 'វិទ្យាស្ថាន ដាវីត្រា' },
+        title: { en: 'Davitra Institute — Excellence · Quality · Virtue', km: 'វិទ្យាស្ថាន ដាវីត្រា — ឧត្តមភាព · គុណភាព · គុណធម៌' },
+        lead: {
+          en: 'Four structured learning pathways from Nursery and K1–K12 general education to Associate Degree and Vocational Training.',
+          km: 'កម្មវិធីសិក្សាទាំង ៤ កម្រិត ចាប់ពីថ្នាក់មត្តេយ្យ និងចំណេះដឹងទូទៅ K1–K12 រហូតដល់បរិញ្ញាបត្ររង និងជំនាញវិជ្ជាជីវៈ។',
+        },
+        story: [
+          {
+            en: 'Led by Davitra Institute under the guiding motto Excellence · Quality · Virtue, our education pillar nurtures curious, capable learners from early childhood through professional career readiness.',
+            km: 'ដឹកនាំដោយ វិទ្យាស្ថាន ដាវីត្រា ក្រោមបាវចនា «ឧត្តមភាព · គុណភាព · គុណធម៌» វិស័យអប់រំរបស់យើងបណ្តុះបណ្តាលអ្នកសិក្សាពីកុមារភាពរហូតដល់អាជីពការងារពិតប្រាកដ។',
+          },
+          {
+            en: 'Our Nursery and K1–K12 general education programmes unite warm pastoral care, strong academic foundations, and Khmer cultural grounding so students grow with confidence and integrity.',
+            km: 'កម្មវិធីទារកដ្ឋាន មត្តេយ្យ និងចំណេះដឹងទូទៅ K1–K12 រួមបញ្ចូលការថែទាំកក់ក្តៅ មូលដ្ឋានវិទ្យាសាស្ត្ររឹងមាំ និងតម្លៃវប្បធម៌ខ្មែរ។',
+          },
+          {
+            en: 'For post-secondary students and working adults, Associate Degree pathways deliver applied knowledge designed around modern Cambodian workplaces.',
+            km: 'សម្រាប់និស្សិត និងអ្នកសិក្សាពេញវ័យ ថ្នាក់បរិញ្ញាបត្ររងផ្តល់ចំណេះដឹងអនុវត្តជាក់ស្តែងដែលស្របតាមតម្រូវការទីផ្សារការងារកម្ពុជា។',
+          },
+          {
+            en: 'Practical Vocational Training equips graduates with hands-on skills and personal development habits they can apply immediately in sustainable local careers.',
+            km: 'ការបណ្តុះបណ្តាលវិជ្ជាជីវៈផ្តល់ជំនាញផ្ទាល់ដៃ និងទម្លាប់អភិវឌ្ឍខ្លួនដែលអាចយកទៅប្រើប្រាស់ភ្លាមៗក្នុងអាជីពប្រកបដោយចីរភាព។',
+          },
+        ],
+        image: '/images/pillar-education.jpg',
+        to: '/davitra-institute',
+        actionLabel: { en: 'Visit Davitra Institute', km: 'ចូលទៅកាន់ វិទ្យាស្ថាន ដាវីត្រា' },
+        items: [
+          {
+            code: '3.1.1',
+            id: 'nursery',
+            title: { en: 'Nursery', km: 'ថ្នាក់ទារកដ្ឋាន និងមត្តេយ្យ (Nursery)' },
+            description: {
+              en: 'Warm, nurturing early childhood care that encourages curiosity, gentle social habits and joyful discovery.',
+              km: 'ការថែទាំ និងអប់រំកុមារតូចប្រកបដោយភាពកក់ក្តៅ ដើម្បីបណ្តុះភាពចង់ដឹង និងទម្លាប់ល្អពីក្មេង។',
+            },
+          },
+          {
+            code: '3.1.2',
+            id: 'k1-k12',
+            title: { en: 'K1–K12', km: 'ចំណេះដឹងទូទៅ K1–K12' },
+            description: {
+              en: 'Structured primary and secondary education balancing strong academic foundations, Khmer cultural grounding and character.',
+              km: 'កម្មវិធីសិក្សាបឋម និងមធ្យមសិក្សាដែលរួមបញ្ចូលចំណេះដឹងរឹងមាំ វប្បធម៌ខ្មែរ និងសីលធម៌។',
+            },
+          },
+          {
+            code: '3.1.3',
+            id: 'associate-degree',
+            title: { en: 'Associate Degree', km: 'ថ្នាក់បរិញ្ញាបត្ររង (Associate Degree)' },
+            description: {
+              en: 'Applied higher-education programmes preparing graduates with career-ready knowledge and practical confidence.',
+              km: 'កម្មវិធីឧត្តមសិក្សាជាក់ស្តែងដែលផ្តល់ចំណេះដឹង និងសមត្ថភាពត្រៀមខ្លួនសម្រាប់ទីផ្សារការងារ។',
+            },
+          },
+          {
+            code: '3.1.4',
+            id: 'vocational-training',
+            title: { en: 'Vocational Training', km: 'ការបណ្តុះបណ្តាលវិជ្ជាជីវៈ' },
+            description: {
+              en: 'Hands-on skills training and personal development courses built for real workplaces and sustainable local careers.',
+              km: 'វគ្គបណ្តុះបណ្តាលជំនាញវិជ្ជាជីវៈផ្ទាល់ដៃ និងការអភិវឌ្ឍសមត្ថភាពសម្រាប់អាជីពប្រកបដោយចីរភាព។',
+            },
+          },
+        ],
+      },
+      'film-media-entertainments': {
+        homePreview: true,
+        eyebrow: { en: '04 · Film, Media & Entertainments', km: '៤ · ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត' },
+        storyTitle: { en: 'Film, Media & Entertainments', km: 'ភាពយន្ត និងកម្សាន្ត' },
+        title: { en: 'Koh Slakét Studios & Davitra Media', km: 'ស្ទូឌីយោ កោះស្លាកែត និង ដាវីត្រា មេឌា' },
+        lead: {
+          en: 'Original Khmer feature movies crafted by Koh Slakét Studios alongside short educational movies and original music by Davitra Media.',
+          km: 'ភាពយន្តខ្នាតធំដោយ ស្ទូឌីយោ កោះស្លាកែត រួមជាមួយភាពយន្តអប់រំខ្លីៗ និងតន្ត្រីដើមដោយ ដាវីត្រា មេឌា។',
+        },
+        story: [
+          {
+            en: 'Koh Slakèt’s creative pillar unites feature cinema and meaningful educational media through two complementary studios: Koh Slakét Studios and Davitra Media.',
+            km: 'វិស័យភាពយន្ត និងប្រព័ន្ធផ្សព្វផ្សាយរបស់កោះស្លាកែត រួមបញ្ចូលការផលិតភាពយន្តខ្នាតធំ និងភាពយន្តអប់រំមានអត្ថន័យ តាមរយៈស្ទូឌីយោទាំងពីរគឺ ស្ទូឌីយោ កោះស្លាកែត និង ដាវីត្រា មេឌា។',
+          },
+          {
+            en: 'Koh Slakét Studios produces original Khmer feature movies—bringing Cambodian writers, directors, cinematographers, and cast together to tell heartfelt stories for audiences at home and abroad.',
+            km: 'ស្ទូឌីយោ កោះស្លាកែត ផលិតភាពយន្តខ្នាតធំខ្មែរ ដោយប្រមូលផ្តុំអ្នកនិពន្ធ អ្នកដឹកនាំរឿង អ្នកថតភាពយន្ត និងតារាសម្តែងខ្មែរ ដើម្បីនិទានរឿងរ៉ាវពោរពេញដោយមនោសញ្ចេតនា។',
+          },
+          {
+            en: 'Alongside theatrical cinema, Davitra Media crafts short educational movies and original Khmer songs designed to share practical life skills, culture, and positive values with families and learners.',
+            km: 'ទន្ទឹមនឹងនេះ ដាវីត្រា មេឌា ផលិតភាពយន្តអប់រំខ្លីៗ និងបទចម្រៀងខ្មែរដើម ដើម្បីចែករំលែកជំនាញជីវិត វប្បធម៌ និងគុណតម្លៃល្អៗដល់គ្រួសារ និងអ្នកសិក្សា។',
+          },
+          {
+            en: 'Together, both houses nurture emerging local filmmakers, musicians, and storytellers while keeping Cambodian voices vibrant across screen and sound.',
+            km: 'ស្ថាប័នទាំងពីររួមគ្នាបណ្តុះទេពកោសល្យយុវជនភាពយន្ត និងសិល្បករតន្ត្រីខ្មែរ ដើម្បីឱ្យសិល្បៈជាតិរស់រវើកគ្រប់ជំនាន់។',
+          },
+        ],
+        image: '/images/pillar-film-media.jpg',
+        items: [
+          {
+            code: '4.1',
+            id: 'movies',
+            groupId: 'koh-slaket-studios',
+            to: '/koh-slaket-studios',
+            title: { en: 'Koh Slakét Studios — Movies', km: 'ស្ទូឌីយោ កោះស្លាកែត — ភាពយន្តខ្នាតធំ' },
+            description: {
+              en: 'Feature films and narrative cinema celebrating Cambodian talent, heritage, and contemporary stories.',
+              km: 'ការផលិតភាពយន្តខ្នាតធំ និងសាច់រឿងដែលលើកតម្កើងទេពកោសល្យ និងវប្បធម៌ខ្មែរ។',
+            },
+          },
+          {
+            code: '4.2',
+            id: 'short-educational-movies',
+            groupId: 'davitra-media',
+            to: '/davitra-media',
+            title: { en: 'Davitra Media — Short Educational Movies', km: 'ដាវីត្រា មេឌា — ភាពយន្តអប់រំខ្លីៗ' },
+            description: {
+              en: 'Short educational movies, studio recordings, and original Khmer music sharing practical wisdom and inspiration.',
+              km: 'ភាពយន្តអប់រំខ្លីៗ ការថតសំឡេង និងចម្រៀងខ្មែរដើមដែលចែករំលែកចំណេះដឹង និងគុណតម្លៃជីវិត។',
+            },
+          },
+        ],
+      },
+      'harmony-center': {
+        homePreview: true,
+        eyebrow: { en: '05 · Harmony Center', km: '៥ · មជ្ឈមណ្ឌលសុខដុមរមនា' },
+        storyTitle: { en: 'Harmony Center', km: 'មជ្ឈមណ្ឌលសុខដុមរមនា' },
+        title: { en: 'KouPrenGPret – Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
+        lead: {
+          en: 'Dedicated coaching and relationship programmes supporting Couple, Career, and Family wellbeing.',
+          km: 'កម្មវិធីបណ្តុះបណ្តាល និងប្រឹក្សាយោបល់សម្រាប់សុខដុមរមនាជីវិតគូ អាជីព និងគ្រួសារ។',
+        },
+        story: [
+          {
+            en: 'At the heart of Koh Slakèt’s human-development mission stands KouPrenGPret – Harmony Development Center, a welcoming space dedicated to helping couples, professionals, and families thrive together.',
+            km: 'ជាបេះដូងនៃបេសកកម្មអភិវឌ្ឍមនុស្សរបស់កោះស្លាកែត គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ជួយឱ្យគូស្វាមីភរិយា បុគ្គលិកអាជីព និងគ្រួសាររស់នៅប្រកបដោយភាពកក់ក្តៅ និងយល់ចិត្តគ្នា។',
+          },
+          {
+            en: 'Through guided relationship dialogues, couples learn practical ways to listen deeply, navigate differences with respect, and build shared futures grounded in empathy.',
+            km: 'តាមរយៈកម្មវិធីសន្ទនាសម្រាប់ជីវិតគូ គូស្វាមីភរិយារៀនសូត្រពីវិធីស្តាប់គ្នា ដោះស្រាយភាពខុសគ្នាដោយការគោរព និងកសាងអនាគតរួមគ្នា។',
+          },
+          {
+            en: 'Applied coaching for Career and Family wellbeing equips individuals with clear communication tools, ethical leadership habits, and trust across generations.',
+            km: 'កម្មវិធីបណ្តុះបណ្តាលសម្រាប់អាជីព និងគ្រួសារផ្តល់ជំនាញទំនាក់ទំនងច្បាស់លាស់ ភាពជាអ្នកដឹកនាំប្រកបដោយសីលធម៌ និងទំនុកចិត្តរវាងជំនាន់។',
+          },
+          {
+            en: 'Every workshop turns Harmony in Life from an ideal into practical habits participants apply daily at home and at work.',
+            km: 'រាល់សិក្ខាសាលាបម្លែងទស្សនវិជ្ជា «សុខដុមរមនាក្នុងជីវិត» ទៅជាទម្លាប់ជាក់ស្តែងដែលអាចយកទៅអនុវត្តប្រចាំថ្ងៃទាំងនៅផ្ទះ និងកន្លែងការងារ។',
+          },
+        ],
+        image: '/images/pillar-harmony.jpg',
+        externalUrl: 'https://www.kouprengpret.com/',
+        externalLabel: { en: 'Visit KouPrenGPret', km: 'ចូលទៅកាន់ KouPrenGPret' },
+        items: [
+          {
+            code: '5.1.1',
+            id: 'couple-harmony',
+            title: { en: 'Couple Harmony', km: 'សុខដុមរមនាជីវិតគូ (Couple)' },
+            description: {
+              en: 'Guided dialogues and workshops helping couples deepen empathy, communicate clearly and navigate change together.',
+              km: 'កម្មវិធីសន្ទនា និងសិក្ខាសាលាដែលជួយគូស្វាមីភរិយាពង្រឹងការយល់ចិត្តគ្នា និងការទំនាក់ទំនងប្រកបដោយសេចក្តីគោរព។',
+            },
+          },
+          {
+            code: '5.1.2',
+            id: 'career-growth',
+            title: { en: 'Career & Personal Growth', km: 'អាជីព និងការអភិវឌ្ឍខ្លួន (Career)' },
+            description: {
+              en: 'Applied coaching and skill-building programmes supporting purpose, collaboration and ethical leadership at work.',
+              km: 'កម្មវិធីបណ្តុះបណ្តាលជំនាញ និងការណែនាំអាជីព ដើម្បីរីកចម្រើនប្រកបដោយតុល្យភាពក្នុងការងារ។',
+            },
+          },
+          {
+            code: '5.1.3',
+            id: 'family-wellbeing',
+            title: { en: 'Family Wellbeing', km: 'សុខដុមរមនាគ្រួសារ (Family)' },
+            description: {
+              en: 'Practical family sessions that strengthen trust across generations and nurture warm, supportive homes.',
+              km: 'សិក្ខាសាលាគ្រួសារដែលជួយពង្រឹងទំនាក់ទំនងរវាងជំនាន់ និងកសាងគ្រួសារប្រកបដោយភាពកក់ក្តៅ។',
             },
           },
         ],
@@ -346,25 +1330,25 @@ export const microsites = {
     logo: logoKohSlaketStudios,
     logoSurface: 'light',
     theme: {
-      isDark: true,
-      primary: '#f2be5c',
-      primaryDeep: '#121016',
-      accent: '#f2be5c',
-      accentSoft: '#e8a838',
-      accentOnDark: '#f2be5c',
-      ctaBg: '#f2be5c',
-      ctaInk: '#121016',
-      headerBg: 'rgba(18, 16, 22, 0.96)',
-      headerText: '#ffffff',
-      headerMuted: 'rgba(255, 255, 255, 0.82)',
-      headerBorder: 'rgba(242, 190, 92, 0.28)',
-      pageBg: '#121016',
-      cardBg: '#1c1822',
-      altBg: '#18141e',
-      ink: '#ffffff',
-      inkMuted: '#d5ccd8',
-      border: 'rgba(242, 190, 92, 0.25)',
-      eyebrow: '#f2be5c',
+      isDark: false,
+      primary: '#481D29',
+      primaryDeep: '#481D29',
+      accent: '#A67C35',
+      accentSoft: '#A67C35',
+      accentOnDark: '#E2BE76',
+      ctaBg: '#D4AC5E',
+      ctaInk: '#272024',
+      headerBg: 'rgba(72, 29, 41, 0.96)',
+      headerText: '#F7F2E8',
+      headerMuted: 'rgba(247, 242, 232, 0.84)',
+      headerBorder: 'rgba(166, 124, 53, 0.45)',
+      pageBg: '#F7F2E8',
+      cardBg: '#FFFFFF',
+      altBg: '#EDE4D3',
+      ink: '#272024',
+      inkMuted: '#52464C',
+      border: '#DDD1BC',
+      eyebrow: '#7F5A1B',
     },
     nav: [
       { key: 'home', path: '', label: { en: 'Home', km: 'ទំព័រដើម' } },
@@ -399,11 +1383,30 @@ export const microsites = {
     sections: {
       films: {
         eyebrow: { en: '4.1.1 · Feature Films', km: '៤.១.១ · ភាពយន្តខ្នាតធំ' },
+        storyTitle: { en: 'Khmer Cinema', km: 'សិល្បៈភាពយន្តខ្មែរ' },
         title: { en: 'Cinematic storytelling rooted in Cambodia', km: 'សិល្បៈភាពយន្តដែលឆ្លុះបញ្ចាំងពីជីវិត និងវប្បធម៌ខ្មែរ' },
         lead: {
           en: 'Enjoy original Khmer stories crafted with care for theatrical audiences at home and international festivals abroad.',
           km: 'រីករាយនឹងភាពយន្ត និងរឿងរ៉ាវខ្មែរដែលផលិតឡើងដោយយកចិត្តទុកដាក់ និងគោរពតម្លៃវប្បធម៌។',
         },
+        story: [
+          {
+            en: 'Koh Slakèt Studios crafts narrative feature cinema rooted in authentic Cambodian life, blending heartfelt human drama with refined visual cinematography.',
+            km: 'ស្ទូឌីយោ កោះស្លាកែត ផលិតភាពយន្តខ្នាតធំដែលឆ្លុះបញ្ចាំងពីជីវភាពពិតរបស់ប្រជាជនកម្ពុជា ដោយរួមបញ្ចូលសាច់រឿងមនោសញ្ចេតនាជ្រាលជ្រៅ និងគុណភាពរូបភាពស្តង់ដារខ្ពស់។',
+          },
+          {
+            en: 'Inside our writers room, Cambodian authors, historians, and directors collaborate closely to develop original screenplays that honour Khmer values while speaking to contemporary audiences.',
+            km: 'នៅក្នុងក្រុមនិពន្ធ អ្នកនិពន្ធ អ្នកប្រវត្តិសាស្ត្រ និងអ្នកដឹកនាំរឿងខ្មែរសហការគ្នាយ៉ាងជិតស្និទ្ធ ដើម្បីបង្កើតសាច់រឿងដើមថ្មីៗដែលគោរពតម្លៃវប្បធម៌ខ្មែរ និងទាក់ទាញទស្សនិកជនសម័យថ្មី។',
+          },
+          {
+            en: 'Every production places cultural care at its core—from period detail and natural Cambodian landscapes to original soundscapes and expressive local performances.',
+            km: 'រាល់ការផលិតតែងផ្តល់អាទិភាពលើភាពត្រឹមត្រូវនៃវប្បធម៌ ចាប់ពីការរៀបចំឈុតឆាក ទេសភាពធម្មជាតិខ្មែរ រហូតដល់សំឡេង និងការសម្តែងប្រកបដោយវិជ្ជាជីវៈ។',
+          },
+          {
+            en: 'Through theatrical premieres, community film nights, and international festival partnerships, we bring original Khmer cinema to audiences both at home and abroad.',
+            km: 'តាមរយៈការសម្ពោធចាក់បញ្ចាំងក្នុងរោងភាពយន្ត កម្មវិធីសហគមន៍ និងដៃគូមហោស្រពអន្តរជាតិ យើងនាំយកស្នាដៃភាពយន្តខ្មែរទៅកាន់ទស្សនិកជនទូទាំងប្រទេស និងលើឆាកអន្តរជាតិ។',
+          },
+        ],
         image: '/images/pillar-film-media.jpg',
         items: [
           {
@@ -434,11 +1437,30 @@ export const microsites = {
       },
       production: {
         eyebrow: { en: 'Studio Capabilities', km: 'សមត្ថភាពផលិតកម្ម' },
+        storyTitle: { en: 'Studio Craft', km: 'សមត្ថភាពផលិតកម្ម' },
         title: { en: 'Built for directors, producers and creative partners', km: 'ត្រៀមខ្លួនសម្រាប់អ្នកដឹកនាំរឿង និងដៃគូផលិតកម្ម' },
         lead: {
           en: 'From location scouting across Koh Slakèt landscapes to full post-production finishing, our studio team partners on ambitious screen projects.',
           km: 'ចាប់ពីការរៀបចំទីតាំងថត ការផលិត រហូតដល់ការកាត់តបញ្ចប់ ក្រុមការងារយើងត្រៀមសហការលើគម្រោងភាពយន្តគ្រប់ខ្នាត។',
         },
+        story: [
+          {
+            en: 'From early script development and location scouting across Koh Slakèt’s tranquil landscapes to full post-production finishing, our studio supports screen projects from concept to premiere.',
+            km: 'ចាប់ពីការអភិវឌ្ឍសាច់រឿងដំបូង ការជ្រើសរើសទីតាំងថតដ៏សម្បូរបែបនៅកោះស្លាកែត រហូតដល់ការកាត់តបញ្ចប់ ស្ទូឌីយោរបស់យើងគាំទ្រគម្រោងភាពយន្តគ្រប់ដំណាក់កាល។',
+          },
+          {
+            en: 'We welcome transparent co-production partnerships, joint film financing, and local line production for domestic and regional releases seeking dependable execution in Cambodia.',
+            km: 'យើងស្វាគមន៍កិច្ចសហការផលិតភាពយន្តប្រកបដោយតម្លាភាព ការវិនិយោគរួម និងសេវាផលិតកម្មក្នុងស្រុកសម្រាប់គម្រោងថ្នាក់ជាតិ និងតំបន់។',
+          },
+          {
+            en: 'Our dedicated crew brings together experienced Khmer directors of photography, lighting specialists, and production designers committed to cinema-grade craft.',
+            km: 'ក្រុមការងាររបស់យើងប្រមូលផ្តុំដោយអ្នកដឹកនាំរូបភាព អ្នកបច្ចេកទេសភ្លើង និងអ្នករចនាឈុតឆាកខ្មែរដែលមានបទពិសោធន៍ខ្ពស់ក្នុងវិស័យភាពយន្ត។',
+          },
+          {
+            en: 'Equally important, Koh Slakèt Studios nurtures emerging Cambodian actors, editors, and young filmmakers with sustainable creative opportunities across every project.',
+            km: 'ទន្ទឹមនឹងនេះ ស្ទូឌីយោ កោះស្លាកែត ក៏បណ្តុះបណ្តាល និងផ្តល់ឱកាសការងារប្រកបដោយចីរភាពដល់តារាសម្តែង អ្នកកាត់ត និងយុវជនភាពយន្តខ្មែរជំនាន់ក្រោយផងដែរ។',
+          },
+        ],
         image: '/images/pillar-film-media.jpg',
         items: [
           {

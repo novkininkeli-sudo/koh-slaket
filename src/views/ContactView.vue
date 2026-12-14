@@ -3,6 +3,7 @@ import { ref, watch, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { brand, businesses } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
+import { setDocumentTitle } from '@/utils/theme'
 
 const route = useRoute()
 const { lang, t } = useLanguage()
@@ -42,10 +43,11 @@ function resetForm() {
 }
 
 watchEffect(() => {
-  document.title =
+  setDocumentTitle(
     lang.value === 'km'
-      ? `ទំនាក់ទំនង — ${brand.wordmarkKm}`
-      : `Contact — ${brand.wordmark} Group`
+      ? ['ទំនាក់ទំនង', brand.wordmarkKm]
+      : ['Contact', `${brand.wordmark} Group`],
+  )
 })
 </script>
 
@@ -333,6 +335,19 @@ watchEffect(() => {
   .form-card,
   .directory-card {
     padding: 26px 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+
+  .form-card,
+  .directory-card {
+    padding: 22px 16px;
   }
 }
 </style>

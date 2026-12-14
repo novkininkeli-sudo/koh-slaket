@@ -3,6 +3,7 @@ import { ref, computed, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
 import { brand, pillarCategories, businesses } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
+import { setDocumentTitle } from '@/utils/theme'
 
 const { lang, t } = useLanguage()
 const activePillar = ref('all')
@@ -13,10 +14,11 @@ const filteredBusinesses = computed(() => {
 })
 
 watchEffect(() => {
-  document.title =
+  setDocumentTitle(
     lang.value === 'km'
-      ? `អាជីវកម្មរបស់យើង — ${brand.wordmarkKm}`
-      : `Our Businesses — ${brand.wordmark} Group`
+      ? ['អាជីវកម្មរបស់យើង', brand.wordmarkKm]
+      : ['Our Businesses', `${brand.wordmark} Group`],
+  )
 })
 </script>
 
@@ -274,6 +276,11 @@ html[lang='km'] .offering-box h3 {
     grid-template-columns: 1fr;
   }
 
+  .biz-row-media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
   .endorsement {
     margin-left: 0;
   }
@@ -286,6 +293,12 @@ html[lang='km'] .offering-box h3 {
 
   .biz-row-body {
     padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .biz-row-actions .btn {
+    width: 100%;
   }
 }
 </style>

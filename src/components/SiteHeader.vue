@@ -1,11 +1,12 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { BaseLanguageSwitcher } from '@/components/base'
 import { brand, navigationItems } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
 
 const route = useRoute()
-const { lang, setLanguage, t } = useLanguage()
+const { lang, t } = useLanguage()
 const isScrolled = ref(false)
 const mobileOpen = ref(false)
 
@@ -58,24 +59,7 @@ onUnmounted(() => {
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button
-            type="button"
-            class="lang-btn"
-            :class="{ active: lang === 'km' }"
-            @click="setLanguage('km')"
-          >
-            ខ្មែរ
-          </button>
-          <button
-            type="button"
-            class="lang-btn"
-            :class="{ active: lang === 'en' }"
-            @click="setLanguage('en')"
-          >
-            EN
-          </button>
-        </div>
+        <BaseLanguageSwitcher variant="pill" />
 
         <RouterLink to="/businesses" class="header-cta">
           {{ lang === 'km' ? 'គេហទំព័រទាំងអស់' : 'Explore Portals' }}
@@ -233,35 +217,6 @@ html[lang='km'] .wordmark-sub {
   gap: 12px;
 }
 
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border: 1px solid var(--brand-border-strong);
-  border-radius: var(--radius-pill);
-  background-color: var(--brand-ivory);
-}
-
-.lang-btn {
-  border: none;
-  background: transparent;
-  color: var(--brand-charcoal-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.lang-btn:hover {
-  color: var(--brand-burgundy-deep);
-}
-
-.lang-btn.active {
-  background-color: var(--brand-burgundy-deep);
-  color: #ffffff;
-}
-
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -365,6 +320,20 @@ html[lang='km'] .wordmark-sub {
 
   .menu-toggle {
     display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .wordmark-sub {
+    display: none;
+  }
+
+  .wordmark {
+    font-size: 1.24rem;
+  }
+
+  .header-actions {
+    gap: 8px;
   }
 }
 </style>

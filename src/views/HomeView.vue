@@ -1,10 +1,11 @@
 <script setup>
 import { ref, watchEffect } from 'vue'
-import { RouterLink } from 'vue-router'
+import { BaseLanguageSwitcher, BaseLink } from '@/components/base'
 import { brand, mainPortalSite, childPortalSites } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
+import { setDocumentTitle } from '@/utils/theme'
 
-const { lang, setLanguage, t } = useLanguage()
+const { lang, t } = useLanguage()
 
 const hoveredSiteId = ref(null)
 const manuallyPaused = ref(false)
@@ -73,18 +74,12 @@ const floatingMotes = [
   { x: 88, y: 42, size: 4, delay: 6.1, duration: 11 },
 ]
 
-function getSiteHrefProps(site) {
-  if (site.externalUrl) {
-    return { is: 'a', href: site.externalUrl, target: '_blank', rel: 'noopener noreferrer' }
-  }
-  return { is: RouterLink, to: site.to }
-}
-
 watchEffect(() => {
-  document.title =
+  setDocumentTitle(
     lang.value === 'km'
-      ? `${brand.wordmarkKm} — ${brand.tagline.km}`
-      : `${brand.wordmark} Group — ${brand.tagline.en}`
+      ? [brand.wordmarkKm, brand.tagline.km]
+      : [`${brand.wordmark} Group`, brand.tagline.en],
+  )
 })
 </script>
 
@@ -94,20 +89,21 @@ watchEffect(() => {
     :class="{ 'orbit-paused': manuallyPaused || hoveredSiteId !== null }"
     aria-label="Koh Slakèt Portal Hub"
   >
-    <!-- AMBIENT FULL-BLEED KOH SLAKÈT RESORT BACKDROP -->
+    <!-- AMBIENT FULL-BLEED KOH SLAKÈT GRADIENT BACKDROP -->
     <div class="hero-backdrop" aria-hidden="true">
-      <img :src="brand.heroImage" alt="" class="hero-backdrop-img" />
       <div class="hero-backdrop-scrim"></div>
+      <div class="hero-sunbeams"></div>
+      <div class="hero-silk-pattern"></div>
       <div class="hero-ambient-glow"></div>
       <div class="side-glow side-glow-left"></div>
       <div class="side-glow side-glow-right"></div>
 
-      <!-- SUBTLE SIDE CELESTIAL ARCS -->
+      <!-- SUBTLE SIDE CELESTIAL ARCS (Official Antique Gold #A67C35 & Warm Ivory #F7F2E8) -->
       <svg class="side-arcs" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-        <circle cx="-120" cy="450" r="390" stroke="rgba(242,204,120,0.14)" stroke-width="1" stroke-dasharray="6 10" />
-        <circle cx="-120" cy="450" r="290" stroke="rgba(242,204,120,0.09)" stroke-width="1" />
-        <circle cx="1560" cy="450" r="390" stroke="rgba(242,204,120,0.14)" stroke-width="1" stroke-dasharray="6 10" />
-        <circle cx="1560" cy="450" r="290" stroke="rgba(242,204,120,0.09)" stroke-width="1" />
+        <circle cx="-120" cy="450" r="390" stroke="rgba(166,124,53,0.34)" stroke-width="1.2" stroke-dasharray="6 10" />
+        <circle cx="-120" cy="450" r="290" stroke="rgba(247,242,232,0.14)" stroke-width="1" />
+        <circle cx="1560" cy="450" r="390" stroke="rgba(166,124,53,0.34)" stroke-width="1.2" stroke-dasharray="6 10" />
+        <circle cx="1560" cy="450" r="290" stroke="rgba(247,242,232,0.14)" stroke-width="1" />
       </svg>
 
       <!-- AMBIENT TWINKLING STARS & FLOATING GOLDEN MOTES -->
@@ -245,9 +241,10 @@ watchEffect(() => {
       </div>
 
       <!-- BIG CENTRAL ORB: KOH SLAKÈT MAIN WEBSITE -->
-      <component
-        :is="getSiteHrefProps(mainPortalSite).is"
-        v-bind="getSiteHrefProps(mainPortalSite)"
+      <div class="hub-orb-corona" aria-hidden="true"></div>
+      <BaseLink
+        :to="mainPortalSite.to"
+        :href="mainPortalSite.externalUrl"
         class="hub-orb"
         :class="{ active: hoveredSiteId === mainPortalSite.id }"
         :aria-label="`${t(mainPortalSite.fullName)} — ${t(mainPortalSite.cta)}`"
@@ -265,6 +262,7 @@ watchEffect(() => {
         <div class="hub-orb-overlay" aria-hidden="true"></div>
         <div class="hub-orb-ring-outer" aria-hidden="true"></div>
         <div class="hub-orb-ring-inner" aria-hidden="true"></div>
+        <span class="hub-orb-sweep" aria-hidden="true"></span>
 
         <div class="hub-center-content">
           <span class="hub-main-tag">{{ t(mainPortalSite.badge) }}</span>
@@ -278,20 +276,23 @@ watchEffect(() => {
             {{ t(mainPortalSite.cta) }} →
           </span>
         </div>
-      </component>
+      </BaseLink>
 
       <!-- 4 SLEEK LOGO-ONLY CARDS ORBITING KOH SLAKÈT -->
       <div class="orbit-rotor orbit-cards-rotor">
         <div
-          v-for="site in childPortalSites"
+          v-for="(site, idx) in childPortalSites"
           :key="site.id"
           class="orbit-arm"
-          :style="{ '--angle': orbitAngles[site.position] }"
+          :style="{
+            '--angle': orbitAngles[site.position],
+            '--sweep-delay': `${idx * 1.35}s`,
+          }"
         >
           <div class="orbit-counter">
-            <component
-              :is="getSiteHrefProps(site).is"
-              v-bind="getSiteHrefProps(site)"
+            <BaseLink
+              :to="site.to"
+              :href="site.externalUrl"
               class="logo-card-link"
               :class="{ active: hoveredSiteId === site.id }"
               :aria-label="`${t(site.name)} — ${t(site.cta)}`"
@@ -300,6 +301,7 @@ watchEffect(() => {
               @focus="hoveredSiteId = site.id"
               @blur="hoveredSiteId = null"
             >
+              <span class="logo-card-glow" aria-hidden="true"></span>
               <div
                 class="logo-card"
                 :class="[`surface-${site.logoSurface}`, `logo-${site.id}`]"
@@ -309,13 +311,15 @@ watchEffect(() => {
                   :alt="t(site.name)"
                   class="card-logo-img"
                 />
+                <span class="logo-lightsweep" aria-hidden="true"></span>
+                <span class="logo-rim-glint" aria-hidden="true"></span>
               </div>
 
               <!-- Subtle dark-gold tooltip on hover/focus only -->
               <span class="logo-hover-pill" aria-hidden="true">
                 {{ t(site.name) }} →
               </span>
-            </component>
+            </BaseLink>
           </div>
         </div>
       </div>
@@ -330,37 +334,10 @@ watchEffect(() => {
         @click="manuallyPaused = !manuallyPaused"
       >
         <span aria-hidden="true">{{ manuallyPaused ? '▶' : '❚❚' }}</span>
-        <span>
-          {{
-            manuallyPaused
-              ? lang === 'km'
-                ? 'បន្តបង្វិល'
-                : 'Play'
-              : lang === 'km'
-                ? 'ផ្អាក'
-                : 'Pause'
-          }}
-        </span>
+        <span>{{ manuallyPaused ? t('controls.play') : t('controls.pause') }}</span>
       </button>
 
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button
-          type="button"
-          class="lang-btn"
-          :class="{ active: lang === 'km' }"
-          @click="setLanguage('km')"
-        >
-          ខ្មែរ
-        </button>
-        <button
-          type="button"
-          class="lang-btn"
-          :class="{ active: lang === 'en' }"
-          @click="setLanguage('en')"
-        >
-          EN
-        </button>
-      </div>
+      <BaseLanguageSwitcher variant="floating" />
     </div>
   </section>
 </template>
@@ -377,6 +354,7 @@ watchEffect(() => {
   --orbit-duration: 52s;
 
   position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
@@ -384,11 +362,18 @@ watchEffect(() => {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background-color: #1c070f;
+  background: linear-gradient(
+    135deg var(--in-oklab),
+    #272024 0%,
+    #481d29 36%,
+    #5d2837 52%,
+    #481d29 72%,
+    #272024 100%
+  );
   overflow: hidden;
 }
 
-/* AMBIENT RESORT BACKDROP */
+/* OFFICIAL KOH SLAKÈT 4-COLOR GRADIENT: DEEP BURGUNDY (#481D29), ANTIQUE GOLD (#A67C35), WARM IVORY (#F7F2E8), CHARCOAL (#272024) */
 .hero-backdrop {
   position: absolute;
   inset: 0;
@@ -396,24 +381,71 @@ watchEffect(() => {
   overflow: hidden;
 }
 
-.hero-backdrop-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.28;
-  filter: blur(5px) saturate(1.1);
-  transform: scale(1.06);
-}
-
 .hero-backdrop-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(82, 24, 44, 0.72) 0%,
-    rgba(38, 10, 20, 0.9) 58%,
-    rgba(20, 5, 11, 0.97) 100%
+  background:
+    /* Soft Warm Ivory & Antique Gold central sanctuary glow behind the orb */
+    radial-gradient(
+      circle at 50% 48% var(--in-oklab),
+      rgba(247, 242, 232, 0.14) 0%,
+      rgba(166, 124, 53, 0.34) 26%,
+      rgba(72, 29, 41, 0.18) 54%,
+      transparent 74%
+    ),
+    /* Diagonal Antique Gold silk glow top-left */
+    radial-gradient(
+      ellipse 64% 56% at 14% 16% var(--in-oklab),
+      rgba(166, 124, 53, 0.3) 0%,
+      rgba(72, 29, 41, 0.14) 48%,
+      transparent 70%
+    ),
+    /* Warm Antique Gold counterbalance bottom-right */
+    radial-gradient(
+      ellipse 60% 52% at 86% 84% var(--in-oklab),
+      rgba(166, 124, 53, 0.26) 0%,
+      rgba(72, 29, 41, 0.12) 46%,
+      transparent 68%
+    ),
+    /* Deep Burgundy -> Charcoal luxury outer depth vignette */
+    radial-gradient(
+      ellipse 92% 88% at 50% 50% var(--in-oklab),
+      transparent 38%,
+      rgba(72, 29, 41, 0.56) 72%,
+      rgba(39, 32, 36, 0.88) 100%
+    );
+}
+
+.hero-sunbeams {
+  position: absolute;
+  top: calc(50% - 70vmax);
+  left: calc(50% - 70vmax);
+  width: 140vmax;
+  height: 140vmax;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 14deg,
+    rgba(247, 242, 232, 0.12) 17deg 21deg,
+    rgba(166, 124, 53, 0.18) 23deg 26deg,
+    transparent 29deg 42deg
   );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 12%, rgba(0, 0, 0, 0.25) 45%, transparent 68%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 12%, rgba(0, 0, 0, 0.25) 45%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: orbitSpin 96s linear infinite;
+  will-change: transform;
+}
+
+.hero-silk-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(166, 124, 53, 0.08) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, rgba(166, 124, 53, 0.08) 0 1px, transparent 1px 28px);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 32%, black 85%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 32%, black 85%);
 }
 
 .hero-ambient-glow {
@@ -425,43 +457,44 @@ watchEffect(() => {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
-    circle,
-    rgba(242, 204, 120, 0.2) 0%,
-    rgba(200, 120, 52, 0.08) 42%,
-    rgba(28, 7, 15, 0) 72%
+    circle var(--in-oklab),
+    rgba(247, 242, 232, 0.14) 0%,
+    rgba(166, 124, 53, 0.28) 40%,
+    rgba(72, 29, 41, 0.1) 64%,
+    transparent 76%
   );
 }
 
-/* AMBIENT SIDE NEBULA GLOWS & CELESTIAL ARCS */
+/* AMBIENT SIDE GLOWS & CELESTIAL ARCS */
 .side-glow {
   position: absolute;
-  width: 440px;
-  height: 440px;
+  width: 460px;
+  height: 460px;
   border-radius: 50%;
-  filter: blur(42px);
-  opacity: 0.45;
-  animation: sideBreathe 12s ease-in-out infinite;
+  filter: blur(52px);
+  opacity: 0.72;
+  animation: sideBreathe 13s ease-in-out infinite;
 }
 
 .side-glow-left {
-  left: -110px;
-  top: 22%;
+  left: -120px;
+  top: 18%;
   background: radial-gradient(
     circle,
-    rgba(218, 154, 62, 0.28) 0%,
-    rgba(138, 42, 72, 0.16) 45%,
+    rgba(166, 124, 53, 0.34) 0%,
+    rgba(72, 29, 41, 0.24) 50%,
     transparent 74%
   );
 }
 
 .side-glow-right {
-  right: -110px;
-  bottom: 14%;
-  animation-delay: -6s;
+  right: -120px;
+  bottom: 12%;
+  animation-delay: -6.5s;
   background: radial-gradient(
     circle,
-    rgba(218, 154, 62, 0.26) 0%,
-    rgba(138, 42, 72, 0.16) 45%,
+    rgba(166, 124, 53, 0.34) 0%,
+    rgba(72, 29, 41, 0.24) 50%,
     transparent 74%
   );
 }
@@ -471,10 +504,10 @@ watchEffect(() => {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
-/* CELESTIAL STARFIELD & FLOATING GOLDEN MOTES */
+/* CELESTIAL STARFIELD & FLOATING ANTIQUE-GOLD MOTES */
 .celestial-field {
   position: absolute;
   inset: 0;
@@ -484,11 +517,16 @@ watchEffect(() => {
 
 .sparkle-star {
   position: absolute;
-  color: #f7d98e;
-  opacity: 0.25;
-  filter: drop-shadow(0 0 8px rgba(242, 204, 120, 0.75));
+  color: #f7f2e8;
+  opacity: 0.34;
+  filter: drop-shadow(0 0 8px rgba(166, 124, 53, 0.85));
   animation: starTwinkle 5.5s ease-in-out infinite;
   will-change: transform, opacity;
+}
+
+.sparkle-star:nth-child(even) {
+  color: #d8b268;
+  filter: drop-shadow(0 0 8px rgba(247, 242, 232, 0.45));
 }
 
 .sparkle-star svg {
@@ -500,30 +538,39 @@ watchEffect(() => {
 .star-dot {
   position: absolute;
   border-radius: 50%;
-  background-color: #ffefc2;
-  box-shadow: 0 0 10px rgba(242, 204, 120, 0.85);
-  opacity: 0.2;
+  background-color: #f7f2e8;
+  box-shadow: 0 0 10px rgba(166, 124, 53, 0.8);
+  opacity: 0.28;
   animation: dotPulse 4.5s ease-in-out infinite;
   will-change: opacity, transform;
+}
+
+.star-dot:nth-child(odd) {
+  background-color: #d4ac5e;
+  box-shadow: 0 0 8px rgba(247, 242, 232, 0.5);
 }
 
 .floating-mote {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 232, 166, 0.95) 0%, rgba(242, 204, 120, 0) 72%);
+  background: radial-gradient(circle, rgba(247, 242, 232, 0.85) 0%, rgba(166, 124, 53, 0.4) 45%, rgba(166, 124, 53, 0) 72%);
   opacity: 0;
   animation: moteRise 12s ease-in-out infinite;
   will-change: transform, opacity;
+}
+
+.floating-mote:nth-child(even) {
+  background: radial-gradient(circle, rgba(212, 172, 94, 0.85) 0%, rgba(212, 172, 94, 0) 72%);
 }
 
 .shooting-star {
   position: absolute;
   width: 130px;
   height: 1.5px;
-  background: linear-gradient(90deg, rgba(255, 238, 190, 0) 0%, rgba(242, 204, 120, 0.9) 100%);
+  background: linear-gradient(90deg, rgba(247, 242, 232, 0) 0%, rgba(166, 124, 53, 0.65) 55%, rgba(247, 242, 232, 0.95) 100%);
   border-radius: 999px;
   opacity: 0;
-  filter: drop-shadow(0 0 6px rgba(242, 204, 120, 0.85));
+  filter: drop-shadow(0 0 4px rgba(166, 124, 53, 0.55));
 }
 
 .shooting-left {
@@ -584,17 +631,19 @@ watchEffect(() => {
 }
 
 .ring-outer {
-  border: 1px dashed rgba(242, 204, 120, 0.24);
+  border: 1px dashed rgba(166, 124, 53, 0.42);
   animation: orbitCounterSpin 110s linear infinite;
 }
 
 .ring-mid {
-  border: 1.5px solid rgba(242, 204, 120, 0.34);
-  box-shadow: 0 0 40px rgba(242, 204, 120, 0.08);
+  border: 1.5px solid rgba(166, 124, 53, 0.56);
+  box-shadow:
+    0 0 42px rgba(166, 124, 53, 0.16),
+    inset 0 0 60px rgba(247, 242, 232, 0.05);
 }
 
 .ring-inner {
-  border: 1px dashed rgba(242, 204, 120, 0.42);
+  border: 1px dashed rgba(247, 242, 232, 0.34);
   animation: orbitSpin 76s linear infinite;
 }
 
@@ -621,40 +670,59 @@ watchEffect(() => {
 }
 
 .track-circle {
-  stroke: rgba(242, 204, 120, 0.22);
+  stroke: rgba(166, 124, 53, 0.3);
   stroke-width: 1.25;
   stroke-dasharray: 5 10;
 }
 
 .spoke-line {
-  stroke: rgba(242, 204, 120, 0.58);
+  stroke: rgba(166, 124, 53, 0.65);
   stroke-width: 2;
   stroke-dasharray: 7 7;
   transition: stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
 }
 
 .spoke-line.active {
-  stroke: #ffe09a;
-  stroke-width: 3.2;
+  stroke: #f7f2e8;
+  stroke-width: 3;
   stroke-dasharray: none;
-  filter: drop-shadow(0 0 8px rgba(242, 204, 120, 0.8));
+  filter: drop-shadow(0 0 8px rgba(166, 124, 53, 0.9));
 }
 
 .spoke-dot {
-  fill: #f2cc78;
-  stroke: #260b14;
-  stroke-width: 2.5;
+  fill: #a67c35;
+  stroke: #f7f2e8;
+  stroke-width: 2;
   transition: fill 0.2s ease, transform 0.2s ease;
 }
 
 .spoke-dot.active {
-  fill: #ffffff;
-  stroke: #f2cc78;
+  fill: #f7f2e8;
+  stroke: #a67c35;
 }
 
-/* BIG CENTRAL ORB: KOH SLAKÈT */
+/* BIG CENTRAL ORB: KOH SLAKÈT (Official Deep Burgundy #481D29 + Antique Gold #A67C35 + Warm Ivory #F7F2E8) */
+.hub-orb-corona {
+  position: absolute;
+  z-index: 2;
+  width: calc(var(--orb-size) + 64px);
+  height: calc(var(--orb-size) + 64px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle var(--in-oklab),
+    rgba(166, 124, 53, 0.58) 34%,
+    rgba(247, 242, 232, 0.2) 58%,
+    transparent 74%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  animation: coronaPulse 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 .hub-orb {
   position: relative;
+  isolation: isolate;
   z-index: 3;
   width: var(--orb-size);
   height: var(--orb-size);
@@ -663,21 +731,23 @@ watchEffect(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 35% 28%, #6d2139 0%, #3d1120 58%, #210810 100%);
+  background: radial-gradient(circle at 35% 28% var(--in-oklab), #622839 0%, #481d29 58%, #272024 100%);
   box-shadow:
-    0 0 80px rgba(242, 204, 120, 0.24),
-    0 28px 68px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 3px rgba(242, 204, 120, 0.78);
+    0 28px 64px rgba(18, 8, 12, 0.62),
+    0 0 54px rgba(166, 124, 53, 0.4),
+    0 0 0 9px rgba(166, 124, 53, 0.22),
+    inset 0 0 0 2.5px #d4ac5e;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .hub-orb:hover,
 .hub-orb.active {
-  transform: scale(1.045);
+  transform: scale(1.04);
   box-shadow:
-    0 0 110px rgba(242, 204, 120, 0.38),
-    0 34px 80px rgba(0, 0, 0, 0.65),
-    inset 0 0 0 3px #ffe29e;
+    0 32px 72px rgba(18, 8, 12, 0.7),
+    0 0 68px rgba(212, 172, 94, 0.54),
+    0 0 0 13px rgba(166, 124, 53, 0.3),
+    inset 0 0 0 2.5px #f7f2e8;
 }
 
 .hub-orb-photo {
@@ -686,13 +756,13 @@ watchEffect(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.44;
+  opacity: 0.38;
   transition: transform 0.6s ease, opacity 0.35s ease;
 }
 
 .hub-orb:hover .hub-orb-photo {
-  transform: scale(1.08);
-  opacity: 0.56;
+  transform: scale(1.07);
+  opacity: 0.48;
 }
 
 .hub-orb-overlay {
@@ -700,9 +770,9 @@ watchEffect(() => {
   inset: 0;
   background: radial-gradient(
     circle at 50% 42%,
-    rgba(68, 20, 36, 0.56) 0%,
-    rgba(36, 9, 19, 0.84) 70%,
-    rgba(20, 5, 11, 0.95) 100%
+    rgba(72, 29, 41, 0.56) 0%,
+    rgba(72, 29, 41, 0.82) 70%,
+    rgba(52, 19, 29, 0.94) 100%
   );
 }
 
@@ -722,14 +792,37 @@ watchEffect(() => {
   pointer-events: none;
 }
 
+.hub-orb-sweep {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 24%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.14) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-80%) skewX(-22deg);
+  animation: orbLightSweep 6.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  will-change: transform, opacity;
+}
+
 .hub-center-content {
   position: relative;
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
   gap: 6px;
+  min-height: 162px;
   padding: 0 28px;
 }
 
@@ -751,9 +844,9 @@ html[lang='km'] .hub-main-tag {
   font-family: var(--font-display-en);
   font-size: clamp(1.85rem, 3.3dvh, 2.35rem);
   font-weight: 700;
-  color: #ffffff;
+  color: #f7f2e8;
   line-height: 1.08;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 4px 18px rgba(39, 32, 36, 0.45);
 }
 
 html[lang='km'] .hub-main-title {
@@ -766,20 +859,40 @@ html[lang='km'] .hub-main-title {
 .hub-main-sub {
   font-size: 0.88rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(247, 242, 232, 0.92);
   letter-spacing: 0.04em;
 }
 
 .hub-main-cta {
+  position: relative;
+  overflow: hidden;
   margin-top: 8px;
   padding: 8px 18px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #f2cc78 0%, #dca848 100%);
-  color: var(--brand-burgundy-deep);
+  background: linear-gradient(135deg, #dfc07c 0%, #c89f4e 100%);
+  color: #272024;
   font-size: 0.8rem;
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 22px rgba(39, 32, 36, 0.32);
   white-space: nowrap;
+}
+
+.hub-main-cta::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -35%;
+  width: 24%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-80%) skewX(-24deg);
+  animation: ctaLightSweep 4.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 /* 4 SLEEK LANDSCAPE LOGO-ONLY CARDS */
@@ -820,7 +933,36 @@ html[lang='km'] .hub-main-title {
   z-index: 12;
 }
 
+.logo-card-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 30px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(212, 172, 94, 0.62) 0%,
+    rgba(166, 124, 53, 0.3) 48%,
+    transparent 74%
+  );
+  filter: blur(14px);
+  opacity: 0.68;
+  animation: logoHaloPulse 5.8s ease-in-out infinite;
+  animation-delay: var(--sweep-delay, 0s);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.logo-card-link:hover .logo-card-glow,
+.logo-card-link.active .logo-card-glow {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
 .logo-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   width: var(--card-w);
   height: var(--card-h);
   border-radius: 20px;
@@ -828,20 +970,14 @@ html[lang='km'] .hub-main-title {
   align-items: center;
   justify-content: center;
   padding: 16px 22px;
-  background: linear-gradient(160deg, #ffffff 0%, #f8f4ec 100%);
-  border: 2px solid rgba(242, 204, 120, 0.65);
+  background: linear-gradient(155deg var(--in-oklab), #ffffff 0%, #fbf7ee 58%, #f7f2e8 100%);
+  border: 1.5px solid rgba(166, 124, 53, 0.72);
   box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.44),
-    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+    0 20px 46px rgba(18, 8, 12, 0.48),
+    0 4px 14px rgba(39, 32, 36, 0.32),
+    0 0 30px rgba(166, 124, 53, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.logo-card.surface-dark {
-  background: linear-gradient(155deg, #4b182a 0%, #240913 100%);
-  border-color: rgba(242, 204, 120, 0.8);
-  box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(242, 204, 120, 0.25) inset;
 }
 
 /* Per-logo framing for crisp visual weight parity */
@@ -859,28 +995,79 @@ html[lang='km'] .hub-main-title {
 
 .logo-card.logo-harmony {
   padding: 6px 14px;
-  background: #ffffff;
 }
 
 .logo-card.logo-harmony .card-logo-img {
-  filter: none;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03);
 }
 
 .logo-card-link:hover .logo-card,
 .logo-card-link.active .logo-card {
-  border-color: #ffe29e;
+  border-color: #c99b44;
   box-shadow:
-    0 26px 60px rgba(0, 0, 0, 0.58),
-    0 0 32px rgba(242, 204, 120, 0.36);
+    0 24px 52px rgba(72, 29, 41, 0.22),
+    0 0 38px rgba(242, 204, 120, 0.55),
+    0 0 0 4px rgba(226, 190, 118, 0.26);
 }
 
 .card-logo-img {
+  position: relative;
+  z-index: 1;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 3px 8px rgba(38, 11, 20, 0.14));
+  filter: drop-shadow(0 0 10px rgba(226, 190, 118, 0.3)) drop-shadow(0 3px 6px rgba(72, 29, 41, 0.09));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.logo-card-link:hover .logo-card:not(.logo-harmony) .card-logo-img,
+.logo-card-link.active .logo-card:not(.logo-harmony) .card-logo-img {
+  filter: brightness(1.04) drop-shadow(0 0 14px rgba(242, 204, 120, 0.52)) drop-shadow(0 4px 8px rgba(72, 29, 41, 0.12));
+}
+
+.logo-lightsweep {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -45%;
+  width: 26%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 30%,
+    rgba(255, 255, 255, 0.88) 50%,
+    rgba(255, 255, 255, 0.25) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-80%) skewX(-24deg);
+  animation: logoLightSweep 5.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  animation-delay: var(--sweep-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.logo-rim-glint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 0 12px rgba(255, 255, 255, 0.35);
+  opacity: 0.45;
+  animation: rimGlintPulse 5.8s ease-in-out infinite;
+  animation-delay: var(--sweep-delay, 0s);
+  transition: opacity 0.25s ease;
+}
+
+.logo-card-link:hover .logo-rim-glint,
+.logo-card-link.active .logo-rim-glint {
+  opacity: 1;
 }
 
 /* CLEAN HOVER TOOLTIP PILL */
@@ -891,12 +1078,13 @@ html[lang='km'] .hub-main-title {
   transform: translateX(-50%) translateY(-4px);
   padding: 6px 15px;
   border-radius: var(--radius-pill);
-  background-color: #f2cc78;
-  color: var(--brand-burgundy-deep);
+  background-color: #f7f2e8;
+  color: #272024;
+  border: 1px solid #a67c35;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 28px rgba(18, 8, 12, 0.45);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -932,51 +1120,20 @@ html[lang='km'] .hub-main-title {
   gap: 7px;
   padding: 7px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(242, 204, 120, 0.45);
-  background-color: rgba(28, 7, 15, 0.8);
+  border: 1px solid rgba(166, 124, 53, 0.58);
+  background-color: rgba(39, 32, 36, 0.78);
   backdrop-filter: blur(12px);
-  color: #ffffff;
+  color: #f7f2e8;
   font-size: 0.8rem;
   font-weight: 700;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 22px rgba(18, 8, 12, 0.36);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .orbit-toggle-btn:hover {
-  background-color: var(--brand-gold-btn);
-  border-color: var(--brand-gold-btn);
-  color: var(--brand-burgundy-deep);
-}
-
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border: 1px solid rgba(242, 204, 120, 0.45);
-  border-radius: var(--radius-pill);
-  background-color: rgba(28, 7, 15, 0.8);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-}
-
-.lang-btn {
-  border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.lang-btn:hover {
-  color: #ffffff;
-}
-
-.lang-btn.active {
-  background-color: var(--brand-gold-btn);
-  color: var(--brand-burgundy-deep);
+  background-color: #d4ac5e;
+  border-color: #d4ac5e;
+  color: #272024;
 }
 
 @keyframes orbitSpin {
@@ -1086,6 +1243,109 @@ html[lang='km'] .hub-main-title {
   }
 }
 
+@keyframes coronaPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orbLightSweep {
+  0%,
+  18% {
+    transform: translateX(-80%) skewX(-22deg);
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  48% {
+    transform: translateX(640%) skewX(-22deg);
+    opacity: 1;
+  }
+  54%,
+  100% {
+    transform: translateX(640%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ctaLightSweep {
+  0%,
+  25% {
+    transform: translateX(-80%) skewX(-24deg);
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.9;
+  }
+  56% {
+    transform: translateX(620%) skewX(-24deg);
+    opacity: 0.9;
+  }
+  62%,
+  100% {
+    transform: translateX(620%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes logoHaloPulse {
+  0%,
+  10% {
+    opacity: 0.56;
+    transform: scale(0.97);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  44%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes logoLightSweep {
+  0%,
+  10% {
+    transform: translateX(-80%) skewX(-24deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  36% {
+    transform: translateX(640%) skewX(-24deg);
+    opacity: 1;
+  }
+  40%,
+  100% {
+    transform: translateX(640%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rimGlintPulse {
+  0%,
+  10% {
+    opacity: 0.35;
+  }
+  24% {
+    opacity: 0.98;
+  }
+  44%,
+  100% {
+    opacity: 0.42;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orbit-rotor,
   .orbit-counter,
@@ -1094,23 +1354,32 @@ html[lang='km'] .hub-main-title {
   .star-dot,
   .floating-mote,
   .side-glow,
-  .shooting-star {
+  .shooting-star,
+  .hero-sunbeams,
+  .hub-orb-corona,
+  .hub-orb-sweep,
+  .hub-main-cta::after,
+  .logo-card-glow,
+  .logo-lightsweep,
+  .logo-rim-glint {
     animation: none;
   }
 }
 
 @media (max-width: 960px) {
   .orbit-hero {
-    --orbit-r: clamp(216px, 30dvh, 260px);
-    --orb-size: clamp(220px, 28dvh, 262px);
-    --card-w: clamp(180px, 22dvh, 210px);
-    --card-h: clamp(104px, 13dvh, 122px);
+    --orbit-r: min(28dvh, 29vw, 250px);
+    --orb-size: min(26dvh, 28vw, 248px);
+    --card-w: min(21dvh, 22vw, 198px);
+    --card-h: min(12.5dvh, 13vw, 114px);
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 780px), (max-height: 600px) and (max-width: 1024px) {
   .orbit-hero {
-    padding: 36px 20px 92px;
+    height: auto;
+    min-height: 100dvh;
+    padding: 36px 18px calc(92px + env(safe-area-inset-bottom));
     overflow-y: auto;
   }
 
@@ -1175,8 +1444,25 @@ html[lang='km'] .hub-main-title {
   }
 
   .orbit-controls {
+    bottom: max(16px, env(safe-area-inset-bottom));
     right: 50%;
     transform: translateX(50%);
+  }
+}
+
+@media (max-width: 420px) {
+  .hub-orb {
+    width: clamp(216px, 66vw, 248px);
+    height: clamp(216px, 66vw, 248px);
+  }
+
+  .orbit-cards-rotor {
+    gap: 12px;
+  }
+
+  .logo-card {
+    height: 96px;
+    border-radius: 14px;
   }
 }
 </style>

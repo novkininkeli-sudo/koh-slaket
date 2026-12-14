@@ -1,32 +1,35 @@
 :root {
-  /* High-Contrast Koh Slakèt Group Palette (WCAG AA/AAA verified) */
-  --brand-burgundy: #3f1422;
-  --brand-burgundy-deep: #260b14;
-  --brand-burgundy-soft: #591f32;
-  --brand-burgundy-tint: #f8eff2;
+  /* Official Koh Slakèt Brand Colour Palette */
+  --brand-burgundy: #481d29;
+  /* Deep burgundy — Master background and key surfaces */
+  --brand-burgundy-deep: #481d29;
+  --brand-burgundy-soft: #5e2737;
+  --brand-burgundy-tint: #f6edf0;
 
-  /* Split gold tokens by surface so every text & badge meets >= 4.5:1 contrast */
-  --brand-gold: #85530d; /* 6.48:1 on white, 6.00:1 on alabaster */
-  --brand-gold-accent: #c58a2b; /* decorative rules & borders */
-  --brand-gold-btn: #e5b85c; /* button fill with deep burgundy ink (9.95:1) */
-  --brand-gold-light: #f2cc78; /* 10.25:1 on burgundy, 12.0:1 on deep burgundy */
-  --brand-gold-tint: #faf1de;
+  --brand-gold-accent: #a67c35;
+  /* Antique gold — Wordmark, rules and accents */
+  --brand-gold: #7f5a1b;
+  /* WCAG AA accessible gold ink on Warm ivory */
+  --brand-gold-btn: #d4ac5e;
+  /* Accessible luminous antique gold button with Charcoal ink (7.48:1) */
+  --brand-gold-light: #e2be76;
+  /* Luminous antique gold text on Deep burgundy */
+  --brand-gold-tint: #f4ead6;
 
-  /* Warm high-contrast coral-terracotta accent (5.19:1 with white text) */
-  --brand-cta: #b84a27;
-  --brand-cta-hover: #99391b;
-  --brand-cta-tint: #fdf0eb;
+  --brand-cta: #481d29;
+  --brand-cta-hover: #5e2737;
+  --brand-cta-tint: #f6edf0;
 
-  /* Crisp studio light surfaces */
-  --brand-ivory: #f8f6f2;
+  --brand-ivory: #f7f2e8;
+  /* Warm ivory — Reading surfaces and light text on burgundy */
   --brand-ivory-light: #ffffff;
-  --brand-ivory-deep: #efe9df;
+  --brand-ivory-deep: #ede4d3;
 
-  /* High-contrast neutral inks & borders */
-  --brand-charcoal: #1e171a; /* 16.31:1 on alabaster */
-  --brand-charcoal-muted: #4b3f44; /* 9.29:1 on alabaster, 10.03:1 on white */
-  --brand-border: #d8cdbc;
-  --brand-border-strong: #9e8c73;
+  --brand-charcoal: #272024;
+  /* Charcoal — Body text on light surfaces */
+  --brand-charcoal-muted: #52464c;
+  --brand-border: #ddd1bc;
+  --brand-border-strong: #a67c35;
 
   /* Official Typography Stacks */
   --font-display-en: 'Butler', 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -42,6 +45,15 @@
   --shadow-card: 0 14px 36px rgba(38, 11, 20, 0.1);
   --shadow-hover: 0 20px 48px rgba(38, 11, 20, 0.16);
   --container-max: 1220px;
+  --in-oklab: ;
+  --in-oklch: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
 }
 
 *,
@@ -54,21 +66,48 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  font-family: var(--font-body-en);
+  font-family: var(--font-body-en), var(--font-body-km);
   color: var(--brand-charcoal);
   background-color: var(--brand-ivory);
-  line-height: 1.7;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html[lang='km'] body {
-  font-family: var(--font-body-km);
-  line-height: 1.85;
+  font-family: var(--font-body-km), var(--font-body-en);
+  line-height: 1.78;
+}
+
+/* Smooth vue-i18n language cross-fade (prevents jerky text/font jumps) */
+.ms-main,
+.ms-nav,
+.ms-cta,
+.ms-brand-copy,
+.hub-switcher,
+.ms-footer,
+.hub-center-content,
+.orbit-toggle-btn {
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.lang-transitioning .ms-main,
+html.lang-transitioning .ms-nav,
+html.lang-transitioning .ms-cta,
+html.lang-transitioning .ms-brand-copy,
+html.lang-transitioning .hub-switcher,
+html.lang-transitioning .ms-footer,
+html.lang-transitioning .hub-center-content,
+html.lang-transitioning .orbit-toggle-btn {
+  opacity: 0.14;
+  transform: translate3d(0, 3px, 0);
 }
 
 img {
@@ -329,6 +368,7 @@ html[lang='km'] .priority-badge {
 }
 
 @media (forced-colors: active) {
+
   .btn,
   .priority-badge,
   .ceremonial-frame {
@@ -342,10 +382,28 @@ html[lang='km'] .priority-badge {
   }
 
   .section {
-    padding: 64px 0;
+    padding: 60px 0;
   }
 
   .page-hero {
-    padding: 112px 0 54px;
+    padding: 108px 0 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 46px 0;
+  }
+
+  .page-hero {
+    padding: 96px 0 42px;
+  }
+
+  .page-hero .lead {
+    font-size: 0.94rem;
   }
 }

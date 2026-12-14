@@ -1,9 +1,20 @@
 <script setup>
-import { ref, computed, watch, watchEffect } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { ref, computed, watch, watchEffect, nextTick, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import MicrositeLayout from '@/components/MicrositeLayout.vue'
+import ShowcaseCarousel from '@/components/ShowcaseCarousel.vue'
+import {
+  BaseButton,
+  BaseCard,
+  BaseIcon,
+  BasePageHero,
+  BaseSectionHeader,
+  BaseStoryColumns,
+} from '@/components/base'
 import { microsites } from '@/data/microsites'
+import { coreValues } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
+import { findNavLabel, prefersReducedMotion, setDocumentTitle } from '@/utils'
 
 const props = defineProps({
   siteId: {
@@ -12,21 +23,102 @@ const props = defineProps({
   },
 })
 
+const valueIconNames = [
+  'value-harmony',
+  'value-heritage',
+  'value-care',
+  'value-integrity',
+  'value-creativity',
+  'value-learning',
+]
+
 const route = useRoute()
-const { lang, t } = useLanguage()
+const { t } = useLanguage()
 
 const site = computed(() => microsites[props.siteId] || microsites['koh-slaket'])
 
 const currentSection = computed(() => {
+  const subpage = typeof route.params.subpage === 'string' ? route.params.subpage : ''
+  if (subpage && site.value.sections[subpage]) return subpage
+
   const raw = typeof route.params.section === 'string' ? route.params.section : ''
   if (!raw) return 'home'
   if (raw === site.value.formPageKey) return 'form'
+  if (raw === 'experiences' && site.value.sections['hospitality-tourism']) {
+    return 'hospitality-tourism'
+  }
   if (site.value.sections[raw]) return raw
   return 'home'
 })
 
-const sectionEntries = computed(() => Object.entries(site.value.sections))
+const sectionEntries = computed(() =>
+  Object.entries(site.value.sections).filter(([, sec]) => sec.homePreview !== false),
+)
 const activeSectionData = computed(() => site.value.sections[currentSection.value] || null)
+
+const parentSection = computed(() => {
+  const key = activeSectionData.value?.parentKey
+  return key && site.value.sections[key] ? { key, data: site.value.sections[key] } : null
+})
+
+const subBreadcrumbs = computed(() => {
+  if (!activeSectionData.value) return []
+  return [
+    { label: t(site.value.name), to: site.value.basePath },
+    ...(parentSection.value
+      ? [
+          {
+            label: t(parentSection.value.data.storyTitle || parentSection.value.data.eyebrow),
+            to: `${site.value.basePath}/${parentSection.value.key}`,
+          },
+        ]
+      : []),
+    { label: t(activeSectionData.value.storyTitle || activeSectionData.value.eyebrow) },
+  ]
+})
+
+const activeHashId = computed(() => (route.hash ? route.hash.slice(1) : ''))
+
+const activeBannerItem = computed(() => {
+  if (!activeHashId.value || !activeSectionData.value?.items?.length) return null
+  return (
+    activeSectionData.value.items.find(
+      (item) => item.id === activeHashId.value && item.image,
+    ) || null
+  )
+})
+
+const activeBannerImage = computed(
+  () => activeBannerItem.value?.image || activeSectionData.value?.image || '',
+)
+
+const activeBannerAlt = computed(() =>
+  activeBannerItem.value
+    ? t(activeBannerItem.value.title)
+    : t(activeSectionData.value?.title),
+)
+
+function scrollToHash() {
+  if (!activeHashId.value || typeof document === 'undefined') return
+  const targetEl = document.getElementById(activeHashId.value)
+  if (targetEl) {
+    targetEl.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
+}
+
+onMounted(() => {
+  nextTick(scrollToHash)
+})
+
+watch(
+  () => route.hash,
+  () => {
+    nextTick(scrollToHash)
+  },
+)
 
 const formState = ref({
   topic: '',
@@ -58,59 +150,52 @@ function handleSubmit() {
 
 watchEffect(() => {
   const s = site.value
-  const navMatch = s.nav.find((n) => {
-    if (currentSection.value === 'home') return n.path === ''
-    if (currentSection.value === 'form') return n.key === s.formPageKey
-    return n.key === currentSection.value
-  })
-  const pageTitle = navMatch && currentSection.value !== 'home' ? `${t(navMatch.label)} — ` : ''
-  document.title = `${pageTitle}${t(s.name)} | ${s.domain}`
+  const matchedLabel = findNavLabel(s.nav, currentSection.value, s.formPageKey)
+  const secData = activeSectionData.value
+  const labelObj = matchedLabel || (secData ? secData.storyTitle || secData.title : null)
+  const pageTitle = labelObj && currentSection.value !== 'home' ? `${t(labelObj)} — ` : ''
+  setDocumentTitle(`${pageTitle}${t(s.name)} | ${s.domain}`)
 })
 </script>
 
 <template>
   <MicrositeLayout :site="site">
-    <Transition name="ms-page" mode="out-in">
+    <Transition name="ms-page" mode="out-in" @after-enter="scrollToHash">
       <div :key="`${site.id}-${currentSection}`" class="ms-page-stage">
         <!-- ================================================================
              SUB-PAGE 1: DEDICATED WEBSITE HOME PAGE
              ================================================================ -->
         <template v-if="currentSection === 'home'">
-      <section class="ms-hero">
-        <div class="ms-hero-bg" aria-hidden="true">
-          <img :src="site.hero.image" :alt="t(site.name)" fetchpriority="high" />
-          <div class="ms-hero-scrim"></div>
-        </div>
+      <BasePageHero
+        :image="site.hero.image"
+        :image-alt="t(site.name)"
+        :title="t(site.hero.title)"
+        :subtitle="t(site.hero.subtitle)"
+        size="tall"
+      >
+        <template #actions>
+          <BaseButton :to="site.hero.primaryAction.to" variant="hero">
+            {{ t('microsite.seeMore') }}
+          </BaseButton>
+        </template>
+      </BasePageHero>
 
-        <div class="container ms-hero-inner">
-          <div v-if="site.logo" class="ms-hero-logo" :class="`surface-${site.logoSurface}`">
-            <img :src="site.logo" :alt="t(site.name)" />
-          </div>
-
-          <span class="ms-eyebrow on-dark">{{ t(site.hero.eyebrow) }}</span>
-          <h1>{{ t(site.hero.title) }}</h1>
-          <p class="ms-hero-sub">{{ t(site.hero.subtitle) }}</p>
-
-          <div class="ms-hero-actions">
-            <RouterLink :to="site.hero.primaryAction.to" class="ms-btn ms-btn-primary">
-              {{ t(site.hero.primaryAction.label) }} →
-            </RouterLink>
-            <RouterLink :to="site.hero.secondaryAction.to" class="ms-btn ms-btn-outline-light">
-              {{ t(site.hero.secondaryAction.label) }}
-            </RouterLink>
-          </div>
-        </div>
-      </section>
-
-      <!-- STATS BAR -->
-      <section class="ms-stats-band">
-        <div class="container ms-stats-grid">
-          <div v-for="(stat, idx) in site.stats" :key="idx" class="ms-stat">
-            <strong>{{ stat.value }}</strong>
-            <span>{{ t(stat.label) }}</span>
+      <!-- FLOATING OVERLAPPING TRUST & CORE VALUES BAR -->
+      <section class="ms-trust-dock" :aria-label="t(site.name)">
+        <div class="ms-trust-card">
+          <div v-for="(val, idx) in coreValues" :key="idx" class="ms-trust-item">
+            <BaseIcon :name="valueIconNames[idx] || 'value-harmony'" class="ms-trust-icon" />
+            <h3 class="ms-trust-title">{{ t(val.title) }}</h3>
+            <p class="ms-trust-desc">{{ t(val.behaviour) }}</p>
           </div>
         </div>
       </section>
+
+      <ShowcaseCarousel
+        v-if="site.showcaseSlides?.length"
+        :slides="site.showcaseSlides"
+        :label="t(site.name)"
+      />
 
       <!-- FEATURED SECTIONS PREVIEW -->
       <section
@@ -120,23 +205,14 @@ watchEffect(() => {
         :class="{ 'alt-surface': idx % 2 === 1 }"
       >
         <div class="container">
-          <div class="ms-section-head">
-            <div>
-              <span class="ms-eyebrow">{{ t(sec.eyebrow) }}</span>
-              <h2>{{ t(sec.title) }}</h2>
-              <p class="ms-section-lead">{{ t(sec.lead) }}</p>
-            </div>
-            <RouterLink :to="`${site.basePath}/${secKey}`" class="ms-btn ms-btn-outline">
-              {{ lang === 'km' ? 'មើលទំព័រលម្អិត' : 'Open Full Page' }} →
-            </RouterLink>
-          </div>
+          <BaseSectionHeader variant="ornament" :title="t(sec.storyTitle || sec.title)" />
 
-          <div class="ms-cards-grid" :class="{ two: sec.items.length === 4 }">
-            <article v-for="item in sec.items" :key="item.code" class="ms-card">
-              <span class="ms-card-code">{{ item.code }}</span>
-              <h3>{{ t(item.title) }}</h3>
-              <p>{{ t(item.description) }}</p>
-            </article>
+          <BaseStoryColumns :section="sec" />
+
+          <div class="ms-editorial-footer">
+            <BaseButton :to="`${site.basePath}/${secKey}`" variant="story">
+              {{ t('microsite.seeMore') }}
+            </BaseButton>
           </div>
         </div>
       </section>
@@ -150,9 +226,9 @@ watchEffect(() => {
               <h2>{{ t(site.form.title) }}</h2>
               <p>{{ t(site.form.lead) }}</p>
             </div>
-            <RouterLink :to="site.ctaButton.to" class="ms-btn ms-btn-primary">
-              {{ t(site.ctaButton.label) }} →
-            </RouterLink>
+            <BaseButton :to="site.ctaButton.to" variant="primary-on-dark" arrow>
+              {{ t(site.ctaButton.label) }}
+            </BaseButton>
           </div>
         </div>
       </section>
@@ -162,39 +238,72 @@ watchEffect(() => {
          SUB-PAGE 2: DEDICATED CONTENT PAGE (Programmes / Films / Music / Wellness...)
          ================================================================ -->
     <template v-else-if="activeSectionData">
-      <section class="ms-sub-hero">
-        <div class="container">
-          <nav class="ms-breadcrumb" aria-label="Breadcrumb">
-            <RouterLink :to="site.basePath">{{ t(site.name) }}</RouterLink>
-            <span>/</span>
-            <span>{{ t(activeSectionData.eyebrow) }}</span>
-          </nav>
-          <h1>{{ t(activeSectionData.title) }}</h1>
-          <p class="ms-sub-lead">{{ t(activeSectionData.lead) }}</p>
-        </div>
-      </section>
+      <BasePageHero
+        :image="activeBannerImage"
+        :image-alt="activeBannerAlt"
+        :title="t(activeSectionData.title)"
+        :subtitle="t(activeSectionData.lead)"
+        :breadcrumbs="subBreadcrumbs"
+        size="medium"
+      />
 
       <section class="ms-section">
         <div class="container">
-          <div class="ms-feature-banner">
-            <img :src="activeSectionData.image" :alt="t(activeSectionData.title)" />
-          </div>
+          <BaseSectionHeader
+            variant="ornament"
+            :title="t(activeSectionData.storyTitle || activeSectionData.title)"
+          />
 
-          <div class="ms-cards-grid" :class="{ two: activeSectionData.items.length === 4 }">
-            <article v-for="item in activeSectionData.items" :key="item.code" class="ms-card detailed">
-              <span class="ms-card-code">{{ item.code }}</span>
-              <h2>{{ t(item.title) }}</h2>
-              <p>{{ t(item.description) }}</p>
-            </article>
+          <BaseStoryColumns :section="activeSectionData" detailed />
+
+          <div v-if="activeSectionData.items?.length" class="ms-directory-grid">
+            <BaseCard
+              v-for="item in activeSectionData.items"
+              :key="item.code"
+              :id="item.id || ''"
+              :group-id="item.groupId || ''"
+              :badge="item.code"
+              :title="t(item.title)"
+              :description="t(item.description)"
+              :image="item.image || ''"
+              :to="item.to || null"
+              :cta-label="t('microsite.seeMore')"
+              aspect-ratio="4/3"
+              size="compact"
+              :highlighted="Boolean(item.id && activeHashId === item.id)"
+            />
           </div>
 
           <div class="ms-sub-actions">
-            <RouterLink :to="site.ctaButton.to" class="ms-btn ms-btn-primary">
-              {{ t(site.ctaButton.label) }} →
-            </RouterLink>
-            <RouterLink :to="site.basePath" class="ms-btn ms-btn-outline">
-              ← {{ lang === 'km' ? 'ត្រឡប់ទៅទំព័រដើម' : `Back to ${t(site.name)} Home` }}
-            </RouterLink>
+            <BaseButton
+              v-if="parentSection"
+              :to="`${site.basePath}/${parentSection.key}`"
+              variant="ghost"
+              back
+            >
+              {{ t(parentSection.data.storyTitle || parentSection.data.title) }}
+            </BaseButton>
+            <BaseButton v-else :to="site.basePath" variant="ghost" back>
+              {{ t('microsite.backToHome', { site: t(site.name) }) }}
+            </BaseButton>
+
+            <BaseButton
+              v-if="activeSectionData.externalUrl"
+              :href="activeSectionData.externalUrl"
+              external
+              variant="primary"
+              arrow
+            >
+              {{ t(activeSectionData.externalLabel || site.ctaButton.label) }}
+            </BaseButton>
+            <BaseButton
+              v-else
+              :to="activeSectionData.to || site.ctaButton.to"
+              variant="primary"
+              arrow
+            >
+              {{ t(activeSectionData.to ? activeSectionData.actionLabel || site.ctaButton.label : site.ctaButton.label) }}
+            </BaseButton>
           </div>
         </div>
       </section>
@@ -204,45 +313,33 @@ watchEffect(() => {
          SUB-PAGE 3: DEDICATED ACTION / FORM PAGE (Visit / Admissions / Booking / Register)
          ================================================================ -->
     <template v-else-if="currentSection === 'form'">
-      <section class="ms-sub-hero">
-        <div class="container">
-          <nav class="ms-breadcrumb" aria-label="Breadcrumb">
-            <RouterLink :to="site.basePath">{{ t(site.name) }}</RouterLink>
-            <span>/</span>
-            <span>{{ t(site.form.eyebrow) }}</span>
-          </nav>
-          <h1>{{ t(site.form.title) }}</h1>
-          <p class="ms-sub-lead">{{ t(site.form.lead) }}</p>
-        </div>
-      </section>
+      <BasePageHero
+        :image="site.hero.image"
+        :image-alt="t(site.name)"
+        :title="t(site.form.title)"
+        :subtitle="t(site.form.lead)"
+        :breadcrumbs="[
+          { label: t(site.name), to: site.basePath },
+          { label: t(site.form.eyebrow) },
+        ]"
+        size="compact"
+      />
 
       <section class="ms-section">
         <div class="container ms-form-grid">
           <div class="ms-form-card">
             <div v-if="submitted" class="ms-thank-you">
-              <span class="ms-eyebrow">{{ lang === 'km' ? 'បានទទួលសំណើ' : 'Request Received' }}</span>
-              <h2>
-                {{
-                  lang === 'km'
-                    ? `សូមអរគុណសម្រាប់ការទាក់ទងមក ${t(site.name)}`
-                    : `Thank you for contacting ${t(site.name)}`
-                }}
-              </h2>
-              <p>
-                {{
-                  lang === 'km'
-                    ? 'ក្រុមការងារទទួលខុសត្រូវរបស់យើងនឹងទាក់ទងត្រឡប់ទៅវិញជាមួយព័ត៌មានលម្អិតក្នុងពេលឆាប់ៗនេះ។'
-                    : 'Our dedicated team has received your enquiry and will reply shortly with clear next steps.'
-                }}
-              </p>
-              <button type="button" class="ms-btn ms-btn-primary" @click="submitted = false">
-                {{ lang === 'km' ? 'ផ្ញើសំណើថ្មី' : 'Send another request' }}
-              </button>
+              <span class="ms-eyebrow">{{ t('form.received') }}</span>
+              <h2>{{ t('form.thankYouTitle', { site: t(site.name) }) }}</h2>
+              <p>{{ t('form.thankYouBody') }}</p>
+              <BaseButton variant="primary" @click="submitted = false">
+                {{ t('form.sendAnother') }}
+              </BaseButton>
             </div>
 
             <form v-else class="ms-form" @submit.prevent="handleSubmit">
               <div class="ms-field">
-                <label for="ms-topic">{{ lang === 'km' ? 'ប្រធានបទ / សេវាកម្ម' : 'Area of interest' }}</label>
+                <label for="ms-topic">{{ t('form.topic') }}</label>
                 <select id="ms-topic" v-model="formState.topic" required>
                   <option v-for="opt in site.form.options" :key="opt.value" :value="opt.value">
                     {{ t(opt.label) }}
@@ -252,17 +349,17 @@ watchEffect(() => {
 
               <div class="ms-field-row">
                 <div class="ms-field">
-                  <label for="ms-name">{{ lang === 'km' ? 'ឈ្មោះពេញ' : 'Full name' }}</label>
+                  <label for="ms-name">{{ t('form.fullName') }}</label>
                   <input
                     id="ms-name"
                     v-model="formState.name"
                     type="text"
                     required
-                    :placeholder="lang === 'km' ? 'បញ្ចូលឈ្មោះរបស់អ្នក' : 'Your full name'"
+                    :placeholder="t('form.fullNamePlaceholder')"
                   />
                 </div>
                 <div class="ms-field">
-                  <label for="ms-phone">{{ lang === 'km' ? 'លេខទូរស័ព្ទ' : 'Phone number' }}</label>
+                  <label for="ms-phone">{{ t('form.phone') }}</label>
                   <input
                     id="ms-phone"
                     v-model="formState.phone"
@@ -273,7 +370,7 @@ watchEffect(() => {
               </div>
 
               <div class="ms-field">
-                <label for="ms-email">{{ lang === 'km' ? 'អ៊ីមែល' : 'Email address' }}</label>
+                <label for="ms-email">{{ t('form.email') }}</label>
                 <input
                   id="ms-email"
                   v-model="formState.email"
@@ -284,19 +381,19 @@ watchEffect(() => {
               </div>
 
               <div class="ms-field">
-                <label for="ms-msg">{{ lang === 'km' ? 'ព័ត៌មានលម្អិត' : 'Message & preferred dates' }}</label>
+                <label for="ms-msg">{{ t('form.message') }}</label>
                 <textarea
                   id="ms-msg"
                   v-model="formState.message"
                   rows="4"
                   required
-                  :placeholder="lang === 'km' ? 'សរសេរតម្រូវការរបស់អ្នកនៅទីនេះ...' : 'Tell us what you are looking for...'"
+                  :placeholder="t('form.messagePlaceholder')"
                 ></textarea>
               </div>
 
-              <button type="submit" class="ms-btn ms-btn-primary">
-                {{ t(site.form.submitLabel) }} →
-              </button>
+              <BaseButton type="submit" variant="primary" arrow>
+                {{ t(site.form.submitLabel) }}
+              </BaseButton>
             </form>
           </div>
 
@@ -308,13 +405,7 @@ watchEffect(() => {
             <p class="ms-info-sub">{{ t(site.subBrand) }}</p>
             <p class="ms-info-domain">{{ site.domain }}</p>
             <hr class="ms-info-hr" />
-            <p class="ms-info-note">
-              {{
-                lang === 'km'
-                  ? 'សំណើនីមួយៗត្រូវបានបញ្ជូនផ្ទាល់ទៅកាន់ក្រុមការងារប្រចាំគេហទំព័រនេះ ដើម្បីធានាព័ត៌មានត្រឹមត្រូវ និងរហ័ស។'
-                  : 'Your request goes directly to this website’s dedicated team for clear, accurate confirmation.'
-              }}
-            </p>
+            <p class="ms-info-note">{{ t('form.directNote') }}</p>
           </aside>
         </div>
       </section>
@@ -357,73 +448,6 @@ watchEffect(() => {
   }
 }
 
-/* ==========================================================================
-   HERO BANNER
-   ========================================================================== */
-.ms-hero {
-  position: relative;
-  min-height: 82vh;
-  display: flex;
-  align-items: center;
-  padding: 136px 0 88px;
-  background-color: var(--site-primary-deep);
-  color: #ffffff;
-  overflow: hidden;
-}
-
-.ms-hero-bg {
-  position: absolute;
-  inset: 0;
-}
-
-.ms-hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.4;
-}
-
-.ms-hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    color-mix(in oklab, var(--site-primary-deep) 92%, transparent) 0%,
-    color-mix(in oklab, var(--site-primary-deep) 74%, transparent) 55%,
-    color-mix(in oklab, var(--site-primary-deep) 60%, transparent) 100%
-  );
-}
-
-.ms-hero-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 820px;
-}
-
-.ms-hero-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 18px;
-  border-radius: 14px;
-  background-color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-  margin-bottom: 22px;
-}
-
-.ms-hero-logo.surface-dark {
-  background-color: rgba(30, 7, 16, 0.92);
-  border-color: var(--site-accent-on-dark);
-}
-
-.ms-hero-logo img {
-  max-height: 58px;
-  max-width: 210px;
-  width: auto;
-  object-fit: contain;
-}
-
 .ms-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -453,113 +477,72 @@ html[lang='km'] .ms-eyebrow {
   font-size: 0.88rem;
 }
 
-.ms-hero h1 {
-  font-size: clamp(2.25rem, 4.8vw, 3.85rem);
-  color: #ffffff;
-  line-height: 1.12;
-  margin-bottom: 18px;
-}
-
-.ms-hero-sub {
-  font-size: 1.06rem;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 660px;
-  margin-bottom: 30px;
-}
-
-.ms-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
 /* ==========================================================================
-   BUTTONS (Themed per microsite)
+   FLOATING OVERLAPPING TRUST & CORE VALUES BAR
    ========================================================================== */
-.ms-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 26px;
-  border-radius: var(--radius-pill);
-  font-size: 0.9rem;
-  font-weight: 800;
-  border: 1.5px solid transparent;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+.ms-trust-dock {
+  position: relative;
+  z-index: 6;
+  margin-top: -54px;
+  padding: 0 24px 12px;
 }
 
-.ms-btn:hover {
-  transform: translateY(-2px);
-}
-
-.ms-btn-primary {
-  background-color: var(--site-cta-bg);
-  color: var(--site-cta-ink);
-  border-color: var(--site-cta-bg);
-}
-
-.ms-btn-primary:hover {
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-}
-
-.ms-btn-outline-light {
-  background-color: transparent;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.72);
-}
-
-.ms-btn-outline-light:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: #ffffff;
-}
-
-.ms-btn-outline {
-  background-color: transparent;
-  color: var(--site-primary);
-  border-color: var(--site-primary);
-}
-
-.ms-btn-outline:hover {
-  background-color: var(--site-cta-bg);
-  border-color: var(--site-cta-bg);
-  color: var(--site-cta-ink);
-}
-
-/* ==========================================================================
-   STATS STRIP
-   ========================================================================== */
-.ms-stats-band {
-  background-color: var(--site-card-bg);
-  border-bottom: 1.5px solid var(--site-border);
-  padding: 28px 0;
-}
-
-.ms-stats-grid {
+.ms-trust-card {
+  max-width: 1260px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 6px;
+  padding: 30px 16px;
+  box-shadow: 0 18px 46px rgba(39, 32, 36, 0.1);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-.ms-stat {
+.ms-trust-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px 12px;
-  border-left: 3px solid var(--site-accent-soft);
+  align-items: center;
+  text-align: center;
+  padding: 4px 14px;
 }
 
-.ms-stat strong {
-  font-family: var(--font-display-en);
-  font-size: 1.65rem;
-  color: var(--site-primary);
-  line-height: 1.15;
+.ms-trust-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--site-accent);
+  margin-bottom: 12px;
+  flex-shrink: 0;
 }
 
-.ms-stat span {
+.ms-trust-title {
+  font-family: var(--font-body-en);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--site-ink);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+html[lang='km'] .ms-trust-title {
+  font-family: var(--font-body-km);
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ms-trust-desc {
+  font-size: 0.76rem;
+  line-height: 1.55;
   color: var(--site-ink-muted);
+  max-width: 185px;
+}
+
+html[lang='km'] .ms-trust-desc {
+  font-size: 0.8rem;
+  line-height: 1.72;
 }
 
 /* ==========================================================================
@@ -571,81 +554,18 @@ html[lang='km'] .ms-eyebrow {
 
 .ms-section.alt-surface {
   background-color: var(--site-alt-bg);
-  border-top: 1px solid var(--site-border);
-  border-bottom: 1px solid var(--site-border);
 }
 
-.ms-section-head {
+.ms-editorial-footer {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 36px;
-}
-
-.ms-section-head h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
-  color: var(--site-primary);
-  margin-bottom: 10px;
-}
-
-.ms-section-lead {
-  max-width: 660px;
-  font-size: 0.98rem;
-  color: var(--site-ink-muted);
-}
-
-.ms-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.ms-cards-grid.two {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.ms-card {
-  background-color: var(--site-card-bg);
-  border: 1.5px solid var(--site-border);
-  border-top: 3px solid var(--site-accent-soft);
-  border-radius: var(--radius-md);
-  padding: 26px 28px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.ms-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--site-accent);
-}
-
-.ms-card-code {
-  display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--site-eyebrow);
-  margin-bottom: 8px;
-}
-
-.ms-card h2,
-.ms-card h3 {
-  font-size: 1.32rem;
-  color: var(--site-primary);
-  margin-bottom: 10px;
-}
-
-.ms-card p {
-  font-size: 0.94rem;
-  color: var(--site-ink-muted);
+  justify-content: center;
+  margin-top: 42px;
 }
 
 /* CTA BANNER */
 .ms-cta-banner {
   background-color: var(--site-primary-deep);
   color: #ffffff;
-  border: 2px solid var(--site-accent-soft);
   border-radius: var(--radius-lg);
   padding: 42px 46px;
   display: flex;
@@ -667,56 +587,27 @@ html[lang='km'] .ms-eyebrow {
 }
 
 /* ==========================================================================
-   SUB-PAGE HEADER & FEATURE IMAGE
+   SUB-PAGE DIRECTORY & ACTIONS
    ========================================================================== */
-.ms-sub-hero {
-  background-color: var(--site-primary-deep);
-  color: #ffffff;
-  padding: 124px 0 56px;
-  border-bottom: 3px solid var(--site-accent-soft);
-}
-
-.ms-breadcrumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--site-accent-on-dark);
-  margin-bottom: 14px;
-}
-
-.ms-sub-hero h1 {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  color: #ffffff;
-  margin-bottom: 14px;
-}
-
-.ms-sub-lead {
-  max-width: 720px;
-  font-size: 1.02rem;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.ms-feature-banner {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1.5px solid var(--site-border);
-  aspect-ratio: 21 / 8;
-  margin-bottom: 36px;
-}
-
-.ms-feature-banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.ms-directory-grid {
+  max-width: 1260px;
+  margin: 56px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 36px;
+  column-gap: 22px;
 }
 
 .ms-sub-actions {
+  max-width: 1260px;
+  margin: 52px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in oklab, var(--site-primary, #481d29) 10%, transparent);
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 /* ==========================================================================
@@ -732,10 +623,9 @@ html[lang='km'] .ms-eyebrow {
 .ms-form-card,
 .ms-info-card {
   background-color: var(--site-card-bg);
-  border: 1.5px solid var(--site-border);
-  border-top: 3px solid var(--site-accent-soft);
   border-radius: var(--radius-md);
   padding: 34px;
+  box-shadow: 0 12px 32px rgba(39, 32, 36, 0.07);
 }
 
 .ms-form {
@@ -801,7 +691,6 @@ html[lang='km'] .ms-eyebrow {
   padding: 10px 14px;
   border-radius: 10px;
   background-color: #ffffff;
-  border: 1px solid var(--site-border);
   margin-bottom: 16px;
 }
 
@@ -844,30 +733,100 @@ html[lang='km'] .ms-eyebrow {
   color: var(--site-ink-muted);
 }
 
-@media (max-width: 960px) {
-  .ms-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1080px) {
+  .ms-trust-card {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 28px;
   }
 
-  .ms-cards-grid,
-  .ms-cards-grid.two,
+  .ms-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 960px) {
+  .ms-section {
+    padding: 56px 0;
+  }
+
+  .ms-cta-banner {
+    padding: 34px 28px;
+  }
+
   .ms-form-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
+  .ms-section {
+    padding: 44px 0;
+  }
+
+  .ms-directory-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ms-sub-actions {
+    margin-top: 36px;
+    padding-top: 18px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .ms-trust-dock {
+    margin-top: -32px;
+    padding: 0 16px 8px;
+  }
+
+  .ms-trust-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+    padding: 24px 10px;
+  }
+
+  .ms-trust-item {
+    padding: 4px 8px;
+  }
+
   .ms-field-row {
     grid-template-columns: 1fr;
   }
 
+  .ms-field input,
+  .ms-field select,
+  .ms-field textarea {
+    font-size: 16px;
+  }
+
   .ms-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
     padding: 28px 22px;
   }
 
   .ms-form-card,
   .ms-info-card {
     padding: 24px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ms-trust-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px 8px;
+    row-gap: 20px;
+  }
+
+  .ms-trust-desc {
+    font-size: 0.72rem;
+  }
+
+  .ms-cta-banner :deep(.base-btn) {
+    width: 100%;
   }
 }
 </style>

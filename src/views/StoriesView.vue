@@ -1,8 +1,9 @@
 <script setup>
 import { ref, computed, watchEffect } from 'vue'
-import { RouterLink } from 'vue-router'
+import { BaseCard } from '@/components/base'
 import { brand, stories } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
+import { setDocumentTitle } from '@/utils/theme'
 
 const { lang, t } = useLanguage()
 const selectedBusiness = ref('all')
@@ -25,10 +26,11 @@ const visibleStories = computed(() => {
 })
 
 watchEffect(() => {
-  document.title =
+  setDocumentTitle(
     lang.value === 'km'
-      ? `រឿងរ៉ាវ — ${brand.wordmarkKm}`
-      : `Stories — ${brand.wordmark} Group`
+      ? ['រឿងរ៉ាវ', brand.wordmarkKm]
+      : ['Stories', `${brand.wordmark} Group`],
+  )
 })
 </script>
 
@@ -66,25 +68,19 @@ watchEffect(() => {
         </div>
 
         <div class="stories-grid">
-          <article v-for="story in visibleStories" :key="story.id" class="story-card">
-            <div class="story-media">
-              <img :src="story.image" :alt="t(story.title)" loading="lazy" />
-            </div>
-            <div class="story-body">
-              <div class="story-meta">
-                <span>{{ t(story.category) }}</span>
-                <span>·</span>
-                <span>{{ t(story.date) }}</span>
-              </div>
-              <h2>{{ t(story.title) }}</h2>
-              <p>{{ t(story.excerpt) }}</p>
-              <div class="story-footer">
-                <RouterLink :to="`/businesses/${story.businessSlug}`" class="story-link">
-                  {{ story.businessName }} →
-                </RouterLink>
-              </div>
-            </div>
-          </article>
+          <BaseCard
+            v-for="story in visibleStories"
+            :key="story.id"
+            :image="story.image"
+            :meta="`${t(story.category)} · ${t(story.date)}`"
+            :title="t(story.title)"
+            title-tag="h2"
+            :description="t(story.excerpt)"
+            :to="`/businesses/${story.businessSlug}`"
+            :cta-label="story.businessName"
+            aspect-ratio="16/9"
+            surface="ivory"
+          />
         </div>
       </div>
     </section>
@@ -123,75 +119,21 @@ watchEffect(() => {
   gap: 28px;
 }
 
-.story-card {
-  background-color: var(--brand-ivory-light);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-soft);
-}
-
-.story-media {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-.story-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.story-body {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.story-meta {
-  display: flex;
-  gap: 8px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--brand-gold);
-  margin-bottom: 10px;
-}
-
-.story-body h2 {
-  font-size: 1.45rem;
-  color: var(--brand-burgundy);
-  margin-bottom: 12px;
-  line-height: 1.35;
-}
-
-.story-body p {
-  font-size: 0.94rem;
-  color: var(--brand-charcoal-muted);
-  margin-bottom: 20px;
-}
-
-.story-footer {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--brand-border);
-}
-
-.story-link {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--brand-burgundy);
-}
-
-.story-link:hover {
-  color: var(--brand-gold);
-}
-
 @media (max-width: 820px) {
   .stories-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .filter-bar {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .filter-btn {
+    padding: 8px 13px;
+    font-size: 0.8rem;
   }
 }
 </style>

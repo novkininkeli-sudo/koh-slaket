@@ -1,16 +1,19 @@
 <script setup>
 import { watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
+import { BaseSectionHeader } from '@/components/base'
 import { brand, coreValues, strategicGoals } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
+import { formatIndex, setDocumentTitle } from '@/utils'
 
 const { lang, t } = useLanguage()
 
 watchEffect(() => {
-  document.title =
+  setDocumentTitle(
     lang.value === 'km'
-      ? `អំពីយើង — ${brand.wordmarkKm}`
-      : `About — ${brand.wordmark} Group`
+      ? ['អំពីយើង', brand.wordmarkKm]
+      : ['About', `${brand.wordmark} Group`],
+  )
 })
 </script>
 
@@ -57,20 +60,18 @@ watchEffect(() => {
     <!-- SIX CORE VALUES -->
     <section class="section values-section">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">{{ lang === 'km' ? 'គុណតម្លៃស្នូល' : 'Core Values' }}</span>
-          <h2>
-            {{
-              lang === 'km'
-                ? 'គុណតម្លៃទាំង ៦ ដែលដឹកនាំការងាររបស់យើង'
-                : 'Six core values that guide how we act'
-            }}
-          </h2>
-        </div>
+        <BaseSectionHeader
+          :eyebrow="lang === 'km' ? 'គុណតម្លៃស្នូល' : 'Core Values'"
+          :title="
+            lang === 'km'
+              ? 'គុណតម្លៃទាំង ៦ ដែលដឹកនាំការងាររបស់យើង'
+              : 'Six core values that guide how we act'
+          "
+        />
 
         <div class="values-grid">
           <article v-for="(val, idx) in coreValues" :key="val.title.en" class="value-card">
-            <span class="val-num">0{{ idx + 1 }}</span>
+            <span class="val-num">{{ formatIndex(idx) }}</span>
             <h3>{{ val.title.en }}</h3>
             <p class="val-km font-km">{{ val.title.km }}</p>
             <p class="val-desc">{{ t(val.behaviour) }}</p>
@@ -82,20 +83,18 @@ watchEffect(() => {
     <!-- FIVE STRATEGIC GOALS -->
     <section class="section goals-section">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">{{ lang === 'km' ? 'គោលដៅយុទ្ធសាស្ត្រ' : 'Strategic Goals' }}</span>
-          <h2>
-            {{
-              lang === 'km'
-                ? 'គោលដៅយុទ្ធសាស្ត្រទាំង ៥ របស់កោះស្លាកែត'
-                : 'Five strategic goals for lasting impact'
-            }}
-          </h2>
-        </div>
+        <BaseSectionHeader
+          :eyebrow="lang === 'km' ? 'គោលដៅយុទ្ធសាស្ត្រ' : 'Strategic Goals'"
+          :title="
+            lang === 'km'
+              ? 'គោលដៅយុទ្ធសាស្ត្រទាំង ៥ របស់កោះស្លាកែត'
+              : 'Five strategic goals for lasting impact'
+          "
+        />
 
         <div class="goals-list">
           <div v-for="(item, idx) in strategicGoals" :key="item.goal.en" class="goal-row">
-            <span class="goal-num">0{{ idx + 1 }}</span>
+            <span class="goal-num">{{ formatIndex(idx) }}</span>
             <div class="goal-title">
               <h3>{{ item.goal.en }}</h3>
               <p class="font-km">{{ item.goal.km }}</p>
@@ -175,16 +174,7 @@ watchEffect(() => {
   color: var(--brand-ivory);
 }
 
-.section-head {
-  margin-bottom: 40px;
-}
-
-.section-head h2 {
-  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-  margin-top: 10px;
-}
-
-.values-section .section-head h2 {
+.values-section :deep(.base-section-header h2) {
   color: var(--brand-ivory);
 }
 
@@ -285,6 +275,22 @@ watchEffect(() => {
   .values-grid,
   .goal-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .vm-card,
+  .pos-box,
+  .value-card,
+  .goal-row {
+    padding: 20px 18px;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-cta .btn {
+    width: 100%;
   }
 }
 </style>
