@@ -578,13 +578,4 @@ html[lang='km'] .base-card.size-compact.variant-overlay.has-image .base-card-tit
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .base-card-media img,
-  .base-card-scrim,
-  .base-card-frame,
-  .base-card-hairline,
-  .base-card-cta-arrow {
-    transition: none;
-  }
-}
 </style>

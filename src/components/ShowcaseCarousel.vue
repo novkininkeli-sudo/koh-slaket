@@ -342,10 +342,8 @@ onUnmounted(() => {
   border-radius: 4px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .showcase-track {
-    scroll-behavior: smooth;
-  }
+.showcase-track {
+  scroll-behavior: smooth;
 }
 
 .showcase-slide {

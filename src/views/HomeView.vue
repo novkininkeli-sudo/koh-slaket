@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watchEffect } from 'vue'
+import { ref, watchEffect, onMounted, onUnmounted } from 'vue'
 import { BaseLanguageSwitcher, BaseLink } from '@/components/base'
 import { brand, mainPortalSite, childPortalSites } from '@/data/kohSlaket'
 import { useLanguage } from '@/composables/useLanguage'
@@ -7,8 +7,42 @@ import { setDocumentTitle } from '@/utils/theme'
 
 const { lang, t } = useLanguage()
 
+const heroRef = ref(null)
 const hoveredSiteId = ref(null)
 const manuallyPaused = ref(false)
+
+let rafId = null
+let lastFrameTime = 0
+let orbitDeg = 0
+const ORBIT_DEG_PER_SEC = 360 / 40
+
+function stepOrbit(now) {
+  if (lastFrameTime) {
+    const dt = Math.min((now - lastFrameTime) / 1000, 0.1)
+    if (!manuallyPaused.value && hoveredSiteId.value === null) {
+      orbitDeg = (orbitDeg + ORBIT_DEG_PER_SEC * dt) % 360
+      if (heroRef.value) {
+        heroRef.value.style.setProperty('--orbit-deg', `${orbitDeg.toFixed(3)}deg`)
+      }
+    }
+  }
+  lastFrameTime = now
+  rafId = window.requestAnimationFrame(stepOrbit)
+}
+
+onMounted(() => {
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    lastFrameTime = 0
+    rafId = window.requestAnimationFrame(stepOrbit)
+  }
+})
+
+onUnmounted(() => {
+  if (rafId !== null && typeof window !== 'undefined') {
+    window.cancelAnimationFrame(rafId)
+    rafId = null
+  }
+})
 
 const orbitAngles = {
   'top-left': '-135deg',
@@ -85,6 +119,7 @@ watchEffect(() => {
 
 <template>
   <section
+    ref="heroRef"
     class="orbit-hero"
     :class="{ 'orbit-paused': manuallyPaused || hoveredSiteId !== null }"
     aria-label="Koh Slakèt Portal Hub"
@@ -434,7 +469,7 @@ watchEffect(() => {
   mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 12%, rgba(0, 0, 0, 0.25) 45%, transparent 68%);
   mix-blend-mode: screen;
   opacity: 0.55;
-  animation: orbitSpin 96s linear infinite;
+  transform: rotate(calc(0.35 * var(--orbit-deg, 0deg)));
   will-change: transform;
 }
 
@@ -632,7 +667,8 @@ watchEffect(() => {
 
 .ring-outer {
   border: 1px dashed rgba(166, 124, 53, 0.42);
-  animation: orbitCounterSpin 110s linear infinite;
+  transform: rotate(calc(-0.45 * var(--orbit-deg, 0deg)));
+  will-change: transform;
 }
 
 .ring-mid {
@@ -644,14 +680,15 @@ watchEffect(() => {
 
 .ring-inner {
   border: 1px dashed rgba(247, 242, 232, 0.34);
-  animation: orbitSpin 76s linear infinite;
+  transform: rotate(calc(0.65 * var(--orbit-deg, 0deg)));
+  will-change: transform;
 }
 
 /* SHARED ROTORS */
 .orbit-rotor {
   position: absolute;
   inset: 0;
-  animation: orbitSpin var(--orbit-duration) linear infinite;
+  transform: rotate(var(--orbit-deg, 0deg));
   will-change: transform;
 }
 
@@ -911,7 +948,7 @@ html[lang='km'] .hub-main-title {
 }
 
 .orbit-counter {
-  animation: orbitCounterSpin var(--orbit-duration) linear infinite;
+  transform: rotate(calc(-1 * var(--orbit-deg, 0deg)));
   will-change: transform;
 }
 
@@ -1346,26 +1383,6 @@ html[lang='km'] .hub-main-title {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .orbit-rotor,
-  .orbit-counter,
-  .orbit-ring,
-  .sparkle-star,
-  .star-dot,
-  .floating-mote,
-  .side-glow,
-  .shooting-star,
-  .hero-sunbeams,
-  .hub-orb-corona,
-  .hub-orb-sweep,
-  .hub-main-cta::after,
-  .logo-card-glow,
-  .logo-lightsweep,
-  .logo-rim-glint {
-    animation: none;
-  }
-}
-
 @media (max-width: 960px) {
   .orbit-hero {
     --orbit-r: min(28dvh, 29vw, 250px);
@@ -1404,6 +1421,7 @@ html[lang='km'] .hub-main-title {
   .orbit-cards-rotor {
     position: static;
     animation: none;
+    transform: none !important;
     pointer-events: auto;
     width: 100%;
     max-width: 440px;
@@ -1421,6 +1439,7 @@ html[lang='km'] .hub-main-title {
 
   .orbit-counter {
     animation: none;
+    transform: none !important;
   }
 
   .logo-card-link {

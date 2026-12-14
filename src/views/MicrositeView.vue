@@ -441,13 +441,6 @@ watchEffect(() => {
   transform: translate3d(0, -10px, 0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ms-page-enter-active,
-  .ms-page-leave-active {
-    transition: none;
-  }
-}
-
 .ms-eyebrow {
   display: inline-flex;
   align-items: center;

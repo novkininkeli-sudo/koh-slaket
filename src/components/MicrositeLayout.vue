@@ -1638,27 +1638,6 @@ html[lang='km'] .ms-footer-col h4 {
   flex-wrap: wrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav-hover-pill,
-  .nav-active-pill,
-  .nav-active-bar,
-  .ms-mobile-accordion,
-  .ms-mobile-sub-panel,
-  .drawer-fade-enter-active,
-  .drawer-fade-leave-active,
-  .backdrop-fade-enter-active,
-  .backdrop-fade-leave-active,
-  .ms-nav-chevron,
-  .ms-bar {
-    transition: none;
-  }
-
-  .ms-mobile-group,
-  .ms-mobile-footer {
-    animation: none;
-  }
-}
-
 @media (max-width: 1480px) {
   .ms-brand-copy small {
     display: none;
