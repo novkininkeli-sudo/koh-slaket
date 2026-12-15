@@ -12,12 +12,19 @@ const router = createRouter({
       component: HomeView,
       meta: { standalone: true },
     },
-    /* 5 INDEPENDENT WEBSITES — Each with its own custom Navbar, Theme, Pages & Footer */
+    /* 6 INDEPENDENT WEBSITES — Each with its own custom Navbar, Theme, Pages & Footer */
     {
       path: '/koh-slaket/:section?/:subpage?',
       name: 'site-koh-slaket',
       component: MicrositeView,
       props: { siteId: 'koh-slaket' },
+      meta: { standalone: true },
+    },
+    {
+      path: '/koh-slaket-wellness/:section?',
+      name: 'site-koh-slaket-wellness',
+      component: MicrositeView,
+      props: { siteId: 'koh-slaket-wellness' },
       meta: { standalone: true },
     },
     {

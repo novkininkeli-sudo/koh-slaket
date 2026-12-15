@@ -2,6 +2,7 @@ import logoDavitraMedia from '@/assets/images/image1.png'
 import logoKouprengpret from '@/assets/images/logo-kouprengpret.jpg'
 import logoDavitraInstitute from '@/assets/images/image8.png'
 import logoKohSlaketStudios from '@/assets/images/image9.png'
+import logoWellness from '@/assets/images/logo-wellness.png'
 
 export const microsites = {
   'koh-slaket': {
@@ -1803,6 +1804,158 @@ export const microsites = {
         { value: 'family', label: { en: 'Family Wellbeing Workshop', km: 'សិក្ខាសាលាសុខដុមរមនាគ្រួសារ' } },
       ],
       submitLabel: { en: 'Submit Registration', km: 'បញ្ជូនការចុះឈ្មោះ' },
+    },
+  },
+
+  'koh-slaket-wellness': {
+    id: 'koh-slaket-wellness',
+    basePath: '/koh-slaket-wellness',
+    domain: 'wellness.kohslaket.com',
+    name: { en: 'Koh Slakèt Wellness', km: 'កោះស្លាកែត សុខុមាលភាព' },
+    subBrand: { en: 'A Natural Wellness Sanctuary', km: 'ទីជម្រកសុខុមាលភាពធម្មជាតិ' },
+    tagline: { en: 'A Natural Wellness Sanctuary', km: 'ទីជម្រកសុខុមាលភាពធម្មជាតិ' },
+    logo: logoWellness,
+    logoSurface: 'light',
+    theme: {
+      isDark: false,
+      primary: '#1d3a22',
+      primaryDeep: '#132817',
+      accent: '#2a5431',
+      accentSoft: '#b58940',
+      accentOnDark: '#dfc07c',
+      ctaBg: '#1d3a22',
+      ctaInk: '#ffffff',
+      ctaOnDarkBg: '#dfc07c',
+      ctaOnDarkInk: '#132817',
+      headerBg: 'rgba(255, 255, 255, 0.96)',
+      headerText: '#1d3a22',
+      headerMuted: '#465a49',
+      headerBorder: '#dbe3d8',
+      pageBg: '#f8f7f2',
+      cardBg: '#ffffff',
+      altBg: '#eef2ea',
+      ink: '#1a281d',
+      inkMuted: '#495a4c',
+      border: '#d6dfd2',
+      eyebrow: '#916a29',
+    },
+    nav: [
+      { key: 'home', path: '', label: { en: 'Home', km: 'ទំព័រដើម' } },
+      { key: 'therapies', path: '/therapies', label: { en: 'Therapies & Spa', km: 'ការព្យាបាល និងស្ប៉ា' } },
+      { key: 'retreats', path: '/retreats', label: { en: 'Retreats', km: 'កម្មវិធីសម្រាកស្ដារសុខភាព' } },
+      { key: 'book', path: '/book', label: { en: 'Book a Session', km: 'កក់ទុក' } },
+    ],
+    ctaButton: {
+      to: '/koh-slaket-wellness/book',
+      label: { en: 'Book Wellness', km: 'កក់សេវាសុខុមាលភាព' },
+    },
+    hero: {
+      eyebrow: { en: 'A Natural Wellness Sanctuary', km: 'ទីជម្រកសុខុមាលភាពធម្មជាតិ' },
+      title: {
+        en: 'Take time to rest and recharge in calm nature.',
+        km: 'ទុកពេលសម្រាក និងបំពេញថាមពលឡើងវិញក្នុងធម្មជាតិដ៏ស្ងប់ស្ងាត់',
+      },
+      subtitle: {
+        en: 'Surrounded by emerald gardens and still water, Koh Slakèt Wellness unites traditional Khmer herbal care, restorative spa rituals and mindful retreats for body and spirit.',
+        km: 'ស្ថិតនៅកណ្តាលសួនបៃតង និងផ្ទៃទឹកស្ងប់ស្ងាត់ កោះស្លាកែត សុខុមាលភាព រួមបញ្ចូលការថែទាំដោយឱសថបុរាណខ្មែរ ស្ប៉ាធម្មជាតិ និងកម្មវិធីសម្រាកលំហែផ្លូវកាយ និងផ្លូវចិត្ត។',
+      },
+      image: '/images/pillar-wellness.jpg',
+      primaryAction: { to: '/koh-slaket-wellness/therapies', label: { en: 'Explore Therapies & Spa', km: 'មើលសេវាព្យាបាល និងស្ប៉ា' } },
+      secondaryAction: { to: '/koh-slaket-wellness/book', label: { en: 'Book an Experience', km: 'កក់បទពិសោធន៍' } },
+    },
+    stats: [
+      { value: '100%', label: { en: 'Natural Khmer Herbs', km: 'ឱសថធម្មជាតិខ្មែរសុទ្ធ' } },
+      { value: '3', label: { en: 'Holistic Pathways', km: 'ផ្នែកថែទាំសុខភាពទាំង ៣' } },
+      { value: 'Private', label: { en: 'Lakeside Pavilions', km: 'សាលាឯកជនមាត់ទឹក' } },
+      { value: 'Calm', label: { en: 'Nature Sanctuary', km: 'បរិយាកាសស្ងប់ស្ងាត់' } },
+    ],
+    sections: {
+      therapies: {
+        eyebrow: { en: 'Holistic Therapies & Spa', km: 'សេវាព្យាបាល និងស្ប៉ាធម្មជាតិ' },
+        title: { en: 'Restorative rituals rooted in Cambodian herbal wisdom', km: 'ការថែទាំសុខភាពដោយប្រាជ្ញាឱសថបុរាណខ្មែរ' },
+        lead: {
+          en: 'Every treatment is guided by warm hospitality and locally grown botanicals, crafted to ease tension and restore natural vitality.',
+          km: 'រាល់ការថែទាំប្រើប្រាស់រុក្ខជាតិឱសថក្នុងស្រុក និងបច្ចេកទេសបុរាណ ដើម្បីកាត់បន្ថយភាពតានតឹង និងបង្កើនថាមពលរាងកាយ។',
+        },
+        image: '/images/pillar-wellness.jpg',
+        items: [
+          {
+            code: '2.1.1',
+            title: { en: 'Traditional Khmer Herbal Compress', km: 'ការស្អំឱសថបុរាណខ្មែរ' },
+            description: {
+              en: 'Warm steamed bundles of lemongrass, turmeric, galangal and kaffir lime gently soothe muscles and stimulate circulation.',
+              km: 'ការស្អំក្តៅដោយរុក្ខជាតិឱសថធម្មជាតិ ដូចជា ស្លឹកគ្រៃ រមៀត រំដេង និងក្រូចសើច ដើម្បីសម្រួលសាច់ដុំ និងចរន្តឈាម។',
+            },
+          },
+          {
+            code: '2.1.2',
+            title: { en: 'Botanical Steam & Floral Baths', km: 'ការឆ្ពុងឱសថ និងត្រាំទឹកផ្កាធម្មជាតិ' },
+            description: {
+              en: 'Aromatic herbal steam pavilions followed by tranquil lotus-petal baths that deeply refresh skin and breath.',
+              km: 'បន្ទប់ឆ្ពុងចំហាយរុក្ខជាតិក្រអូប និងការត្រាំទឹកផ្កាឈូកធម្មជាតិ ដើម្បីផ្តល់ភាពស្រស់ស្រាយដល់ស្បែក និងដង្ហើម។',
+            },
+          },
+          {
+            code: '2.1.3',
+            title: { en: 'Restorative Bodywork & Aromatherapy', km: 'ការម៉ាស្សាសម្រួលសរសៃ និងប្រេងធម្មជាតិ' },
+            description: {
+              en: 'Slow, attentive Khmer and aromatic oil therapies tailored to relieve fatigue and promote deep, restful sleep.',
+              km: 'ការម៉ាស្សាបែបខ្មែរ និងប្រេងក្រអូបធម្មជាតិដែលជួយបំបាត់ការនឿយហត់ និងជួយឱ្យគេងលក់ស្កប់ស្កល់។',
+            },
+          },
+        ],
+      },
+      retreats: {
+        eyebrow: { en: 'Mindful Retreats', km: 'កម្មវិធីសម្រាកស្ដារសុខភាព' },
+        title: { en: 'Unhurried journeys for individuals and couples', km: 'ដំណើរកម្សាន្តស្ដារថាមពលសម្រាប់បុគ្គល និងគូស្វាមីភរិយា' },
+        lead: {
+          en: 'Step away from daily noise into lakeside pavilions designed for slow breathing, quiet reflection and lasting balance.',
+          km: 'ដកខ្លួនចេញពីភាពអ៊ូអរប្រចាំថ្ងៃ មកសម្រាកនៅសាលាមាត់ទឹកសម្រាប់ការហ្វឹកហាត់ដង្ហើម និងការស្ដារតុល្យភាពជីវិត។',
+        },
+        image: '/images/pillar-wellness.jpg',
+        items: [
+          {
+            code: '01',
+            title: { en: 'Half-Day Sanctuary Escape', km: 'កម្មវិធីសម្រាកកន្លះថ្ងៃ' },
+            description: {
+              en: 'Herbal tea welcome, botanical steam, signature therapy and unhurried quiet time beside the reflection pool.',
+              km: 'តែឱសថស្វាគមន៍ ការឆ្ពុងធម្មជាតិ ការម៉ាស្សាពិសេស និងពេលវេលាសម្រាកស្ងប់ស្ងាត់ក្បែរអាងទឹក។',
+            },
+          },
+          {
+            code: '02',
+            title: { en: 'Mindfulness & Breathwork Sessions', km: 'ការហ្វឹកហាត់ដង្ហើម និងសមាធិ' },
+            description: {
+              en: 'Guided gentle movement, breathing practices and digital detox sessions overlooking bamboo groves.',
+              km: 'ការហាត់ប្រាណស្រាលៗ ការហ្វឹកហាត់ដង្ហើម និងការសម្រាកផ្លូវចិត្តក្រោមម្លប់ដើមឫស្សី។',
+            },
+          },
+          {
+            code: '03',
+            title: { en: 'Couple & Personalised Retreats', km: 'កម្មវិធីសម្រាប់គូស្វាមីភរិយា និងផ្ទាល់ខ្លួន' },
+            description: {
+              en: 'Bespoke full-day or multi-day wellbeing programmes combining spa rituals, nourishing cuisine and peaceful rest.',
+              km: 'កម្មវិធីថែទាំសុខភាពពេញមួយថ្ងៃ ឬច្រើនថ្ងៃ ដែលរួមបញ្ចូលស្ប៉ា អាហារសុខភាព និងការសម្រាកដ៏ស្ងប់សុខ។',
+            },
+          },
+        ],
+      },
+    },
+    formPageKey: 'book',
+    form: {
+      eyebrow: { en: 'Wellness Reservations', km: 'ការកក់សេវាសុខុមាលភាព' },
+      title: { en: 'Book your Koh Slakèt Wellness experience', km: 'កក់បទពិសោធន៍នៅ កោះស្លាកែត សុខុមាលភាព' },
+      lead: {
+        en: 'Select your preferred therapy or retreat and share your ideal date. Our sanctuary hosts will confirm availability personally.',
+        km: 'ជ្រើសរើសសេវាព្យាបាល ឬកម្មវិធីសម្រាកដែលអ្នកពេញចិត្ត រួចក្រុមការងារយើងនឹងទាក់ទងបញ្ជាក់ជូនវិញ។',
+      },
+      options: [
+        { value: 'herbal-spa', label: { en: 'Traditional Khmer Herbal Spa & Therapies', km: 'ស្ប៉ាឱសថបុរាណខ្មែរ និងការព្យាបាល' } },
+        { value: 'half-day', label: { en: 'Half-Day Sanctuary Escape', km: 'កម្មវិធីសម្រាកកន្លះថ្ងៃ' } },
+        { value: 'couple-retreat', label: { en: 'Couple or Personalised Wellness Retreat', km: 'កម្មវិធីសម្រាប់គូស្វាមីភរិយា ឬផ្ទាល់ខ្លួន' } },
+        { value: 'mindfulness', label: { en: 'Mindfulness & Breathwork Session', km: 'វគ្គហ្វឹកហាត់ដង្ហើម និងសមាធិ' } },
+      ],
+      submitLabel: { en: 'Request Booking', km: 'ស្នើសុំការកក់' },
     },
   },
 }

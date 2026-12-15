@@ -44,12 +44,18 @@ onUnmounted(() => {
   }
 })
 
-const orbitAngles = {
-  'top-left': '-135deg',
-  'top-right': '-45deg',
-  'bottom-right': '45deg',
-  'bottom-left': '135deg',
-}
+const orbitPortals = childPortalSites.map((site, idx) => {
+  const angleDeg = -90 + (idx * 360) / childPortalSites.length
+  const angleRad = (angleDeg * Math.PI) / 180
+  return {
+    ...site,
+    angleCss: `${angleDeg}deg`,
+    spokeX: Number((Math.cos(angleRad) * 290).toFixed(2)),
+    spokeY: Number((Math.sin(angleRad) * 290).toFixed(2)),
+    dotX: Number((Math.cos(angleRad) * 158).toFixed(2)),
+    dotY: Number((Math.sin(angleRad) * 158).toFixed(2)),
+  }
+})
 
 // Curated celestial sparkles & micro-stars balanced across left & right flanks
 const sparkleStars = [
@@ -212,65 +218,23 @@ watchEffect(() => {
         <svg class="spokes-svg" viewBox="-320 -320 640 640" fill="none">
           <circle cx="0" cy="0" r="290" class="track-circle" />
           <line
+            v-for="site in orbitPortals"
+            :key="`spoke-${site.id}`"
             x1="0"
             y1="0"
-            x2="-205"
-            y2="-205"
+            :x2="site.spokeX"
+            :y2="site.spokeY"
             class="spoke-line"
-            :class="{ active: hoveredSiteId === 'education' }"
-          />
-          <line
-            x1="0"
-            y1="0"
-            x2="205"
-            y2="-205"
-            class="spoke-line"
-            :class="{ active: hoveredSiteId === 'studios' }"
-          />
-          <line
-            x1="0"
-            y1="0"
-            x2="205"
-            y2="205"
-            class="spoke-line"
-            :class="{ active: hoveredSiteId === 'harmony' }"
-          />
-          <line
-            x1="0"
-            y1="0"
-            x2="-205"
-            y2="205"
-            class="spoke-line"
-            :class="{ active: hoveredSiteId === 'media' }"
-          />
-
-          <circle
-            cx="-112"
-            cy="-112"
-            r="6"
-            class="spoke-dot"
-            :class="{ active: hoveredSiteId === 'education' }"
+            :class="{ active: hoveredSiteId === site.id }"
           />
           <circle
-            cx="112"
-            cy="-112"
+            v-for="site in orbitPortals"
+            :key="`dot-${site.id}`"
+            :cx="site.dotX"
+            :cy="site.dotY"
             r="6"
             class="spoke-dot"
-            :class="{ active: hoveredSiteId === 'studios' }"
-          />
-          <circle
-            cx="112"
-            cy="112"
-            r="6"
-            class="spoke-dot"
-            :class="{ active: hoveredSiteId === 'harmony' }"
-          />
-          <circle
-            cx="-112"
-            cy="112"
-            r="6"
-            class="spoke-dot"
-            :class="{ active: hoveredSiteId === 'media' }"
+            :class="{ active: hoveredSiteId === site.id }"
           />
         </svg>
       </div>
@@ -313,15 +277,15 @@ watchEffect(() => {
         </div>
       </BaseLink>
 
-      <!-- 4 SLEEK LOGO-ONLY CARDS ORBITING KOH SLAKÈT -->
+      <!-- 5 SLEEK LOGO-ONLY CARDS ORBITING KOH SLAKÈT -->
       <div class="orbit-rotor orbit-cards-rotor">
         <div
-          v-for="(site, idx) in childPortalSites"
+          v-for="(site, idx) in orbitPortals"
           :key="site.id"
           class="orbit-arm"
           :style="{
-            '--angle': orbitAngles[site.position],
-            '--sweep-delay': `${idx * 1.35}s`,
+            '--angle': site.angleCss,
+            '--sweep-delay': `${idx * 1.15}s`,
           }"
         >
           <div class="orbit-counter">
@@ -382,10 +346,10 @@ watchEffect(() => {
    LUXURY FULL-SCREEN ORBITAL HERO BANNER (PURE LOGO CARDS AROUND KOH SLAKÈT)
    ========================================================================== */
 .orbit-hero {
-  --orbit-r: clamp(256px, 34.5dvh, 322px);
-  --orb-size: clamp(262px, 33dvh, 326px);
-  --card-w: clamp(206px, 26dvh, 248px);
-  --card-h: clamp(118px, 14.8dvh, 142px);
+  --orbit-r: clamp(232px, 34.5dvh, 324px);
+  --orb-size: clamp(228px, 30.5dvh, 308px);
+  --card-w: clamp(178px, 23.5dvh, 226px);
+  --card-h: clamp(100px, 13.2dvh, 126px);
   --orbit-duration: 52s;
 
   position: relative;
@@ -1018,6 +982,10 @@ html[lang='km'] .hub-main-title {
 }
 
 /* Per-logo framing for crisp visual weight parity */
+.logo-card.logo-wellness {
+  padding: 12px 18px;
+}
+
 .logo-card.logo-studios {
   padding: 10px 18px;
 }
@@ -1435,6 +1403,12 @@ html[lang='km'] .hub-main-title {
     width: 100%;
     height: auto;
     transform: none;
+  }
+
+  .orbit-arm:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 224px;
+    justify-self: center;
   }
 
   .orbit-counter {

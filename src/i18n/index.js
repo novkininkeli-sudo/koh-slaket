@@ -13,7 +13,7 @@ export const messages = {
     nav: {
       hub: 'Hub',
       hubTitle: 'All Koh Slakèt Websites',
-      backAllSites: 'Back to All 5 Websites Hub',
+      backAllSites: 'Back to All 6 Websites Hub',
       home: 'Home',
       overview: 'Explore all',
       explorePortals: 'Explore Portals',
@@ -59,8 +59,8 @@ export const messages = {
     },
     nav: {
       hub: 'ទំព័រកណ្តាល',
-      hubTitle: 'ត្រឡប់ទៅផ្ទាំងគេហទំព័រទាំង ៥',
-      backAllSites: 'ត្រឡប់ទៅផ្ទាំងគេហទំព័រទាំង ៥',
+      hubTitle: 'ត្រឡប់ទៅផ្ទាំងគេហទំព័រទាំង ៦',
+      backAllSites: 'ត្រឡប់ទៅផ្ទាំងគេហទំព័រទាំង ៦',
       home: 'ទំព័រដើម',
       overview: 'មើលទាំងអស់',
       explorePortals: 'គេហទំព័រទាំងអស់',

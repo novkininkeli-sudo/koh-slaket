@@ -2,6 +2,7 @@ import logoDavitraMedia from '@/assets/images/image1.png'
 import logoKouprengpret from '@/assets/images/logo-kouprengpret.jpg'
 import logoDavitraInstitute from '@/assets/images/image8.png'
 import logoKohSlaketStudios from '@/assets/images/image9.png'
+import logoWellness from '@/assets/images/logo-wellness.png'
 
 export const brand = {
   wordmark: 'Koh Slakèt',
@@ -182,6 +183,7 @@ export const businesses = [
     featuredLabel: { en: 'Priority Pillar', km: 'វិស័យអាទិភាព' },
     name: 'Koh Slaket Wellness',
     nameKm: 'មជ្ឈមណ្ឌលសុខុមាលភាព កោះស្លាកែត',
+    logo: logoWellness,
     image: '/images/pillar-wellness.jpg',
     coreOffer: {
       en: 'A wellness sanctuary for rest and renewal.',
@@ -661,13 +663,34 @@ export const mainPortalSite = {
 
 export const childPortalSites = [
   {
+    id: 'wellness',
+    slug: 'koh-slaket-wellness',
+    to: '/koh-slaket-wellness',
+    externalUrl: null,
+    domain: 'wellness.kohslaket.com',
+    position: 'top',
+    number: '01',
+    accentColor: '#1f4425',
+    logoBg: '#ffffff',
+    logoSurface: 'light',
+    logo: logoWellness,
+    name: { en: 'Koh Slakèt Wellness', km: 'កោះស្លាកែត សុខុមាលភាព' },
+    shortMeta: { en: 'Natural Wellness Sanctuary', km: 'ទីជម្រកសុខុមាលភាពធម្មជាតិ' },
+    description: {
+      en: 'A serene natural wellness sanctuary offering traditional Khmer herbal care, restorative therapies and mindful retreats.',
+      km: 'ទីជម្រកសុខុមាលភាពធម្មជាតិ ផ្តល់ការថែទាំដោយឱសថបុរាណខ្មែរ ស្ប៉ា និងការសម្រាកលំហែផ្លូវចិត្ត។',
+    },
+    cta: { en: 'Visit Site', km: 'ចូលមើល' },
+    image: '/images/pillar-wellness.jpg',
+  },
+  {
     id: 'education',
     slug: 'davitra-institute',
     to: '/davitra-institute',
     externalUrl: null,
     domain: 'davitra.edu.kh',
     position: 'top-left',
-    number: '01',
+    number: '02',
     accentColor: '#1338be',
     logoBg: '#ffffff',
     logoSurface: 'light',
@@ -688,7 +711,7 @@ export const childPortalSites = [
     externalUrl: null,
     domain: 'studios.kohslaket.com',
     position: 'top-right',
-    number: '02',
+    number: '03',
     accentColor: '#b85b0c',
     logoBg: '#ffffff',
     logoSurface: 'light',
@@ -709,7 +732,7 @@ export const childPortalSites = [
     externalUrl: null,
     domain: 'media.davitra.com',
     position: 'bottom-left',
-    number: '03',
+    number: '04',
     accentColor: '#b51e22',
     logoBg: '#ffffff',
     logoSurface: 'light',
@@ -730,7 +753,7 @@ export const childPortalSites = [
     externalUrl: 'https://www.kouprengpret.com/',
     domain: 'www.kouprengpret.com',
     position: 'bottom-right',
-    number: '04',
+    number: '05',
     accentColor: '#e5b85c',
     logoBg: '#ffffff',
     logoSurface: 'light',
