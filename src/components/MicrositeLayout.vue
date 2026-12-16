@@ -23,6 +23,7 @@ const navLinkEls = ref([])
 const activeIndicator = ref({ left: 0, width: 0, ready: false })
 const hoverIndicator = ref({ left: 0, width: 0, visible: false })
 const openDropdownKey = ref(null)
+const activeDropdownChildKey = ref(null)
 const expandedMobileKey = ref(null)
 
 const siblingSites = computed(() => micrositeList.filter((s) => s.id !== props.site.id))
@@ -63,15 +64,27 @@ function handleNavHover(idx, item) {
     }
   }
   openDropdownKey.value = item?.children?.length ? item.key : null
+  if (item?.dropdownLayout === 'two-col' && item.children?.length) {
+    activeDropdownChildKey.value = item.children[0].key
+  }
+}
+
+function getActiveDropdownChild(item) {
+  if (!item?.children?.length) return null
+  return (
+    item.children.find((c) => c.key === activeDropdownChildKey.value) || item.children[0]
+  )
 }
 
 function handleNavLeave() {
   hoverIndicator.value = { ...hoverIndicator.value, visible: false }
   openDropdownKey.value = null
+  activeDropdownChildKey.value = null
 }
 
 function closeMenus() {
   openDropdownKey.value = null
+  activeDropdownChildKey.value = null
   mobileOpen.value = false
 }
 
@@ -140,9 +153,9 @@ onUnmounted(() => {
     <!-- MODERN FLOATING GLASS PER-WEBSITE NAVBAR WITH FLUID SLIDING MOTION -->
     <header class="ms-header-wrap" :class="{ scrolled: isScrolled }">
       <div class="ms-navbar">
-        <!-- LEFT: BRAND LOGO + MINIMAL HUB SWITCHER -->
+        <!-- LEFT: BRAND LOGO + MINIMAL MAIN-SITE SWITCHER -->
         <div class="ms-brand-area">
-          <RouterLink :to="site.basePath" class="ms-brand">
+          <RouterLink :to="site.id === 'koh-slaket' ? '/' : site.basePath" class="ms-brand">
             <img
               v-if="site.logo"
               :src="site.logo"
@@ -157,16 +170,18 @@ onUnmounted(() => {
             </span>
           </RouterLink>
 
-          <span class="ms-brand-sep" aria-hidden="true"></span>
+          <template v-if="site.id !== 'koh-slaket'">
+            <span class="ms-brand-sep" aria-hidden="true"></span>
 
-          <RouterLink
-            to="/"
-            class="hub-switcher"
-            :title="t('nav.hubTitle')"
-          >
-            <BaseIcon name="hub-grid" class="hub-grid-icon" />
-            <span>{{ t('nav.hub') }}</span>
-          </RouterLink>
+            <RouterLink
+              to="/"
+              class="hub-switcher"
+              :title="t('nav.hubTitle')"
+            >
+              <BaseIcon name="hub-grid" class="hub-grid-icon" />
+              <span>{{ t('nav.hub') }}</span>
+            </RouterLink>
+          </template>
         </div>
 
         <!-- CENTER: FLUID SLIDING-PILL + GLOW-BAR NAVIGATION -->
@@ -255,45 +270,105 @@ onUnmounted(() => {
                 </div>
 
                 <div v-if="item.dropdownLayout === 'two-col'" class="ms-dd-grid">
-                  <div class="ms-dd-featured-col">
-                    <div
-                      v-for="child in item.children.filter((c) => c.items?.length)"
-                      :key="child.key"
-                      class="ms-dd-featured-card"
-                    >
-                      <ul class="ms-dd-venue-list">
-                        <li v-for="(sub, sIdx) in child.items" :key="sub.key">
-                          <RouterLink
-                            :to="`${site.basePath}${sub.path}`"
-                            class="ms-dd-venue-link"
-                            @click="closeMenus"
-                          >
-                            <span class="ms-dd-index">{{ formatIndex(sIdx) }}</span>
-                            <span class="ms-dd-venue-name">{{ t(sub.label) }}</span>
-                            <span class="ms-dd-chevron" aria-hidden="true">›</span>
-                          </RouterLink>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
+                  <!-- LEFT: ALL CHILD CATEGORIES IN ONE UNIFIED LIST -->
                   <div class="ms-dd-list-col">
-                    <span v-if="item.secondaryColTitle" class="ms-dd-col-label">
-                      {{ t(item.secondaryColTitle) }}
-                    </span>
                     <RouterLink
-                      v-for="child in item.children.filter((c) => !c.items?.length)"
+                      v-for="child in item.children"
                       :key="child.key"
                       :to="`${site.basePath}${child.path}`"
                       class="ms-dd-item-row"
+                      :class="{ active: getActiveDropdownChild(item)?.key === child.key }"
+                      @mouseenter="activeDropdownChildKey = child.key"
+                      @focus="activeDropdownChildKey = child.key"
                       @click="closeMenus"
                     >
                       <span class="ms-dd-item-text">
                         <strong>{{ t(child.label) }}</strong>
                         <span v-if="child.desc" class="ms-dd-desc">{{ t(child.desc) }}</span>
                       </span>
-                      <span class="ms-dd-arrow" aria-hidden="true">→</span>
+                      <span class="ms-dd-arrow" aria-hidden="true">
+                        {{ child.items?.length ? '›' : '→' }}
+                      </span>
                     </RouterLink>
+                  </div>
+
+                  <!-- RIGHT: NESTED SUBMENU FOR THE ACTIVE CHILD -->
+                  <div v-if="getActiveDropdownChild(item)" class="ms-dd-featured-col">
+                    <div class="ms-dd-featured-card">
+                      <template v-if="getActiveDropdownChild(item).items?.length">
+                        <RouterLink
+                          :to="`${site.basePath}${getActiveDropdownChild(item).path}`"
+                          class="ms-dd-featured-head"
+                          @click="closeMenus"
+                        >
+                          <span
+                            v-if="getActiveDropdownChild(item).panelEyebrow"
+                            class="ms-dd-group-sub"
+                          >
+                            {{ t(getActiveDropdownChild(item).panelEyebrow) }}
+                          </span>
+                          <span class="ms-dd-group-title">
+                            {{
+                              t(
+                                getActiveDropdownChild(item).panelTitle ||
+                                  getActiveDropdownChild(item).label,
+                              )
+                            }}
+                          </span>
+                        </RouterLink>
+
+                        <ul class="ms-dd-venue-list">
+                          <li
+                            v-for="(sub, sIdx) in getActiveDropdownChild(item).items"
+                            :key="sub.key"
+                          >
+                            <RouterLink
+                              :to="`${site.basePath}${sub.path}`"
+                              class="ms-dd-venue-link"
+                              @click="closeMenus"
+                            >
+                              <span class="ms-dd-index">{{ formatIndex(sIdx) }}</span>
+                              <span class="ms-dd-venue-name">{{ t(sub.label) }}</span>
+                              <span class="ms-dd-chevron" aria-hidden="true">›</span>
+                            </RouterLink>
+
+                            <div v-if="sub.subItems?.length" class="ms-dd-venue-sub">
+                              <span v-if="sub.subGroupLabel" class="ms-dd-sub-label">
+                                {{ t(sub.subGroupLabel) }}:
+                              </span>
+                              <div class="ms-dd-sub-chips">
+                                <RouterLink
+                                  v-for="leaf in sub.subItems"
+                                  :key="leaf.key"
+                                  :to="`${site.basePath}${leaf.path}`"
+                                  class="ms-dd-sub-chip"
+                                  @click="closeMenus"
+                                >
+                                  {{ t(leaf.label) }}
+                                </RouterLink>
+                              </div>
+                            </div>
+                          </li>
+                        </ul>
+                      </template>
+
+                      <div v-else class="ms-dd-preview-card">
+                        <span class="ms-dd-group-sub">{{ t(item.label) }}</span>
+                        <strong class="ms-dd-preview-title">
+                          {{ t(getActiveDropdownChild(item).label) }}
+                        </strong>
+                        <p v-if="getActiveDropdownChild(item).desc" class="ms-dd-preview-desc">
+                          {{ t(getActiveDropdownChild(item).desc) }}
+                        </p>
+                        <RouterLink
+                          :to="`${site.basePath}${getActiveDropdownChild(item).path}`"
+                          class="ms-dd-overview ms-dd-preview-cta"
+                          @click="closeMenus"
+                        >
+                          {{ t('nav.overview') }} <span aria-hidden="true">→</span>
+                        </RouterLink>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -418,34 +493,61 @@ onUnmounted(() => {
                             :tabindex="expandedMobileKey === item.key ? 0 : -1"
                             @click="closeMenus"
                           >
-                            <span>{{ t(child.label) }}</span>
+                            <span>
+                              {{ child.groupTitle ? `${t(child.groupTitle)} · ` : '' }}{{ t(child.label) }}
+                            </span>
                             <BaseIcon name="arrow-right" class="ms-mobile-sub-head-arrow" />
                           </RouterLink>
                           <div class="ms-mobile-sub-list">
+                            <template v-for="(sub, sIdx) in child.items" :key="sub.key">
+                              <RouterLink
+                                :to="`${site.basePath}${sub.path}`"
+                                class="ms-mobile-sub-item"
+                                :tabindex="expandedMobileKey === item.key ? 0 : -1"
+                                @click="closeMenus"
+                              >
+                                <span class="ms-mobile-sub-num">{{ formatIndex(sIdx) }}</span>
+                                <span class="ms-mobile-sub-text">{{ t(sub.label) }}</span>
+                                <BaseIcon name="chevron-right" class="ms-mobile-sub-arrow" />
+                              </RouterLink>
+                              <div v-if="sub.subItems?.length" class="ms-mobile-leaf-row">
+                                <RouterLink
+                                  v-for="leaf in sub.subItems"
+                                  :key="leaf.key"
+                                  :to="`${site.basePath}${leaf.path}`"
+                                  class="ms-mobile-leaf-chip"
+                                  :tabindex="expandedMobileKey === item.key ? 0 : -1"
+                                  @click="closeMenus"
+                                >
+                                  {{ t(leaf.label) }}
+                                </RouterLink>
+                              </div>
+                            </template>
+                          </div>
+                        </div>
+                        <div v-else class="ms-mobile-standalone-wrap">
+                          <RouterLink
+                            :to="`${site.basePath}${child.path}`"
+                            class="ms-mobile-sub-item standalone"
+                            :tabindex="expandedMobileKey === item.key ? 0 : -1"
+                            @click="closeMenus"
+                          >
+                            <span class="ms-mobile-sub-text">{{ t(child.label) }}</span>
+                            <BaseIcon name="chevron-right" class="ms-mobile-sub-arrow" />
+                          </RouterLink>
+                          <div v-if="child.subItems?.length" class="ms-mobile-leaf-row">
                             <RouterLink
-                              v-for="(sub, sIdx) in child.items"
+                              v-for="sub in child.subItems"
                               :key="sub.key"
                               :to="`${site.basePath}${sub.path}`"
-                              class="ms-mobile-sub-item"
+                              class="ms-mobile-leaf-chip"
                               :tabindex="expandedMobileKey === item.key ? 0 : -1"
                               @click="closeMenus"
                             >
-                              <span class="ms-mobile-sub-num">{{ formatIndex(sIdx) }}</span>
-                              <span class="ms-mobile-sub-text">{{ t(sub.label) }}</span>
-                              <BaseIcon name="chevron-right" class="ms-mobile-sub-arrow" />
+                              {{ sub.code ? `${sub.code} ` : '' }}{{ t(sub.label) }}
                             </RouterLink>
                           </div>
                         </div>
-                        <RouterLink
-                          v-else
-                          :to="`${site.basePath}${child.path}`"
-                          class="ms-mobile-sub-item standalone"
-                          :tabindex="expandedMobileKey === item.key ? 0 : -1"
-                          @click="closeMenus"
-                        >
-                          <span class="ms-mobile-sub-text">{{ t(child.label) }}</span>
-                          <BaseIcon name="chevron-right" class="ms-mobile-sub-arrow" />
-                        </RouterLink>
                       </template>
                     </div>
                   </div>
@@ -459,7 +561,12 @@ onUnmounted(() => {
               <span>{{ t(site.ctaButton.label) }}</span>
               <BaseIcon name="arrow-right" class="ms-cta-arrow" />
             </RouterLink>
-            <RouterLink to="/" class="ms-mobile-hub" @click="closeMenus">
+            <RouterLink
+              v-if="site.id !== 'koh-slaket'"
+              to="/"
+              class="ms-mobile-hub"
+              @click="closeMenus"
+            >
               <BaseIcon name="hub-grid" class="hub-grid-icon" />
               <span>{{ t('nav.backAllSites') }}</span>
             </RouterLink>
@@ -498,14 +605,12 @@ onUnmounted(() => {
           <h4>{{ t('footer.otherSites') }}</h4>
           <ul>
             <li v-for="other in siblingSites" :key="other.id">
-              <BaseLink :to="other.basePath" :href="other.externalUrl">
+              <BaseLink
+                :to="other.id === 'koh-slaket' ? '/' : other.basePath"
+                :href="other.externalUrl"
+              >
                 {{ t(other.name) }} {{ other.externalUrl ? '↗' : '→' }}
               </BaseLink>
-            </li>
-            <li>
-              <RouterLink to="/" class="footer-hub-link">
-                ✦ {{ t('footer.returnHub') }}
-              </RouterLink>
             </li>
           </ul>
         </div>
@@ -864,7 +969,7 @@ html[lang='km'] .ms-nav-link {
 }
 
 .ms-dropdown.two-col {
-  width: 610px;
+  width: 660px;
   max-width: calc(100vw - 40px);
 }
 
@@ -929,7 +1034,7 @@ html[lang='km'] .ms-dd-col-label {
 
 .ms-dd-grid {
   display: grid;
-  grid-template-columns: 0.96fr 1.14fr;
+  grid-template-columns: 1.08fr 0.96fr;
   gap: 16px;
   align-items: stretch;
 }
@@ -948,6 +1053,130 @@ html[lang='km'] .ms-dd-col-label {
   flex-direction: column;
   gap: 10px;
   height: 100%;
+}
+
+.ms-dd-featured-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 10px 10px;
+  border-bottom: 1px solid rgba(72, 29, 41, 0.1);
+}
+
+.ms-dd-group-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #481d29;
+  line-height: 1.3;
+}
+
+.ms-dd-group-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #a67c35;
+  line-height: 1.3;
+}
+
+.ms-dd-featured-head:hover .ms-dd-group-title {
+  color: #a67c35;
+}
+
+.ms-dd-venue-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 10px 7px 32px;
+}
+
+.ms-dd-sub-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6b5f64;
+}
+
+.ms-dd-sub-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ms-dd-sub-chip {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #481d29;
+  border: 1px solid rgba(166, 124, 53, 0.4);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ms-dd-sub-chip:hover {
+  background-color: #481d29;
+  color: #ffffff;
+  border-color: #481d29;
+}
+
+.ms-dd-item-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-dd-inline-subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 11px 8px;
+}
+
+.ms-dd-inline-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #f7f2e8;
+  color: #481d29;
+  border: 1px solid rgba(166, 124, 53, 0.35);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ms-dd-inline-sub:hover {
+  background-color: #481d29;
+  color: #ffffff;
+  border-color: #481d29;
+}
+
+.ms-dd-sub-code {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #a67c35;
+}
+
+.ms-dd-inline-sub:hover .ms-dd-sub-code {
+  color: #e2be76;
+}
+
+.ms-mobile-leaf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0 8px 28px;
+}
+
+.ms-mobile-leaf-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #f7f2e8;
+  color: #481d29;
+  border: 1px solid rgba(166, 124, 53, 0.4);
 }
 
 .ms-dd-venue-list {
@@ -1019,9 +1248,43 @@ html[lang='km'] .ms-dd-col-label {
   transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
-.ms-dd-item-row:hover {
+.ms-dd-item-row:hover,
+.ms-dd-item-row.active {
   background-color: #f7f2e8;
   transform: translateX(2px);
+}
+
+.ms-dd-item-row.active strong {
+  color: #481d29;
+}
+
+.ms-dd-preview-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 10px;
+  height: 100%;
+}
+
+.ms-dd-preview-title {
+  font-family: var(--font-display-en);
+  font-size: 1.25rem;
+  color: #481d29;
+  line-height: 1.25;
+}
+
+.ms-dd-preview-desc {
+  font-size: 0.84rem;
+  color: #5a5256;
+  line-height: 1.55;
+}
+
+.ms-dd-preview-cta {
+  margin-top: 6px;
+  background-color: #ffffff;
+  border: 1px solid rgba(166, 124, 53, 0.4);
 }
 
 .ms-dd-item-text {

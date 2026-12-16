@@ -36,6 +36,7 @@ const route = useRoute()
 const { t } = useLanguage()
 
 const site = computed(() => microsites[props.siteId] || microsites['koh-slaket'])
+const siteHomePath = computed(() => (site.value.id === 'koh-slaket' ? '/' : site.value.basePath))
 
 const currentSection = computed(() => {
   const subpage = typeof route.params.subpage === 'string' ? route.params.subpage : ''
@@ -64,7 +65,7 @@ const parentSection = computed(() => {
 const subBreadcrumbs = computed(() => {
   if (!activeSectionData.value) return []
   return [
-    { label: t(site.value.name), to: site.value.basePath },
+    { label: t(site.value.name), to: siteHomePath.value },
     ...(parentSection.value
       ? [
           {
@@ -283,7 +284,7 @@ watchEffect(() => {
             >
               {{ t(parentSection.data.storyTitle || parentSection.data.title) }}
             </BaseButton>
-            <BaseButton v-else :to="site.basePath" variant="ghost" back>
+            <BaseButton v-else :to="siteHomePath" variant="ghost" back>
               {{ t('microsite.backToHome', { site: t(site.name) }) }}
             </BaseButton>
 
@@ -319,7 +320,7 @@ watchEffect(() => {
         :title="t(site.form.title)"
         :subtitle="t(site.form.lead)"
         :breadcrumbs="[
-          { label: t(site.name), to: site.basePath },
+          { label: t(site.name), to: siteHomePath },
           { label: t(site.form.eyebrow) },
         ]"
         size="compact"

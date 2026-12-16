@@ -41,30 +41,77 @@ export const microsites = {
       {
         key: 'hospitality-tourism',
         path: '/hospitality-tourism',
-        label: { en: 'Hospitality & Tourism', km: 'បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
+        label: {
+          en: 'Hospitality, Tourism & Lifestyle Innovation',
+          km: 'បដិសណ្ឋារកិច្ច ទេសចរណ៍ និងនវានុវត្តន៍ជីវិត',
+        },
         dropdownAlign: 'left',
         dropdownLayout: 'two-col',
-        secondaryColTitle: { en: 'Experiences & Services', km: 'សេវាកម្ម និងសកម្មភាពផ្សេងៗ' },
         children: [
           {
             key: 'fb',
             path: '/fb',
-            label: { en: 'F&B', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
-            desc: { en: '6 lakeside cafés & signature dining venues', km: 'ភោជនីយដ្ឋាន និងកាហ្វេមាត់ទឹកទាំង ៦ កន្លែង' },
+            label: {
+              en: 'Koh Slaket Lifestyle Resort',
+              km: 'រមណីយដ្ឋាន កោះស្លាកែត',
+            },
+            desc: {
+              en: 'Food & Beverage · 6 signature restaurants',
+              km: 'អាហារ និងភេសជ្ជៈ · ភោជនីយដ្ឋានទាំង ៦',
+            },
+            panelEyebrow: {
+              en: 'Food & Beverage',
+              km: 'អាហារ និងភេសជ្ជៈ',
+            },
+            panelTitle: {
+              en: 'Restaurant',
+              km: 'ភោជនីយដ្ឋាន',
+            },
             items: [
-              { key: 'the-shore-cafe', path: '/fb/the-shore-cafe', label: { en: 'The Shore Cafe', km: 'The Shore Cafe' } },
-              { key: 'lotuspond-restaurant', path: '/fb/lotuspond-restaurant', label: { en: 'LotusPond Restaurant', km: 'LotusPond Restaurant' } },
+              {
+                key: 'the-shore-cafe',
+                path: '/fb/the-shore-cafe',
+                label: { en: 'The Shore Café', km: 'The Shore Café' },
+                subGroupLabel: { en: 'Food & Drink Menu', km: 'ម៉ឺនុយអាហារ និងភេសជ្ជៈ' },
+                subItems: [
+                  {
+                    key: 'food-menu',
+                    path: '/fb/the-shore-cafe#food-menu',
+                    label: { en: 'Food', km: 'អាហារ (Food)' },
+                  },
+                  {
+                    key: 'drinks-menu',
+                    path: '/fb/the-shore-cafe#drinks-menu',
+                    label: { en: 'Drinks', km: 'ភេសជ្ជៈ (Drinks)' },
+                  },
+                ],
+              },
+              { key: 'lotuspond-restaurant', path: '/fb/lotuspond-restaurant', label: { en: 'LotusPond', km: 'LotusPond' } },
               { key: 'lertek', path: '/fb/lertek', label: { en: 'LERTEK', km: 'LERTEK' } },
+              { key: 'bokleak', path: '/fb/bokleak', label: { en: 'Bokleak', km: 'បុកលាក់ (Bokleak)' } },
               { key: 'kampingpouy-ler', path: '/fb/kampingpouy-ler', label: { en: 'Kampingpouy Ler', km: 'កំពីងពួយលើ (Kampingpouy Ler)' } },
               { key: 'kampingpouy-krom', path: '/fb/kampingpouy-krom', label: { en: 'Kampingpouy Krom', km: 'កំពីងពួយក្រោម (Kampingpouy Krom)' } },
-              { key: 'bokleak', path: '/fb/bokleak', label: { en: 'Bokleak', km: 'បុកលាក់ (Bokleak)' } },
             ],
           },
           {
             key: 'retails',
             path: '/retails',
             label: { en: 'Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម' },
-            desc: { en: 'Curated Khmer crafts, gifts & resort boutiques', km: 'ហាងសិប្បកម្ម វត្ថុអនុស្សាវរីយ៍ និងទំនិញជ្រើសរើស' },
+            desc: { en: 'Curated resort mart & Cambodian craft boutiques', km: 'ហាងទំនិញ និងសិប្បកម្មខ្មែរជ្រើសរើស' },
+            panelEyebrow: { en: 'Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម' },
+            panelTitle: { en: 'Boutiques & Mart', km: 'ហាងទំនិញប្រចាំរមណីយដ្ឋាន' },
+            items: [
+              {
+                key: 'cc-mart',
+                path: '/retails#cc-mart',
+                label: { en: 'C & C Mart', km: 'C & C Mart' },
+              },
+              {
+                key: 'romdoul-malis-rout',
+                path: '/retails#romdoul-malis-rout',
+                label: { en: 'Romdoul Malis Rout', km: 'Romdoul Malis Rout' },
+              },
+            ],
           },
           {
             key: 'recreation',
@@ -81,8 +128,14 @@ export const microsites = {
           {
             key: 'commercial-photography',
             path: '/commercial-photography',
-            label: { en: 'Commercial Photography', km: 'សេវាថតរូបពាណិជ្ជកម្ម' },
-            desc: { en: 'Architectural & editorial resort shoot venues', km: 'ទីតាំងថតរូបពាណិជ្ជកម្ម និងស្ពតផ្សព្វផ្សាយ' },
+            label: {
+              en: 'Pre-wedding & Commercial Photography',
+              km: 'ថតរូប Pre-wedding និងពាណិជ្ជកម្ម',
+            },
+            desc: {
+              en: 'Romantic pre-wedding & editorial resort shoot venues',
+              km: 'ទីតាំងថតរូប Pre-wedding ពាណិជ្ជកម្ម និងស្ពតផ្សព្វផ្សាយ',
+            },
           },
           {
             key: 'arts-culture',
@@ -246,8 +299,14 @@ export const microsites = {
     sections: {
       'hospitality-tourism': {
         homePreview: true,
-        eyebrow: { en: '01 · Hospitality & Tourism', km: '១ · បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
-        storyTitle: { en: 'Hospitality & Tourism', km: 'បដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
+        eyebrow: {
+          en: '1. Hospitality, Tourism & Lifestyle Innovation',
+          km: '១. បដិសណ្ឋារកិច្ច ទេសចរណ៍ និងនវានុវត្តន៍ជីវិត',
+        },
+        storyTitle: {
+          en: 'Hospitality, Tourism & Lifestyle Innovation',
+          km: 'បដិសណ្ឋារកិច្ច ទេសចរណ៍ និងនវានុវត្តន៍ជីវិត',
+        },
         title: { en: 'Six signature experiences at Koh Slakèt Resort', km: 'បទពិសោធន៍ទាំង ៦ នៅរមណីយដ្ឋាន កោះស្លាកែត' },
         lead: {
           en: 'Share a meal by the water, discover local Khmer artisans, or host conferences and celebrations surrounded by tranquil gardens.',
@@ -282,10 +341,13 @@ export const microsites = {
             id: 'fb',
             to: '/koh-slaket/fb',
             image: '/images/fb-the-shore-cafe.jpg',
-            title: { en: 'F&B — Food & Beverage', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
+            title: {
+              en: 'Koh Slaket Lifestyle Resort — Food & Beverage',
+              km: 'រមណីយដ្ឋាន កោះស្លាកែត — អាហារ និងភេសជ្ជៈ',
+            },
             description: {
-              en: 'Six signature cafés and lakeside restaurants including The Shore Cafe, LotusPond Restaurant, LERTEK, Kampingpouy Ler, Kampingpouy Krom, and Bokleak.',
-              km: 'ហាងកាហ្វេ និងភោជនីយដ្ឋានមាត់ទឹកទាំង ៦ រួមមាន The Shore Cafe, LotusPond Restaurant, LERTEK, កំពីងពួយលើ, កំពីងពួយក្រោម និងបុកលាក់។',
+              en: 'Six signature restaurants: The Shore Café (Food & Drink Menu), LotusPond, LERTEK, Bokleak, Kampingpouy Ler, and Kampingpouy Krom.',
+              km: 'ភោជនីយដ្ឋានទាំង ៦៖ The Shore Café, LotusPond, LERTEK, បុកលាក់ (Bokleak), កំពីងពួយលើ និងកំពីងពួយក្រោម។',
             },
           },
           {
@@ -295,8 +357,8 @@ export const microsites = {
             image: '/images/pillar-harmony.jpg',
             title: { en: 'Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម' },
             description: {
-              en: 'Boutiques celebrating Cambodian artisans, silk, ceramics and thoughtful keepsakes.',
-              km: 'ហាងទំនិញជ្រើសរើសដែលបង្ហាញពីស្នាដៃសិប្បករខ្មែរ និងវត្ថុអនុស្សាវរីយ៍មានតម្លៃ។',
+              en: 'Featuring C & C Mart and Romdoul Malis Rout — everyday resort essentials, Cambodian crafts, and thoughtful keepsakes.',
+              km: 'រួមមាន C & C Mart និង Romdoul Malis Rout សម្រាប់ទំនិញប្រើប្រាស់ សិប្បកម្មខ្មែរ និងវត្ថុអនុស្សាវរីយ៍។',
             },
           },
           {
@@ -326,10 +388,13 @@ export const microsites = {
             id: 'commercial-photography',
             to: '/koh-slaket/commercial-photography',
             image: '/images/pillar-film-media.jpg',
-            title: { en: 'Commercial Photography', km: 'សេវាថតរូបពាណិជ្ជកម្ម' },
+            title: {
+              en: 'Pre-wedding & Commercial Photography',
+              km: 'ថតរូប Pre-wedding និងពាណិជ្ជកម្ម',
+            },
             description: {
-              en: 'Architectural timber pavilions, lotus water gardens and golden natural light for editorial and brand shoots.',
-              km: 'ទីតាំងស្ថាបត្យកម្មប្រណីត សួនទឹក និងទេសភាពធម្មជាតិសម្រាប់ការថតរូបពាណិជ្ជកម្ម។',
+              en: 'Architectural timber pavilions, lotus water gardens and golden natural light for pre-wedding, editorial and brand shoots.',
+              km: 'ទីតាំងស្ថាបត្យកម្មប្រណីត សួនទឹក និងទេសភាពធម្មជាតិសម្រាប់ការថតរូប Pre-wedding និងពាណិជ្ជកម្ម។',
             },
           },
           {
@@ -347,21 +412,24 @@ export const microsites = {
       },
       fb: {
         homePreview: false,
-        eyebrow: { en: '1.1 · Food & Beverage', km: '១.១ · អាហារ និងភេសជ្ជៈ (F&B)' },
-        storyTitle: { en: 'Food & Beverage', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
-        title: { en: 'Six dining & café destinations at Koh Slakèt', km: 'ភោជនីយដ្ឋាន និងហាងកាហ្វេទាំង ៦ នៅកោះស្លាកែត' },
+        eyebrow: {
+          en: '1.1 Koh Slaket Lifestyle Resort · 1.1.1 Food & Beverage',
+          km: '១.១ រមណីយដ្ឋាន កោះស្លាកែត · ១.១.១ អាហារ និងភេសជ្ជៈ',
+        },
+        storyTitle: { en: 'Food & Beverage · Restaurant', km: 'អាហារ និងភេសជ្ជៈ · ភោជនីយដ្ឋាន' },
+        title: { en: 'Six dining & café restaurants at Koh Slaket Lifestyle Resort', km: 'ភោជនីយដ្ឋាន និងហាងកាហ្វេទាំង ៦ នៅរមណីយដ្ឋាន កោះស្លាកែត' },
         lead: {
-          en: 'From artisan lakeside coffee and serene lotus-pond dining to traditional Khmer comfort dishes across six distinct venues.',
+          en: 'From artisan lakeside coffee and serene lotus-pond dining to traditional Khmer comfort dishes across six distinct restaurants.',
           km: 'ចាប់ពីកាហ្វេមាត់ទឹក អាហារដ្ឋានស្រះឈូក រហូតដល់ម្ហូបខ្មែរប្រចាំតំបន់នៅទីតាំងទាំង ៦ របស់កោះស្លាកែត។',
         },
         story: [
           {
-            en: 'Dining at Koh Slakèt unfolds across six distinct culinary spaces beside tranquil waters and shaded timber pavilions. Whether pausing for morning coffee overlooking the shore or sharing an unhurried family feast beside blooming lotus ponds, every table celebrates fresh Cambodian ingredients and warm Khmer hospitality.',
-            km: 'បទពិសោធន៍អាហារនៅកោះស្លាកែតរួមមានទីតាំងទាំង ៦ ដែលមានបរិយាកាសដោយឡែកពីគ្នានៅមាត់ទឹក និងក្រោមម្លប់សាលាឈើ។ មិនថាអ្នកមកផឹកកាហ្វេពេលព្រឹក ឬជួបជុំគ្រួសារនៅមាត់ស្រះឈូក គ្រប់មុខម្ហូបសុទ្ធតែប្រើគ្រឿងផ្សំស្រស់ៗ និងបដិសណ្ឋារកិច្ចខ្មែរដ៏កក់ក្តៅ។',
+            en: 'Dining at Koh Slaket Lifestyle Resort unfolds across six distinct culinary spaces beside tranquil waters and shaded timber pavilions. Whether pausing for morning coffee overlooking the shore or sharing an unhurried family feast beside blooming lotus ponds, every table celebrates fresh Cambodian ingredients and warm Khmer hospitality.',
+            km: 'បទពិសោធន៍អាហារនៅរមណីយដ្ឋានកោះស្លាកែតរួមមានទីតាំងទាំង ៦ ដែលមានបរិយាកាសដោយឡែកពីគ្នានៅមាត់ទឹក និងក្រោមម្លប់សាលាឈើ។ មិនថាអ្នកមកផឹកកាហ្វេពេលព្រឹក ឬជួបជុំគ្រួសារនៅមាត់ស្រះឈូក គ្រប់មុខម្ហូបសុទ្ធតែប្រើគ្រឿងផ្សំស្រស់ៗ និងបដិសណ្ឋារកិច្ចខ្មែរដ៏កក់ក្តៅ។',
           },
           {
-            en: 'From contemporary café pours at The Shore Cafe and refined lakeside dining at LotusPond Restaurant to distinctive flavours at LERTEK, Kampingpouy Ler, Kampingpouy Krom, and Bokleak, each venue offers its own rhythm of gathering and taste.',
-            km: 'ចាប់ពី The Shore Cafe និង LotusPond Restaurant រហូតដល់ LERTEK, កំពីងពួយលើ (Kampingpouy Ler), កំពីងពួយក្រោម (Kampingpouy Krom) និងបុកលាក់ (Bokleak) កន្លែងនីមួយៗផ្តល់ជូនរសជាតិ និងបរិយាកាសដ៏គួរឱ្យចងចាំ។',
+            en: 'Explore The Shore Café (with its full Food & Drink Menu), LotusPond, LERTEK, Bokleak, Kampingpouy Ler, and Kampingpouy Krom — each offering its own rhythm of gathering and taste.',
+            km: 'ស្វែងយល់ពី The Shore Café (ជាមួយម៉ឺនុយអាហារ និងភេសជ្ជៈ), LotusPond, LERTEK, បុកលាក់ (Bokleak), កំពីងពួយលើ (Kampingpouy Ler) និងកំពីងពួយក្រោម (Kampingpouy Krom)។',
           },
         ],
         image: '/images/pillar-hospitality.jpg',
@@ -371,10 +439,10 @@ export const microsites = {
             id: 'the-shore-cafe',
             to: '/koh-slaket/fb/the-shore-cafe',
             image: '/images/fb-the-shore-cafe.jpg',
-            title: { en: 'The Shore Cafe', km: 'The Shore Cafe' },
+            title: { en: 'The Shore Café', km: 'The Shore Café' },
             description: {
-              en: 'Waterfront specialty coffee, fresh pastries, and tranquil morning breezes beside the shore.',
-              km: 'ហាងកាហ្វេមាត់ទឹកជាមួយភេសជ្ជៈពិសេស នំដុតថ្មីៗ និងខ្យល់អាកាសបរិសុទ្ធពេលព្រឹក។',
+              en: 'Waterfront specialty coffee, curated Food & Drink Menu (Food & Drinks), and tranquil morning breezes beside the shore.',
+              km: 'ហាងកាហ្វេមាត់ទឹកជាមួយម៉ឺនុយអាហារ និងភេសជ្ជៈពិសេស នំដុតថ្មីៗ និងខ្យល់អាកាសបរិសុទ្ធពេលព្រឹក។',
             },
           },
           {
@@ -382,7 +450,7 @@ export const microsites = {
             id: 'lotuspond-restaurant',
             to: '/koh-slaket/fb/lotuspond-restaurant',
             image: '/images/pillar-hospitality.jpg',
-            title: { en: 'LotusPond Restaurant', km: 'LotusPond Restaurant' },
+            title: { en: 'LotusPond', km: 'LotusPond' },
             description: {
               en: 'Signature lakeside dining celebrating seasonal Khmer cuisine surrounded by blooming lotus gardens.',
               km: 'ភោជនីយដ្ឋានសំខាន់នៅមាត់ស្រះឈូក ដែលបម្រើម្ហូបខ្មែរប្រចាំរដូវប្រកបដោយឱជារស។',
@@ -401,6 +469,17 @@ export const microsites = {
           },
           {
             code: '04',
+            id: 'bokleak',
+            to: '/koh-slaket/fb/bokleak',
+            image: '/images/fb-bokleak.jpg',
+            title: { en: 'Bokleak', km: 'បុកលាក់ (Bokleak)' },
+            description: {
+              en: 'Beloved Cambodian pounded salads, bold herbs, and lively street-heritage flavours crafted fresh to order.',
+              km: 'មុខម្ហូបបុក និងញាំបែបខ្មែររសជាតិដើមប្រកបដោយជីរ និងគ្រឿងទេសស្រស់ៗធ្វើតាមការកម្ម៉ង់។',
+            },
+          },
+          {
+            code: '05',
             id: 'kampingpouy-ler',
             to: '/koh-slaket/fb/kampingpouy-ler',
             image: '/images/fb-kampingpouy-ler.jpg',
@@ -411,7 +490,7 @@ export const microsites = {
             },
           },
           {
-            code: '05',
+            code: '06',
             id: 'kampingpouy-krom',
             to: '/koh-slaket/fb/kampingpouy-krom',
             image: '/images/fb-kampingpouy-krom.jpg',
@@ -421,57 +500,48 @@ export const microsites = {
               km: 'កន្លែងអង្គុយជាប់មាត់ទឹកផ្នែកខាងក្រោមសម្រាប់អាហារពេលរសៀល ភេសជ្ជៈត្រជាក់ និងការសន្ទនាកក់ក្តៅ។',
             },
           },
-          {
-            code: '06',
-            id: 'bokleak',
-            to: '/koh-slaket/fb/bokleak',
-            image: '/images/fb-bokleak.jpg',
-            title: { en: 'Bokleak', km: 'បុកលាក់ (Bokleak)' },
-            description: {
-              en: 'Beloved Cambodian pounded salads, bold herbs, and lively street-heritage flavours crafted fresh to order.',
-              km: 'មុខម្ហូបបុក និងញាំបែបខ្មែររសជាតិដើមប្រកបដោយជីរ និងគ្រឿងទេសស្រស់ៗធ្វើតាមការកម្ម៉ង់។',
-            },
-          },
         ],
       },
       'the-shore-cafe': {
         homePreview: false,
         parentKey: 'fb',
-        eyebrow: { en: 'F&B · 01 · The Shore Cafe', km: 'អាហារ និងភេសជ្ជៈ · ០១ · The Shore Cafe' },
-        storyTitle: { en: 'The Shore Cafe', km: 'The Shore Cafe' },
-        title: { en: 'Waterfront coffee & morning serenity', km: 'កាហ្វេមាត់ទឹក និងបរិយាកាសស្ងប់ស្ងាត់ពេលព្រឹក' },
+        eyebrow: { en: '1.1.1 Food & Beverage · 01 · The Shore Café', km: '១.១.១ អាហារ និងភេសជ្ជៈ · ០១ · The Shore Café' },
+        storyTitle: { en: 'The Shore Café', km: 'The Shore Café' },
+        title: { en: 'Waterfront coffee, Food & Drink Menu & morning serenity', km: 'កាហ្វេមាត់ទឹក ម៉ឺនុយអាហារ-ភេសជ្ជៈ និងបរិយាកាសស្ងប់ស្ងាត់' },
         lead: {
-          en: 'Handcrafted specialty espresso, crisp artisan pastries, and tranquil morning breezes beside Koh Slakèt’s calm lakeside shore.',
-          km: 'កាហ្វេពិសេសឆុងថ្មីៗ នំដុតស្រស់ៗ និងខ្យល់អាកាសបរិសុទ្ធនាពេលព្រឹកនៅជាប់មាត់ទឹកកោះស្លាកែត។',
+          en: 'Handcrafted specialty Drinks, freshly prepared Food and artisan pastries, and tranquil morning breezes beside Koh Slakèt’s calm lakeside shore.',
+          km: 'ភេសជ្ជៈពិសេសឆុងថ្មីៗ អាហារ និងនំដុតស្រស់ៗ រួមជាមួយខ្យល់អាកាសបរិសុទ្ធនាពេលព្រឹកនៅជាប់មាត់ទឹកកោះស្លាកែត។',
         },
         story: [
           {
-            en: 'Set beneath warm timber eaves at the water’s edge, The Shore Cafe welcomes early risers, families, and remote creatives to pause with freshly pulled espresso, single-origin pour-overs, and flaky morning pastries baked daily.',
-            km: 'ស្ថិតនៅក្រោមដំបូលឈើដ៏កក់ក្តៅជាប់មាត់ទឹក The Shore Cafe ស្វាគមន៍ភ្ញៀវទេសចរ គ្រួសារ និងអ្នកធ្វើការងារច្នៃប្រឌិតឱ្យមកសម្រាកជាមួយកាហ្វេឆុងថ្មីៗ និងនំដុតប្រចាំថ្ងៃ។',
+            en: 'Set beneath warm timber eaves at the water’s edge, The Shore Café welcomes early risers, families, and remote creatives to pause with freshly pulled espresso, single-origin pour-overs, and flaky morning pastries baked daily.',
+            km: 'ស្ថិតនៅក្រោមដំបូលឈើដ៏កក់ក្តៅជាប់មាត់ទឹក The Shore Café ស្វាគមន៍ភ្ញៀវទេសចរ គ្រួសារ និងអ្នកធ្វើការងារច្នៃប្រឌិតឱ្យមកសម្រាកជាមួយកាហ្វេឆុងថ្មីៗ និងនំដុតប្រចាំថ្ងៃ។',
           },
           {
-            en: 'Framed by swaying palms and drifting lotus blossoms across sunlit waters, every table invites unhurried conversation, quiet reading, and gentle connection with nature from sunrise into late afternoon.',
-            km: 'ហ៊ុមព័ទ្ធដោយដើមឈើបៃតង និងស្រះឈូកក្រោមពន្លឺថ្ងៃពេលព្រឹក គ្រប់តុអង្គុយផ្តល់ភាពស្ងប់ស្ងាត់ និងផាសុកភាពសម្រាប់ការសន្ទនា ការអានសៀវភៅ និងការសម្រាកលំហែ។',
+            en: 'Framed by swaying palms and drifting lotus blossoms across sunlit waters, our Food & Drink Menu pairs comforting breakfast plates and baked treats with signature hot and iced beverages from sunrise into late afternoon.',
+            km: 'ហ៊ុមព័ទ្ធដោយដើមឈើបៃតង និងស្រះឈូកក្រោមពន្លឺថ្ងៃពេលព្រឹក ម៉ឺនុយអាហារ និងភេសជ្ជៈរបស់យើងបម្រើអាហារពេលព្រឹក នំដុត និងភេសជ្ជៈក្តៅ-ត្រជាក់ពេញមួយថ្ងៃ។',
           },
         ],
         image: '/images/fb-the-shore-cafe.jpg',
         items: [
           {
             code: '01',
-            image: '/images/shore-cafe-coffee.jpg',
-            title: { en: 'Specialty Espresso & Pour-Overs', km: 'កាហ្វេ Espresso និង Pour-Over ពិសេស' },
+            id: 'food-menu',
+            image: '/images/shore-cafe-pastries.jpg',
+            title: { en: 'Food — Food & Drink Menu', km: 'អាហារ (Food) — ម៉ឺនុយអាហារ និងភេសជ្ជៈ' },
             description: {
-              en: 'Small-batch roasted beans and chilled seasonal signatures crafted with precision.',
-              km: 'គ្រាប់កាហ្វេលីងថ្មីៗ និងភេសជ្ជៈត្រជាក់ប្រចាំរដូវឆុងដោយអ្នកជំនាញ។',
+              en: 'Warm croissants, tropical tarts, light café plates, and savoury breakfast pairings fresh from our kitchen.',
+              km: 'នំក្រូសង់ក្តៅៗ នំផ្លែឈើស្រស់ អាហារសម្រន់ និងអាហារពេលព្រឹកសម្រាប់ទទួលទានជាមួយកាហ្វេ។',
             },
           },
           {
             code: '02',
-            image: '/images/shore-cafe-pastries.jpg',
-            title: { en: 'Artisan Morning Pastries', km: 'នំដុតថ្មីៗពេលព្រឹក' },
+            id: 'drinks-menu',
+            image: '/images/shore-cafe-coffee.jpg',
+            title: { en: 'Drinks — Food & Drink Menu', km: 'ភេសជ្ជៈ (Drinks) — ម៉ឺនុយអាហារ និងភេសជ្ជៈ' },
             description: {
-              en: 'Warm croissants, tropical tarts, and savoury breakfast pairings fresh from our kitchen.',
-              km: 'នំក្រូសង់ក្តៅៗ នំផ្លែឈើស្រស់ និងអាហារពេលព្រឹកសម្រាប់ទទួលទានជាមួយកាហ្វេ។',
+              en: 'Small-batch specialty espresso, single-origin pour-overs, botanical teas, and chilled seasonal signatures.',
+              km: 'គ្រាប់កាហ្វេលីងថ្មីៗ កាហ្វេ Espresso, Pour-Over តែធម្មជាតិ និងភេសជ្ជៈត្រជាក់ប្រចាំរដូវ។',
             },
           },
           {
@@ -497,8 +567,8 @@ export const microsites = {
       'lotuspond-restaurant': {
         homePreview: false,
         parentKey: 'fb',
-        eyebrow: { en: 'F&B · 02 · LotusPond Restaurant', km: 'អាហារ និងភេសជ្ជៈ · ០២ · LotusPond Restaurant' },
-        storyTitle: { en: 'LotusPond Restaurant', km: 'LotusPond Restaurant' },
+        eyebrow: { en: '1.1.1 Food & Beverage · 02 · LotusPond', km: '១.១.១ អាហារ និងភេសជ្ជៈ · ០២ · LotusPond' },
+        storyTitle: { en: 'LotusPond', km: 'LotusPond' },
         title: { en: 'Signature Khmer dining by the lotus pond', km: 'ភោជនីយដ្ឋានម្ហូបខ្មែរប្រចាំត្រកូលនៅមាត់ស្រះឈូក' },
         lead: {
           en: 'Celebrating seasonal Cambodian gastronomy, refined presentation, and gracious lakeside hospitality beneath lantern-lit timber pavilions.',
@@ -617,7 +687,7 @@ export const microsites = {
       'kampingpouy-ler': {
         homePreview: false,
         parentKey: 'fb',
-        eyebrow: { en: 'F&B · 04 · Kampingpouy Ler', km: 'អាហារ និងភេសជ្ជៈ · ០៤ · កំពីងពួយលើ' },
+        eyebrow: { en: '1.1.1 Food & Beverage · 05 · Kampingpouy Ler', km: '១.១.១ អាហារ និងភេសជ្ជៈ · ០៥ · កំពីងពួយលើ' },
         storyTitle: { en: 'Kampingpouy Ler', km: 'កំពីងពួយលើ (Kampingpouy Ler)' },
         title: { en: 'Upper-terrace regional Khmer cuisine', km: 'សាលាម្ហូបខ្មែររសជាតិដើមនៅទីតាំងខាងលើ' },
         lead: {
@@ -677,7 +747,7 @@ export const microsites = {
       'kampingpouy-krom': {
         homePreview: false,
         parentKey: 'fb',
-        eyebrow: { en: 'F&B · 05 · Kampingpouy Krom', km: 'អាហារ និងភេសជ្ជៈ · ០៥ · កំពីងពួយក្រោម' },
+        eyebrow: { en: '1.1.1 Food & Beverage · 06 · Kampingpouy Krom', km: '១.១.១ អាហារ និងភេសជ្ជៈ · ០៦ · កំពីងពួយក្រោម' },
         storyTitle: { en: 'Kampingpouy Krom', km: 'កំពីងពួយក្រោម (Kampingpouy Krom)' },
         title: { en: 'Water-edge deck & relaxed afternoon dining', km: 'កន្លែងអង្គុយជាប់មាត់ទឹក និងអាហារពេលរសៀល' },
         lead: {
@@ -737,7 +807,7 @@ export const microsites = {
       bokleak: {
         homePreview: false,
         parentKey: 'fb',
-        eyebrow: { en: 'F&B · 06 · Bokleak', km: 'អាហារ និងភេសជ្ជៈ · ០៦ · បុកលាក់' },
+        eyebrow: { en: '1.1.1 Food & Beverage · 04 · Bokleak', km: '១.១.១ អាហារ និងភេសជ្ជៈ · ០៤ · បុកលាក់' },
         storyTitle: { en: 'Bokleak', km: 'បុកលាក់ (Bokleak)' },
         title: { en: 'Lively Cambodian pounded salads & bold herbs', km: 'មុខម្ហូបបុក និងញាំបែបខ្មែររសជាតិដើម' },
         lead: {
@@ -814,7 +884,28 @@ export const microsites = {
           },
         ],
         image: '/images/pillar-hospitality.jpg',
-        items: [],
+        items: [
+          {
+            code: '1.2.1',
+            id: 'cc-mart',
+            image: '/images/pillar-hospitality.jpg',
+            title: { en: 'C & C Mart', km: 'C & C Mart' },
+            description: {
+              en: 'Convenient resort mart offering fresh daily essentials, snacks, beverages, and thoughtful travel necessities for visitors and families.',
+              km: 'ហាងទំនិញទំនើបប្រចាំរមណីយដ្ឋានដែលផ្តល់ជូនគ្រឿងឧបភោគបរិភោគ ភេសជ្ជៈ និងសម្ភារៈប្រើប្រាស់ប្រចាំថ្ងៃ។',
+            },
+          },
+          {
+            code: '1.2.2',
+            id: 'romdoul-malis-rout',
+            image: '/images/pillar-harmony.jpg',
+            title: { en: 'Romdoul Malis Rout', km: 'Romdoul Malis Rout' },
+            description: {
+              en: 'Curated Cambodian boutique showcasing traditional Khmer textiles, artisan crafts, botanical care, and meaningful heritage keepsakes.',
+              km: 'ហាងផលិតផលខ្មែរជ្រើសរើសដែលបង្ហាញពីក្រណាត់សូត្រ សិប្បកម្មប្រពៃណី និងវត្ថុអនុស្សាវរីយ៍មានតម្លៃ។',
+            },
+          },
+        ],
       },
       recreation: {
         homePreview: false,
@@ -862,12 +953,21 @@ export const microsites = {
       },
       'commercial-photography': {
         homePreview: false,
-        eyebrow: { en: '1.5 · Commercial Photography', km: '១.៥ · សេវាថតរូបពាណិជ្ជកម្ម' },
-        storyTitle: { en: 'Commercial Photography', km: 'សេវាថតរូបពាណិជ្ជកម្ម' },
-        title: { en: 'Architectural timber pavilions and golden-hour backdrops', km: 'ទីតាំងស្ថាបត្យកម្មប្រណីត និងទេសភាពសម្រាប់ការថតរូប' },
+        eyebrow: {
+          en: '1.5 · Pre-wedding & Commercial Photography',
+          km: '១.៥ · ថតរូប Pre-wedding និងពាណិជ្ជកម្ម',
+        },
+        storyTitle: {
+          en: 'Pre-wedding & Commercial Photography',
+          km: 'ថតរូប Pre-wedding និងពាណិជ្ជកម្ម',
+        },
+        title: {
+          en: 'Romantic pre-wedding, timber pavilions and golden-hour backdrops',
+          km: 'ទីតាំងថតរូប Pre-wedding ស្ថាបត្យកម្មប្រណីត និងទេសភាពធម្មជាតិ',
+        },
         lead: {
-          en: 'Serene water reflections, traditional Khmer pavilions, and lush gardens curated for editorial campaigns, fashion, and brand shoots.',
-          km: 'ផ្ទៃទឹកថ្លា សាលាឈើប្រពៃណី និងសួនច្បារបៃតងសម្រាប់ការថតរូបពាណិជ្ជកម្ម ម៉ូដ និងយុទ្ធនាការម៉ាកយីហោ។',
+          en: 'Serene water reflections, traditional Khmer pavilions, and lush gardens curated for pre-wedding sessions, editorial campaigns, fashion, and brand shoots.',
+          km: 'ផ្ទៃទឹកថ្លា សាលាឈើប្រពៃណី និងសួនច្បារបៃតងសម្រាប់ការថតរូប Pre-wedding ម៉ូដ និងយុទ្ធនាការម៉ាកយីហោ។',
         },
         story: [
           {

@@ -1,15 +1,15 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-
-const MicrositeView = () => import('../views/MicrositeView.vue')
+import MicrositeView from '../views/MicrositeView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    /* DEFAULT HOMEPAGE: Koh Slakèt Flagship Website */
     {
       path: '/',
       name: 'home',
-      component: HomeView,
+      component: MicrositeView,
+      props: { siteId: 'koh-slaket' },
       meta: { standalone: true },
     },
     /* 6 INDEPENDENT WEBSITES — Each with its own custom Navbar, Theme, Pages & Footer */
@@ -55,7 +55,9 @@ const router = createRouter({
         window.location.href = 'https://www.kouprengpret.com/'
         return false
       },
-      component: HomeView,
+      component: MicrositeView,
+      props: { siteId: 'koh-slaket' },
+      meta: { standalone: true },
     },
     /* Legacy group pages preserved */
     {
