@@ -24,6 +24,7 @@ const activeIndicator = ref({ left: 0, width: 0, ready: false })
 const hoverIndicator = ref({ left: 0, width: 0, visible: false })
 const openDropdownKey = ref(null)
 const activeDropdownChildKey = ref(null)
+const expandedVenueKey = ref(null)
 const expandedMobileKey = ref(null)
 
 const siblingSites = computed(() => micrositeList.filter((s) => s.id !== props.site.id))
@@ -63,10 +64,30 @@ function handleNavHover(idx, item) {
       visible: true,
     }
   }
-  openDropdownKey.value = item?.children?.length ? item.key : null
-  if (item?.dropdownLayout === 'two-col' && item.children?.length) {
+  const nextKey = item?.children?.length ? item.key : null
+  const isSwitchingDropdown = openDropdownKey.value !== nextKey
+  if (isSwitchingDropdown) {
+    expandedVenueKey.value = null
+  }
+  openDropdownKey.value = nextKey
+  if (
+    item?.dropdownLayout === 'two-col' &&
+    item.children?.length &&
+    (isSwitchingDropdown || !item.children.some((c) => c.key === activeDropdownChildKey.value))
+  ) {
     activeDropdownChildKey.value = item.children[0].key
   }
+}
+
+function selectDropdownChild(key) {
+  if (activeDropdownChildKey.value !== key) {
+    activeDropdownChildKey.value = key
+    expandedVenueKey.value = null
+  }
+}
+
+function toggleVenueSub(key) {
+  expandedVenueKey.value = expandedVenueKey.value === key ? null : key
 }
 
 function getActiveDropdownChild(item) {
@@ -80,16 +101,19 @@ function handleNavLeave() {
   hoverIndicator.value = { ...hoverIndicator.value, visible: false }
   openDropdownKey.value = null
   activeDropdownChildKey.value = null
+  expandedVenueKey.value = null
 }
 
 function closeMenus() {
   openDropdownKey.value = null
   activeDropdownChildKey.value = null
+  expandedVenueKey.value = null
   mobileOpen.value = false
 }
 
 function toggleMobileGroup(key) {
   expandedMobileKey.value = expandedMobileKey.value === key ? null : key
+  expandedVenueKey.value = null
 }
 
 function handleKeydown(e) {
@@ -106,6 +130,7 @@ watch(mobileOpen, (open) => {
   document.body.style.overflow = open ? 'hidden' : ''
   if (!open) {
     expandedMobileKey.value = null
+    expandedVenueKey.value = null
   }
 })
 
@@ -278,8 +303,8 @@ onUnmounted(() => {
                       :to="`${site.basePath}${child.path}`"
                       class="ms-dd-item-row"
                       :class="{ active: getActiveDropdownChild(item)?.key === child.key }"
-                      @mouseenter="activeDropdownChildKey = child.key"
-                      @focus="activeDropdownChildKey = child.key"
+                      @mouseenter="selectDropdownChild(child.key)"
+                      @focus="selectDropdownChild(child.key)"
                       @click="closeMenus"
                     >
                       <span class="ms-dd-item-text">
@@ -322,7 +347,20 @@ onUnmounted(() => {
                             v-for="(sub, sIdx) in getActiveDropdownChild(item).items"
                             :key="sub.key"
                           >
+                            <button
+                              v-if="sub.subItems?.length"
+                              type="button"
+                              class="ms-dd-venue-link ms-dd-venue-toggle"
+                              :class="{ expanded: expandedVenueKey === sub.key }"
+                              :aria-expanded="expandedVenueKey === sub.key"
+                              @click="toggleVenueSub(sub.key)"
+                            >
+                              <span class="ms-dd-index">{{ formatIndex(sIdx) }}</span>
+                              <span class="ms-dd-venue-name">{{ t(sub.label) }}</span>
+                              <span class="ms-dd-chevron" aria-hidden="true">›</span>
+                            </button>
                             <RouterLink
+                              v-else
                               :to="`${site.basePath}${sub.path}`"
                               class="ms-dd-venue-link"
                               @click="closeMenus"
@@ -332,9 +370,12 @@ onUnmounted(() => {
                               <span class="ms-dd-chevron" aria-hidden="true">›</span>
                             </RouterLink>
 
-                            <div v-if="sub.subItems?.length" class="ms-dd-venue-sub">
+                            <div
+                              v-if="sub.subItems?.length && expandedVenueKey === sub.key"
+                              class="ms-dd-venue-sub"
+                            >
                               <span v-if="sub.subGroupLabel" class="ms-dd-sub-label">
-                                {{ t(sub.subGroupLabel) }}:
+                                {{ t(sub.subGroupLabel) }}
                               </span>
                               <div class="ms-dd-sub-chips">
                                 <RouterLink
@@ -344,7 +385,8 @@ onUnmounted(() => {
                                   class="ms-dd-sub-chip"
                                   @click="closeMenus"
                                 >
-                                  {{ t(leaf.label) }}
+                                  <span class="ms-dd-sub-chip-label">{{ t(leaf.label) }}</span>
+                                  <span class="ms-dd-sub-chip-arrow" aria-hidden="true">›</span>
                                 </RouterLink>
                               </div>
                             </div>
@@ -500,7 +542,25 @@ onUnmounted(() => {
                           </RouterLink>
                           <div class="ms-mobile-sub-list">
                             <template v-for="(sub, sIdx) in child.items" :key="sub.key">
+                              <button
+                                v-if="sub.subItems?.length"
+                                type="button"
+                                class="ms-mobile-sub-item ms-mobile-sub-toggle"
+                                :class="{ expanded: expandedVenueKey === sub.key }"
+                                :aria-expanded="expandedVenueKey === sub.key"
+                                :tabindex="expandedMobileKey === item.key ? 0 : -1"
+                                @click="toggleVenueSub(sub.key)"
+                              >
+                                <span class="ms-mobile-sub-num">{{ formatIndex(sIdx) }}</span>
+                                <span class="ms-mobile-sub-text">{{ t(sub.label) }}</span>
+                                <BaseIcon
+                                  name="chevron-right"
+                                  class="ms-mobile-sub-arrow"
+                                  :class="{ rotated: expandedVenueKey === sub.key }"
+                                />
+                              </button>
                               <RouterLink
+                                v-else
                                 :to="`${site.basePath}${sub.path}`"
                                 class="ms-mobile-sub-item"
                                 :tabindex="expandedMobileKey === item.key ? 0 : -1"
@@ -510,7 +570,13 @@ onUnmounted(() => {
                                 <span class="ms-mobile-sub-text">{{ t(sub.label) }}</span>
                                 <BaseIcon name="chevron-right" class="ms-mobile-sub-arrow" />
                               </RouterLink>
-                              <div v-if="sub.subItems?.length" class="ms-mobile-leaf-row">
+                              <div
+                                v-if="sub.subItems?.length && expandedVenueKey === sub.key"
+                                class="ms-mobile-leaf-row"
+                              >
+                                <span v-if="sub.subGroupLabel" class="ms-mobile-leaf-label">
+                                  {{ t(sub.subGroupLabel) }}
+                                </span>
                                 <RouterLink
                                   v-for="leaf in sub.subItems"
                                   :key="leaf.key"
@@ -519,7 +585,8 @@ onUnmounted(() => {
                                   :tabindex="expandedMobileKey === item.key ? 0 : -1"
                                   @click="closeMenus"
                                 >
-                                  {{ t(leaf.label) }}
+                                  <span>{{ t(leaf.label) }}</span>
+                                  <span class="ms-mobile-leaf-arrow" aria-hidden="true">›</span>
                                 </RouterLink>
                               </div>
                             </template>
@@ -1084,40 +1151,87 @@ html[lang='km'] .ms-dd-col-label {
 
 .ms-dd-venue-sub {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
   gap: 6px;
-  padding: 2px 10px 7px 32px;
+  margin: 6px 4px 6px 26px;
+  padding: 2px 0 4px 12px;
+  border-left: 1.5px solid rgba(166, 124, 53, 0.35);
+  animation: ddSubFadeIn 0.16s ease;
+}
+
+@keyframes ddSubFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .ms-dd-sub-label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #6b5f64;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a67c35;
+  padding: 0 2px;
+}
+
+html[lang='km'] .ms-dd-sub-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.74rem;
 }
 
 .ms-dd-sub-chips {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   gap: 5px;
-  flex-wrap: wrap;
+  width: 100%;
 }
 
 .ms-dd-sub-chip {
-  font-size: 0.69rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.85);
   color: #481d29;
-  border: 1px solid rgba(166, 124, 53, 0.4);
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  border: 1px solid rgba(166, 124, 53, 0.28);
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.ms-dd-sub-chip-arrow {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #a67c35;
+  transition: color 0.16s ease, transform 0.16s ease;
 }
 
 .ms-dd-sub-chip:hover {
   background-color: #481d29;
   color: #ffffff;
   border-color: #481d29;
+  transform: translateX(2px);
+  box-shadow: 0 4px 10px rgba(72, 29, 41, 0.14);
+}
+
+.ms-dd-sub-chip:hover .ms-dd-sub-chip-arrow {
+  color: #e2be76;
+  transform: translateX(2px);
 }
 
 .ms-dd-item-block {
@@ -1164,19 +1278,58 @@ html[lang='km'] .ms-dd-col-label {
 
 .ms-mobile-leaf-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 6px;
-  padding: 4px 0 8px 28px;
+  margin: 4px 4px 8px 26px;
+  padding: 2px 0 2px 12px;
+  border-left: 1.5px solid rgba(166, 124, 53, 0.35);
+}
+
+.ms-mobile-leaf-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a67c35;
+  padding: 0 2px;
+}
+
+html[lang='km'] .ms-mobile-leaf-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.74rem;
 }
 
 .ms-mobile-leaf-chip {
-  font-size: 0.76rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: #f7f2e8;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background-color: #ffffff;
   color: #481d29;
-  border: 1px solid rgba(166, 124, 53, 0.4);
+  border: 1px solid rgba(166, 124, 53, 0.3);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ms-mobile-leaf-arrow {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #a67c35;
+}
+
+.ms-mobile-leaf-chip:active {
+  background-color: #481d29;
+  color: #ffffff;
+  border-color: #481d29;
+}
+
+.ms-mobile-leaf-chip:active .ms-mobile-leaf-arrow {
+  color: #e2be76;
 }
 
 .ms-dd-venue-list {
@@ -1196,11 +1349,25 @@ html[lang='km'] .ms-dd-col-label {
   transition: background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
-.ms-dd-venue-link:hover {
+.ms-dd-venue-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ms-dd-venue-link:hover,
+.ms-dd-venue-link.expanded {
   background-color: #ffffff;
   color: #481d29;
   box-shadow: 0 4px 12px rgba(72, 29, 41, 0.08);
   transform: translateX(2px);
+}
+
+.ms-dd-venue-link.expanded {
+  transform: none;
 }
 
 .ms-dd-index {
@@ -1227,9 +1394,19 @@ html[lang='km'] .ms-dd-col-label {
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
+.ms-dd-venue-toggle .ms-dd-chevron {
+  opacity: 0.75;
+  transform: translateX(0);
+}
+
 .ms-dd-venue-link:hover .ms-dd-chevron {
   opacity: 1;
   transform: translateX(0);
+}
+
+.ms-dd-venue-toggle.expanded .ms-dd-chevron {
+  opacity: 1;
+  transform: rotate(90deg);
 }
 
 .ms-dd-list-col {
@@ -1700,12 +1877,26 @@ html[lang='km'] .ms-dd-col-label {
     box-shadow 0.2s ease;
 }
 
+.ms-mobile-sub-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .ms-mobile-sub-item:hover,
-.ms-mobile-sub-item:active {
+.ms-mobile-sub-item:active,
+.ms-mobile-sub-toggle.expanded {
   background-color: #ffffff;
   color: var(--site-primary, #481d29);
   transform: translateX(3px);
   box-shadow: 0 3px 10px rgba(20, 8, 12, 0.06);
+}
+
+.ms-mobile-sub-toggle.expanded {
+  transform: none;
 }
 
 .ms-mobile-sub-num {
@@ -1732,6 +1923,15 @@ html[lang='km'] .ms-dd-col-label {
 .ms-mobile-sub-item:hover .ms-mobile-sub-arrow {
   transform: translateX(2px);
   color: var(--site-primary, #481d29);
+}
+
+.ms-mobile-sub-arrow.rotated {
+  transform: rotate(90deg);
+  color: var(--site-primary, #481d29);
+}
+
+.ms-mobile-sub-item:hover .ms-mobile-sub-arrow.rotated {
+  transform: rotate(90deg);
 }
 
 .ms-mobile-footer {

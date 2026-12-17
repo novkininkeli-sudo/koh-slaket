@@ -3,6 +3,7 @@ import { ref, computed, watch, watchEffect, nextTick, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import MicrositeLayout from '@/components/MicrositeLayout.vue'
 import ShowcaseCarousel from '@/components/ShowcaseCarousel.vue'
+import VenueMediaShowcase from '@/components/VenueMediaShowcase.vue'
 import {
   BaseButton,
   BaseCard,
@@ -40,6 +41,14 @@ const siteHomePath = computed(() => (site.value.id === 'koh-slaket' ? '/' : site
 
 const currentSection = computed(() => {
   const subpage = typeof route.params.subpage === 'string' ? route.params.subpage : ''
+  if (subpage === 'the-shore-cafe') {
+    if (route.hash === '#food-menu' && site.value.sections['the-shore-cafe-food']) {
+      return 'the-shore-cafe-food'
+    }
+    if (route.hash === '#drinks-menu' && site.value.sections['the-shore-cafe-drinks']) {
+      return 'the-shore-cafe-drinks'
+    }
+  }
   if (subpage && site.value.sections[subpage]) return subpage
 
   const raw = typeof route.params.section === 'string' ? route.params.section : ''
@@ -59,7 +68,12 @@ const activeSectionData = computed(() => site.value.sections[currentSection.valu
 
 const parentSection = computed(() => {
   const key = activeSectionData.value?.parentKey
-  return key && site.value.sections[key] ? { key, data: site.value.sections[key] } : null
+  if (!key || !site.value.sections[key]) return null
+  const data = site.value.sections[key]
+  const path = data.parentKey
+    ? `${site.value.basePath}/${data.parentKey}/${key}`
+    : `${site.value.basePath}/${key}`
+  return { key, data, path }
 })
 
 const subBreadcrumbs = computed(() => {
@@ -70,7 +84,7 @@ const subBreadcrumbs = computed(() => {
       ? [
           {
             label: t(parentSection.value.data.storyTitle || parentSection.value.data.eyebrow),
-            to: `${site.value.basePath}/${parentSection.value.key}`,
+            to: parentSection.value.path,
           },
         ]
       : []),
@@ -208,7 +222,10 @@ watchEffect(() => {
         <div class="container">
           <BaseSectionHeader variant="ornament" :title="t(sec.storyTitle || sec.title)" />
 
-          <BaseStoryColumns :section="sec" />
+          <div v-if="sec.imageOnly" class="ms-visual-only">
+            <img :src="sec.image" :alt="t(sec.storyTitle || sec.title)" loading="lazy" />
+          </div>
+          <BaseStoryColumns v-else :section="sec" />
 
           <div class="ms-editorial-footer">
             <BaseButton :to="`${site.basePath}/${secKey}`" variant="story">
@@ -243,7 +260,7 @@ watchEffect(() => {
         :image="activeBannerImage"
         :image-alt="activeBannerAlt"
         :title="t(activeSectionData.title)"
-        :subtitle="t(activeSectionData.lead)"
+        :subtitle="activeSectionData.imageOnly ? '' : t(activeSectionData.lead)"
         :breadcrumbs="subBreadcrumbs"
         size="medium"
       />
@@ -255,7 +272,11 @@ watchEffect(() => {
             :title="t(activeSectionData.storyTitle || activeSectionData.title)"
           />
 
-          <BaseStoryColumns :section="activeSectionData" detailed />
+          <BaseStoryColumns
+            v-if="!activeSectionData.imageOnly"
+            :section="activeSectionData"
+            detailed
+          />
 
           <div v-if="activeSectionData.items?.length" class="ms-directory-grid">
             <BaseCard
@@ -265,8 +286,8 @@ watchEffect(() => {
               :group-id="item.groupId || ''"
               :badge="item.code"
               :title="t(item.title)"
-              :description="t(item.description)"
-              :image="item.image || ''"
+              :description="activeSectionData.imageOnly ? '' : t(item.description)"
+              :image="item.image || (activeSectionData.imageOnly ? activeSectionData.image : '')"
               :to="item.to || null"
               :cta-label="t('microsite.seeMore')"
               aspect-ratio="4/3"
@@ -275,10 +296,41 @@ watchEffect(() => {
             />
           </div>
 
+          <div
+            v-else-if="
+              activeSectionData.imageOnly &&
+              activeSectionData.image &&
+              !activeSectionData.menus?.length &&
+              !activeSectionData.gallery?.length
+            "
+            class="ms-visual-only"
+          >
+            <img
+              :src="activeSectionData.image"
+              :alt="t(activeSectionData.storyTitle || activeSectionData.title)"
+              loading="lazy"
+            />
+          </div>
+
+          <VenueMediaShowcase
+            v-if="activeSectionData.menus?.length || activeSectionData.gallery?.length"
+            :menus="activeSectionData.menus || []"
+            :gallery="activeSectionData.gallery || []"
+            :gallery-title="activeSectionData.storyTitle || activeSectionData.title"
+            :auto-expand-menu="
+              Boolean(
+                activeSectionData.autoExpandMenu ||
+                  activeHashId === 'food-menu' ||
+                  activeHashId === 'drinks-menu',
+              )
+            "
+            :compact-top="Boolean(activeSectionData.imageOnly && !activeSectionData.items?.length)"
+          />
+
           <div class="ms-sub-actions">
             <BaseButton
               v-if="parentSection"
-              :to="`${site.basePath}/${parentSection.key}`"
+              :to="parentSection.path"
               variant="ghost"
               back
             >
@@ -405,6 +457,27 @@ watchEffect(() => {
             <h3>{{ t(site.name) }}</h3>
             <p class="ms-info-sub">{{ t(site.subBrand) }}</p>
             <p class="ms-info-domain">{{ site.domain }}</p>
+            <template v-if="site.contact">
+              <hr class="ms-info-hr" />
+              <dl class="ms-info-details">
+                <div v-if="site.contact.address">
+                  <dt>{{ t({ en: 'Location', km: 'ទីតាំង' }) }}</dt>
+                  <dd>{{ t(site.contact.address) }}</dd>
+                </div>
+                <div v-if="site.contact.phone">
+                  <dt>{{ t({ en: 'Phone / Telegram / WhatsApp', km: 'ទូរស័ព្ទ / Telegram / WhatsApp' }) }}</dt>
+                  <dd>{{ site.contact.phone }}</dd>
+                </div>
+                <div v-if="site.contact.email">
+                  <dt>{{ t({ en: 'Email', km: 'អ៊ីមែល' }) }}</dt>
+                  <dd>{{ site.contact.email }}</dd>
+                </div>
+                <div v-if="site.contact.hours">
+                  <dt>{{ t({ en: 'Opening Hours', km: 'ម៉ោងបើកបម្រើ' }) }}</dt>
+                  <dd>{{ t(site.contact.hours) }}</dd>
+                </div>
+              </dl>
+            </template>
             <hr class="ms-info-hr" />
             <p class="ms-info-note">{{ t('form.directNote') }}</p>
           </aside>
@@ -554,6 +627,24 @@ html[lang='km'] .ms-trust-desc {
   display: flex;
   justify-content: center;
   margin-top: 42px;
+}
+
+.ms-visual-only {
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--site-border, #eae2d5);
+  box-shadow: 0 14px 36px rgba(34, 15, 22, 0.08);
+  aspect-ratio: 16 / 9;
+  background-color: var(--site-alt-bg, #f7f2e8);
+}
+
+.ms-visual-only img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* CTA BANNER */
@@ -720,6 +811,35 @@ html[lang='km'] .ms-trust-desc {
   border: none;
   border-top: 1px solid var(--site-border);
   margin: 18px 0;
+}
+
+.ms-info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.ms-info-details dt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--site-eyebrow);
+  margin-bottom: 2px;
+}
+
+html[lang='km'] .ms-info-details dt {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+}
+
+.ms-info-details dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--site-ink);
 }
 
 .ms-info-note {

@@ -85,28 +85,18 @@ html[lang='km'] body {
 }
 
 /* Smooth vue-i18n language cross-fade (prevents jerky text/font jumps) */
-.ms-main,
-.ms-nav,
-.ms-cta,
-.ms-brand-copy,
-.hub-switcher,
-.ms-footer,
-.hub-center-content,
-.orbit-toggle-btn {
+.app-main,
+.ks-header,
+.site-footer {
   transition:
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html.lang-transitioning .ms-main,
-html.lang-transitioning .ms-nav,
-html.lang-transitioning .ms-cta,
-html.lang-transitioning .ms-brand-copy,
-html.lang-transitioning .hub-switcher,
-html.lang-transitioning .ms-footer,
-html.lang-transitioning .hub-center-content,
-html.lang-transitioning .orbit-toggle-btn {
-  opacity: 0.14;
+html.lang-transitioning .app-main,
+html.lang-transitioning .ks-header,
+html.lang-transitioning .site-footer {
+  opacity: 0.18;
   transform: translate3d(0, 3px, 0);
 }
 
@@ -350,7 +340,7 @@ html[lang='km'] .priority-badge {
 .page-hero {
   background: linear-gradient(135deg, var(--brand-burgundy-deep) 0%, var(--brand-burgundy) 100%);
   color: #ffffff;
-  padding: 132px 0 72px;
+  padding: 68px 0 58px;
   position: relative;
   border-bottom: 3px solid var(--brand-gold-btn);
 }
@@ -386,7 +376,7 @@ html[lang='km'] .priority-badge {
   }
 
   .page-hero {
-    padding: 108px 0 52px;
+    padding: 52px 0 42px;
   }
 }
 
@@ -400,7 +390,7 @@ html[lang='km'] .priority-badge {
   }
 
   .page-hero {
-    padding: 96px 0 42px;
+    padding: 44px 0 36px;
   }
 
   .page-hero .lead {

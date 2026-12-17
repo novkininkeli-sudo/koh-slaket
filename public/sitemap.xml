@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Home -->
+  <url>
+    <loc>https://kohslaket.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh" />
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Core Pages -->
+  <url><loc>https://kohslaket.com/en/about</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/kh/about</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/en/divisions</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/kh/divisions</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/en/experiences</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/en/destinations/lifestyle-resort</loc><priority>0.95</priority></url>
+  <url><loc>https://kohslaket.com/kh/destinations/lifestyle-resort</loc><priority>0.95</priority></url>
+  <url><loc>https://kohslaket.com/en/impact</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/impact</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/en/news</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/news</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/en/partnerships</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/partnerships</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/en/contact</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/contact</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/contact/event-enquiry</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/contact/event-enquiry</loc><priority>0.85</priority></url>
+
+  <!-- Five Divisions -->
+  <url><loc>https://kohslaket.com/en/divisions/lifestyle-resort</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/kh/divisions/lifestyle-resort</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/en/divisions/davitra-institute</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/divisions/davitra-institute</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/divisions/wellness</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/divisions/wellness</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/divisions/media-entertainment</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/divisions/media-entertainment</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/divisions/harmony-development</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/divisions/harmony-development</loc><priority>0.85</priority></url>
+
+  <!-- Experiences & Events -->
+  <url><loc>https://kohslaket.com/en/experiences/dining</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences/dining</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/en/events/weddings</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/kh/events/weddings</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/en/experiences/mice</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences/mice</loc><priority>0.9</priority></url>
+  <url><loc>https://kohslaket.com/en/experiences/cultural</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences/cultural</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/en/experiences/retreats</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences/retreats</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/en/experiences/wellness</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences/wellness</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/en/experiences/entertainment</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences/entertainment</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/en/experiences/accommodation</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences/accommodation</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/experiences/recreation</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/experiences/recreation</loc><priority>0.8</priority></url>
+
+  <!-- Six Restaurants -->
+  <url><loc>https://kohslaket.com/en/restaurants/lotus-pond</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/restaurants/lotus-pond</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/restaurants/lertek</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/restaurants/lertek</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/restaurants/the-shore-cafe</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/restaurants/the-shore-cafe</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/restaurants/bok-leak</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/kh/restaurants/bok-leak</loc><priority>0.8</priority></url>
+  <url><loc>https://kohslaket.com/en/restaurants/kamping-pouy-krom</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/restaurants/kamping-pouy-krom</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/en/restaurants/kamping-pouy-ler</loc><priority>0.85</priority></url>
+  <url><loc>https://kohslaket.com/kh/restaurants/kamping-pouy-ler</loc><priority>0.85</priority></url>
+
+  <!-- Compliance -->
+  <url><loc>https://kohslaket.com/en/privacy</loc><priority>0.4</priority></url>
+  <url><loc>https://kohslaket.com/kh/privacy</loc><priority>0.4</priority></url>
+  <url><loc>https://kohslaket.com/en/terms</loc><priority>0.4</priority></url>
+  <url><loc>https://kohslaket.com/kh/terms</loc><priority>0.4</priority></url>
+</urlset>

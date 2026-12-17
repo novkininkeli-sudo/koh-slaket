@@ -1,13 +1,12 @@
 <script setup>
-import { computed, onMounted } from 'vue'
-import { RouterView, useRoute } from 'vue-router'
+import { onMounted } from 'vue'
+import { RouterView } from 'vue-router'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import CookieNotice from './components/CookieNotice.vue'
 import { useLanguage } from './composables/useLanguage'
 
-const route = useRoute()
 const { lang } = useLanguage()
-const isStandalone = computed(() => Boolean(route.meta?.standalone))
 
 onMounted(() => {
   document.documentElement.lang = lang.value === 'km' ? 'km' : 'en'
@@ -16,11 +15,15 @@ onMounted(() => {
 
 <template>
   <div class="app-shell">
-    <SiteHeader v-if="!isStandalone" />
-    <main class="app-main">
+    <a href="#main-content" class="skip-link">
+      {{ lang === 'km' ? 'រំលងទៅមាតិកាសំខាន់' : 'Skip to main content' }}
+    </a>
+    <SiteHeader />
+    <main id="main-content" class="app-main">
       <RouterView />
     </main>
-    <SiteFooter v-if="!isStandalone" />
+    <SiteFooter />
+    <CookieNotice />
   </div>
 </template>
 
@@ -33,5 +36,22 @@ onMounted(() => {
 
 .app-main {
   flex: 1;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--brand-burgundy-deep);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  border-radius: 6px;
 }
 </style>

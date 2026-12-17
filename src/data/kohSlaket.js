@@ -126,50 +126,50 @@ export const businesses = [
     offerings: [
       {
         code: '1.1',
-        title: { en: 'F&B', km: 'អាហារ និងភេសជ្ជៈ (F&B)' },
+        title: { en: 'F&B', km: 'ភោជនីយដ្ឋាន និងហាងកាហ្វេ (F&B)' },
         description: {
-          en: 'Riverside dining, seasonal Khmer cuisine and relaxed cafés crafted for unhurried meals together.',
-          km: 'អាហារដ្ឋានមាត់ទឹក ម្ហូបខ្មែរប្រចាំរដូវ និងហាងកាហ្វេប្រកបដោយភាពកក់ក្តៅ។',
+          en: 'Six signature venues: The Shore Café, The Lotus Pond Restaurant, LERTEK, Tilean Bokleak, Komping Pouy Ler, and Komping Pouy Krom floating huts.',
+          km: 'ភោជនីយដ្ឋាន និងហាងកាហ្វេទាំង ៦៖ ហាងកាហ្វេឌឺហ្សរ ភោជនីយដ្ឋានស្រះឈូក ភោជនីយដ្ឋានលើទឹក ទីលានបុកល័ក្ខ កំពីងពួយលើ និងកំពីងពួយក្រោម។',
         },
       },
       {
         code: '1.2',
-        title: { en: 'Retails', km: 'ហាងលក់ទំនិញ និងសិប្បកម្ម (Retails)' },
+        title: { en: 'Retails', km: 'ការលក់រាយ និងវត្ថុអនុស្សាវរីយ៍ (Retails)' },
         description: {
-          en: 'Curated boutiques featuring local Cambodian artisans, heritage crafts and thoughtful keepsakes.',
-          km: 'ហាងទំនិញជ្រើសរើសដែលបង្ហាញពីស្នាដៃសិប្បករខ្មែរ និងវត្ថុអនុស្សាវរីយ៍ប្រកបដោយតម្លៃ។',
+          en: 'C&C Mart for snacks, cold beverages and campus essentials, alongside Romduol Mlis Ruot for 100% handcrafted authentic Khmer artisan treasures.',
+          km: 'ម៉ាត C&C សម្រាប់អាហារសម្រន់ និងភេសជ្ជៈ និង រំដួលម្លិះរួត សម្រាប់វត្ថុអនុស្សាវរីយ៍ធ្វើដោយដៃកូនខ្មែរពិតប្រាកដ ១០០%។',
         },
       },
       {
         code: '1.3',
-        title: { en: 'Recreation', km: 'ការកម្សាន្ត និងលំហែកាយ (Recreation)' },
+        title: { en: 'Recreation', km: 'ធម្មជាតិ និងការកម្សាន្ត (Recreation)' },
         description: {
-          en: 'Open green spaces, tranquil trails and family-friendly outdoor leisure surrounded by nature.',
-          km: 'ទីធ្លាបៃតង ផ្លូវដើរកម្សាន្ត និងសកម្មភាពលំហែកាយសម្រាប់គ្រួសារជិតស្និទ្ធនឹងធម្មជាតិ។',
+          en: 'Lush gardens, authentic Khmer hammocks, Max’s Playground for children, and The Playhouse for teenagers — just 20 minutes from Phnom Penh.',
+          km: 'សួនធម្មជាតិបៃតង អង្រឹងខ្មែរ Max’s Playground សម្រាប់កុមារ និង The Playhouse សម្រាប់យុវវ័យ ត្រឹមតែ ២០ នាទីពីភ្នំពេញ។',
         },
       },
       {
         code: '1.4',
-        title: { en: 'MICE', km: 'កិច្ចប្រជុំ សន្និសីទ និងពិព័រណ៍ (MICE)' },
+        title: { en: 'MICE', km: 'សាលប្រជុំ សន្និសីទ និងពិធីជួបជុំ (MICE)' },
         description: {
-          en: 'Meetings, incentives, conferences and exhibitions hosted in refined pavilions with warm Khmer hospitality.',
-          km: 'សាលប្រជុំ សន្និសីទ កម្មវិធីលើកទឹកចិត្ត និងពិព័រណ៍ប្រកបដោយផាសុកភាព និងស្តង់ដារ។',
+          en: 'Harmony Hall & Meeting Halls (50–300 guests) with acoustic engineering and LED walls for off-site meetings, conferences, team building, and weddings.',
+          km: 'សាលសុខដុមរមនា (Harmony Hall) ចំណុះ ៥០–៣០០ នាក់ បំពាក់បច្ចេកវិទ្យាទំនើប សម្រាប់កិច្ចប្រជុំ សិក្ខាសាលា និងពិធីមង្គលការ។',
         },
       },
       {
         code: '1.5',
-        title: { en: 'Commercial Photography', km: 'សេវាថតរូបពាណិជ្ជកម្ម (Commercial Photography)' },
+        title: { en: 'Commercial Photography', km: 'ការថតរូប Pre-wedding និងពាណិជ្ជកម្ម' },
         description: {
-          en: 'Architectural timber pavilions, serene water gardens and natural golden light for editorial and brand shoots.',
-          km: 'ទីតាំងស្ថាបត្យកម្មប្រណីត សួនច្បារ និងទេសភាពធម្មជាតិសម្រាប់ការថតរូបពាណិជ្ជកម្ម និងសិល្បៈ។',
+          en: 'Waterside grounds, Khmer cultural settings, and five themed architectural houses (Khmer, Longvek, Chic, Japanese, French) for pre-wedding and commercial shoots.',
+          km: 'ទេសភាពមាត់ទឹក វប្បធម៌ខ្មែរ និងផ្ទះស្ថាបត្យកម្មចម្រុះ ៥ រចនាបថ សម្រាប់ការថតរូប Pre-wedding ពាណិជ្ជកម្ម និងវីដេអូចម្រៀង។',
         },
       },
       {
         code: '1.6',
-        title: { en: 'Arts & Culture', km: 'សិល្បៈ និងវប្បធម៌ (Arts & Culture)' },
+        title: { en: 'Arts & Culture', km: 'សិល្បៈ និងវប្បធម៌ខ្មែរ (Arts & Culture)' },
         description: {
-          en: 'Cultural showcases, live Khmer performances and community exhibitions celebrating living heritage.',
-          km: 'ការតាំងពិព័រណ៍សិល្បៈ ការសម្តែងវប្បធម៌ខ្មែរ និងកម្មវិធីលើកតម្កើងមរតកជាតិ។',
+          en: 'Khmer traditional costume experiences, live Khmer cooking demonstrations, KouPrenGPret storytelling media, and ancestral artisan heritage.',
+          km: 'បទពិសោធន៍សម្លៀកបំពាក់ប្រពៃណីខ្មែរ ការបង្ហាញរបៀបចម្អិនម្ហូបខ្មែរ ការនិទានរឿង និងកេរមរតកសិល្បៈខ្មែរដូនតា។',
         },
       },
     ],
@@ -207,21 +207,21 @@ export const businesses = [
         code: '2.1',
         title: { en: 'Koh Slaket Wellness', km: 'កោះស្លាកែត សុខុមាលភាព (Koh Slaket Wellness)' },
         description: {
-          en: 'A quiet sanctuary uniting traditional Khmer herbal care, restorative therapies, mindful breathing and nature-based rest for everyday wellbeing.',
-          km: 'ទីកន្លែងស្ងប់ស្ងាត់ដែលរួមបញ្ចូលការព្យាបាលដោយឱសថបុរាណខ្មែរ ការសម្រាកលំហែផ្លូវចិត្ត និងការថែទាំសុខុមាលភាពពេញលេញ។',
+          en: 'Promoting a balanced, healthy, happy, and meaningful life across 8 Pillars of Wellness with our Freshwater Swimming Pool, Fitness Gym, and Traditional Khmer Massage & Spa.',
+          km: 'លើកកម្ពស់ការរស់នៅប្រកបដោយតុល្យភាព សុខភាពល្អ និងសុភមង្គល តាមរយៈសសរស្តម្ភសុខុមាលភាពទាំង ៨ អាងហែលទឹកធម្មជាតិ ក្លឹបហាត់ប្រាណ និងសេវាម៉ាស្សាប្រពៃណីខ្មែរ។',
         },
         subItems: [
           {
-            en: 'Holistic therapies and traditional Khmer herbal treatments',
-            km: 'ការថែទាំសុខភាពបែបធម្មជាតិ និងឱសថបុរាណខ្មែរ',
+            en: 'Olympic-style outdoor freshwater Swimming Pool (6:00 AM – 8:00 PM)',
+            km: 'អាងហែលទឹកបែបធម្មជាតិទឹកថ្លាឈ្វេង និងប្រព័ន្ធចម្រោះស្តង់ដារ (6:00 AM – 8:00 PM)',
           },
           {
-            en: 'Guided rest, mindfulness and quiet nature retreats',
-            km: 'ការសម្រាកលំហែផ្លូវចិត្ត និងសមាធិក្នុងបរិយាកាសធម្មជាតិ',
+            en: 'Modern poolside Fitness Gym with cardio & strength equipment (6:00 AM – 9:00 PM)',
+            km: 'ក្លឹបហាត់ប្រាណទំនើបមើលឃើញអាងហែលទឹក និងគ្រូបង្វឹកជំនាញ (6:00 AM – 9:00 PM)',
           },
           {
-            en: 'Personalised wellbeing programmes for individuals and couples',
-            km: 'កម្មវិធីថែទាំសុខុមាលភាពផ្ទាល់ខ្លួនសម្រាប់បុគ្គល និងគូស្វាមីភរិយា',
+            en: 'Traditional Khmer Massage, herbal compress & organic aromatherapy (9:00 AM – 9:00 PM)',
+            km: 'សេវាកម្មម៉ាស្សាបុរាណខ្មែរ រុក្ខជាតិធម្មជាតិ និងប្រេងក្រអូបសរីរាង្គ (9:00 AM – 9:00 PM)',
           },
         ],
       },
@@ -393,16 +393,16 @@ export const businesses = [
     logoSurface: 'light',
     image: '/images/pillar-harmony.jpg',
     coreOffer: {
-      en: 'Harmony Development Center for Couple, Career and Family.',
-      km: 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា សម្រាប់ជីវិតគូ អាជីព និងគ្រួសារ។',
+      en: 'Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.',
+      km: 'ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា។',
     },
     invitation: {
-      en: 'Practise ways to listen, talk through differences and plan your next steps together.',
-      km: 'ហ្វឹកហាត់វិធីស្តាប់គ្នា ពិភាក្សាដោះស្រាយភាពខុសគ្នា និងរៀបចំផែនការអនាគតរួមគ្នា។',
+      en: 'Let us learn together, grow together, and lead together in harmony through Couple • Career • Family.',
+      km: 'រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា តាមរយៈសសរស្តម្ភទាំង ៣៖ គូជីវិត • អាជីព • គ្រួសារ។',
     },
     audience: {
-      en: 'Couples, individuals and families.',
-      km: 'គូស្វាមីភរិយា បុគ្គល និងគ្រួសារ។',
+      en: 'Couples, professionals, individuals and families.',
+      km: 'គូស្វាមីភរិយា អ្នកវិជ្ជាជីវៈ បុគ្គល និងគ្រួសារ។',
     },
     nextAction: {
       en: 'Explore a programme or register',
@@ -412,26 +412,26 @@ export const businesses = [
     offerings: [
       {
         code: '5.1.1',
-        title: { en: 'Couple Harmony', km: 'សុខដុមរមនាជីវិតគូ (Couple)' },
+        title: { en: 'Couple — Nurture Love & Build True Partnership', km: 'គូជីវិត (Couple) — រក្សាសេចក្តីស្រឡាញ់ និងកសាងភាពជាដៃគូ' },
         description: {
-          en: 'Guided dialogues and workshops helping couples deepen empathy, communicate clearly and navigate change together.',
-          km: 'កម្មវិធីសន្ទនា និងសិក្ខាសាលាដែលជួយគូស្វាមីភរិយាពង្រឹងការយល់ចិត្តគ្នា និងការទំនាក់ទំនងប្រកបដោយសេចក្តីគោរព។',
+          en: 'Premarital preparation, empathetic communication, conflict resolution, ethical matchmaking, and couple counselling.',
+          km: 'ការត្រៀមលក្ខណៈមុនរៀបការ ការទំនាក់ទំនងប្រកបដោយការយល់ចិត្ត ការដោះស្រាយវិវាទ និងការប្រឹក្សាជីវិតគូ។',
         },
       },
       {
         code: '5.1.2',
-        title: { en: 'Career & Personal Growth', km: 'អាជីព និងការអភិវឌ្ឍខ្លួន (Career)' },
+        title: { en: 'Career — Develop Competency & Thrive with Balance', km: 'អាជីព (Career) — អភិវឌ្ឍសមត្ថភាព និងរីកចម្រើនដោយតុល្យភាព' },
         description: {
-          en: 'Applied coaching and skill-building programmes supporting purpose, collaboration and ethical leadership at work.',
-          km: 'កម្មវិធីបណ្តុះបណ្តាលជំនាញ និងការណែនាំអាជីព ដើម្បីរីកចម្រើនប្រកបដោយតុល្យភាពក្នុងការងារ។',
+          en: 'Ethical leadership, professional integrity, skills training, talent development, and career-life balance coaching.',
+          km: 'ភាពជាអ្នកដឹកនាំ ក្រមសីលធម៌ និងសុចរិតភាព ការបណ្តុះបណ្តាលជំនាញ និងតុល្យភាពរវាងអាជីព និងជីវិត។',
         },
       },
       {
         code: '5.1.3',
-        title: { en: 'Family Wellbeing', km: 'សុខដុមរមនាគ្រួសារ (Family)' },
+        title: { en: 'Family — Strengthen Families & Create Happy Homes', km: 'គ្រួសារ (Family) — ពង្រឹងគ្រួសារ និងបង្កើតផ្ទះមានសុភមង្គល' },
         description: {
-          en: 'Practical family sessions that strengthen trust across generations and nurture warm, supportive homes.',
-          km: 'សិក្ខាសាលាគ្រួសារដែលជួយពង្រឹងទំនាក់ទំនងរវាងជំនាន់ និងកសាងគ្រួសារប្រកបដោយភាពកក់ក្តៅ។',
+          en: 'Positive parenting & child education, harmonious intergenerational family relationships, and family financial management.',
+          km: 'ការអប់រំកូនចៅដោយវិជ្ជមាន ទំនាក់ទំនងរវាងជំនាន់ក្នុងគ្រួសារ និងការគ្រប់គ្រងហិរញ្ញវត្ថុគ្រួសារ។',
         },
       },
     ],
