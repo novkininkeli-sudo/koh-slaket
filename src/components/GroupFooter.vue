@@ -1,0 +1,206 @@
+<script setup>
+import { RouterLink } from 'vue-router'
+import { globalSettings } from '@/data/cms/globalSettings'
+import { businessUnits } from '@/data/cms/businessUnits'
+import { useSiteLocale } from '@/composables/useSiteLocale'
+
+const { isKhmer, t, lp } = useSiteLocale()
+</script>
+
+<template>
+  <footer class="ks-footer">
+    <div class="container ks-footer-grid">
+      <div class="ks-footer-brand">
+        <div class="ks-footer-logo">
+          <span class="ks-footer-monogram">KS</span>
+          <div>
+            <h3>{{ t(globalSettings.brand.name) }}</h3>
+            <p class="ks-footer-tag">{{ t(globalSettings.brand.tagline) }}</p>
+          </div>
+        </div>
+        <p class="ks-footer-desc">{{ t(globalSettings.brand.descriptor) }}</p>
+        <p class="ks-footer-meta">
+          <strong>{{ isKhmer ? 'ទីតាំង៖' : 'Location:' }}</strong>
+          {{ t(globalSettings.contact.address) }}
+        </p>
+        <p class="ks-footer-meta">
+          <strong>{{ isKhmer ? 'ម៉ោងធ្វើការ៖' : 'Hours:' }}</strong>
+          {{ t(globalSettings.contact.officeHours) }}
+        </p>
+      </div>
+
+      <div class="ks-footer-col">
+        <h4>{{ isKhmer ? 'អង្គភាពអាជីវកម្មទាំង ៥' : 'Five Business Units' }}</h4>
+        <ul>
+          <li v-for="unit in businessUnits" :key="unit.slug">
+            <RouterLink :to="lp(`/business-units/${unit.slug}`)">
+              {{ t(unit.name) }}
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ks-footer-col">
+        <h4>{{ isKhmer ? 'ស្វែងយល់បន្ថែម' : 'Explore the Group' }}</h4>
+        <ul>
+          <li><RouterLink :to="lp('/about/our-story')">{{ isKhmer ? 'ប្រវត្តិ និងថ្នាក់ដឹកនាំ' : 'About & Leadership' }}</RouterLink></li>
+          <li><RouterLink :to="lp('/experiences')">{{ isKhmer ? 'បទពិសោធន៍ទាំងអស់' : 'Signature Experiences' }}</RouterLink></li>
+          <li><RouterLink :to="lp('/impact')">{{ isKhmer ? 'វប្បធម៌ និងផលជះវិជ្ជមាន' : 'Culture & Impact' }}</RouterLink></li>
+          <li><RouterLink :to="lp('/news-media')">{{ isKhmer ? 'ព័ត៌មាន និងព្រឹត្តិការណ៍' : 'News & Media' }}</RouterLink></li>
+          <li><RouterLink :to="lp('/partnerships')">{{ isKhmer ? 'ដៃគូសហការ និងវិនិយោគ' : 'Partnerships Gateway' }}</RouterLink></li>
+          <li><RouterLink :to="lp('/contact')">{{ isKhmer ? 'ទំនាក់ទំនង និងផែនទី' : 'Contact & Map' }}</RouterLink></li>
+        </ul>
+      </div>
+
+      <div class="ks-footer-col">
+        <h4>{{ isKhmer ? 'ទំនាក់ទំនងផ្ទាល់' : 'Direct Channels' }}</h4>
+        <ul>
+          <li><a :href="`tel:${globalSettings.contact.phone}`">{{ globalSettings.contact.phone }}</a></li>
+          <li><a :href="`mailto:${globalSettings.contact.email}`">{{ globalSettings.contact.email }}</a></li>
+          <li>
+            <a :href="globalSettings.contact.telegram" target="_blank" rel="noopener noreferrer">
+              Telegram ↗
+            </a>
+          </li>
+          <li>
+            <a :href="globalSettings.contact.mapUrl" target="_blank" rel="noopener noreferrer">
+              {{ isKhmer ? 'ផែនទី Google Maps ↗' : 'Directions on Google Maps ↗' }}
+            </a>
+          </li>
+          <li>
+            <a href="https://www.kouprengpret.com/" target="_blank" rel="noopener noreferrer">
+              KouPrengPret.com ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ks-footer-bottom">
+      <div class="container ks-footer-bottom-inner">
+        <span>© {{ new Date().getFullYear() }} {{ t(globalSettings.legal.copyright) }}</span>
+        <span>{{ t(globalSettings.legal.privacyNotice) }}</span>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.ks-footer {
+  background-color: #481d29;
+  color: #f7f2e8;
+  border-top: 3px solid #a67c35;
+  padding-top: 64px;
+}
+
+.ks-footer-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 0.9fr 0.95fr;
+  gap: 36px;
+  padding-bottom: 48px;
+}
+
+.ks-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ks-footer-monogram {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #d4ac5e;
+  color: #e2be76;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display-en);
+  font-weight: 700;
+}
+
+.ks-footer-logo h3 {
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.ks-footer-tag {
+  font-size: 0.78rem;
+  color: #e2be76;
+  letter-spacing: 0.08em;
+}
+
+.ks-footer-desc {
+  font-size: 0.9rem;
+  color: rgba(247, 242, 232, 0.88);
+  margin-bottom: 14px;
+}
+
+.ks-footer-meta {
+  font-size: 0.82rem;
+  color: rgba(247, 242, 232, 0.78);
+  margin-bottom: 6px;
+}
+
+.ks-footer-col h4 {
+  font-family: var(--font-body-en);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #e2be76;
+  margin-bottom: 14px;
+}
+
+html[lang='km'] .ks-footer-col h4 {
+  font-family: var(--font-body-km);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.ks-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ks-footer-col a {
+  font-size: 0.88rem;
+  color: rgba(247, 242, 232, 0.86);
+  transition: color 0.2s ease;
+}
+
+.ks-footer-col a:hover {
+  color: #e2be76;
+}
+
+.ks-footer-bottom {
+  background-color: #36141e;
+  border-top: 1px solid rgba(226, 190, 118, 0.24);
+  padding: 18px 0;
+}
+
+.ks-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: rgba(247, 242, 232, 0.72);
+}
+
+@media (max-width: 980px) {
+  .ks-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .ks-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

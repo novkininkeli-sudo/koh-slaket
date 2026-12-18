@@ -1,0 +1,438 @@
+/**
+ * Reusable CMS Content Types: Programmes/Retreats, Partnerships Gateway,
+ * Impact Pillars, About & Leadership Profiles (Brief V2, Sections 4, 5, 7 & 8)
+ */
+
+export const programmes = [
+  {
+    slug: 'healthspan-sanctuary-retreat',
+    unitSlug: 'wellness',
+    unitName: { en: 'Koh Slaket Wellness', km: 'សុខុមាលភាព កោះស្លាកែត' },
+    enquiryType: 'wellness',
+    image: '/images/pillar-wellness.jpg',
+    title: {
+      en: 'Natural Wellness Sanctuary & Healthspan Retreat',
+      km: 'កម្មវិធីទីសម្រាកក្នុងធម្មជាតិ និងសុខភាពល្អបានយូរ',
+    },
+    audience: {
+      en: 'Individuals, couples and busy professionals seeking calm restoration and sustainable healthspan habits.',
+      km: 'បុគ្គល គូស្វាមីភរិយា និងអ្នកធ្វើការងារដែលស្វែងរកការសម្រាកស្ដារថាមពល និងទម្លាប់សុខភាពល្អយូរអង្វែង។',
+    },
+    objectives: {
+      en: 'Support physical wellbeing, emotional balance and more years in good health through time in nature, herbal care and mindful daily routines.',
+      km: 'គាំទ្រសុខភាពផ្លូវកាយ តុល្យភាពផ្លូវចិត្ត និងការរស់នៅប្រកបដោយសុខភាពល្អបានយូរ តាមរយៈធម្មជាតិ និងឱសថបុរាណ។',
+    },
+    outcomes: [
+      { en: 'Lower daily stress through practical breathwork and restorative rest', km: 'កាត់បន្ថយភាពតានតឹងតាមរយៈការហ្វឹកហាត់ដង្ហើម និងការសម្រាកត្រឹមត្រូវ' },
+      { en: 'A realistic personal healthspan routine for sleep, movement and nutrition', km: 'ទទួលបានទម្លាប់ថែទាំសុខភាពប្រចាំថ្ងៃសម្រាប់ការគេង ចលនា និងអាហារ' },
+      { en: 'Deep physical renewal from traditional Khmer herbal compresses and botanical steam', km: 'ការស្ដារថាមពលរាងកាយដោយការស្អំឱសថបុរាណខ្មែរ និងការឆ្ពុងធម្មជាតិ' },
+    ],
+    duration: { en: 'Half-Day (4 hrs) · Full-Day · Weekend (2 Days / 1 Night)', km: 'កន្លះថ្ងៃ (៤ ម៉ោង) · ពេញមួយថ្ងៃ · ចុងសប្តាហ៍ (២ ថ្ងៃ ១ យប់)' },
+    schedule: { en: 'Available Friday – Sunday & by private group booking', km: 'មានរៀងរាល់ថ្ងៃសុក្រ – អាទិត្យ និងតាមការកក់ឯកជន' },
+    facilitator: { en: 'Koh Slaket Wellness Practitioners & Herbal Therapists', km: 'អ្នកជំនាញសុខុមាលភាព និងឱសថបុរាណ កោះស្លាកែត' },
+    inclusions: {
+      en: 'Herbal welcome infusion, guided breathwork, traditional herbal compress & steam, nourishing lakeside meal and quiet pavilion access.',
+      km: 'តែឱសថស្វាគមន៍ ការហ្វឹកហាត់ដង្ហើម ការស្អំឱសថបុរាណ អាហារសុខភាពមាត់ទឹក និងសាលាសម្រាកឯកជន។',
+    },
+    priceDisplayRule: {
+      en: 'Custom package rates shared upon enquiry and confirmed by the Wellness team.',
+      km: 'តម្លៃកញ្ចប់កម្មវិធីនឹងផ្តល់ជូនច្បាស់លាស់ដោយក្រុមការងារសុខុមាលភាព។',
+    },
+    ctaLabel: { en: 'Book or Enquire', km: 'កក់ ឬសាកសួរព័ត៌មាន' },
+  },
+  {
+    slug: 'hospitality-service-excellence',
+    unitSlug: 'davitra-institute',
+    unitName: { en: 'Davitra Institute', km: 'វិទ្យាស្ថាន ដាវីត្រា' },
+    enquiryType: 'education',
+    image: '/images/pillar-education.jpg',
+    title: {
+      en: 'Hospitality, Service & Practical Capability Programme',
+      km: 'កម្មវិធីបណ្តុះបណ្តាលបដិសណ្ឋារកិច្ច សេវាកម្ម និងសមត្ថភាពការងារ',
+    },
+    audience: {
+      en: 'Youth learners, hospitality trainees, resort teams and partner organisations across Cambodia.',
+      km: 'យុវជន អ្នកហ្វឹកហាត់ផ្នែកបដិសណ្ឋារកិច្ច បុគ្គលិកសេវាកម្ម និងស្ថាប័នដៃគូ។',
+    },
+    objectives: {
+      en: 'Equip participants with applied hospitality standards, Khmer guest-care etiquette, workplace communication and leadership foundations.',
+      km: 'ផ្តល់ជំនាញបដិសណ្ឋារកិច្ចជាក់ស្តែង ក្រមសីលធម៌ទទួលភ្ញៀវ ការទំនាក់ទំនងការងារ និងមូលដ្ឋានភាពជាអ្នកដឹកនាំ។',
+    },
+    outcomes: [
+      { en: 'Hands-on proficiency in guest service, F&B operations and event hosting', km: 'ជំនាញជាក់ស្តែងផ្នែកសេវាភ្ញៀវ អាហារដ្ឋាន និងការរៀបចំកម្មវិធី' },
+      { en: 'Confidence in bilingual customer communication and workplace teamwork', km: 'ភាពជឿជាក់ក្នុងការទំនាក់ទំនង និងការធ្វើការជាក្រុម' },
+      { en: 'Clear pathway toward vocational certificates or Associate Degree progression', km: 'ផ្លូវបន្តទៅសញ្ញាបត្រវិជ្ជាជីវៈ ឬថ្នាក់បរិញ្ញាបត្ររង' },
+    ],
+    duration: { en: 'Short Course (4–8 Weeks) · Vocational Track · Associate Degree', km: 'វគ្គខ្លី (៤–៨ សប្តាហ៍) · វិជ្ជាជីវៈ · បរិញ្ញាបត្ររង' },
+    schedule: { en: 'Quarterly cohorts & customised institutional delivery', km: 'បើកវគ្គរៀងរាល់ត្រីមាស និងបណ្តុះបណ្តាលតាមតម្រូវការស្ថាប័ន' },
+    facilitator: { en: 'Davitra Institute Trainers & Senior Hospitality Practitioners', km: 'គ្រូបណ្តុះបណ្តាល វិទ្យាស្ថាន ដាវីត្រា និងអ្នកជំនាញបដិសណ្ឋារកិច្ច' },
+    inclusions: {
+      en: 'Classroom workshops, live practice inside Koh Slaket Lifestyle Resort venues, learning handbook and completion certificate.',
+      km: 'ការសិក្សាក្នុងថ្នាក់ ការអនុវត្តផ្ទាល់នៅរមណីយដ្ឋានកោះស្លាកែត សៀវភៅមេរៀន និងវិញ្ញាបនបត្របញ្ជាក់ការសិក្សា។',
+    },
+    priceDisplayRule: {
+      en: 'Tuition, scholarships and institutional partnership terms are confirmed by Davitra Institute Admissions.',
+      km: 'តម្លៃសិក្សា អាហារូបករណ៍ និងលក្ខខណ្ឌសហការ សូមបញ្ជាក់ជាមួយការិយាល័យសិក្សា វិទ្យាស្ថាន ដាវីត្រា។',
+    },
+    ctaLabel: { en: 'Register or Enquire', km: 'ចុះឈ្មោះ ឬសាកសួរ' },
+  },
+  {
+    slug: 'couple-family-harmony-retreat',
+    unitSlug: 'harmony-development',
+    unitName: { en: 'Kou Preng Pret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
+    enquiryType: 'harmony',
+    image: '/images/pillar-harmony.jpg',
+    title: {
+      en: 'Couple, Career & Family Harmony Programme',
+      km: 'កម្មវិធីអភិវឌ្ឍន៍សុខដុមរមនា ជីវិតគូ អាជីព និងគ្រួសារ',
+    },
+    audience: {
+      en: 'Engaged couples, married partners, parents, working professionals and families.',
+      km: 'គូដណ្តឹង គូស្វាមីភរិយា មាតាបិតា បុគ្គលិក និងគ្រួសារ។',
+    },
+    objectives: {
+      en: 'Help participants practise respectful listening, resolve disagreements constructively and align family and career goals together.',
+      km: 'ជួយអ្នកចូលរួមហ្វឹកហាត់ការស្តាប់គ្នាដោយការគោរព ដោះស្រាយការខ្វែងគំនិត និងរៀបចំផែនការជីវិតគូ និងគ្រួសាររួមគ្នា។',
+    },
+    outcomes: [
+      { en: 'Practical communication habits couples can name and use at home immediately', km: 'ទម្លាប់ទំនាក់ទំនងជាក់ស្តែងដែលអាចយកទៅប្រើប្រាស់ភ្លាមៗក្នុងគ្រួសារ' },
+      { en: 'Shared couple and family planning tools grounded in Cambodian cultural wisdom', km: 'វិធីសាស្ត្ររៀបចំផែនការជីវិតគូ និងគ្រួសារឈរលើតម្លៃវប្បធម៌ខ្មែរ' },
+      { en: 'Ongoing peer community and story connection via KouPrengPret.com', km: 'ការតភ្ជាប់សហគមន៍ និងរឿងរ៉ាវពិតតាមរយៈ KouPrengPret.com' },
+    ],
+    duration: { en: '1-Day Workshop · 2-Day Couple Retreat · Private Coaching', km: 'សិក្ខាសាលា ១ ថ្ងៃ · កម្មវិធីគូ ២ ថ្ងៃ · ការប្រឹក្សាឯកជន' },
+    schedule: { en: 'Monthly cohorts at Koh Slaket & private couple sessions', km: 'រៀបចំប្រចាំខែនៅកោះស្លាកែត និងតាមការណាត់ជួបឯកជន' },
+    facilitator: { en: 'Kou Preng Pret Facilitators & Coaches (founded by Pich Chetra & Chan Davy)', km: 'គ្រូបង្គោល និងអ្នកប្រឹក្សា គូព្រេងព្រឹទ្ធ' },
+    inclusions: {
+      en: 'Guided workshop sessions, confidential dialogue workbook, lakeside refreshments and follow-up resources.',
+      km: 'វគ្គសិក្ខាសាលា សៀវភៅអនុវត្ត អាហារសម្រន់មាត់ទឹក និងឯកសារតាមដានបន្ថែម។',
+    },
+    priceDisplayRule: {
+      en: 'Programme schedules and registration fees are confirmed privately upon enquiry.',
+      km: 'កាលវិភាគ និងតម្លៃចុះឈ្មោះនឹងបញ្ជាក់ជូនដោយផ្ទាល់ និងរក្សាការសម្ងាត់។',
+    },
+    ctaLabel: { en: 'Enquire About Programme', km: 'សាកសួរអំពីកម្មវិធី' },
+  },
+]
+
+/**
+ * Partner & Stakeholder Gateway (Brief V2, Pages 4–5 — Exact 7 Stakeholder Sectors)
+ */
+export const partnershipSectors = [
+  {
+    slug: 'education',
+    stakeholder: { en: 'Education Partner', km: 'ដៃគូអប់រំ' },
+    linkedUnitSlug: 'davitra-institute',
+    linkedUnitName: { en: 'Davitra Institute', km: 'វិទ្យាស្ថាន ដាវីត្រា' },
+    summary: {
+      en: 'Partner with Davitra Institute on hospitality training, vocational curricula, youth capability building and institutional workshops.',
+      km: 'សហការជាមួយវិទ្យាស្ថាន ដាវីត្រា លើការបណ្តុះបណ្តាលបដិសណ្ឋារកិច្ច វិជ្ជាជីវៈ និងការអភិវឌ្ឍសមត្ថភាពយុវជន។',
+    },
+    details: [
+      { en: 'Institution profile & live-resort training environment', km: 'ប្រវត្តិវិទ្យាស្ថាន និងបរិយាកាសហ្វឹកហាត់ជាក់ស្តែងក្នុងរមណីយដ្ឋាន' },
+      { en: 'Training areas: hospitality, service, leadership & vocational skills', km: 'ជំនាញបណ្តុះបណ្តាល៖ បដិសណ្ឋារកិច្ច សេវាកម្ម ភាពជាអ្នកដឹកនាំ និងវិជ្ជាជីវៈ' },
+      { en: 'Delivery models for schools, NGOs, employers and sponsored cohorts', km: 'ទម្រង់សហការសម្រាប់សាលារៀន អង្គការ ក្រុមហ៊ុន និងវគ្គឧបត្ថម្ភ' },
+    ],
+  },
+  {
+    slug: 'corporate',
+    stakeholder: { en: 'Hospitality & Tourism Partner', km: 'ដៃគូបដិសណ្ឋារកិច្ច និងទេសចរណ៍' },
+    linkedUnitSlug: 'lifestyle-resort',
+    linkedUnitName: { en: 'Koh Slaket Lifestyle Resort', km: 'រមណីយដ្ឋាន កោះស្លាកែត' },
+    summary: {
+      en: 'Destination collaborations with travel agencies, corporate MICE organisers, event planners and tourism operators.',
+      km: 'កិច្ចសហការជាមួយភ្នាក់ងារទេសចរណ៍ ក្រុមហ៊ុនរៀបចំសន្និសីទ (MICE) និងអ្នករៀបចំកម្មវិធី។',
+    },
+    details: [
+      { en: '100,000 m² Kien Svay destination approx. 20 minutes from Phnom Penh', km: 'គោលដៅទំហំប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅកៀនស្វាយ ចម្ងាយប្រមាណ ២០ នាទីពីភ្នំពេញ' },
+      { en: 'Six dining brands, Harmony Hall, floating huts and cultural attractions', km: 'ភោជនីយដ្ឋានទាំង ៦ សាលសុខដុមរមនា ខ្ចូសលើទឹក និងសកម្មភាពវប្បធម៌' },
+      { en: 'Group tour packages, corporate retreat rates and seasonal co-marketing', km: 'កញ្ចប់ទេសចរណ៍ជាក្រុម តម្លៃសម្រាប់ស្ថាប័ន និងការផ្សព្វផ្សាយរួមគ្នា' },
+    ],
+  },
+  {
+    slug: 'production',
+    stakeholder: { en: 'Media & Creative Partner', km: 'ដៃគូផលិតកម្ម និងច្នៃប្រឌិត' },
+    linkedUnitSlug: 'media-entertainment',
+    linkedUnitName: { en: 'Davitra Media / Koh Slaket Studios', km: 'ដាវីត្រា មេឌា / ស្ទូឌីយោ កោះស្លាកែត' },
+    summary: {
+      en: 'Co-produce Cambodian films, original music, cultural campaigns and location shoots with Davitra Media and Koh Slaket Studios.',
+      km: 'សហផលិតភាពយន្ត បទចម្រៀងដើម យុទ្ធនាការវប្បធម៌ និងការថតនៅស្ទូឌីយោ កោះស្លាកែត។',
+    },
+    details: [
+      { en: 'Full audio-visual production, songwriting, recording and casting capability', km: 'សមត្ថភាពផលិតភាពយន្ត តន្ត្រី ការថតសំឡេង និងការជ្រើសរើសសិល្បករ' },
+      { en: 'Authentic Khmer architectural sets & lakeside locations (est. 2020)', km: 'ទីតាំងថតស្ថាបត្យកម្មខ្មែរពិតប្រាកដ និងទេសភាពមាត់ទឹក (បង្កើតឆ្នាំ ២០២០)' },
+      { en: 'Cultural storytelling co-productions and brand content partnerships', km: 'កិច្ចសហការផលិតមាតិកាវប្បធម៌ និងមាតិកាសម្រាប់ម៉ាកយីហោ' },
+    ],
+  },
+  {
+    slug: 'wellness',
+    stakeholder: { en: 'Wellness Partner', km: 'ដៃគូសុខុមាលភាព' },
+    linkedUnitSlug: 'wellness',
+    linkedUnitName: { en: 'Koh Slaket Wellness', km: 'សុខុមាលភាព កោះស្លាកែត' },
+    summary: {
+      en: 'Natural Wellness Sanctuary and Healthspan — collaborate on retreats, practitioner residencies and natural wellbeing products.',
+      km: 'ទីសម្រាកក្នុងធម្មជាតិ និងការរស់នៅប្រកបដោយសុខភាពល្អបានយូរ — សហការលើកម្មវិធីសម្រាក អ្នកជំនាញ និងផលិតផលសុខុមាលភាព។',
+    },
+    details: [
+      { en: 'Shared vision around natural wellness and sustainable healthspan', km: 'ចក្ខុវិស័យរួមផ្តោតលើសុខុមាលភាពធម្មជាតិ និងសុខភាពល្អបានយូរ' },
+      { en: 'Visiting practitioner residencies and corporate wellbeing retreats', km: 'កម្មវិធីសហការជាមួយអ្នកជំនាញសុខភាព និងកម្មវិធីសុខុមាលភាពស្ថាប័ន' },
+      { en: 'Botanical product development and local herbal supplier partnerships', km: 'ការអភិវឌ្ឍផលិតផលឱសថធម្មជាតិ និងការគាំទ្រអ្នកផ្គត់ផ្គង់ក្នុងស្រុក' },
+    ],
+  },
+  {
+    slug: 'social-impact',
+    stakeholder: { en: 'Family-Development Partner', km: 'ដៃគូអភិវឌ្ឍន៍គ្រួសារ និងសង្គម' },
+    linkedUnitSlug: 'harmony-development',
+    linkedUnitName: { en: 'Kou Preng Pret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
+    summary: {
+      en: 'Partner with Kou Preng Pret to expand couple, career and family wellbeing programmes and positive community storytelling.',
+      km: 'សហការជាមួយគូព្រេងព្រឹទ្ធ ដើម្បីពង្រីកកម្មវិធីអប់រំជីវិតគូ គ្រួសារ និងការផ្សព្វផ្សាយអំពើល្អក្នុងសង្គម។',
+    },
+    details: [
+      { en: 'Established January 2023 at Koh Slaket by Pich Chetra and Chan Davy', km: 'បង្កើតឡើងក្នុងខែមករា ឆ្នាំ ២០២៣ នៅកោះស្លាកែត ដោយលោក ពេជ្រ ចិត្រា និងលោកស្រី ចាន់ ដាវី' },
+      { en: 'Applied couple, career and family training and retreat model', km: 'គំរូកម្មវិធីបណ្តុះបណ្តាល និងសម្រាកសម្រាប់ជីវិតគូ អាជីព និងគ្រួសារ' },
+      { en: 'Community sponsorship and workplace family-harmony workshops', km: 'ការឧបត្ថម្ភសហគមន៍ និងសិក្ខាសាលាសុខដុមរមនាសម្រាប់បុគ្គលិកក្រុមហ៊ុន' },
+    ],
+  },
+  {
+    slug: 'investment',
+    stakeholder: { en: 'Investor', km: 'វិនិយោគិន' },
+    linkedUnitSlug: 'lifestyle-resort',
+    linkedUnitName: { en: 'Koh Slaket Group', km: 'ក្រុមអាជីវកម្ម កោះស្លាកែត' },
+    summary: {
+      en: 'Explore strategic investment across Koh Slaket Group’s five-unit Cambodian lifestyle, hospitality, wellness, education and media portfolio.',
+      km: 'ស្វែងយល់ពីឱកាសវិនិយោគយុទ្ធសាស្ត្រលើអង្គភាពអាជីវកម្មទាំង ៥ របស់ក្រុមអាជីវកម្មកោះស្លាកែត។',
+    },
+    details: [
+      { en: 'Integrated five-unit ecosystem anchored by 100,000 m² flagship destination', km: 'ប្រព័ន្ធអង្គភាពអាជីវកម្មទាំង ៥ ដែលមានគោលដៅធំទំហំ ១០០,០០០ ម៉ែត្រការ៉េ' },
+      { en: 'Clear governance, verified indicators and phased destination expansion', km: 'អភិបាលកិច្ចច្បាស់លាស់ និងផែនការពង្រីកគោលដៅជាដំណាក់កាល' },
+      { en: 'Confidential executive briefing and site-visit arrangement on request', km: 'ការណាត់ជួបបង្ហាញព័ត៌មានសម្ងាត់ និងទស្សនកិច្ចទីតាំងផ្ទាល់' },
+    ],
+  },
+  {
+    slug: 'government-culture',
+    stakeholder: { en: 'Government, NGO & Cultural Stakeholder', km: 'ស្ថាប័នរដ្ឋាភិបាល អង្គការ និងវប្បធម៌' },
+    linkedUnitSlug: 'media-entertainment',
+    linkedUnitName: { en: 'Koh Slaket Group Impact & Culture', km: 'ផលជះ និងវប្បធម៌ កោះស្លាកែត' },
+    summary: {
+      en: 'Formal institutional cooperation preserving Khmer culture, creating local skills, supporting families and hosting cultural events.',
+      km: 'កិច្ចសហប្រតិបត្តិការផ្លូវការក្នុងការលើកតម្កើងវប្បធម៌ខ្មែរ កសាងជំនាញក្នុងស្រុក និងគាំទ្រសហគមន៍។',
+    },
+    details: [
+      { en: 'Public MoU cooperation with the Ministry of Culture and Fine Arts (Feb 2025)', km: 'អនុស្សរណៈសហប្រតិបត្តិការជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ (កុម្ភៈ ២០២៥)' },
+      { en: 'Local employment, creative talent support and cultural preservation events', km: 'ការបង្កើតការងារក្នុងស្រុក គាំទ្រសិល្បករ និងរៀបចំព្រឹត្តិការណ៍វប្បធម៌' },
+      { en: 'Formal protocol contact channel for ministries, embassies and NGOs', km: 'បណ្តាញទំនាក់ទំនងផ្លូវការសម្រាប់ក្រសួង ស្ថានទូត និងអង្គការដៃគូ' },
+    ],
+  },
+]
+
+export const impactPillars = [
+  {
+    slug: 'culture',
+    title: { en: 'Khmer Culture', km: 'វប្បធម៌ខ្មែរ' },
+    summary: {
+      en: 'Keeping Khmer architecture, cuisine, music, film and living traditions visible and respected across generations.',
+      km: 'លើកតម្កើងស្ថាបត្យកម្ម ម្ហូបអាហារ តន្ត្រី ភាពយន្ត និងប្រពៃណីខ្មែរឱ្យនៅរស់រវើកឆ្លងកាត់គ្រប់ជំនាន់។',
+    },
+    detail: {
+      en: 'Through Koh Slaket Studios, Davitra Media, resort cultural programming and our February 2025 MoU with the Ministry of Culture and Fine Arts, we celebrate Cambodian artists and traditional crafts with authentic credit and care.',
+      km: 'តាមរយៈស្ទូឌីយោ កោះស្លាកែត ដាវីត្រា មេឌា និងអនុស្សរណៈជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ (កុម្ភៈ ២០២៥) យើងលើកស្ទួយសិល្បករ និងសិប្បកម្មខ្មែរប្រកបដោយការគោរព។',
+    },
+    image: '/images/pillar-film-media.jpg',
+  },
+  {
+    slug: 'people-skills',
+    title: { en: 'People & Skills', km: 'ធនធានមនុស្ស និងជំនាញ' },
+    summary: {
+      en: 'Creating sustainable local livelihoods and practical training pathways in hospitality, media and leadership.',
+      km: 'បង្កើតឱកាសការងារក្នុងស្រុកប្រកបដោយចីរភាព និងការបណ្តុះបណ្តាលជំនាញបដិសណ្ឋារកិច្ច និងប្រព័ន្ធផ្សព្វផ្សាយ។',
+    },
+    detail: {
+      en: 'Davitra Institute pairs structured training with hands-on mentoring across our operating venues so local staff, young creators and suppliers build lasting careers.',
+      km: 'វិទ្យាស្ថាន ដាវីត្រា ភ្ជាប់ការបណ្តុះបណ្តាលជាមួយការអនុវត្តផ្ទាល់ ដើម្បីឱ្យយុវជន បុគ្គលិក និងអ្នកផ្គត់ផ្គង់ក្នុងស្រុកមានអាជីពរឹងមាំ។',
+    },
+    image: '/images/pillar-education.jpg',
+  },
+  {
+    slug: 'family-wellbeing',
+    title: { en: 'Family Wellbeing', km: 'សុខុមាលភាពគ្រួសារ' },
+    summary: {
+      en: 'Supporting stronger couples, purposeful careers and harmonious homes through Kou Preng Pret and Koh Slaket Wellness.',
+      km: 'គាំទ្រជីវិតគូដ៏រឹងមាំ អាជីពប្រកបដោយគោលដៅ និងសុខដុមរមនាគ្រួសារតាមរយៈគូព្រេងព្រឹទ្ធ និងសុខុមាលភាព កោះស្លាកែត។',
+    },
+    detail: {
+      en: 'From marriage-support workshops paired with weddings to healthspan habits and real family stories shared since January 2023, family harmony lies at the centre of our purpose.',
+      km: 'ចាប់ពីសិក្ខាសាលាគាំទ្រជីវិតអាពាហ៍ពិពាហ៍ រហូតដល់ទម្លាប់សុខភាពល្អ និងការចែករំលែករឿងរ៉ាវគ្រួសារពិត សុខដុមរមនាគ្រួសារគឺជាបេះដូងនៃបេសកកម្មយើង។',
+    },
+    image: '/images/pillar-harmony.jpg',
+  },
+  {
+    slug: 'community',
+    title: { en: 'Community', km: 'សហគមន៍' },
+    summary: {
+      en: 'Recognising positive social actions and creating welcoming public gathering places in Kien Svay and beyond.',
+      km: 'លើកទឹកចិត្តអំពើល្អក្នុងសង្គម និងបង្កើតទីកន្លែងជួបជុំដ៏កក់ក្តៅនៅស្រុកកៀនស្វាយ និងទូទាំងប្រទេស។',
+    },
+    detail: {
+      en: 'We partner with local farmers, artisans, schools and community organisations so the growth of Koh Slaket directly benefits surrounding families in Kandal province.',
+      km: 'យើងសហការជាមួយកសិករ សិប្បករ សាលារៀន និងសហគមន៍មូលដ្ឋាន ដើម្បីឱ្យការរីកចម្រើនរបស់កោះស្លាកែតផ្តល់ប្រយោជន៍ដល់គ្រួសារក្នុងខេត្តកណ្តាល។',
+    },
+    image: '/images/pillar-hospitality.jpg',
+  },
+  {
+    slug: 'environment',
+    title: { en: 'Environment', km: 'បរិស្ថាន' },
+    summary: {
+      en: 'Stewarding 100,000 m² of waterways, lotus ponds, shaded trees and low-rise natural timber architecture.',
+      km: 'ថែរក្សាផ្ទៃដីធម្មជាតិ ១០០,០០០ ម៉ែត្រការ៉េ ផ្ទៃទឹក ស្រះឈូក ដើមឈើបៃតង និងស្ថាបត្យកម្មឈើជិតស្និទ្ធធម្មជាតិ។',
+    },
+    detail: {
+      en: 'Our site design prioritises green canopy, natural ventilation, open water gardens and responsible waste and water stewardship across every venue.',
+      km: 'ការរចនាទីតាំងផ្តោតលើគម្របបៃតង ខ្យល់ធម្មជាតិ សួនទឹកបើកទូលាយ និងការគ្រប់គ្រងបរិស្ថានប្រកបដោយការទទួលខុសត្រូវ។',
+    },
+    image: '/images/pillar-wellness.jpg',
+  },
+]
+
+export const aboutContent = {
+  story: {
+    eyebrow: { en: 'Our Story', km: 'ប្រវត្តិរបស់យើង' },
+    title: {
+      en: 'From a creative sanctuary in 2020 to a five-unit Cambodian lifestyle and development group.',
+      km: 'ចាប់ពីទីជម្រកច្នៃប្រឌិតក្នុងឆ្នាំ ២០២០ ទៅជាក្រុមអាជីវកម្មកម្ពុជាដែលមានអង្គភាពទាំង ៥។',
+    },
+    paragraphs: [
+      {
+        en: 'Koh Slaket Group began its journey in 2020 with the founding of Koh Slaket Studios in Kien Svay, Kandal — envisioned as a tranquil 100,000 m² destination celebrating Cambodian culture, waterways and natural beauty just 20 minutes from Phnom Penh.',
+        km: 'ក្រុមអាជីវកម្ម កោះស្លាកែត បានចាប់ផ្ដើមដំណើរក្នុងឆ្នាំ ២០២០ ជាមួយការបង្កើតស្ទូឌីយោ កោះស្លាកែត នៅស្រុកកៀនស្វាយ ខេត្តកណ្តាល លើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ ដើម្បីលើកតម្កើងវប្បធម៌ និងធម្មជាតិខ្មែរ។',
+      },
+      {
+        en: 'As families, artists and visitors gathered on the grounds, that foundation grew naturally into five distinct yet connected business units: Koh Slaket Lifestyle Resort, Koh Slaket Wellness, Davitra Institute, Davitra Media and Kou Preng Pret — Harmony Development Center (launched in January 2023).',
+        km: 'ជាមួយការគាំទ្រពីគ្រួសារ សិល្បករ និងភ្ញៀវទេសចរ មូលដ្ឋាននោះបានរីកចម្រើនជាអង្គភាពអាជីវកម្មទាំង ៥ រួមមាន រមណីយដ្ឋាន កោះស្លាកែត, សុខុមាលភាព កោះស្លាកែត, វិទ្យាស្ថាន ដាវីត្រា, ដាវីត្រា មេឌា និងគូព្រេងព្រឹទ្ធ (បង្កើតខែមករា ២០២៣)។',
+      },
+      {
+        en: 'Owned and built in Cambodia, our Group is guided by one simple purpose: Creating Meaningful Experiences. Enriching Lives. Building Harmony.',
+        km: 'ដោយជាកម្មសិទ្ធិ និងស្នាដៃកូនខ្មែរ ក្រុមអាជីវកម្មយើងប្រកាន់ខ្ជាប់គោលបំណងតែមួយ៖ បង្កើតបទពិសោធន៍ដ៏មានអត្ថន័យ លើកកម្ពស់គុណភាពជីវិត និងកសាងសុខដុមរមនា។',
+      },
+    ],
+  },
+  vision: {
+    en: 'A Cambodia where people, families and communities thrive in harmony, grounded in Khmer culture.',
+    km: 'កម្ពុជាដែលបុគ្គល គ្រួសារ និងសហគមន៍រីកចម្រើនប្រកបដោយសុខដុមរមនា ដោយឈរលើមូលដ្ឋាននៃវប្បធម៌ខ្មែរ។',
+  },
+  mission: {
+    en: 'We create welcoming places, tell Khmer stories and offer programmes that help people care for their wellbeing, strengthen their relationships and keep learning throughout life.',
+    km: 'យើងបង្កើតទីកន្លែងប្រកបដោយភាពកក់ក្តៅ ចែករំលែករឿងរ៉ាវខ្មែរ និងរៀបចំកម្មវិធីដែលជួយឱ្យមនុស្សថែទាំសុខុមាលភាព ពង្រឹងទំនាក់ទំនង និងបន្តរៀនសូត្រពេញមួយជីវិត។',
+  },
+  values: [
+    {
+      title: { en: 'Harmony', km: 'សុខដុមរមនា' },
+      desc: { en: 'Listen to different perspectives and resolve disagreements with respect.', km: 'ស្តាប់ទស្សនៈផ្សេងៗគ្នា និងដោះស្រាយការខ្វែងគំនិតដោយការគោរព។' },
+    },
+    {
+      title: { en: 'Khmer Cultural Pride', km: 'មោទនភាពចំពោះវប្បធម៌ខ្មែរ' },
+      desc: { en: 'Represent Khmer traditions with care and credit the people who carry them forward.', km: 'បង្ហាញប្រពៃណីខ្មែរដោយយកចិត្តទុកដាក់ និងផ្តល់តម្លៃដល់អ្នកបន្តវេន។' },
+    },
+    {
+      title: { en: 'Care & Hospitality', km: 'ការយកចិត្តទុកដាក់ និងបដិសណ្ឋារកិច្ច' },
+      desc: { en: 'Welcome people warmly, respond to their needs and follow through.', km: 'ស្វាគមន៍ភ្ញៀវដោយភាពកក់ក្តៅ ឆ្លើយតបតម្រូវការ និងតាមដានយកចិត្តទុកដាក់។' },
+    },
+    {
+      title: { en: 'Integrity', km: 'សុចរិតភាព' },
+      desc: { en: 'Keep commitments, communicate prices and terms clearly, and protect confidential information.', km: 'គោរពការសន្យា បង្ហាញតម្លៃច្បាស់លាស់ និងរក្សាការសម្ងាត់អតិថិជន។' },
+    },
+    {
+      title: { en: 'Creativity', km: 'ភាពច្នៃប្រឌិត' },
+      desc: { en: 'Develop original ideas that serve the audience and respect the cultural context.', km: 'បង្កើតគំនិតថ្មីៗដែលមានប្រយោជន៍ដល់ទស្សនិកជន និងគោរពវប្បធម៌។' },
+    },
+    {
+      title: { en: 'Continuous Learning', km: 'ការរៀនសូត្រជាបន្តបន្ទាប់' },
+      desc: { en: 'Seek feedback, practise new skills and share what works across teams.', km: 'ស្វែងរកមតិកែលម្អ ហ្វឹកហាត់ជំនាញថ្មីៗ និងចែករំលែកបទពិសោធន៍រួមគ្នា។' },
+    },
+  ],
+  foundersMessage: {
+    quote: {
+      en: 'We built Koh Slaket as a welcoming Cambodian sanctuary where families can share a meal in nature, young people can build real skills, artists can tell Khmer stories, and couples can grow together in harmony.',
+      km: 'យើងបានបង្កើតកោះស្លាកែតជាទីកន្លែងដ៏កក់ក្តៅសម្រាប់គ្រួសារខ្មែរជួបជុំក្នុងធម្មជាតិ យុវជនអភិវឌ្ឍជំនាញពិតប្រាកដ សិល្បករនិទានរឿងរ៉ាវខ្មែរ និងគូស្វាមីភរិយារីកចម្រើនរួមគ្នាប្រកបដោយសុខដុមរមនា។',
+    },
+  },
+  teamProfiles: [
+    {
+      id: 'pich-chetra',
+      name: { en: 'Pich Chetra', km: 'លោក ពេជ្រ ចិត្រា' },
+      role: { en: 'Co-Founder · Koh Slaket Group & Kou Preng Pret', km: 'សហស្ថាបនិក · ក្រុមអាជីវកម្ម កោះស្លាកែត និង គូព្រេងព្រឹទ្ធ' },
+      unit: { en: 'Group Leadership & Harmony Development Center', km: 'ថ្នាក់ដឹកនាំក្រុមអាជីវកម្ម និងមជ្ឈមណ្ឌលសុខដុមរមនា' },
+      bio: {
+        en: 'Co-founder of Koh Slaket Group and Kou Preng Pret (established January 2023), championing Cambodian cultural destinations, media storytelling and practical couple and family harmony initiatives.',
+        km: 'សហស្ថាបនិកក្រុមអាជីវកម្មកោះស្លាកែត និងគូព្រេងព្រឹទ្ធ (បង្កើតខែមករា ២០២៣) ដែលដឹកនាំការអភិវឌ្ឍគោលដៅវប្បធម៌ ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្មវិធីសុខដុមរមនាគ្រួសារ។',
+      },
+      photo: null,
+    },
+    {
+      id: 'chan-davy',
+      name: { en: 'Chan Davy', km: 'លោកស្រី ចាន់ ដាវី' },
+      role: { en: 'Co-Founder · Koh Slaket Group & Kou Preng Pret', km: 'សហស្ថាបនិក · ក្រុមអាជីវកម្ម កោះស្លាកែត និង គូព្រេងព្រឹទ្ធ' },
+      unit: { en: 'Group Leadership & Harmony Development Center', km: 'ថ្នាក់ដឹកនាំក្រុមអាជីវកម្ម និងមជ្ឈមណ្ឌលសុខដុមរមនា' },
+      bio: {
+        en: 'Co-founder dedicated to nurturing warm Cambodian hospitality, women and youth capability building, natural wellness sanctuary experiences and thriving family communities.',
+        km: 'សហស្ថាបនិកដែលផ្តោតលើបដិសណ្ឋារកិច្ចខ្មែរដ៏កក់ក្តៅ ការបណ្តុះបណ្តាលយុវជន ទីជម្រកសុខុមាលភាពធម្មជាតិ និងការកសាងគ្រួសារប្រកបដោយសុភមង្គល។',
+      },
+      photo: null,
+    },
+  ],
+  milestones: [
+    {
+      year: '2020',
+      title: { en: 'Koh Slaket Studios Established', km: 'បង្កើតស្ទូឌីយោ កោះស្លាកែត' },
+      detail: {
+        en: 'The creative and 100,000 m² lakeside destination foundation opened in Kien Svay, Kandal.',
+        km: 'ចាប់ផ្ដើមអភិវឌ្ឍន៍គោលដៅច្នៃប្រឌិត និងធម្មជាតិលើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅស្រុកកៀនស្វាយ ខេត្តកណ្តាល។',
+      },
+    },
+    {
+      year: 'Jan 2023',
+      title: { en: 'Kou Preng Pret Launched at Koh Slaket', km: 'សម្ពោធ គូព្រេងព្រឹទ្ធ នៅកោះស្លាកែត' },
+      detail: {
+        en: 'Founded by Pich Chetra and Chan Davy to share real couple and family stories and strengthen Cambodian families.',
+        km: 'បង្កើតឡើងដោយលោក ពេជ្រ ចិត្រា និងលោកស្រី ចាន់ ដាវី ដើម្បីចែករំលែករឿងរ៉ាវពិត និងពង្រឹងគ្រួសារខ្មែរ។',
+      },
+    },
+    {
+      year: 'Feb 2025',
+      title: { en: 'MoU with Ministry of Culture and Fine Arts', km: 'អនុស្សរណៈជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ' },
+      detail: {
+        en: 'Formal cooperation supporting cultural and artistic promotion, original content production and Khmer traditions.',
+        km: 'កិច្ចសហប្រតិបត្តិការផ្លូវការក្នុងការលើកស្ទួយវប្បធម៌ សិល្បៈ ការផលិតមាតិកា និងប្រពៃណីខ្មែរ។',
+      },
+    },
+    {
+      year: '2026',
+      title: { en: 'Unified Five-Unit Koh Slaket Group Architecture', km: 'រចនាសម្ព័ន្ធក្រុមអាជីវកម្ម កោះស្លាកែត ទាំង ៥ អង្គភាព' },
+      detail: {
+        en: 'Bringing Lifestyle Resort, Koh Slaket Wellness, Davitra Institute, Davitra Media and Harmony Development Center together under one bilingual digital gateway.',
+        km: 'ប្រមូលផ្តុំអង្គភាពអាជីវកម្មទាំង ៥ ក្រោមដំបូលគេហទំព័រសាជីវកម្ម ២ ភាសាតែមួយ។',
+      },
+    },
+  ],
+  recognition: [
+    {
+      title: { en: 'Ministry of Culture and Fine Arts Cooperation (2025)', km: 'កិច្ចសហប្រតិបត្តិការជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ (២០២៥)' },
+      source: { en: 'Reported in Phnom Penh Post, 18 February 2025', km: 'ផ្សព្វផ្សាយដោយ Phnom Penh Post ថ្ងៃទី ១៨ កុម្ភៈ ២០២៥' },
+      summary: {
+        en: 'Formal Memorandum of Understanding advancing Khmer cultural promotion, original music, educational video and local creative employment.',
+        km: 'អនុស្សរណៈយោគយល់គ្នាលើកស្ទួយវប្បធម៌ខ្មែរ បទចម្រៀងដើម វីដេអូអប់រំ និងការបង្កើតការងារផ្នែកច្នៃប្រឌិត។',
+      },
+    },
+    {
+      title: { en: 'Community Recognition through Kou Preng Pret', km: 'ការទទួលស្គាល់ពីសហគមន៍តាមរយៈ គូព្រេងព្រឹទ្ធ' },
+      source: { en: 'Koh Slaket Group Community Records', km: 'កំណត់ត្រាសហគមន៍ ក្រុមអាជីវកម្ម កោះស្លាកែត' },
+      summary: {
+        en: 'Recognising positive actions and supporting thousands of Cambodian couples and families through authentic stories and workshops.',
+        km: 'លើកទឹកចិត្តអំពើល្អ និងគាំទ្រគូស្វាមីភរិយា និងគ្រួសារខ្មែរតាមរយៈរឿងរ៉ាវពិត និងសិក្ខាសាលា។',
+      },
+    },
+  ],
+}
+
+export function getProgrammeBySlug(slug) {
+  return programmes.find((p) => p.slug === slug) || null
+}
