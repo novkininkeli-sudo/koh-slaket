@@ -122,4 +122,31 @@ watchEffect(() => {
   gap: 12px;
   margin-top: 12px;
 }
+
+@media (max-width: 600px) {
+  .reader-img {
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+
+  .event-meta-box {
+    padding: 20px 18px;
+  }
+
+  .article-body {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-meta-box .btn,
+  .reader-actions,
+  .reader-actions .btn {
+    width: 100%;
+  }
+
+  .reader-actions {
+    flex-direction: column;
+  }
+}
 </style>

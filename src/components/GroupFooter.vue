@@ -167,8 +167,11 @@ html[lang='km'] .ks-footer-col h4 {
 }
 
 .ks-footer-col a {
+  display: inline-block;
+  padding: 2px 0;
   font-size: 0.88rem;
   color: rgba(247, 242, 232, 0.86);
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
 }
 
@@ -194,13 +197,30 @@ html[lang='km'] .ks-footer-col h4 {
 
 @media (max-width: 980px) {
   .ks-footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 28px;
   }
 }
 
 @media (max-width: 620px) {
+  .ks-footer {
+    padding-top: 46px;
+  }
+
   .ks-footer-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+
+  .ks-footer-logo h3 {
+    font-size: 1.2rem;
+  }
+
+  .ks-footer-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 }
 </style>

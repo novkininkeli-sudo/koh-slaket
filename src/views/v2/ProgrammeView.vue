@@ -98,7 +98,7 @@ watchEffect(() => {
 }
 
 .p-h2 {
-  font-size: 1.65rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.65rem);
   color: #481d29;
   margin-bottom: 14px;
 }
@@ -178,10 +178,21 @@ watchEffect(() => {
   width: 100%;
 }
 
-@media (max-width: 900px) {
-  .prog-grid,
+@media (max-width: 960px) {
+  .prog-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
   .p-cards {
     grid-template-columns: 1fr;
+  }
+
+  .p-card,
+  .p-box {
+    padding: 20px 18px;
   }
 }
 </style>

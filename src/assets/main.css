@@ -45,8 +45,21 @@
   --shadow-card: 0 14px 36px rgba(38, 11, 20, 0.1);
   --shadow-hover: 0 20px 48px rgba(38, 11, 20, 0.16);
   --container-max: 1220px;
+  --header-offset: 94px;
   --in-oklab: ;
   --in-oklch: ;
+}
+
+@media (max-width: 1240px) {
+  :root {
+    --header-offset: 82px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-offset: 74px;
+  }
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {
@@ -86,16 +99,20 @@ html[lang='km'] body {
 
 /* Smooth vue-i18n language cross-fade (prevents jerky text/font jumps) */
 .app-main,
+.group-app-main,
 .ks-header,
-.site-footer {
+.site-footer,
+.ks-footer {
   transition:
     opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.lang-transitioning .app-main,
+html.lang-transitioning .group-app-main,
 html.lang-transitioning .ks-header,
-html.lang-transitioning .site-footer {
+html.lang-transitioning .site-footer,
+html.lang-transitioning .ks-footer {
   opacity: 0.18;
   transform: translate3d(0, 3px, 0);
 }
@@ -138,6 +155,7 @@ h4,
   font-family: var(--font-display-en);
   font-weight: 700;
   line-height: 1.18;
+  overflow-wrap: break-word;
 }
 
 html[lang='km'] h1,
@@ -235,11 +253,15 @@ html[lang='km'] .eyebrow {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 26px;
+  min-height: 44px;
+  padding: 12px 24px;
   border-radius: var(--radius-pill);
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-align: center;
+  max-width: 100%;
   border: 1.5px solid transparent;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
     transform 0.2s ease, box-shadow 0.2s ease;
@@ -340,21 +362,28 @@ html[lang='km'] .priority-badge {
 .page-hero {
   background: linear-gradient(135deg, var(--brand-burgundy-deep) 0%, var(--brand-burgundy) 100%);
   color: #ffffff;
-  padding: 68px 0 58px;
+  margin-top: calc(var(--header-offset) * -1);
+  padding: calc(var(--header-offset) + 56px) 0 58px;
   position: relative;
   border-bottom: 3px solid var(--brand-gold-btn);
 }
 
 .page-hero h1 {
-  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-size: clamp(1.75rem, 4.6vw, 3.5rem);
   color: #ffffff;
   margin: 14px 0 16px;
+  text-wrap: balance;
+}
+
+html[lang='km'] .page-hero h1 {
+  font-size: clamp(1.48rem, 4vw, 2.75rem);
+  line-height: 1.48;
 }
 
 .page-hero .lead {
   max-width: 720px;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 1.04rem;
+  font-size: clamp(0.94rem, 1.4vw, 1.05rem);
 }
 
 @media (forced-colors: active) {
@@ -366,34 +395,41 @@ html[lang='km'] .priority-badge {
   }
 }
 
+@media (max-width: 1240px) {
+  .page-hero {
+    padding: calc(var(--header-offset) + 44px) 0 50px;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
-    padding: 0 18px;
+    padding: 0 max(18px, env(safe-area-inset-left));
   }
 
   .section {
-    padding: 60px 0;
+    padding: 58px 0;
   }
 
   .page-hero {
-    padding: 52px 0 42px;
+    padding: calc(var(--header-offset) + 34px) 0 42px;
   }
 }
 
 @media (max-width: 480px) {
   .container {
-    padding: 0 16px;
+    padding: 0 max(16px, env(safe-area-inset-left));
   }
 
   .section {
-    padding: 46px 0;
+    padding: 44px 0;
   }
 
   .page-hero {
-    padding: 44px 0 36px;
+    padding: calc(var(--header-offset) + 28px) 0 36px;
   }
 
-  .page-hero .lead {
-    font-size: 0.94rem;
+  .btn {
+    padding: 11px 18px;
+    font-size: 0.86rem;
   }
 }

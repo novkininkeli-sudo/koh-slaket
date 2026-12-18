@@ -121,13 +121,13 @@ watchEffect(() => {
 }
 
 .outlet-main h2 {
-  font-size: 1.8rem;
+  font-size: clamp(1.4rem, 2.8vw, 1.8rem);
   color: #481d29;
   margin-bottom: 12px;
 }
 
 .outlet-main h3 {
-  font-size: 1.35rem;
+  font-size: clamp(1.18rem, 2.2vw, 1.35rem);
   color: #481d29;
   margin: 28px 0 12px;
 }
@@ -231,6 +231,7 @@ watchEffect(() => {
   font-size: 0.9rem;
   color: #272024;
   margin-top: 2px;
+  overflow-wrap: anywhere;
 }
 
 .full-btn {
@@ -255,9 +256,31 @@ watchEffect(() => {
   color: #a67c35;
 }
 
-@media (max-width: 900px) {
-  .outlet-layout,
-  .menu-grid,
+@media (max-width: 960px) {
+  .outlet-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gal-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card,
+  .other-card {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 480px) {
   .gal-row {
     grid-template-columns: 1fr;
   }

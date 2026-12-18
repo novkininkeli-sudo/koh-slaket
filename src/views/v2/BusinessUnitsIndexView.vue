@@ -127,7 +127,7 @@ watchEffect(() => {
 }
 
 .unit-head h2 {
-  font-size: 1.75rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
   color: #481d29;
   margin-bottom: 4px;
 }
@@ -166,9 +166,37 @@ watchEffect(() => {
   gap: 12px;
 }
 
+@media (max-width: 1080px) {
+  .unit-row {
+    grid-template-columns: 300px 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .unit-row {
     grid-template-columns: 1fr;
+  }
+
+  .unit-row-img {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 600px) {
+  .unit-row-body {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .unit-row-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .unit-row-actions .btn {
+    width: 100%;
   }
 }
 </style>

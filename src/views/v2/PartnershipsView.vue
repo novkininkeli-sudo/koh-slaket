@@ -146,7 +146,7 @@ watchEffect(() => {
 }
 
 .sector-card h2 {
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
   color: #481d29;
 }
 
@@ -182,6 +182,43 @@ watchEffect(() => {
 @media (max-width: 900px) {
   .sector-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sector-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 26px;
+    padding-bottom: 4px;
+  }
+
+  .sector-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sec-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .sector-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sector-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sector-actions .btn {
+    width: 100%;
   }
 }
 </style>

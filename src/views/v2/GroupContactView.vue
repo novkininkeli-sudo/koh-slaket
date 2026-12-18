@@ -474,13 +474,15 @@ watchEffect(() => {
 .route-banner {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 7px 14px;
+  border-radius: 16px;
   background-color: #f7f2e8;
   border: 1px solid #dfd3be;
   font-size: 0.8rem;
   color: #481d29;
+  max-width: 100%;
 }
 
 .route-tag {
@@ -528,6 +530,7 @@ watchEffect(() => {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .field label {
@@ -539,10 +542,14 @@ watchEffect(() => {
 .field input,
 .field select,
 .field textarea {
-  padding: 11px 13px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 13px;
   border: 1px solid #d5c5aa;
   border-radius: 8px;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: #272024;
   background-color: #ffffff;
 }
@@ -599,6 +606,7 @@ watchEffect(() => {
 .side-card p {
   font-size: 0.88rem;
   color: #463c41;
+  overflow-wrap: anywhere;
 }
 
 .side-sla {
@@ -614,15 +622,70 @@ watchEffect(() => {
   margin-top: 6px;
 }
 
-@media (max-width: 900px) {
-  .contact-layout,
+@media (max-width: 960px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .type-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 26px;
+    padding-bottom: 4px;
+  }
+
+  .type-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .type-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
   .field-grid {
     grid-template-columns: 1fr;
   }
 
   .form-card,
-  .side-card {
-    padding: 24px 18px;
+  .side-card,
+  .info-banner {
+    padding: 22px 18px;
+  }
+
+  .c-form h2,
+  .confirm-box h2,
+  .info-banner h2 {
+    font-size: 1.42rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-actions,
+  .confirm-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .map-actions .btn,
+  .confirm-actions .btn,
+  .c-form > .btn,
+  .info-banner > .btn {
+    width: 100%;
   }
 }
 </style>

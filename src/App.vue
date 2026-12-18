@@ -23,6 +23,6 @@ import GroupFooter from './components/GroupFooter.vue'
 
 .group-app-main {
   flex: 1;
-  padding-top: 74px;
+  padding-top: var(--header-offset, 94px);
 }
 </style>

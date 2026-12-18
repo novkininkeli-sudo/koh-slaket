@@ -361,14 +361,66 @@ watchEffect(() => {
 }
 
 .spotlight-text h2 {
-  font-size: 1.85rem;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
   color: #481d29;
 }
 
+@media (max-width: 980px) {
+  .card-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
-  .card-grid-3,
   .spotlight-box {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .spotlight-box img {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabs-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 28px;
+    padding-bottom: 4px;
+  }
+
+  .tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-block {
+    margin-bottom: 40px;
+  }
+
+  .spotlight-text {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block-head .btn,
+  .spotlight-text .btn {
+    width: 100%;
   }
 }
 </style>

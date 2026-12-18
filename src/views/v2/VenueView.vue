@@ -100,7 +100,7 @@ watchEffect(() => {
 }
 
 .v-h2 {
-  font-size: 1.65rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.65rem);
   color: #481d29;
   margin-bottom: 14px;
 }
@@ -116,6 +116,9 @@ watchEffect(() => {
 .cap-row {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   padding: 14px 18px;
   border-bottom: 1px solid #efe7d8;
 }
@@ -177,10 +180,25 @@ watchEffect(() => {
   width: 100%;
 }
 
-@media (max-width: 900px) {
-  .venue-grid,
+@media (max-width: 960px) {
+  .venue-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
   .v-specs {
     grid-template-columns: 1fr;
+  }
+
+  .v-spec-card,
+  .v-cta-card {
+    padding: 20px 18px;
+  }
+
+  .cap-row {
+    padding: 12px 14px;
   }
 }
 </style>

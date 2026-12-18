@@ -271,14 +271,21 @@ watchEffect(() => {
 
 .u-hero {
   position: relative;
-  min-height: 58vh;
+  margin-top: calc(var(--header-offset, 94px) * -1);
+  min-height: 60vh;
   display: flex;
   align-items: flex-end;
-  padding: 64px 0;
+  padding: calc(var(--header-offset, 94px) + 52px) 0 60px;
   background-color: #2f121a;
   color: #ffffff;
   border-bottom: 3px solid #a67c35;
   overflow: hidden;
+}
+
+@media (max-width: 1240px) {
+  .u-hero {
+    padding: calc(var(--header-offset, 82px) + 42px) 0 50px;
+  }
 }
 
 .u-hero-bg {
@@ -332,9 +339,15 @@ watchEffect(() => {
 }
 
 .u-hero h1 {
-  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-size: clamp(1.75rem, 4.4vw, 3.4rem);
   color: #ffffff;
   margin-bottom: 10px;
+  text-wrap: balance;
+}
+
+html[lang='km'] .u-hero h1 {
+  font-size: clamp(1.48rem, 3.8vw, 2.7rem);
+  line-height: 1.48;
 }
 
 .u-positioning {
@@ -423,7 +436,7 @@ watchEffect(() => {
 
 .feat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 22px;
 }
 
@@ -464,7 +477,7 @@ watchEffect(() => {
 
 .proof-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 18px;
   margin-top: 22px;
 }
@@ -491,7 +504,7 @@ watchEffect(() => {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -587,15 +600,69 @@ watchEffect(() => {
   gap: 12px;
 }
 
-@media (max-width: 900px) {
-  .overview-grid,
+@media (max-width: 980px) {
   .services-grid,
   .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .u-hero {
+    min-height: 52vh;
+    padding: calc(var(--header-offset, 82px) + 34px) 0 42px;
+  }
+
+  .overview-grid {
     grid-template-columns: 1fr;
   }
 
   .unit-contact-box {
     padding: 28px 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .u-hero {
+    min-height: auto;
+    padding: calc(var(--header-offset, 74px) + 28px) 0 38px;
+  }
+
+  .u-positioning {
+    font-size: 0.96rem;
+  }
+
+  .u-value-prop {
+    font-size: 0.92rem;
+  }
+
+  .services-grid,
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ov-card,
+  .srv-card,
+  .rel-card,
+  .proof-card {
+    padding: 20px 18px;
+  }
+
+  .unit-contact-box {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .u-hero-actions .btn,
+  .unit-contact-actions,
+  .unit-contact-actions .btn {
+    width: 100%;
+  }
+
+  .unit-contact-actions {
+    flex-direction: column;
   }
 }
 </style>

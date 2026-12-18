@@ -140,7 +140,7 @@ watchEffect(() => {
 }
 
 .impact-row-body h2 {
-  font-size: 1.7rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.7rem);
   color: #481d29;
 }
 
@@ -154,9 +154,52 @@ watchEffect(() => {
   font-size: 0.94rem;
 }
 
+@media (max-width: 1040px) {
+  .impact-row {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
 @media (max-width: 860px) {
   .impact-row {
     grid-template-columns: 1fr;
+  }
+
+  .impact-row img {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 26px;
+    padding-bottom: 4px;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .f-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .impact-row-body {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .impact-row-body .btn {
+    width: 100%;
   }
 }
 </style>

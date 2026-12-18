@@ -272,7 +272,8 @@ watchEffect(() => {
 
 .arch-item {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 4px 14px;
   font-size: 0.88rem;
   color: #481d29;
 }
@@ -326,10 +327,56 @@ watchEffect(() => {
   font-size: 0.94rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
+  .nm-grid,
+  .gal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .tabs-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 26px;
+    padding-bottom: 4px;
+  }
+
+  .tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
   .nm-grid,
   .gal-grid {
     grid-template-columns: 1fr;
+  }
+
+  .nm-block {
+    margin-bottom: 38px;
+  }
+
+  .nm-block h2 {
+    font-size: 1.42rem;
+  }
+
+  .archived-box,
+  .mediakit-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mediakit-card .btn {
+    width: 100%;
   }
 }
 </style>
