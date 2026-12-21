@@ -15,6 +15,8 @@ import realKampingLerCover from '@/assets/images/Food & Beverage/5. Kompingpouy 
 import realKampingLerDining from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/20230827_155630.webp'
 import realKampingKromCover from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/DJI_0538.webp'
 import realKampingKromAerial from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/1.webp'
+import realMiceHero from '@/assets/images/mice/mice-hero.webp'
+import realHarmonyHall from '@/assets/images/mice/harmony-hall.webp'
 import { realExperienceCovers } from './resortExperiencesMedia'
 import { davitraMediaAssets } from './davitraMediaContent'
 
@@ -27,6 +29,7 @@ export const realDiningMedia = {
   kampingLer: realKampingLerCover,
   kampingKrom: realKampingKromCover,
   kampingKromAerial: realKampingKromAerial,
+  harmonyHall: realHarmonyHall,
 }
 
 /**
@@ -280,7 +283,7 @@ export const venues = [
       en: 'Ground-level step-free entry, dedicated guest parking and shuttle support from main entrance.',
       km: 'ច្រកចូលស្មើដីងាយស្រួលសម្រាប់ជនមានពិការភាព និងចំណតរថយន្តធំទូលាយ។',
     },
-    image: '/images/pillar-harmony.jpg',
+    image: realHarmonyHall,
     description: {
       en: 'Koh Slaket’s flagship ceremonial and conference pavilion — uniting contemporary Cambodian timber craft with flexible staging for Khmer weddings, summits and institutional gatherings.',
       km: 'សាលប្រារព្ធពិធី និងសន្និសីទធំរបស់កោះស្លាកែត រួមបញ្ចូលសិល្បៈឈើខ្មែរជាមួយបរិក្ខារទំនើបសម្រាប់ពិធីមង្គលការ និងកិច្ចប្រជុំធំៗ។',
@@ -372,7 +375,8 @@ export const experienceCategories = [
       en: 'Meetings, conferences, incentives, executive retreats and private celebrations in timber pavilions.',
       km: 'កិច្ចប្រជុំ សន្និសីទ កម្មវិធីលើកទឹកចិត្ត និងការជួបជុំស្ថាប័នក្នុងសាលាឈើប្រណីត។',
     },
-    image: '/images/hero-koh-slaket.jpg',
+    image: realMiceHero,
+    heroPosition: 'center 52%',
     enquiryType: 'mice',
     ctaLabel: { en: 'Enquire About an Event', km: 'សាកសួរអំពីការរៀបចំកម្មវិធី' },
   },

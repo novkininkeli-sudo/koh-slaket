@@ -2,7 +2,7 @@ import realDavitraCampus from '@/assets/images/davitra insitute photo/10.webp'
 import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
 import realWellnessBoat from '@/assets/images/wellness/wellness-boat-cruise.webp'
 import realCommunityGathering from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/IMG_2511.webp'
-import realRecordingStudio from '@/assets/images/6-Recording Studio/studio2.webp'
+import realKhmerCulture from '@/assets/images/impact/khmer-culture.webp'
 
 /**
  * Reusable CMS Content Types: Programmes/Retreats, Partnerships Gateway,
@@ -243,7 +243,7 @@ export const impactPillars = [
       en: 'Through Koh Slaket Studios, Davitra Media, resort cultural programming and our February 2025 MoU with the Ministry of Culture and Fine Arts, we celebrate Cambodian artists and traditional crafts with authentic credit and care.',
       km: 'តាមរយៈស្ទូឌីយោ កោះស្លាកែត ដាវីត្រា មេឌា និងអនុស្សរណៈជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ (កុម្ភៈ ២០២៥) យើងលើកស្ទួយសិល្បករ និងសិប្បកម្មខ្មែរប្រកបដោយការគោរព។',
     },
-    image: realRecordingStudio,
+    image: realKhmerCulture,
   },
   {
     slug: 'people-skills',
@@ -626,24 +626,52 @@ export const aboutContent = {
   teamProfiles: [
     {
       id: 'pich-chetra',
-      name: { en: 'Pich Chetra', km: 'លោក ពេជ្រ ចិត្រា' },
-      role: { en: 'Co-Founder · Koh Slaket Group & Kou Preng Pret', km: 'សហស្ថាបនិក · ក្រុមអាជីវកម្ម កោះស្លាកែត និង គូព្រេងព្រឹទ្ធ' },
-      unit: { en: 'Group Leadership & Harmony Development Center', km: 'ថ្នាក់ដឹកនាំក្រុមអាជីវកម្ម និងមជ្ឈមណ្ឌលសុខដុមរមនា' },
-      bio: {
-        en: 'Co-founder of Koh Slaket Group and Kou Preng Pret (established January 2023), championing Cambodian cultural destinations, media storytelling and practical couple and family harmony initiatives.',
-        km: 'សហស្ថាបនិកក្រុមអាជីវកម្មកោះស្លាកែត និងគូព្រេងព្រឹទ្ធ (បង្កើតខែមករា ២០២៣) ដែលដឹកនាំការអភិវឌ្ឍគោលដៅវប្បធម៌ ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្មវិធីសុខដុមរមនាគ្រួសារ។',
+      initials: 'PC',
+      name: { en: 'Mr. PICH CHETRA', km: 'លោក ពេជ្រ ចិត្រា' },
+      role: { en: 'Founder', km: 'ស្ថាបនិក' },
+      unit: null,
+      bioHeading: { en: 'Professional Biography', km: 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' },
+      businessFocus: {
+        en: 'Business Focus: Hospitality & Tourism Innovation | Wellness | Education | Film, Media & Entertainment',
+        km: 'វិស័យអាជីវកម្ម៖ នវានុវត្តន៍ផ្នែកបដិសណ្ឋារកិច្ច និងទេសចរណ៍ | សុខុមាលភាព | ការអប់រំ | ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងការកម្សាន្ត',
       },
+      bioParagraphs: [
+        {
+          en: 'Mr. Pich Chetra is a Cambodian entrepreneur, producer, advocate and host with more than 30 years of professional experience spanning hospitality, corporate leadership, brand management and development, and the creative industries. His work connects business innovation with Khmer cultural preservation, education and the advancement of harmonious couples, families and communities.',
+          km: 'លោក ពេជ្រ ចិត្រា ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីករជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ ក្នុងវិស័យបដិសណ្ឋារកិច្ច ការដឹកនាំសាជីវកម្ម ការគ្រប់គ្រង និងអភិវឌ្ឍម៉ាកយីហោ ព្រមទាំងឧស្សាហកម្មច្នៃប្រឌិត។ ការងាររបស់លោកផ្សារភ្ជាប់នវានុវត្តន៍អាជីវកម្មជាមួយការអភិរក្សវប្បធម៌ខ្មែរ ការអប់រំ និងការលើកកម្ពស់សុខដុមរមនារបស់គូស្វាមីភរិយា អាជីព គ្រួសារ និងសហគមន៍។',
+        },
+        {
+          en: 'As Chairman of Koh Slaket Studios, he guides the destination’s strategic development around its positioning, “Blending Culture, Nature and Diverse Culinary Experiences.” His entrepreneurial portfolio includes Koh Slaket Studios Co.,Ltd., Davitra Cambodia, Davitra Media, Davitra Institute, the Shop&Luck e-commerce platform and KonPheek, a movie and music application. His business interests extend across tourism, wellness, education and digital entertainment.',
+          km: 'ក្នុងតួនាទីជាប្រធានក្រុមប្រឹក្សាភិបាលនៃ Koh Slaket Studios លោកដឹកនាំយុទ្ធសាស្ត្រអភិវឌ្ឍន៍គោលដៅនេះ ក្រោមគោលជំហរម៉ាកយីហោ «ការរួមបញ្ចូលវប្បធម៌ ធម្មជាតិ និងបទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែប»។ អាជីវកម្មរបស់លោករួមមានក្រុមហ៊ុនកោះស្លាកែត ស្ទូឌីយោ ឯ.ក ក្រុមហ៊ុន ដាវីត្រា, ផលិតកម្មចម្រៀង ដាវីត្រា មីឌា, វិទ្យាស្ថាន ដាវីត្រា, ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិក Shop&Luck និងកម្មវិធីភាពយន្ត និងតន្ត្រី Kon Pheek។ វិស័យអាជីវកម្មដែលលោកផ្តោតលើ រួមមានទេសចរណ៍ សុខុមាលភាព ការអប់រំ និងការកម្សាន្តឌីជីថល។',
+        },
+      ],
       photo: null,
     },
     {
       id: 'chan-davy',
-      name: { en: 'Chan Davy', km: 'លោកស្រី ចាន់ ដាវី' },
-      role: null,
-      unit: { en: 'Group Leadership & Harmony Development Center', km: 'ថ្នាក់ដឹកនាំក្រុមអាជីវកម្ម និងមជ្ឈមណ្ឌលសុខដុមរមនា' },
-      bio: {
-        en: 'Co-founder dedicated to nurturing warm Cambodian hospitality, women and youth capability building, natural wellness sanctuary experiences and thriving family communities.',
-        km: 'សហស្ថាបនិកដែលផ្តោតលើបដិសណ្ឋារកិច្ចខ្មែរដ៏កក់ក្តៅ ការបណ្តុះបណ្តាលយុវជន ទីជម្រកសុខុមាលភាពធម្មជាតិ និងការកសាងគ្រួសារប្រកបដោយសុភមង្គល។',
+      initials: 'CD',
+      name: { en: 'Mrs. CHAN DAVY', km: 'លោកស្រី ច័ន្ទ ដាវី' },
+      role: { en: 'Co-Founder & President', km: 'សហស្ថាបនិក និងអគ្គនាយិកា' },
+      unit: null,
+      bioHeading: { en: 'Professional Biography', km: 'ជីវប្រវត្តិសង្ខេប' },
+      businessFocus: {
+        en: 'Professional Focus: Corporate Leadership | Business Development | Media | Hospitality & Entrepreneurship',
+        km: 'វិស័យជំនាញ និងបទពិសោធន៍៖ ការដឹកនាំសាជីវកម្ម | ការអភិវឌ្ឍអាជីវកម្ម | ប្រព័ន្ធផ្សព្វផ្សាយ | បដិសណ្ឋារកិច្ច និងសហគ្រិនភាព',
       },
+      bioParagraphs: [
+        {
+          en: 'Mrs. Chan Davy is an accomplished Cambodian entrepreneur and executive leader with more than 30 years of professional experience spanning corporate leadership, business development, media, hospitality, and entrepreneurship.',
+          km: 'លោកស្រី ច័ន្ទ ដាវី គឺជាសហគ្រិន និងថ្នាក់ដឹកនាំប្រតិបត្តិជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ឆ្នាំ លើវិស័យគ្រប់គ្រងសាជីវកម្ម អភិវឌ្ឍន៍អាជីវកម្ម ប្រព័ន្ធផ្សព្វផ្សាយ បដិសណ្ឋារកិច្ច និងសហគ្រិនភាព។',
+        },
+        {
+          en: 'She holds a Master’s Degree in Business Management, complemented by extensive professional experience and international training, providing a strong foundation for her leadership, entrepreneurship, and commitment to lifelong learning.',
+          km: 'លោកស្រីទទួលបាន សញ្ញាបត្រថ្នាក់អនុបណ្ឌិតផ្នែកគ្រប់គ្រងអាជីវកម្ម ព្រមទាំងបានឆ្លងកាត់បទពិសោធន៍ការងារ និងការបណ្តុះបណ្តាលអន្តរជាតិជាច្រើន ដែលបានក្លាយជាមូលដ្ឋានដ៏រឹងមាំសម្រាប់ភាពជាអ្នកដឹកនាំ សហគ្រិនភាព និងការបន្តសិក្សាអភិវឌ្ឍសមត្ថភាពពេញមួយជីវិត។',
+        },
+        {
+          en: 'Throughout her distinguished career, Davy has built extensive experience in the media industry, holding senior commercial and executive leadership positions with prominent English-language newspapers in Cambodia, including The Cambodia Daily, The Phnom Penh Post, and Khmer Times. Her professional expertise spans commercial management, business development, strategic marketing, corporate leadership, and executive operations.',
+          km: 'ក្នុងដំណើរអាជីពរបស់លោកស្រី លោកស្រីមានបទពិសោធន៍យ៉ាងទូលំទូលាយក្នុងវិស័យប្រព័ន្ធផ្សព្វផ្សាយ ដោយធ្លាប់បានទទួលតំណែងជាន់ខ្ពស់ផ្នែកពាណិជ្ជកម្ម និងការគ្រប់គ្រងប្រតិបត្តិ នៅតាមស្ថាប័នសារព័ត៌មានភាសាអង់គ្លេសល្បីៗក្នុងប្រទេសកម្ពុជា រួមមាន The Cambodia Daily, The Phnom Penh Post និង Khmer Times។ ជំនាញវិជ្ជាជីវៈរបស់លោកស្រីគ្របដណ្តប់លើការគ្រប់គ្រងពាណិជ្ជកម្ម ការអភិវឌ្ឍអាជីវកម្ម យុទ្ធសាស្ត្រទីផ្សារ ភាពជាអ្នកដឹកនាំសាជីវកម្ម និងការគ្រប់គ្រងប្រតិបត្តិការ។',
+        },
+      ],
       photo: null,
     },
   ],

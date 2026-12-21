@@ -59,6 +59,7 @@ watchEffect(() => {
         <img
           :src="heroBannerImage"
           :alt="activeCategory ? t(activeCategory.title) : 'Koh Slaket Experiences'"
+          :style="activeCategory?.heroPosition ? { objectPosition: activeCategory.heroPosition } : undefined"
         />
         <div class="exp-hero-scrim"></div>
       </div>
@@ -187,7 +188,7 @@ watchEffect(() => {
           <div class="card-grid-3">
             <RouterLink
               v-for="(v, vIdx) in activeCategory?.slug === 'mice-events'
-                ? venues.filter((item) => item.slug !== 'floating-huts')
+                ? venues.filter((item) => item.slug === 'harmony-hall')
                 : venues"
               :key="v.slug"
               :to="lp(`/venues/${v.slug}`)"

@@ -136,7 +136,7 @@ export const businessUnits = [
       {
         title: { en: 'Harmony Hall — Weddings & MICE', km: 'សាលសុខដុមរមនា — មង្គលការ និង MICE' },
         meta: { en: 'Up to 400 Guests', km: 'ទទួលភ្ញៀវរហូតដល់ ៤០០ នាក់' },
-        image: realDiningMedia.lotusPondAerial,
+        image: realDiningMedia.harmonyHall,
         to: '/venues/harmony-hall',
       },
       {

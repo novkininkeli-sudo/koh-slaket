@@ -20,6 +20,11 @@ const preWeddingModules = import.meta.glob('../../assets/images/5. Pre-wedding *
   import: 'default',
 })
 
+const harmonyHallModules = import.meta.glob('../../assets/images/harmony-hall/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
 function naturalCompare(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
 }
@@ -167,6 +172,25 @@ export const preWeddingCategories = [
     id: 'commercial-shoot',
     label: { en: 'Pre-Wedding & Commercial Grounds', km: 'ទីតាំងថត Pre-Wedding និងពាណិជ្ជកម្ម' },
     items: commercialPhotos,
+  },
+]
+
+/* ============================================================================
+ * HARMONY HALL (MICE & Ceremonial Hall Gallery)
+ * ============================================================================ */
+const harmonyHallPhotos = collectFromGlob(
+  harmonyHallModules,
+  '/harmony-hall/',
+  'Harmony Hall',
+  'សាលសុខដុមរមនា (Harmony Hall)',
+  'photo',
+)
+
+export const harmonyHallCategories = [
+  {
+    id: 'harmony-hall',
+    label: { en: 'Harmony Hall Gallery', km: 'រូបភាពសាលសុខដុមរមនា (Harmony Hall)' },
+    items: harmonyHallPhotos,
   },
 ]
 

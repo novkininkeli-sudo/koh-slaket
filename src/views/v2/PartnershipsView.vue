@@ -2,7 +2,7 @@
 import { computed, ref, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
-import { realDiningMedia } from '@/data/cms/diningAndVenues'
+import partnershipsHeroImg from '@/assets/images/partnerships/partnerships-hero.webp'
 import { partnershipSectors } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
@@ -44,9 +44,13 @@ watchEffect(() => {
 
 <template>
   <div ref="pageRoot" class="v2-page partner-page" :class="{ 'reveal-ready': revealReady }">
-    <section class="page-hero has-photo">
+    <section class="page-hero has-photo partner-hero">
       <div class="page-hero-bg" aria-hidden="true">
-        <img :src="realDiningMedia.kampingKrom" :alt="t(globalSettings.brand.name)" />
+        <img
+          :src="partnershipsHeroImg"
+          :alt="t(globalSettings.brand.name)"
+          style="object-position: center 50%"
+        />
         <div class="page-hero-scrim"></div>
       </div>
       <div class="container page-hero-inner">
@@ -134,6 +138,10 @@ watchEffect(() => {
 <style scoped>
 .partner-page {
   overflow-x: clip;
+}
+
+.partner-hero {
+  min-height: clamp(380px, 54vh, 520px);
 }
 
 .bg-white {

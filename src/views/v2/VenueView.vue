@@ -3,8 +3,10 @@ import { computed, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { venues, getVenueBySlug } from '@/data/cms/diningAndVenues'
+import { harmonyHallCategories } from '@/data/cms/resortExperiencesMedia'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import FoodBeverageShowcase from '@/components/FoodBeverageShowcase.vue'
+import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -24,13 +26,19 @@ watchEffect(() => {
       <div class="container">
         <span class="eyebrow">{{ t(venue.category) }}</span>
         <h1>{{ t(venue.name) }}</h1>
-        <p class="lead">{{ t(venue.description) }}</p>
+        <p v-if="venue.slug !== 'harmony-hall'" class="lead">{{ t(venue.description) }}</p>
       </div>
     </section>
 
     <section v-if="venue.slug === 'floating-huts'" class="section">
       <div class="container">
         <FoodBeverageShowcase outlet-slug="kamping-pouy-krom" embedded show-all-by-default />
+      </div>
+    </section>
+
+    <section v-else-if="venue.slug === 'harmony-hall'" class="section">
+      <div class="container">
+        <MediaCategoryGallery :categories="harmonyHallCategories" :initial-visible="24" />
       </div>
     </section>
 

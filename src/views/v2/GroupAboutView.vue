@@ -13,8 +13,10 @@ const { isKhmer, t, lp } = useSiteLocale()
 const aboutRoot = ref(null)
 const cd = aboutContent.corporateDirection
 
-function getInitials(nameEn) {
-  return nameEn
+function getInitials(member) {
+  if (member.initials) return member.initials
+  return member.name.en
+    .replace(/^(Mr\.|Mrs\.|Ms\.|Dr\.)\s+/i, '')
     .split(/\s+/)
     .map((part) => part[0])
     .join('')
@@ -177,14 +179,28 @@ watchEffect(() => {
             :style="{ '--reveal-delay': `${mIdx * 100}ms` }"
           >
             <div class="leader-header">
-              <div class="leader-monogram" aria-hidden="true">{{ getInitials(member.name.en) }}</div>
+              <div class="leader-monogram" aria-hidden="true">{{ getInitials(member) }}</div>
               <div class="leader-meta">
                 <h3>{{ t(member.name) }}</h3>
                 <p v-if="member.role" class="leader-role">{{ t(member.role) }}</p>
                 <p v-if="member.unit" class="leader-unit">{{ t(member.unit) }}</p>
               </div>
             </div>
-            <p class="leader-bio">{{ t(member.bio) }}</p>
+
+            <div class="leader-bio">
+              <p v-if="member.bioHeading" class="leader-bio-heading">{{ t(member.bioHeading) }}</p>
+              <p v-if="member.businessFocus" class="leader-focus">{{ t(member.businessFocus) }}</p>
+              <template v-if="member.bioParagraphs?.length">
+                <p
+                  v-for="(para, pIdx) in member.bioParagraphs"
+                  :key="pIdx"
+                  class="leader-bio-para"
+                >
+                  {{ t(para) }}
+                </p>
+              </template>
+              <p v-else-if="member.bio" class="leader-bio-para">{{ t(member.bio) }}</p>
+            </div>
           </article>
         </div>
       </div>
@@ -546,6 +562,37 @@ html[lang='km'] .ab-quote p {
   font-size: 0.95rem;
   color: #3f3137;
   line-height: 1.88;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.leader-bio-heading {
+  font-family: var(--font-display-en);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #481d29;
+}
+
+html[lang='km'] .leader-bio-heading {
+  font-family: var(--font-display-km);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.leader-focus {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #7f5a1b;
+  padding: 10px 14px;
+  background-color: #faf7f1;
+  border-left: 3px solid #a67c35;
+  border-radius: 6px;
+  line-height: 1.65;
+}
+
+.leader-bio-para {
+  margin: 0;
 }
 
 html[lang='km'] .leader-bio {

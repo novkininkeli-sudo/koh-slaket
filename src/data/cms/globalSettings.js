@@ -62,8 +62,8 @@ export const globalSettings = {
     email: 'info@kohslaketgroup.com',
     telegram: 'https://t.me/kohslaketgroup',
     officeHours: {
-      en: 'Daily · 07:00 – 21:00 (Resort) | Mon–Fri · 08:00 – 17:30 (Group Office)',
-      km: 'រៀងរាល់ថ្ងៃ · ០៧:០០ – ២១:០០ (រមណីយដ្ឋាន) | ចន្ទ–សុក្រ · ០៨:០០ – ១៧:៣០ (ការិយាល័យក្រុមហ៊ុន)',
+      en: 'Daily · 07:00 – 17:00 (Resort) | Mon–Fri · 08:00 – 17:30 (Group Office)',
+      km: 'រៀងរាល់ថ្ងៃ · ០៧:០០ – ១៧:០០ (រមណីយដ្ឋាន) | ចន្ទ–សុក្រ · ០៨:០០ – ១៧:៣០ (ការិយាល័យក្រុមហ៊ុន)',
     },
     mapEmbedLabel: {
       en: 'Kien Svay, Kandal Province — Koh Slaket Flagship Destination',
