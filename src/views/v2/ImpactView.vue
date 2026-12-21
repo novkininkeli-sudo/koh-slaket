@@ -64,20 +64,20 @@ watchEffect(() => {
 
     <section class="section bg-white">
       <div class="container">
-        <div class="filter-bar">
-          <RouterLink :to="lp('/impact')" class="f-pill" :class="{ active: !activePillar }">
-            {{ isKhmer ? 'ផលជះទាំង ៥ ផ្នែក' : 'All 5 Impact Areas' }}
+        <nav class="ks-editorial-tabs" aria-label="Impact areas">
+          <RouterLink :to="lp('/impact')" class="ks-editorial-tab" :class="{ active: !activePillar }">
+            {{ isKhmer ? 'ផលជះទាំងអស់' : 'All Areas' }}
           </RouterLink>
           <RouterLink
             v-for="p in impactPillars"
             :key="p.slug"
             :to="lp(`/impact/${p.slug}`)"
-            class="f-pill"
+            class="ks-editorial-tab"
             :class="{ active: activePillar?.slug === p.slug }"
           >
             {{ t(p.title) }}
           </RouterLink>
-        </div>
+        </nav>
 
         <!-- ALTERNATING 50/50 OCIC EDITORIAL SPLITS — ZERO BOXED CARDS -->
         <div class="impact-splits">
@@ -118,31 +118,6 @@ watchEffect(() => {
 
 .bg-white {
   background-color: #ffffff;
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 52px;
-}
-
-.f-pill {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid #d7c7ad;
-  background-color: #ffffff;
-  color: #481d29;
-  font-size: 0.84rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.f-pill.active,
-.f-pill:hover {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
 }
 
 .impact-splits {

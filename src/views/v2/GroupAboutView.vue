@@ -1,19 +1,16 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { realDiningMedia } from '@/data/cms/diningAndVenues'
 import { aboutContent } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import { useScrollReveal } from '@/composables/useScrollReveal'
 import GroupCorporateDirection from '@/components/GroupCorporateDirection.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
 const aboutRoot = ref(null)
-const revealReady = ref(false)
-let revealObserver = null
-
-const isVisionValuesOnly = computed(() => route.params.section === 'vision-values')
 const cd = aboutContent.corporateDirection
 
 const subNav = [
@@ -30,82 +27,59 @@ const subNav = [
   { id: 'recognition', label: { en: 'Recognition', km: 'ការទទួលស្គាល់' } },
 ]
 
-function scrollToActiveSection(sectionId, smooth = true) {
-  if (
-    typeof document === 'undefined' ||
-    !sectionId ||
-    sectionId === 'our-story' ||
-    sectionId === 'vision-values'
-  ) {
-    return
-  }
-  const target = document.getElementById(sectionId)
-  if (!target) return
-  target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
-}
+const validIds = new Set(subNav.map((item) => item.id))
 
-watch(
-  () => route.params.section,
-  (sec) => {
-    if (sec && sec !== 'our-story' && sec !== 'vision-values') {
-      nextTick(() => scrollToActiveSection(sec, true))
-    }
-  },
-)
-
-onMounted(() => {
-  if (route.params.section && route.params.section !== 'our-story' && route.params.section !== 'vision-values') {
-    nextTick(() => scrollToActiveSection(route.params.section, false))
-  }
-  const rootEl = aboutRoot.value
-  if (rootEl) {
-    const targets = Array.from(rootEl.querySelectorAll('[data-reveal]'))
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      targets.forEach((el) => el.classList.add('is-visible'))
-    } else if (targets.length) {
-      revealReady.value = true
-      revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const el = entry.target
-            if (entry.isIntersecting) {
-              el.classList.add('is-visible')
-              if (!el.hasAttribute('data-reveal-repeat')) {
-                revealObserver?.unobserve(el)
-              }
-            } else if (
-              el.hasAttribute('data-reveal-repeat') &&
-              (entry.boundingClientRect.top > window.innerHeight || entry.boundingClientRect.bottom < 0)
-            ) {
-              el.classList.remove('is-visible')
-            }
-          })
-        },
-        { threshold: 0.14, rootMargin: '0px 0px -48px 0px' },
-      )
-      targets.forEach((el) => revealObserver.observe(el))
-    }
-  }
+const activeSection = computed(() => {
+  const sec = typeof route.params.section === 'string' ? route.params.section : 'our-story'
+  return validIds.has(sec) ? sec : 'our-story'
 })
 
-onBeforeUnmount(() => {
-  revealObserver?.disconnect()
-  revealObserver = null
+const heroMetaBySection = {
+  'our-story': {
+    eyebrow: { en: 'About Koh Slaket Group', km: 'អំពីក្រុមអាជីវកម្ម កោះស្លាកែត' },
+    title: aboutContent.story.title,
+    lead: null,
+  },
+  leadership: {
+    eyebrow: { en: 'About Koh Slaket Group', km: 'អំពីក្រុមអាជីវកម្ម កោះស្លាកែត' },
+    title: { en: 'Founders & Leadership', km: 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' },
+    lead: {
+      en: 'Leadership rooted in Cambodian purpose',
+      km: 'ភាពជាអ្នកដឹកនាំ និងចក្ខុវិស័យស្ថាបនិក',
+    },
+  },
+  'vision-values': {
+    eyebrow: cd.eyebrow,
+    title: cd.title,
+    lead: cd.subtitle,
+  },
+  milestones: {
+    eyebrow: { en: 'About Koh Slaket Group', km: 'អំពីក្រុមអាជីវកម្ម កោះស្លាកែត' },
+    title: { en: 'Milestones', km: 'សមិទ្ធផលសំខាន់ៗ' },
+    lead: {
+      en: 'Key Group Milestones',
+      km: 'ប្រវត្តិសមិទ្ធផលសំខាន់ៗ',
+    },
+  },
+  recognition: {
+    eyebrow: { en: 'About Koh Slaket Group', km: 'អំពីក្រុមអាជីវកម្ម កោះស្លាកែត' },
+    title: { en: 'Recognition', km: 'ការទទួលស្គាល់' },
+    lead: {
+      en: 'Public Cooperation & Recognition',
+      km: 'កិច្ចសហប្រតិបត្តិការ និងការទទួលស្គាល់សាធារណៈ',
+    },
+  },
+}
+
+const activeHero = computed(() => heroMetaBySection[activeSection.value] || heroMetaBySection['our-story'])
+
+const { revealReady } = useScrollReveal(aboutRoot, {
+  watchSource: () => activeSection.value,
 })
 
 watchEffect(() => {
   if (typeof document !== 'undefined') {
-    const prefix = isVisionValuesOnly.value
-      ? t(cd.title)
-      : isKhmer.value
-        ? 'អំពីយើង'
-        : 'About'
-    document.title = `${prefix} — ${t(globalSettings.brand.name)}`
+    document.title = `${t(activeHero.value.title)} — ${t(globalSettings.brand.name)}`
   }
 })
 </script>
@@ -121,149 +95,137 @@ watchEffect(() => {
         <div class="page-hero-scrim"></div>
       </div>
       <div class="container page-hero-inner">
-        <template v-if="isVisionValuesOnly">
-          <span class="eyebrow">{{ t(cd.eyebrow) }}</span>
-          <h1>{{ t(cd.title) }}</h1>
-          <p class="lead">{{ t(cd.subtitle) }}</p>
-          <ul class="hero-pillars">
-            <li v-for="pillar in cd.pillars" :key="pillar.en">{{ t(pillar) }}</li>
-          </ul>
-        </template>
-        <template v-else>
-          <span class="eyebrow">{{ t(globalSettings.brand.name) }}</span>
-          <h1>{{ isKhmer ? 'អំពីក្រុមអាជីវកម្ម កោះស្លាកែត' : 'About Koh Slaket Group' }}</h1>
-          <p class="lead">{{ t(globalSettings.brand.descriptor) }}</p>
-        </template>
+        <span class="eyebrow">{{ t(activeHero.eyebrow) }}</span>
+        <h1>{{ t(activeHero.title) }}</h1>
+        <p v-if="activeHero.lead" class="lead">{{ t(activeHero.lead) }}</p>
+        <ul v-if="activeSection === 'vision-values'" class="hero-pillars">
+          <li v-for="pillar in cd.pillars" :key="pillar.en">{{ t(pillar) }}</li>
+        </ul>
       </div>
     </section>
 
     <section class="subnav-bar">
-      <div class="container subnav-links">
-        <RouterLink
-          v-for="item in subNav"
-          :key="item.id"
-          :to="lp(`/about/${item.id}`)"
-          class="sub-pill"
-          :class="{ active: (route.params.section || 'our-story') === item.id }"
-        >
-          {{ t(item.label) }}
-        </RouterLink>
+      <div class="container">
+        <nav class="ks-editorial-tabs is-flush subnav-links" aria-label="About sections">
+          <RouterLink
+            v-for="item in subNav"
+            :key="item.id"
+            :to="lp(`/about/${item.id}`)"
+            class="ks-editorial-tab"
+            :class="{ active: activeSection === item.id }"
+          >
+            {{ t(item.label) }}
+          </RouterLink>
+        </nav>
       </div>
     </section>
 
-    <!-- DEDICATED VISION, MISSION, CORE VALUES & GOALS VIEW (STRICTLY OFFICIAL PDF CONTENT) -->
-    <GroupCorporateDirection v-if="isVisionValuesOnly" id="vision-values" />
-
-    <template v-else>
-      <!-- OUR STORY (Clean Left-Aligned OCIC Editorial Split) -->
-      <section id="our-story" class="story-section bg-white">
-        <div class="container">
-          <div class="story-split">
-            <article class="story-text-col" data-reveal="left">
-              <span class="eyebrow">{{ t(aboutContent.story.eyebrow) }}</span>
-              <h2 class="story-heading">{{ t(aboutContent.story.title) }}</h2>
-              <div class="story-body">
-                <p v-for="para in aboutContent.story.paragraphs" :key="para.en">{{ t(para) }}</p>
-              </div>
-            </article>
-
-            <div class="story-media-col" data-reveal="media">
-              <img
-                :src="realDiningMedia.kampingKromAerial"
-                :alt="t(aboutContent.story.title)"
-                loading="lazy"
-                decoding="async"
-              />
+    <!-- 1. OUR STORY PAGE -->
+    <section v-if="activeSection === 'our-story'" id="our-story" class="story-section bg-white">
+      <div class="container">
+        <div class="story-split">
+          <article class="story-text-col" data-reveal="left">
+            <span class="eyebrow">{{ t(aboutContent.story.eyebrow) }}</span>
+            <h2 class="story-heading">{{ t(aboutContent.story.title) }}</h2>
+            <div class="story-body">
+              <p v-for="para in aboutContent.story.paragraphs" :key="para.en">{{ t(para) }}</p>
             </div>
+          </article>
+
+          <div class="story-media-col" data-reveal="media">
+            <img
+              :src="realDiningMedia.kampingKromAerial"
+              :alt="t(aboutContent.story.title)"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
-      </section>
-
-      <!-- FOUNDERS & LEADERSHIP (Executive Editorial — Zero Boxed Cards) -->
-      <section id="leadership" class="section bg-ivory">
-        <div class="container">
-          <div class="lead-top-split">
-            <div class="lead-heading-col" data-reveal="left">
-              <span class="eyebrow">{{ isKhmer ? 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' : 'Founders & Leadership' }}</span>
-              <h2 class="ab-title">{{ isKhmer ? 'ភាពជាអ្នកដឹកនាំ និងចក្ខុវិស័យស្ថាបនិក' : 'Leadership rooted in Cambodian purpose' }}</h2>
-            </div>
-
-            <blockquote class="ab-quote" data-reveal="right" style="--reveal-delay: 80ms">
-              <span class="ab-quote-mark" aria-hidden="true">“</span>
-              <p>{{ t(aboutContent.foundersMessage.quote) }}</p>
-            </blockquote>
-          </div>
-
-          <div class="team-editorial-grid">
-            <article
-              v-for="(member, mIdx) in aboutContent.teamProfiles"
-              :key="member.id"
-              class="team-editorial-col"
-              data-reveal
-              :style="{ '--reveal-delay': `${mIdx * 100}ms` }"
-            >
-              <span class="team-role">{{ t(member.role) }}</span>
-              <h3>{{ t(member.name) }}</h3>
-              <p class="team-unit">{{ t(member.unit) }}</p>
-              <p class="team-bio">{{ t(member.bio) }}</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- VISION, MISSION, CORE VALUES & GOALS -->
-      <div id="vision-values">
-        <GroupCorporateDirection />
       </div>
+    </section>
 
-      <!-- MILESTONES (Clean Hairline Editorial Timeline — Zero Boxed Cards) -->
-      <section id="milestones" class="section bg-ivory">
-        <div class="container">
-          <div class="ab-sec-head" data-reveal>
-            <span class="eyebrow">{{ isKhmer ? 'ដំណើរសមិទ្ធផល' : 'Milestones' }}</span>
-            <h2 class="ab-title">{{ isKhmer ? 'ប្រវត្តិសមិទ្ធផលសំខាន់ៗ' : 'Key Group Milestones' }}</h2>
+    <!-- 2. FOUNDERS & LEADERSHIP PAGE -->
+    <section v-else-if="activeSection === 'leadership'" id="leadership" class="section bg-white">
+      <div class="container">
+        <div class="lead-top-split">
+          <div class="lead-heading-col" data-reveal="left">
+            <span class="eyebrow">{{ isKhmer ? 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' : 'Founders & Leadership' }}</span>
+            <h2 class="ab-title">{{ isKhmer ? 'ភាពជាអ្នកដឹកនាំ និងចក្ខុវិស័យស្ថាបនិក' : 'Leadership rooted in Cambodian purpose' }}</h2>
           </div>
-          <div class="timeline">
-            <article
-              v-for="(m, idx) in aboutContent.milestones"
-              :key="m.year"
-              class="tl-row"
-              data-reveal
-              :style="{ '--reveal-delay': `${idx * 70}ms` }"
-            >
-              <span class="tl-year">{{ m.year }}</span>
-              <div class="tl-body">
-                <h3>{{ t(m.title) }}</h3>
-                <p>{{ t(m.detail) }}</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
 
-      <!-- RECOGNITION (Clean Open 2-Column Editorial — Zero Boxed Cards) -->
-      <section id="recognition" class="section bg-white">
-        <div class="container">
-          <div class="ab-sec-head" data-reveal>
-            <span class="eyebrow">{{ isKhmer ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
-            <h2 class="ab-title">{{ isKhmer ? 'កិច្ចសហប្រតិបត្តិការ និងការទទួលស្គាល់សាធារណៈ' : 'Public Cooperation & Recognition' }}</h2>
-          </div>
-          <div class="rec-editorial-grid">
-            <article
-              v-for="(r, rIdx) in aboutContent.recognition"
-              :key="r.title.en"
-              class="rec-editorial-col"
-              data-reveal
-              :style="{ '--reveal-delay': `${rIdx * 90}ms` }"
-            >
-              <span class="rec-source">{{ t(r.source) }}</span>
-              <h3>{{ t(r.title) }}</h3>
-              <p>{{ t(r.summary) }}</p>
-            </article>
-          </div>
+          <blockquote class="ab-quote" data-reveal="right" style="--reveal-delay: 80ms">
+            <span class="ab-quote-mark" aria-hidden="true">“</span>
+            <p>{{ t(aboutContent.foundersMessage.quote) }}</p>
+          </blockquote>
         </div>
-      </section>
-    </template>
+
+        <div class="team-editorial-grid">
+          <article
+            v-for="(member, mIdx) in aboutContent.teamProfiles"
+            :key="member.id"
+            class="team-editorial-col"
+            data-reveal
+            :style="{ '--reveal-delay': `${mIdx * 100}ms` }"
+          >
+            <span class="team-role">{{ t(member.role) }}</span>
+            <h3>{{ t(member.name) }}</h3>
+            <p class="team-unit">{{ t(member.unit) }}</p>
+            <p class="team-bio">{{ t(member.bio) }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VISION, MISSION, CORE VALUES & GOALS PAGE (STRICTLY OFFICIAL PDF CONTENT) -->
+    <GroupCorporateDirection v-else-if="activeSection === 'vision-values'" id="vision-values" />
+
+    <!-- 4. MILESTONES PAGE -->
+    <section v-else-if="activeSection === 'milestones'" id="milestones" class="section bg-white">
+      <div class="container">
+        <div class="ab-sec-head" data-reveal>
+          <span class="eyebrow">{{ isKhmer ? 'ដំណើរសមិទ្ធផល' : 'Milestones' }}</span>
+          <h2 class="ab-title">{{ isKhmer ? 'ប្រវត្តិសមិទ្ធផលសំខាន់ៗ' : 'Key Group Milestones' }}</h2>
+        </div>
+        <div class="timeline">
+          <article
+            v-for="(m, idx) in aboutContent.milestones"
+            :key="m.year"
+            class="tl-row"
+            data-reveal
+            :style="{ '--reveal-delay': `${idx * 70}ms` }"
+          >
+            <span class="tl-year">{{ m.year }}</span>
+            <div class="tl-body">
+              <h3>{{ t(m.title) }}</h3>
+              <p>{{ t(m.detail) }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RECOGNITION PAGE -->
+    <section v-else-if="activeSection === 'recognition'" id="recognition" class="section bg-white">
+      <div class="container">
+        <div class="ab-sec-head" data-reveal>
+          <span class="eyebrow">{{ isKhmer ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
+          <h2 class="ab-title">{{ isKhmer ? 'កិច្ចសហប្រតិបត្តិការ និងការទទួលស្គាល់សាធារណៈ' : 'Public Cooperation & Recognition' }}</h2>
+        </div>
+        <div class="rec-editorial-grid">
+          <article
+            v-for="(r, rIdx) in aboutContent.recognition"
+            :key="r.title.en"
+            class="rec-editorial-col"
+            data-reveal
+            :style="{ '--reveal-delay': `${rIdx * 90}ms` }"
+          >
+            <span class="rec-source">{{ t(r.source) }}</span>
+            <h3>{{ t(r.title) }}</h3>
+            <p>{{ t(r.summary) }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -297,32 +259,21 @@ watchEffect(() => {
 }
 
 .subnav-bar {
-  background-color: #ffffff;
-  border-bottom: 1px solid #e4d9c5;
-  padding: 14px 0;
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(72, 29, 41, 0.12);
+  padding: 16px 0 0;
 }
 
 .subnav-links {
-  display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
-.sub-pill {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid #dfd3be;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #481d29;
-}
-
-.sub-pill.active,
-.sub-pill:hover {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
+@media (max-width: 820px) {
+  .subnav-links {
+    justify-content: flex-start;
+  }
 }
 
 .ab-title {

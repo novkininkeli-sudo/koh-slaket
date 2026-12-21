@@ -97,24 +97,24 @@ watchEffect(() => {
     <section class="section exp-content-section">
       <div class="container">
         <!-- CATEGORY FILTER TABS -->
-        <div class="tabs-bar">
+        <nav class="ks-editorial-tabs" aria-label="Experience categories">
           <RouterLink
             :to="lp('/experiences')"
-            class="tab-pill"
+            class="ks-editorial-tab"
             :class="{ active: !activeCategory }"
           >
-            {{ isKhmer ? 'បទពិសោធន៍ទាំងអស់' : 'All Experiences' }}
+            {{ isKhmer ? 'ទាំងអស់' : 'All Experiences' }}
           </RouterLink>
           <RouterLink
             v-for="cat in experienceCategories"
             :key="cat.slug"
             :to="lp(`/experiences/${cat.slug}`)"
-            class="tab-pill"
+            class="ks-editorial-tab"
             :class="{ active: activeCategory?.slug === cat.slug }"
           >
             {{ t(cat.title) }}
           </RouterLink>
-        </div>
+        </nav>
 
         <!-- DINING OUTLETS -->
         <div v-if="!activeCategory || activeCategory.slug === 'dining'" class="exp-block">
@@ -322,31 +322,6 @@ watchEffect(() => {
   position: relative;
   z-index: 2;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
-}
-
-.tabs-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 40px;
-}
-
-.tab-pill {
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid #d7c7ad;
-  background-color: #ffffff;
-  color: #481d29;
-  font-size: 0.84rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.tab-pill:hover,
-.tab-pill.active {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
 }
 
 .exp-block {

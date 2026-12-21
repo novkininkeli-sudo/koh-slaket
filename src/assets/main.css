@@ -85,11 +85,22 @@ html {
 body {
   font-family: var(--font-body-en), var(--font-body-km);
   color: var(--brand-charcoal);
-  background-color: var(--brand-ivory);
+  background-color: #fcfaf6;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* Let global PremiumBackground glide gracefully behind light content sections */
+.group-app-main section.bg-white,
+.group-app-main section.units-section,
+.group-app-main .wrc-section {
+  background-color: rgba(255, 255, 255, 0.34) !important;
+}
+
+.group-app-main section.bg-ivory {
+  background-color: rgba(243, 235, 221, 0.56) !important;
 }
 
 html[lang='km'] body {
@@ -475,6 +486,87 @@ html[lang='km'] .page-hero h1 {
 }
 
 /* Smooth Editorial Scroll-Reveal Motion (GPU-accelerated opacity + transform) */
+.ks-editorial-tabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.5vw, 34px);
+  border-bottom: 1px solid rgba(72, 29, 41, 0.14);
+  margin-bottom: 48px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ks-editorial-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ks-editorial-tabs.is-flush {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.ks-editorial-tab {
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 2px 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6b5d62;
+  letter-spacing: 0.01em;
+  transition: color 0.22s ease;
+}
+
+html[lang='km'] .ks-editorial-tab {
+  font-size: 0.94rem;
+  letter-spacing: 0;
+}
+
+.ks-editorial-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: rgba(166, 124, 53, 0.45);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+}
+
+.ks-editorial-tab:hover {
+  color: var(--brand-burgundy);
+}
+
+.ks-editorial-tab:hover::after {
+  transform: scaleX(1);
+}
+
+.ks-editorial-tab.active {
+  color: var(--brand-burgundy);
+  font-weight: 700;
+}
+
+.ks-editorial-tab.active::after {
+  background-color: var(--brand-gold-accent);
+  transform: scaleX(1);
+}
+
+@media (max-width: 768px) {
+  .ks-editorial-tabs {
+    margin-bottom: 34px;
+    gap: 20px;
+  }
+
+  .ks-editorial-tab {
+    font-size: 0.86rem;
+    padding-bottom: 12px;
+  }
+}
+
 .reveal-ready [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 28px, 0);

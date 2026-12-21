@@ -11,6 +11,16 @@ const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
 const pageRoot = ref(null)
 
+const sectorTabLabels = {
+  education: { en: 'Education', km: 'អប់រំ' },
+  corporate: { en: 'Hospitality & Tourism', km: 'បដិសណ្ឋារកិច្ច' },
+  production: { en: 'Media & Creative', km: 'ផលិតកម្ម' },
+  wellness: { en: 'Wellness', km: 'សុខុមាលភាព' },
+  'social-impact': { en: 'Family & Social', km: 'គ្រួសារ និងសង្គម' },
+  investment: { en: 'Investors', km: 'វិនិយោគិន' },
+  'government-culture': { en: 'Government & Culture', km: 'រដ្ឋាភិបាល និងវប្បធម៌' },
+}
+
 const activeSectorSlug = computed(() =>
   typeof route.params.sector === 'string' && route.params.sector ? route.params.sector : 'all',
 )
@@ -54,24 +64,24 @@ watchEffect(() => {
 
     <section class="section bg-white">
       <div class="container">
-        <div class="sector-bar">
+        <nav class="ks-editorial-tabs" aria-label="Partner sectors">
           <RouterLink
             :to="lp('/partnerships')"
-            class="sec-pill"
+            class="ks-editorial-tab"
             :class="{ active: activeSectorSlug === 'all' }"
           >
-            {{ isKhmer ? 'គ្រប់វិស័យទាំង ៧' : 'All 7 Partner Sectors' }}
+            {{ isKhmer ? 'គ្រប់វិស័យ' : 'All Sectors' }}
           </RouterLink>
           <RouterLink
             v-for="s in partnershipSectors"
             :key="s.slug"
             :to="lp(`/partnerships/${s.slug}`)"
-            class="sec-pill"
+            class="ks-editorial-tab"
             :class="{ active: activeSectorSlug === s.slug }"
           >
-            {{ t(s.stakeholder) }}
+            {{ t(sectorTabLabels[s.slug] || s.stakeholder) }}
           </RouterLink>
-        </div>
+        </nav>
 
         <!-- OPEN AIRY EDITORIAL DIRECTORY — ZERO HEAVY CARDS -->
         <div class="sector-list">
@@ -128,31 +138,6 @@ watchEffect(() => {
 
 .bg-white {
   background-color: #ffffff;
-}
-
-.sector-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 48px;
-}
-
-.sec-pill {
-  padding: 9px 15px;
-  border-radius: 999px;
-  border: 1px solid #d7c7ad;
-  background-color: #ffffff;
-  color: #481d29;
-  font-size: 0.83rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.sec-pill.active,
-.sec-pill:hover {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
 }
 
 .sector-list {

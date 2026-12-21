@@ -10,6 +10,7 @@ import { useScrollReveal } from '@/composables/useScrollReveal'
 import WellnessRetreatCollection from '@/components/WellnessRetreatCollection.vue'
 import DavitraInstitutePage from '@/components/DavitraInstitutePage.vue'
 import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
+import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -23,6 +24,28 @@ const relatedUnits = computed(() =>
     .map((slug) => getBusinessUnitBySlug(slug))
     .filter(Boolean),
 )
+
+const galleryViewerOpen = ref(false)
+const galleryViewerIndex = ref(0)
+
+const galleryViewerItems = computed(() =>
+  (unit.value.gallery || []).map((photo, idx) => ({
+    id: `${unit.value.slug}-gal-${idx}`,
+    src: photo.image,
+    alt: t(photo.caption),
+    caption: t(photo.caption),
+    eyebrow: t(unit.value.name),
+  })),
+)
+
+function openGalleryViewer(idx) {
+  galleryViewerIndex.value = idx
+  galleryViewerOpen.value = true
+}
+
+function closeGalleryViewer() {
+  galleryViewerOpen.value = false
+}
 
 watchEffect(() => {
   if (typeof document !== 'undefined' && unit.value) {
@@ -220,8 +243,8 @@ watchEffect(() => {
       </div>
     </section>
 
-    <!-- MODULE 4: FEATURED EXPERIENCES -->
-    <section class="section bg-ivory">
+    <!-- MODULE 4: FEATURED EXPERIENCES (Open Editorial Photo Columns — No Boxed Cards) -->
+    <section class="section bg-white">
       <div class="container">
         <div class="u-sec-head" data-reveal>
           <span class="eyebrow">{{ isKhmer ? 'បទពិសោធន៍លេចធ្លោ' : 'Featured Experiences' }}</span>
@@ -237,7 +260,7 @@ watchEffect(() => {
               :href="item.externalUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="feat-card"
+              class="feat-item"
               data-reveal="media"
               :style="{ '--reveal-delay': `${fIdx * 100}ms` }"
             >
@@ -252,7 +275,7 @@ watchEffect(() => {
             <RouterLink
               v-else
               :to="lp(item.to)"
-              class="feat-card"
+              class="feat-item"
               data-reveal="media"
               :style="{ '--reveal-delay': `${fIdx * 100}ms` }"
             >
@@ -269,12 +292,18 @@ watchEffect(() => {
       </div>
     </section>
 
-    <!-- MODULE 5: PROOF -->
+    <!-- MODULE 5: PROOF (Open Hairline Editorial Metrics) -->
     <section class="section bg-proof">
       <div class="container">
-        <span class="eyebrow light">{{ isKhmer ? 'សមិទ្ធផល និងការទទួលស្គាល់' : 'Proof & Verified Facts' }}</span>
+        <span class="eyebrow light" data-reveal>{{ isKhmer ? 'សមិទ្ធផល និងការទទួលស្គាល់' : 'Proof & Verified Facts' }}</span>
         <div class="proof-grid">
-          <div v-for="stat in unit.proof" :key="stat.value" class="proof-card">
+          <div
+            v-for="(stat, pIdx) in unit.proof"
+            :key="stat.value"
+            class="proof-item"
+            data-reveal
+            :style="{ '--reveal-delay': `${pIdx * 80}ms` }"
+          >
             <strong>{{ stat.value }}</strong>
             <span>{{ t(stat.label) }}</span>
           </div>
@@ -282,7 +311,7 @@ watchEffect(() => {
       </div>
     </section>
 
-    <!-- MODULE 6: GALLERY -->
+    <!-- MODULE 6: GALLERY (Open Editorial Photography + Vertical Lightbox) -->
     <section class="section bg-white">
       <div class="container">
         <MediaCategoryGallery
@@ -292,18 +321,27 @@ watchEffect(() => {
           :initial-visible="12"
         />
         <template v-else>
-          <span class="eyebrow" data-reveal>{{ isKhmer ? 'វិចិត្រសាលរូបភាព' : 'Gallery' }}</span>
-          <h2 class="u-sec-title" data-reveal>{{ isKhmer ? 'រូបភាពបរិយាកាសជាក់ស្តែង' : 'Inside this business unit' }}</h2>
+          <div class="u-sec-head" data-reveal>
+            <span class="eyebrow">{{ isKhmer ? 'វិចិត្រសាលរូបភាព' : 'Gallery' }}</span>
+            <h2 class="u-sec-title">{{ isKhmer ? 'រូបភាពបរិយាកាសជាក់ស្តែង' : 'Inside this business unit' }}</h2>
+          </div>
 
           <div class="gallery-grid">
             <figure
               v-for="(photo, gIdx) in unit.gallery"
               :key="photo.image + photo.caption.en"
               class="gal-figure"
+              role="button"
+              tabindex="0"
               data-reveal="media"
               :style="{ '--reveal-delay': `${gIdx * 90}ms` }"
+              @click="openGalleryViewer(gIdx)"
+              @keydown.enter.prevent="openGalleryViewer(gIdx)"
+              @keydown.space.prevent="openGalleryViewer(gIdx)"
             >
-              <img :src="photo.image" :alt="t(photo.caption)" loading="lazy" />
+              <div class="gal-media">
+                <img :src="photo.image" :alt="t(photo.caption)" loading="lazy" />
+              </div>
               <figcaption>{{ t(photo.caption) }}</figcaption>
             </figure>
           </div>
@@ -311,35 +349,55 @@ watchEffect(() => {
       </div>
     </section>
 
-    <!-- MODULE 7: RELATED CONTENT -->
+    <!-- MODULE 7: RELATED CONTENT (Open Editorial Showcases With Real Visuals — Zero Boxed Cards) -->
     <section class="section bg-ivory">
       <div class="container">
-        <span class="eyebrow">{{ isKhmer ? 'អង្គភាពពាក់ព័ន្ធ' : 'Related Across Koh Slaket Group' }}</span>
-        <h2 class="u-sec-title">{{ isKhmer ? 'ស្វែងយល់ពីអង្គភាពផ្សេងទៀត' : 'Continue exploring the Group' }}</h2>
+        <div class="u-sec-head" data-reveal>
+          <span class="eyebrow">{{ isKhmer ? 'អង្គភាពពាក់ព័ន្ធ' : 'Related Across Koh Slaket Group' }}</span>
+          <h2 class="u-sec-title">{{ isKhmer ? 'ស្វែងយល់ពីអង្គភាពផ្សេងទៀត' : 'Continue exploring the Group' }}</h2>
+        </div>
 
         <div class="related-grid">
-          <template v-for="rel in relatedUnits" :key="rel.slug">
+          <template v-for="(rel, rIdx) in relatedUnits" :key="rel.slug">
             <a
               v-if="rel.externalUrl"
               :href="rel.externalUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="rel-card"
+              class="rel-item"
+              data-reveal="media"
+              :style="{ '--reveal-delay': `${rIdx * 100}ms` }"
             >
-              <span class="rel-num">Unit {{ rel.unitNumber }}</span>
-              <h3>{{ t(rel.name) }}</h3>
-              <p>{{ t(rel.descriptor) }}</p>
-              <span class="rel-cta">{{ t(rel.ctaLabel) }} ↗</span>
+              <div class="rel-media" :class="{ 'is-logo-media': rel.hero.isLogo }">
+                <img :src="rel.hero.image" :alt="t(rel.hero.alt)" loading="lazy" />
+              </div>
+              <div class="rel-body">
+                <span class="rel-kicker">{{ rel.unitNumber }} · {{ t(rel.shortName) }}</span>
+                <h3>{{ t(rel.name) }}</h3>
+                <p>{{ t(rel.descriptor) }}</p>
+                <span class="rel-cta">
+                  {{ t(rel.ctaLabel) }} <em aria-hidden="true">↗</em>
+                </span>
+              </div>
             </a>
             <RouterLink
               v-else
               :to="lp(`/business-units/${rel.slug}`)"
-              class="rel-card"
+              class="rel-item"
+              data-reveal="media"
+              :style="{ '--reveal-delay': `${rIdx * 100}ms` }"
             >
-              <span class="rel-num">Unit {{ rel.unitNumber }}</span>
-              <h3>{{ t(rel.name) }}</h3>
-              <p>{{ t(rel.descriptor) }}</p>
-              <span class="rel-cta">{{ t(rel.ctaLabel) }} →</span>
+              <div class="rel-media" :class="{ 'is-logo-media': rel.hero.isLogo }">
+                <img :src="rel.hero.image" :alt="t(rel.hero.alt)" loading="lazy" />
+              </div>
+              <div class="rel-body">
+                <span class="rel-kicker">{{ rel.unitNumber }} · {{ t(rel.shortName) }}</span>
+                <h3>{{ t(rel.name) }}</h3>
+                <p>{{ t(rel.descriptor) }}</p>
+                <span class="rel-cta">
+                  {{ t(rel.ctaLabel) }} <em aria-hidden="true">→</em>
+                </span>
+              </div>
             </RouterLink>
           </template>
         </div>
@@ -349,7 +407,7 @@ watchEffect(() => {
     <!-- MODULE 8: CONTACT (Preselected Unit Enquiry Routed to Responsible Team) -->
     <section class="section bg-white">
       <div class="container">
-        <div class="unit-contact-box">
+        <div class="unit-contact-box" data-reveal>
           <div>
             <span class="eyebrow light">{{ t(unit.enquiryOwner) }}</span>
             <h2>
@@ -378,6 +436,14 @@ watchEffect(() => {
         </div>
       </div>
     </section>
+
+    <BaseVerticalImageViewer
+      :open="galleryViewerOpen"
+      :items="galleryViewerItems"
+      :initial-index="galleryViewerIndex"
+      :title="t(unit.name)"
+      @close="closeGalleryViewer"
+    />
   </div>
 </template>
 
@@ -432,7 +498,7 @@ watchEffect(() => {
 
 .u-sec-head {
   max-width: 760px;
-  margin-bottom: 34px;
+  margin-bottom: 40px;
 }
 
 .u-sec-title {
@@ -719,205 +785,280 @@ html[lang='km'] .ov-para-item p {
 
 .feat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: clamp(26px, 3.2vw, 40px);
 }
 
-.feat-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(166, 124, 53, 0.22);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.05);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.feat-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(166, 124, 53, 0.55);
-  box-shadow: 0 18px 38px rgba(72, 29, 41, 0.1);
+.feat-item {
+  display: flex;
+  flex-direction: column;
 }
 
 .feat-media {
   overflow: hidden;
-  background-color: #2f121a;
-}
-
-.feat-card img {
-  width: 100%;
+  border-radius: 4px;
+  background-color: #f3eee5;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.feat-card:hover img {
-  transform: scale(1.05);
+.feat-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feat-item:hover .feat-media img {
+  transform: scale(1.045);
 }
 
 .feat-body {
-  padding: 20px 22px 22px;
+  padding-top: 16px;
 }
 
 .feat-body span {
   display: inline-block;
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #8c6623;
 }
 
 html[lang='km'] .feat-body span {
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   text-transform: none;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
 }
 
 .feat-body h3 {
-  font-size: 1.24rem;
+  font-size: 1.26rem;
   color: #481d29;
   margin-top: 6px;
+  line-height: 1.35;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  transition: color 0.2s ease;
+}
+
+.feat-item:hover .feat-body h3 {
+  color: #8c6623;
 }
 
 .feat-body h3 em {
   font-style: normal;
   color: #a67c35;
-  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
 }
 
-.feat-card:hover .feat-body h3 em {
-  transform: translateX(4px);
+.feat-item:hover .feat-body h3 em {
+  transform: translateX(5px);
 }
 
 .proof-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-  gap: 18px;
-  margin-top: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: 28px;
 }
 
-.proof-card {
-  padding: 24px 22px;
-  border-radius: 16px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
-  border: 1px solid rgba(226, 190, 118, 0.3);
+.proof-item {
+  padding-top: 22px;
+  border-top: 1px solid rgba(226, 190, 118, 0.38);
 }
 
-.proof-card strong {
+.proof-item strong {
   display: block;
   font-family: var(--font-display-en);
-  font-size: clamp(1.7rem, 2.6vw, 2.05rem);
+  font-size: clamp(1.85rem, 2.8vw, 2.25rem);
+  font-weight: 700;
   color: #e2be76;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  line-height: 1.15;
 }
 
-.proof-card span {
-  font-size: 0.88rem;
-  color: rgba(247, 242, 232, 0.92);
-  line-height: 1.6;
+.proof-item span {
+  display: block;
+  font-size: 0.9rem;
+  color: rgba(247, 242, 232, 0.9);
+  line-height: 1.65;
 }
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: clamp(24px, 3vw, 34px);
 }
 
 .gal-figure {
-  background-color: #faf7f1;
-  border: 1px solid #e6dccb;
-  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.gal-media {
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.gal-figure:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(72, 29, 41, 0.08);
-}
-
-.gal-figure img {
-  width: 100%;
+  border-radius: 4px;
+  background-color: #f3eee5;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gal-figure:hover img {
-  transform: scale(1.04);
+.gal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gal-figure:hover .gal-media img {
+  transform: scale(1.045);
 }
 
 .gal-figure figcaption {
-  padding: 14px 18px;
-  font-size: 0.85rem;
-  color: #52464c;
-  line-height: 1.55;
+  padding-top: 12px;
+  font-size: 0.88rem;
+  color: #524349;
+  line-height: 1.6;
+  transition: color 0.2s ease;
+}
+
+.gal-figure:hover figcaption {
+  color: #481d29;
 }
 
 .related-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(26px, 3.4vw, 42px);
 }
 
-.rel-card {
-  background-color: #ffffff;
-  border: 1px solid #e6dccb;
-  border-radius: 16px;
-  padding: 24px;
+.rel-item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 6px 20px rgba(72, 29, 41, 0.04);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.rel-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(166, 124, 53, 0.55);
-  box-shadow: 0 14px 30px rgba(72, 29, 41, 0.08);
+.rel-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #ebe3d5;
 }
 
-.rel-num {
-  display: inline-flex;
-  align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background-color: #f7f1e3;
-  font-size: 0.72rem;
+.rel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rel-media.is-logo-media {
+  background-color: #ffffff;
+  border: 1px solid rgba(72, 29, 41, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.rel-media.is-logo-media img {
+  object-fit: contain;
+}
+
+.rel-item:hover .rel-media img {
+  transform: scale(1.045);
+}
+
+.rel-item:hover .rel-media.is-logo-media img {
+  transform: scale(1.03);
+}
+
+.rel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 18px;
+}
+
+.rel-kicker {
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #7f5a1b;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8c6623;
 }
 
-.rel-card h3 {
-  font-size: 1.2rem;
+html[lang='km'] .rel-kicker {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.84rem;
+}
+
+.rel-body h3 {
+  font-size: 1.28rem;
   color: #481d29;
-  margin-top: 4px;
+  margin-top: 8px;
+  line-height: 1.32;
+  transition: color 0.2s ease;
 }
 
-.rel-card p {
-  font-size: 0.86rem;
-  color: #52464c;
-  line-height: 1.7;
+.rel-item:hover .rel-body h3 {
+  color: #8c6623;
+}
+
+.rel-body p {
+  font-size: 0.9rem;
+  color: #524349;
+  line-height: 1.75;
+  margin-top: 8px;
+}
+
+html[lang='km'] .rel-body p {
+  line-height: 1.9;
 }
 
 .rel-cta {
   margin-top: auto;
-  padding-top: 10px;
-  font-size: 0.82rem;
+  padding-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 0.86rem;
   font-weight: 700;
   color: #481d29;
+  border-bottom: 1px solid rgba(72, 29, 41, 0.24);
+  padding-bottom: 3px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.rel-cta em {
+  font-style: normal;
+  color: #a67c35;
+  transition: transform 0.22s ease;
+}
+
+.rel-item:hover .rel-cta {
+  color: #8c6623;
+  border-bottom-color: #a67c35;
+}
+
+.rel-item:hover .rel-cta em {
+  transform: translateX(4px);
 }
 
 .unit-contact-box {
   background: linear-gradient(135deg, #481d29 0%, #34131c 100%);
   color: #ffffff;
-  border-radius: 18px;
-  padding: 40px;
+  border-radius: 6px;
+  border-top: 3px solid #a67c35;
+  padding: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1002,6 +1143,11 @@ html[lang='km'] .feat-body span {
 
   .related-grid {
     grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .u-sec-head {
+    margin-bottom: 28px;
   }
 
   .srv-row {
@@ -1010,14 +1156,13 @@ html[lang='km'] .feat-body span {
     padding: 20px 0;
   }
 
-  .rel-card,
-  .proof-card {
-    padding: 20px 18px;
+  .proof-item {
+    padding-top: 16px;
   }
 
   .unit-contact-box {
-    padding: 24px 18px;
-    border-radius: 16px;
+    padding: 28px 20px;
+    border-radius: 6px;
   }
 }
 

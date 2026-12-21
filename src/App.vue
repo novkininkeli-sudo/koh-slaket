@@ -2,10 +2,12 @@
 import { RouterView } from 'vue-router'
 import GroupHeader from './components/GroupHeader.vue'
 import GroupFooter from './components/GroupFooter.vue'
+import PremiumBackground from './components/PremiumBackground.vue'
 </script>
 
 <template>
   <div class="group-app-shell">
+    <PremiumBackground />
     <GroupHeader />
     <main class="group-app-main">
       <RouterView v-slot="{ Component, route }">
@@ -20,12 +22,15 @@ import GroupFooter from './components/GroupFooter.vue'
 
 <style scoped>
 .group-app-shell {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
 .group-app-main {
+  position: relative;
+  z-index: 1;
   flex: 1;
   padding-top: var(--header-offset, 94px);
 }

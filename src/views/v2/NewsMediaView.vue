@@ -118,17 +118,17 @@ watchEffect(() => {
 
     <section class="section bg-white">
       <div class="container">
-        <div class="tabs-bar">
+        <nav class="ks-editorial-tabs" aria-label="News and media sections">
           <RouterLink
             v-for="tab in tabs"
             :key="tab.id"
             :to="tab.id === 'all' ? lp('/news-media') : lp(`/news-media/${tab.id}`)"
-            class="tab-pill"
+            class="ks-editorial-tab"
             :class="{ active: activeTab === tab.id }"
           >
             {{ t(tab.label) }}
           </RouterLink>
-        </div>
+        </nav>
 
         <!-- NEWS & PRESS -->
         <div v-if="['all', 'news', 'press'].includes(activeTab)" class="nm-block">
@@ -264,31 +264,6 @@ watchEffect(() => {
 
 .bg-white {
   background-color: #ffffff;
-}
-
-.tabs-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 44px;
-}
-
-.tab-pill {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid #d7c7ad;
-  background-color: #ffffff;
-  color: #481d29;
-  font-size: 0.84rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.tab-pill.active,
-.tab-pill:hover {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
 }
 
 .nm-block {
