@@ -4,6 +4,7 @@ import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { venues, getVenueBySlug } from '@/data/cms/diningAndVenues'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import FoodBeverageShowcase from '@/components/FoodBeverageShowcase.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -27,7 +28,13 @@ watchEffect(() => {
       </div>
     </section>
 
-    <section class="section">
+    <section v-if="venue.slug === 'floating-huts'" class="section">
+      <div class="container">
+        <FoodBeverageShowcase outlet-slug="kamping-pouy-krom" embedded show-all-by-default />
+      </div>
+    </section>
+
+    <section v-else class="section">
       <div class="container venue-grid">
         <div>
           <img :src="venue.image" :alt="t(venue.name)" class="v-img" />

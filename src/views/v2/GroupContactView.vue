@@ -162,8 +162,12 @@ watchEffect(() => {
 
 <template>
   <div class="v2-page">
-    <section class="page-hero">
-      <div class="container">
+    <section class="page-hero has-photo">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img :src="globalSettings.brand.heroImage" :alt="t(globalSettings.brand.name)" />
+        <div class="page-hero-scrim"></div>
+      </div>
+      <div class="container page-hero-inner">
         <span class="eyebrow">{{ isKhmer ? 'ប្រព័ន្ធទទួលសំណួរកណ្តាល' : 'Central Enquiry & Routing System' }}</span>
         <h1>{{ isKhmer ? 'ទំនាក់ទំនង ក្រុមអាជីវកម្ម កោះស្លាកែត' : 'Contact Koh Slaket Group' }}</h1>
         <p class="lead">

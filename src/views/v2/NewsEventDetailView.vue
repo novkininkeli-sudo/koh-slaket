@@ -66,8 +66,17 @@ watchEffect(() => {
         <div v-else class="article-body">
           <p v-for="p in entry.body" :key="p.en">{{ t(p) }}</p>
           <div class="reader-actions">
+            <a
+              v-if="entry.relatedUnit === 'harmony-development'"
+              href="https://www.kouprengpret.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-burgundy"
+            >
+              {{ isKhmer ? 'ចូលមើល KouPrengPret.com' : 'Visit KouPrengPret.com' }} ↗
+            </a>
             <RouterLink
-              v-if="entry.relatedUnit"
+              v-else-if="entry.relatedUnit"
               :to="lp(`/business-units/${entry.relatedUnit}`)"
               class="btn btn-burgundy"
             >

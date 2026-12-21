@@ -1,3 +1,33 @@
+import realShoreCafeCover from '@/assets/images/Food & Beverage/1.The Shore Cafe (done)/the Shore/5-Cafe/1.webp'
+import realShoreCafeAlt1 from '@/assets/images/Food & Beverage/1.The Shore Cafe (done)/the Shore/5-Cafe/14.webp'
+import realShoreCafeAlt2 from '@/assets/images/Food & Beverage/1.The Shore Cafe (done)/the Shore/5-Cafe/2.webp'
+import realLotusPondCover from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_8448.webp'
+import realLotusPondAerial from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/5.webp'
+import realLotusPondDinner from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/DJI_20260508192540_0097_D.webp'
+import realLertekCover from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/Poster-1.webp'
+import realLertekBrochure from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/front-and-back-page.webp'
+import realLertekMenu from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/inside-page.webp'
+import realLertekSpecial from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/LerTekchristmas01.webp'
+import realBokleakCover from '@/assets/images/Food & Beverage/4. Bokleak (done)/Tilean Bokleak/bokleak-11.webp'
+import realBokleakDish2 from '@/assets/images/Food & Beverage/4. Bokleak (done)/Tilean Bokleak/bokleak-5.webp'
+import realBokleakDish3 from '@/assets/images/Food & Beverage/4. Bokleak (done)/Tilean Bokleak/bokleak-7.webp'
+import realKampingLerCover from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/45.webp'
+import realKampingLerDining from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/20230827_155630.webp'
+import realKampingKromCover from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/DJI_0538.webp'
+import realKampingKromAerial from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/1.webp'
+import { realExperienceCovers } from './resortExperiencesMedia'
+
+export const realDiningMedia = {
+  shoreCafe: realShoreCafeCover,
+  lotusPond: realLotusPondCover,
+  lotusPondAerial: realLotusPondAerial,
+  lertek: realLertekCover,
+  bokleak: realBokleakCover,
+  kampingLer: realKampingLerCover,
+  kampingKrom: realKampingKromCover,
+  kampingKromAerial: realKampingKromAerial,
+}
+
 /**
  * Reusable CMS Content Types: Dining Outlets, Venues, Accommodation & Experiences
  * (Brief V2, Sections 4, 6, 7 & 8)
@@ -5,39 +35,40 @@
 
 export const diningOutlets = [
   {
-    slug: 'lertek',
+    slug: 'the-shore-cafe',
     order: '01',
-    name: { en: 'LERTEK', km: 'LERTEK' },
+    name: { en: 'The Shore Café', km: 'The Shore Café' },
     concept: {
-      en: 'Over-water sunset terrace and social dining deck',
-      km: 'សាលាអាហារលើផ្ទៃទឹក និងរានហាលទស្សនាថ្ងៃលិច',
+      en: 'Waterfront specialty coffee house and bakery',
+      km: 'ហាងកាហ្វេពិសេស និងនំដុតមាត់ទឹក',
     },
     cuisine: {
-      en: 'Cambodian & Contemporary Grill · Refreshments',
-      km: 'ម្ហូបខ្មែរ អាហារអាំង និងភេសជ្ជៈពិសេស',
+      en: 'Specialty Coffee · Pastries · All-Day Café Menu',
+      km: 'កាហ្វេពិសេស · នំដុត · អាហារសម្រន់',
     },
-    hours: { en: 'Daily · 10:00 – 21:00', km: 'រៀងរាល់ថ្ងៃ · ១០:០០ – ២១:០០' },
-    phone: '+855 23 000 001',
-    location: { en: 'Over-water Deck, Koh Slaket Lifestyle Resort, Kien Svay', km: 'រានហាលលើផ្ទៃទឹក រមណីយដ្ឋាន កោះស្លាកែត' },
-    reservationMethod: { en: 'Online reservation enquiry or telephone', km: 'កក់តាមទម្រង់គេហទំព័រ ឬទូរស័ព្ទ' },
-    image: '/images/fb-lertek.jpg',
+    hours: { en: 'Daily · 07:00 – 19:00', km: 'រៀងរាល់ថ្ងៃ · ០៧:០០ – ១៩:០០' },
+    phone: '+855 23 000 003',
+    location: { en: 'Lakeside Shore Terrace, Koh Slaket Lifestyle Resort', km: 'រានហាលមាត់ទឹក រមណីយដ្ឋាន កោះស្លាកែត' },
+    reservationMethod: { en: 'Walk-in welcome or group table enquiry', km: 'ស្វាគមន៍ការមកដល់ផ្ទាល់ ឬកក់តុជាក្រុម' },
+    image: realShoreCafeCover,
+    imagePosition: 'center center',
     description: {
-      en: 'Poised directly above open lake waters, LERTEK invites guests to enjoy panoramic golden-hour views, grilled platters and botanical refreshments with family and friends.',
-      km: 'សាងសង់ឡើងលើផ្ទៃទឹកផ្ទាល់ LERTEK ផ្តល់ជូនទេសភាពថ្ងៃលិចដ៏ស្រស់ស្អាត អាហារអាំង និងភេសជ្ជៈធម្មជាតិសម្រាប់ការជួបជុំ។',
+      en: 'A serene waterfront coffee pavilion serving freshly baked pastries, comforting breakfast plates, specialty espresso and iced botanical drinks beside calm morning waters.',
+      km: 'ហាងកាហ្វេមាត់ទឹកដ៏ស្ងប់ស្ងាត់ បម្រើនំដុតថ្មីៗ អាហារពេលព្រឹក កាហ្វេពិសេស និងភេសជ្ជៈត្រជាក់ប្រចាំរដូវ។',
     },
     signatureDishes: [
-      { en: 'Charcoal-grilled river fish with green mango dip', km: 'ត្រីទន្លេអាំងជាមួយទឹកត្រីស្វាយខ្ចី' },
-      { en: 'Lemongrass marinated beef skewers', km: 'សាច់គោអាំងគ្រឿងស្លឹកគ្រៃ' },
-      { en: 'Botanical sunset coolers and tropical infusions', km: 'ភេសជ្ជៈផ្លែឈើ និងរុក្ខជាតិធម្មជាតិត្រជាក់' },
+      { en: 'Warm butter croissants and tropical fruit tarts', km: 'នំក្រូសង់ក្តៅៗ និងនំផ្លែឈើស្រស់' },
+      { en: 'Single-origin espresso and palm-sugar iced latte', km: 'កាហ្វេ Espresso និងឡាតេស្ករត្នោតត្រជាក់' },
+      { en: 'Savoury morning café plates', km: 'ឈុតអាហារពេលព្រឹកបែបកាហ្វេ' },
     ],
     menuSections: [
-      { category: { en: 'Food', km: 'អាហារ' }, summary: { en: 'Shareable lakeside platters, seasonal Khmer grill and light evening plates.', km: 'ឈុតអាហារជួបជុំ សាច់អាំង និងម្ហូបសម្រន់ពេលល្ងាច។' } },
-      { category: { en: 'Drinks', km: 'ភេសជ្ជៈ' }, summary: { en: 'Fresh tropical coolers, herbal teas and handcrafted sunset refreshments.', km: 'ភេសជ្ជៈផ្លែឈើស្រស់ តែឱសថ និងភេសជ្ជៈពិសេសពេលល្ងាច។' } },
+      { category: { en: 'Food (Food & Drink Menu)', km: 'អាហារ (Food)' }, summary: { en: 'Artisan pastries, savoury breakfast pairings and light café plates.', km: 'នំដុតថ្មីៗ អាហារពេលព្រឹក និងអាហារសម្រន់។' } },
+      { category: { en: 'Drinks (Food & Drink Menu)', km: 'ភេសជ្ជៈ (Drinks)' }, summary: { en: 'Specialty espresso, pour-overs, herbal teas and seasonal iced drinks.', km: 'កាហ្វេ Espresso, Pour-Over តែឱសថ និងភេសជ្ជៈត្រជាក់។' } },
     ],
     gallery: [
-      { image: '/images/lertek-sunset.jpg', caption: { en: 'Over-water sunset terrace', km: 'រានហាលទស្សនាថ្ងៃលិចលើផ្ទៃទឹក' } },
-      { image: '/images/lertek-drinks.jpg', caption: { en: 'Signature botanical refreshments', km: 'ភេសជ្ជៈធម្មជាតិពិសេស' } },
-      { image: '/images/lertek-lanterns.jpg', caption: { en: 'Evening woven lantern ambience', km: 'ពន្លឺចង្កៀងផ្តៅពេលល្ងាច' } },
+      { image: realShoreCafeCover, caption: { en: 'Warm timber interior at The Shore Café', km: 'បរិយាកាសខាងក្នុង The Shore Café' } },
+      { image: realShoreCafeAlt1, caption: { en: 'Outdoor garden café seating', km: 'កន្លែងអង្គុយសួនច្បារខាងក្រៅ' } },
+      { image: realShoreCafeAlt2, caption: { en: 'Relaxed coffee and pastry space', km: 'ទីធ្លាពិសាកាហ្វេ និងនំដុត' } },
     ],
   },
   {
@@ -56,7 +87,8 @@ export const diningOutlets = [
     phone: '+855 23 000 002',
     location: { en: 'Main Lotus Pond Pavilion, Koh Slaket Lifestyle Resort', km: 'សាលាស្រះឈូកធំ រមណីយដ្ឋាន កោះស្លាកែត' },
     reservationMethod: { en: 'Online reservation enquiry or telephone', km: 'កក់តាមទម្រង់គេហទំព័រ ឬទូរស័ព្ទ' },
-    image: '/images/pillar-hospitality.jpg',
+    image: realLotusPondCover,
+    imagePosition: 'center center',
     description: {
       en: 'Surrounded by blooming lotus gardens and open teak architecture, Lotus Pond serves seasonal Cambodian specialities and European favourites for family feasts and executive hosting.',
       km: 'ហ៊ុមព័ទ្ធដោយស្រះឈូក និងស្ថាបត្យកម្មឈើខ្មែរ Lotus Pond បម្រើម្ហូបខ្មែរប្រចាំរដូវ និងម្ហូបអឺរ៉ុបសម្រាប់គ្រួសារ និងភ្ញៀវពិសេស។',
@@ -71,45 +103,46 @@ export const diningOutlets = [
       { category: { en: 'European Selection', km: 'ម្ហូបអឺរ៉ុប' }, summary: { en: 'Artisan pastas, grilled cuts and light family dining options.', km: 'ផាស្តា សាច់អាំង និងម្ហូបសម្រាប់គ្រួសារ។' } },
     ],
     gallery: [
-      { image: '/images/lotuspond-pavilion.jpg', caption: { en: 'Open timber pavilion by the lotus pond', km: 'សាលាឈើមាត់ស្រះឈូក' } },
-      { image: '/images/lotuspond-menu.jpg', caption: { en: 'Seasonal Khmer heritage dishes', km: 'មុខម្ហូបខ្មែរប្រចាំរដូវ' } },
-      { image: '/images/lotuspond-lanterns.jpg', caption: { en: 'Lantern-lit evening dining', km: 'បរិយាកាសអាហារពេលល្ងាច' } },
+      { image: realLotusPondAerial, caption: { en: 'Lakeside pavilion by the lotus pond', km: 'សាលាឈើមាត់ស្រះឈូក' } },
+      { image: realLotusPondCover, caption: { en: 'Seasonal Khmer heritage dishes', km: 'មុខម្ហូបខ្មែរប្រចាំរដូវ' } },
+      { image: realLotusPondDinner, caption: { en: 'Private group evening dining', km: 'បរិយាកាសអាហារពេលល្ងាច' } },
     ],
   },
   {
-    slug: 'the-shore-cafe',
+    slug: 'lertek',
     order: '03',
-    name: { en: 'The Shore Café', km: 'The Shore Café' },
+    name: { en: 'LERTEK', km: 'LERTEK' },
     concept: {
-      en: 'Waterfront specialty coffee house and bakery',
-      km: 'ហាងកាហ្វេពិសេស និងនំដុតមាត់ទឹក',
+      en: 'Over-water sunset terrace and social dining deck',
+      km: 'សាលាអាហារលើផ្ទៃទឹក និងរានហាលទស្សនាថ្ងៃលិច',
     },
     cuisine: {
-      en: 'Specialty Coffee · Pastries · All-Day Café Menu',
-      km: 'កាហ្វេពិសេស · នំដុត · អាហារសម្រន់',
+      en: 'Cambodian & Contemporary Grill · Refreshments',
+      km: 'ម្ហូបខ្មែរ អាហារអាំង និងភេសជ្ជៈពិសេស',
     },
-    hours: { en: 'Daily · 07:00 – 19:00', km: 'រៀងរាល់ថ្ងៃ · ០៧:០០ – ១៩:០០' },
-    phone: '+855 23 000 003',
-    location: { en: 'Lakeside Shore Terrace, Koh Slaket Lifestyle Resort', km: 'រានហាលមាត់ទឹក រមណីយដ្ឋាន កោះស្លាកែត' },
-    reservationMethod: { en: 'Walk-in welcome or group table enquiry', km: 'ស្វាគមន៍ការមកដល់ផ្ទាល់ ឬកក់តុជាក្រុម' },
-    image: '/images/fb-the-shore-cafe.jpg',
+    hours: { en: 'Daily · 10:00 – 21:00', km: 'រៀងរាល់ថ្ងៃ · ១០:០០ – ២១:០០' },
+    phone: '+855 23 000 001',
+    location: { en: 'Over-water Deck, Koh Slaket Lifestyle Resort, Kien Svay', km: 'រានហាលលើផ្ទៃទឹក រមណីយដ្ឋាន កោះស្លាកែត' },
+    reservationMethod: { en: 'Online reservation enquiry or telephone', km: 'កក់តាមទម្រង់គេហទំព័រ ឬទូរស័ព្ទ' },
+    image: realLertekCover,
+    imagePosition: 'center 62%',
     description: {
-      en: 'A serene waterfront coffee pavilion serving freshly baked pastries, comforting breakfast plates, specialty espresso and iced botanical drinks beside calm morning waters.',
-      km: 'ហាងកាហ្វេមាត់ទឹកដ៏ស្ងប់ស្ងាត់ បម្រើនំដុតថ្មីៗ អាហារពេលព្រឹក កាហ្វេពិសេស និងភេសជ្ជៈត្រជាក់ប្រចាំរដូវ។',
+      en: 'Poised directly above open lake waters, LERTEK invites guests to enjoy panoramic golden-hour views, grilled platters and botanical refreshments with family and friends.',
+      km: 'សាងសង់ឡើងលើផ្ទៃទឹកផ្ទាល់ LERTEK ផ្តល់ជូនទេសភាពថ្ងៃលិចដ៏ស្រស់ស្អាត អាហារអាំង និងភេសជ្ជៈធម្មជាតិសម្រាប់ការជួបជុំ។',
     },
     signatureDishes: [
-      { en: 'Warm butter croissants and tropical fruit tarts', km: 'នំក្រូសង់ក្តៅៗ និងនំផ្លែឈើស្រស់' },
-      { en: 'Single-origin espresso and palm-sugar iced latte', km: 'កាហ្វេ Espresso និងឡាតេស្ករត្នោតត្រជាក់' },
-      { en: 'Savoury morning café plates', km: 'ឈុតអាហារពេលព្រឹកបែបកាហ្វេ' },
+      { en: 'Charcoal-grilled river fish with green mango dip', km: 'ត្រីទន្លេអាំងជាមួយទឹកត្រីស្វាយខ្ចី' },
+      { en: 'Lemongrass marinated beef skewers', km: 'សាច់គោអាំងគ្រឿងស្លឹកគ្រៃ' },
+      { en: 'Botanical sunset coolers and tropical infusions', km: 'ភេសជ្ជៈផ្លែឈើ និងរុក្ខជាតិធម្មជាតិត្រជាក់' },
     ],
     menuSections: [
-      { category: { en: 'Food (Food & Drink Menu)', km: 'អាហារ (Food)' }, summary: { en: 'Artisan pastries, savoury breakfast pairings and light café plates.', km: 'នំដុតថ្មីៗ អាហារពេលព្រឹក និងអាហារសម្រន់។' } },
-      { category: { en: 'Drinks (Food & Drink Menu)', km: 'ភេសជ្ជៈ (Drinks)' }, summary: { en: 'Specialty espresso, pour-overs, herbal teas and seasonal iced drinks.', km: 'កាហ្វេ Espresso, Pour-Over តែឱសថ និងភេសជ្ជៈត្រជាក់។' } },
+      { category: { en: 'Food', km: 'អាហារ' }, summary: { en: 'Shareable lakeside platters, seasonal Khmer grill and light evening plates.', km: 'ឈុតអាហារជួបជុំ សាច់អាំង និងម្ហូបសម្រន់ពេលល្ងាច។' } },
+      { category: { en: 'Drinks', km: 'ភេសជ្ជៈ' }, summary: { en: 'Fresh tropical coolers, herbal teas and handcrafted sunset refreshments.', km: 'ភេសជ្ជៈផ្លែឈើស្រស់ តែឱសថ និងភេសជ្ជៈពិសេសពេលល្ងាច។' } },
     ],
     gallery: [
-      { image: '/images/shore-cafe-coffee.jpg', caption: { en: 'Handcrafted specialty espresso', km: 'កាហ្វេឆុងពិសេសថ្មីៗ' } },
-      { image: '/images/shore-cafe-pastries.jpg', caption: { en: 'Freshly baked morning pastries', km: 'នំដុតថ្មីៗពេលព្រឹក' } },
-      { image: '/images/shore-cafe-terrace.jpg', caption: { en: 'Open-air shore terrace seating', km: 'ទីធ្លាអង្គុយមាត់ទឹកបើកទូលាយ' } },
+      { image: realLertekBrochure, caption: { en: 'LERTEK official menu & signature plates', km: 'ម៉ឺនុយ និងមុខម្ហូបពិសេសនៅ LERTEK' } },
+      { image: realLertekMenu, caption: { en: 'Full food & noodle menu selection', km: 'បញ្ជីមុខម្ហូបបាយ និងគុយទាវ' } },
+      { image: realLertekSpecial, caption: { en: 'Seasonal handcrafted drinks', km: 'ភេសជ្ជៈពិសេសតាមរដូវកាល' } },
     ],
   },
   {
@@ -128,7 +161,8 @@ export const diningOutlets = [
     phone: '+855 23 000 004',
     location: { en: 'Garden Food Court, Koh Slaket Lifestyle Resort', km: 'ទីធ្លាសួនច្បារ រមណីយដ្ឋាន កោះស្លាកែត' },
     reservationMethod: { en: 'Walk-in friendly or group reservation', km: 'អាចមកផ្ទាល់ ឬកក់សម្រាប់ក្រុមគ្រួសារ' },
-    image: '/images/fb-bokleak.jpg',
+    image: realBokleakCover,
+    imagePosition: 'center 56%',
     description: {
       en: 'Freshly pounded Cambodian green papaya and mango salads, fragrant garden herbs, smoky grilled skewers and hearty local favourites made fresh to order in a welcoming garden setting.',
       km: 'បុកល្ហុង បុកស្វាយ ជីរធម្មជាតិ សាច់អាំងឈ្ងុយឆ្ងាញ់ និងម្ហូបប្រចាំតំបន់បុកធ្វើថ្មីៗតាមការកម្ម៉ង់ក្នុងបរិយាកាសសួនច្បារ។',
@@ -143,9 +177,9 @@ export const diningOutlets = [
       { category: { en: 'Grill & Sides', km: 'សាច់អាំង និងម្ហូបបន្ទាប់បន្សំ' }, summary: { en: 'Smoky marinated skewers, sticky rice and street-heritage favourites.', km: 'សាច់អាំង បាយដំណើប និងគ្រឿងក្លែមខ្មែរ។' } },
     ],
     gallery: [
-      { image: '/images/bokleak-salad.jpg', caption: { en: 'Freshly pounded Khmer salads', km: 'ម្ហូបបុកធ្វើថ្មីៗ' } },
-      { image: '/images/bokleak-grilled.jpg', caption: { en: 'Smoky grilled skewers', km: 'សាច់អាំងឈ្ងុយឆ្ងាញ់' } },
-      { image: '/images/bokleak-ceramics.jpg', caption: { en: 'Handmade Cambodian ceramic presentation', km: 'រៀបចំក្នុងចានសេរ៉ាមិចខ្មែរ' } },
+      { image: realBokleakCover, caption: { en: 'Fresh tropical fruit & chili platter', km: 'ម្ជូរចំរុះស្រស់ៗនៅទីលានបុកល័ក្ខ' } },
+      { image: realBokleakDish2, caption: { en: 'Traditional Khmer Num Banh Chok', km: 'នំបញ្ចុកសម្លណាំយ៉ា' } },
+      { image: realBokleakDish3, caption: { en: 'Handmade Cambodian snacks', km: 'នំប្រពៃណីខ្មែរ' } },
     ],
   },
   {
@@ -164,7 +198,8 @@ export const diningOutlets = [
     phone: '+855 23 000 005',
     location: { en: 'Upper Garden Terrace, Koh Slaket Lifestyle Resort', km: 'ទីធ្លាសួនខាងលើ រមណីយដ្ឋាន កោះស្លាកែត' },
     reservationMethod: { en: 'Online reservation enquiry or telephone', km: 'កក់តាមគេហទំព័រ ឬទូរស័ព្ទ' },
-    image: '/images/fb-kampingpouy-ler.jpg',
+    image: realKampingLerCover,
+    imagePosition: 'center center',
     description: {
       en: 'Elevated among shady treetops, Kamping Pouy Ler brings multi-generational families together over regional Battambang recipes, aromatic soups and generous shared platters.',
       km: 'ស្ថិតនៅលើទីធ្លាខាងលើក្រោមម្លប់ឈើ កំពីងពួយលើបម្រើម្ហូបខ្មែរតាមរូបមន្តប្រពៃណីបាត់ដំបង និងឈុតអាហារគ្រួសារដ៏សម្បូរបែប។',
@@ -179,8 +214,8 @@ export const diningOutlets = [
       { category: { en: 'Traditional Broths & Stir-Fries', km: 'សម្ល និងឆាបែបខ្មែរ' }, summary: { en: 'Seasonal produce cooked to classic Cambodian home recipes.', km: 'បន្លែស្រស់ចម្អិនតាមរូបមន្តខ្មែរដើម។' } },
     ],
     gallery: [
-      { image: '/images/kampingpouy-ler-pavilion.jpg', caption: { en: 'Upper timber dining pavilion', km: 'សាលាឈើអាហារផ្នែកខាងលើ' } },
-      { image: '/images/kampingpouy-ler-platters.jpg', caption: { en: 'Generous family platters', km: 'ឈុតអាហារគ្រួសារ' } },
+      { image: realKampingLerCover, caption: { en: 'Upper timber dining pavilion', km: 'សាលាឈើអាហារផ្នែកខាងលើ' } },
+      { image: realKampingLerDining, caption: { en: 'Generous family platters', km: 'ឈុតអាហារគ្រួសារ' } },
     ],
   },
   {
@@ -199,7 +234,8 @@ export const diningOutlets = [
     phone: '+855 23 000 006',
     location: { en: 'Lower Water-Edge Decks, Koh Slaket Lifestyle Resort', km: 'រានហាលមាត់ទឹកខាងក្រោម រមណីយដ្ឋាន កោះស្លាកែត' },
     reservationMethod: { en: 'Online reservation enquiry or walk-in', km: 'កក់តាមគេហទំព័រ ឬមកដល់ផ្ទាល់' },
-    image: '/images/fb-kampingpouy-krom.jpg',
+    image: realKampingKromCover,
+    imagePosition: 'center center',
     description: {
       en: 'Low lakeside timber decks shaded by bamboo groves — made for relaxed afternoon dishes, chilled fresh coconut and unhurried conversation right beside the water.',
       km: 'រានហាលឈើទាបជាប់មាត់ទឹកក្រោមម្លប់ឫស្សី ស័ក្តិសមសម្រាប់អាហារពេលរសៀល ដូងស្រស់ត្រជាក់ និងការជជែកកម្សាន្តស្ងប់ស្ងាត់។',
@@ -214,8 +250,8 @@ export const diningOutlets = [
       { category: { en: 'Chilled Drinks', km: 'ភេសជ្ជៈត្រជាក់' }, summary: { en: 'Young coconuts, herbal iced teas and citrus blends.', km: 'ទឹកដូងស្រស់ តែត្រជាក់ និងទឹកក្រូចឆ្មារធម្មជាតិ។' } },
     ],
     gallery: [
-      { image: '/images/kampingpouy-krom-deck.jpg', caption: { en: 'Water-edge timber deck seating', km: 'កន្លែងអង្គុយជាប់ផ្ទៃទឹក' } },
-      { image: '/images/kampingpouy-krom-bamboo.jpg', caption: { en: 'Bamboo-shaded lakeside calm', km: 'ម្លប់ឫស្សីដ៏ត្រជាក់មាត់ទឹក' } },
+      { image: realKampingKromCover, caption: { en: 'Water-edge floating huts & dining decks', km: 'ខ្ចូសលើផ្ទៃទឹក និងរានហាលអាហារ' } },
+      { image: realKampingKromAerial, caption: { en: 'Panoramic lakeside sanctuary view', km: 'ទេសភាពមាត់ទឹកដ៏ស្រស់ស្អាត' } },
     ],
   },
 ]
@@ -270,7 +306,7 @@ export const venues = [
       en: 'Wide timber boardwalk access with lakeside drop-off.',
       km: 'ផ្លូវឈើធំទូលាយងាយស្រួលធ្វើដំណើរ។',
     },
-    image: '/images/pillar-hospitality.jpg',
+    image: realLotusPondAerial,
     description: {
       en: 'An intimate over-water timber pavilion framed by lotus gardens — ideal for Khmer micro weddings, morning engagement ceremonies and calm leadership offsites.',
       km: 'សាលាឈើមាត់ស្រះឈូកដ៏ប្រណីត ស័ក្តិសមសម្រាប់ពិធីមង្គលការខ្នាតតូច ពិធីភ្ជាប់ពាក្យ និងកិច្ចប្រជុំថ្នាក់ដឹកនាំ។',
@@ -297,7 +333,7 @@ export const venues = [
       en: 'Dedicated lakeside walkway access and family parking nearby.',
       km: 'មានផ្លូវដើរមាត់ទឹក និងចំណតរថយន្តគ្រួសារនៅក្បែរ។',
     },
-    image: '/images/hero-koh-slaket.jpg',
+    image: realKampingKromCover,
     description: {
       en: 'Spend an unhurried day in a shaded floating hut above calm waters or extend your visit overnight in serene Cambodian garden suites.',
       km: 'សម្រាកពេញមួយថ្ងៃក្នុងខ្ចូសលើផ្ទៃទឹកស្ងប់ស្ងាត់ ឬស្នាក់នៅពេលយប់ក្នុងបន្ទប់សួនច្បារបែបខ្មែរប្រណីត។',
@@ -313,7 +349,7 @@ export const experienceCategories = [
       en: 'Six distinct Khmer and European culinary outlets across lakeside pavilions and gardens.',
       km: 'ភោជនីយដ្ឋាន និងហាងកាហ្វេទាំង ៦ បម្រើម្ហូបខ្មែរ និងអឺរ៉ុបនៅមាត់ទឹក និងសួនច្បារ។',
     },
-    image: '/images/pillar-hospitality.jpg',
+    image: realLotusPondAerial,
     enquiryType: 'restaurant',
     ctaLabel: { en: 'Reserve a Table', km: 'កក់តុអាហារ' },
   },
@@ -324,7 +360,7 @@ export const experienceCategories = [
       en: 'Khmer weddings, micro weddings, pre-wedding shoots and marriage-support value with Kou Preng Pret.',
       km: 'ពិធីមង្គលការខ្មែរ ពិធីខ្នាតតូច ថតរូប Pre-wedding និងកម្មវិធីគាំទ្រជីវិតអាពាហ៍ពិពាហ៍។',
     },
-    image: '/images/pillar-harmony.jpg',
+    image: realExperienceCovers.preWedding,
     enquiryType: 'wedding',
     ctaLabel: { en: 'Book Wedding Consultation', km: 'សាកសួរអំពីពិធីមង្គលការ' },
   },
@@ -346,7 +382,7 @@ export const experienceCategories = [
       en: 'Floating huts, lakeside accommodation and serene garden suites for weekend escapes.',
       km: 'ខ្ចូសលើទឹក និងកន្លែងស្នាក់នៅមាត់ទឹកសម្រាប់ការសម្រាកចុងសប្តាហ៍។',
     },
-    image: '/images/hero-koh-slaket.jpg',
+    image: realKampingKromCover,
     enquiryType: 'visit',
     ctaLabel: { en: 'Enquire About Stays', km: 'សាកសួរអំពីការស្នាក់នៅ' },
   },
@@ -357,7 +393,7 @@ export const experienceCategories = [
       en: 'Open green lawns, waterside cycling, family spaces and retail boutiques including C & C Mart and Romdoul Malis Rout.',
       km: 'ទីធ្លាបៃតង ជិះកង់មាត់ទឹក សកម្មភាពគ្រួសារ និងហាងទំនិញ C & C Mart និង Romdoul Malis Rout។',
     },
-    image: '/images/fb-kampingpouy-krom.jpg',
+    image: realExperienceCovers.recreation,
     enquiryType: 'visit',
     ctaLabel: { en: 'Plan Your Family Visit', km: 'រៀបចំដំណើរទស្សនកិច្ចគ្រួសារ' },
   },
@@ -368,7 +404,7 @@ export const experienceCategories = [
       en: 'Natural Wellness Sanctuary and Healthspan programmes alongside Couple & Family Harmony retreats.',
       km: 'កម្មវិធីសុខុមាលភាពធម្មជាតិ និងការរស់នៅមានសុខភាពល្អបានយូរ ព្រមទាំងកម្មវិធីសុខដុមរមនាគ្រួសារ។',
     },
-    image: '/images/pillar-wellness.jpg',
+    image: realExperienceCovers.wellnessDayTripper,
     enquiryType: 'wellness',
     ctaLabel: { en: 'Explore Retreats', km: 'ស្វែងយល់ពីកម្មវិធីសម្រាក' },
   },

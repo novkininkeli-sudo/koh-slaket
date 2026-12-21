@@ -1,9 +1,10 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { aboutContent } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import GroupCorporateDirection from '@/components/GroupCorporateDirection.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -11,16 +12,32 @@ const aboutRoot = ref(null)
 const revealReady = ref(false)
 let revealObserver = null
 
+const isVisionValuesOnly = computed(() => route.params.section === 'vision-values')
+const cd = aboutContent.corporateDirection
+
 const subNav = [
   { id: 'our-story', label: { en: 'Our Story', km: 'ប្រវត្តិរបស់យើង' } },
   { id: 'leadership', label: { en: 'Founders & Leadership', km: 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' } },
-  { id: 'vision-values', label: { en: 'Vision, Mission & Values', km: 'ចក្ខុវិស័យ បេសកកម្ម និងគុណតម្លៃ' } },
+  {
+    id: 'vision-values',
+    label: {
+      en: 'Vision, Mission, Values & Goals',
+      km: 'ចក្ខុវិស័យ បេសកកម្ម គុណតម្លៃស្នូល និងគោលដៅ',
+    },
+  },
   { id: 'milestones', label: { en: 'Milestones', km: 'សមិទ្ធផលសំខាន់ៗ' } },
   { id: 'recognition', label: { en: 'Recognition', km: 'ការទទួលស្គាល់' } },
 ]
 
 function scrollToActiveSection(sectionId, smooth = true) {
-  if (typeof document === 'undefined' || !sectionId || sectionId === 'our-story') return
+  if (
+    typeof document === 'undefined' ||
+    !sectionId ||
+    sectionId === 'our-story' ||
+    sectionId === 'vision-values'
+  ) {
+    return
+  }
   const target = document.getElementById(sectionId)
   if (!target) return
   target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
@@ -29,13 +46,16 @@ function scrollToActiveSection(sectionId, smooth = true) {
 watch(
   () => route.params.section,
   (sec) => {
-    if (sec && sec !== 'our-story') {
+    if (sec && sec !== 'our-story' && sec !== 'vision-values') {
       nextTick(() => scrollToActiveSection(sec, true))
     }
   },
 )
 
 onMounted(() => {
+  if (route.params.section && route.params.section !== 'our-story' && route.params.section !== 'vision-values') {
+    nextTick(() => scrollToActiveSection(route.params.section, false))
+  }
   const rootEl = aboutRoot.value
   if (rootEl) {
     const targets = Array.from(rootEl.querySelectorAll('[data-reveal]'))
@@ -79,18 +99,40 @@ onBeforeUnmount(() => {
 
 watchEffect(() => {
   if (typeof document !== 'undefined') {
-    document.title = `${isKhmer.value ? 'អំពីយើង' : 'About'} — ${t(globalSettings.brand.name)}`
+    const prefix = isVisionValuesOnly.value
+      ? t(cd.title)
+      : isKhmer.value
+        ? 'អំពីយើង'
+        : 'About'
+    document.title = `${prefix} — ${t(globalSettings.brand.name)}`
   }
 })
 </script>
 
 <template>
   <div ref="aboutRoot" class="v2-page" :class="{ 'reveal-ready': revealReady }">
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">{{ t(globalSettings.brand.name) }}</span>
-        <h1>{{ isKhmer ? 'អំពីក្រុមអាជីវកម្ម កោះស្លាកែត' : 'About Koh Slaket Group' }}</h1>
-        <p class="lead">{{ t(globalSettings.brand.descriptor) }}</p>
+    <section class="page-hero has-photo">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img
+          :src="globalSettings.brand.heroImage"
+          :alt="t(globalSettings.brand.name)"
+        />
+        <div class="page-hero-scrim"></div>
+      </div>
+      <div class="container page-hero-inner">
+        <template v-if="isVisionValuesOnly">
+          <span class="eyebrow">{{ t(cd.eyebrow) }}</span>
+          <h1>{{ t(cd.title) }}</h1>
+          <p class="lead">{{ t(cd.subtitle) }}</p>
+          <ul class="hero-pillars">
+            <li v-for="pillar in cd.pillars" :key="pillar.en">{{ t(pillar) }}</li>
+          </ul>
+        </template>
+        <template v-else>
+          <span class="eyebrow">{{ t(globalSettings.brand.name) }}</span>
+          <h1>{{ isKhmer ? 'អំពីក្រុមអាជីវកម្ម កោះស្លាកែត' : 'About Koh Slaket Group' }}</h1>
+          <p class="lead">{{ t(globalSettings.brand.descriptor) }}</p>
+        </template>
       </div>
     </section>
 
@@ -108,133 +150,108 @@ watchEffect(() => {
       </div>
     </section>
 
-    <!-- OUR STORY (Full-Bleed Banner + Overlapping White Editorial Sheet) -->
-    <section id="our-story" class="story-section bg-ivory">
-      <div class="story-fullbleed" data-reveal>
-        <img
-          src="/images/hero-koh-slaket.jpg"
-          alt="Koh Slaket Group flagship lakeside destination in Kien Svay"
-        />
-        <div class="story-fullbleed-scrim" aria-hidden="true"></div>
-      </div>
+    <!-- DEDICATED VISION, MISSION, CORE VALUES & GOALS VIEW (STRICTLY OFFICIAL PDF CONTENT) -->
+    <GroupCorporateDirection v-if="isVisionValuesOnly" id="vision-values" />
 
-      <div class="container story-sheet-wrap">
-        <article class="story-sheet" data-reveal data-reveal-repeat>
-          <header class="story-head">
-            <span class="story-eyebrow">{{ t(aboutContent.story.eyebrow) }}</span>
-            <h2 class="story-heading">{{ t(aboutContent.story.title) }}</h2>
-            <span class="story-divider" aria-hidden="true"></span>
-          </header>
+    <template v-else>
+      <!-- OUR STORY (Clean Open Editorial Section) -->
+      <section id="our-story" class="story-section bg-ivory">
+        <div class="container story-sheet-wrap">
+          <article class="story-sheet" data-reveal data-reveal-repeat>
+            <header class="story-head">
+              <span class="story-eyebrow">{{ t(aboutContent.story.eyebrow) }}</span>
+              <h2 class="story-heading">{{ t(aboutContent.story.title) }}</h2>
+              <span class="story-divider" aria-hidden="true"></span>
+            </header>
 
-          <div class="story-columns">
-            <div class="story-col">
-              <p>{{ t(aboutContent.story.paragraphs[0]) }}</p>
-              <p class="story-closing">{{ t(aboutContent.story.paragraphs[2]) }}</p>
+            <div class="story-columns">
+              <div class="story-col">
+                <p>{{ t(aboutContent.story.paragraphs[0]) }}</p>
+                <p class="story-closing">{{ t(aboutContent.story.paragraphs[2]) }}</p>
+              </div>
+              <div class="story-col">
+                <p>{{ t(aboutContent.story.paragraphs[1]) }}</p>
+                <p>{{ t(aboutContent.mission) }}</p>
+              </div>
             </div>
-            <div class="story-col">
-              <p>{{ t(aboutContent.story.paragraphs[1]) }}</p>
-              <p>{{ t(aboutContent.mission) }}</p>
+
+            <div class="story-metrics">
+              <div class="story-metric">
+                <strong>2020</strong>
+                <span>{{ isKhmer ? 'ឆ្នាំចាប់ផ្ដើម' : 'Founded in Kien Svay' }}</span>
+              </div>
+              <div class="story-metric">
+                <strong>100,000 m²</strong>
+                <span>{{ isKhmer ? 'ទីជម្រកធម្មជាតិមាត់ទឹក' : 'Lakeside Sanctuary' }}</span>
+              </div>
+              <div class="story-metric">
+                <strong>5</strong>
+                <span>{{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Distinct Business Units' }}</span>
+              </div>
             </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FOUNDERS & LEADERSHIP -->
+      <section id="leadership" class="section bg-white">
+        <div class="container">
+          <span class="eyebrow">{{ isKhmer ? 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' : 'Founders & Leadership' }}</span>
+          <h2 class="ab-title">{{ isKhmer ? 'ភាពជាអ្នកដឹកនាំ និងចក្ខុវិស័យស្ថាបនិក' : 'Leadership rooted in Cambodian purpose' }}</h2>
+          <blockquote class="ab-quote">“{{ t(aboutContent.foundersMessage.quote) }}”</blockquote>
+
+          <div class="team-grid">
+            <article v-for="member in aboutContent.teamProfiles" :key="member.id" class="team-card">
+              <div class="team-avatar">
+                <span>{{ member.name.en.split(' ').map((n) => n[0]).join('') }}</span>
+              </div>
+              <div>
+                <h3>{{ t(member.name) }}</h3>
+                <p class="team-role">{{ t(member.role) }}</p>
+                <p class="team-unit">{{ t(member.unit) }}</p>
+                <p class="team-bio">{{ t(member.bio) }}</p>
+              </div>
+            </article>
           </div>
+        </div>
+      </section>
 
-          <div class="story-metrics">
-            <div class="story-metric">
-              <strong>2020</strong>
-              <span>{{ isKhmer ? 'ឆ្នាំចាប់ផ្ដើម' : 'Founded in Kien Svay' }}</span>
-            </div>
-            <div class="story-metric">
-              <strong>100,000 m²</strong>
-              <span>{{ isKhmer ? 'ទីជម្រកធម្មជាតិមាត់ទឹក' : 'Lakeside Sanctuary' }}</span>
-            </div>
-            <div class="story-metric">
-              <strong>5</strong>
-              <span>{{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Distinct Business Units' }}</span>
-            </div>
+      <!-- VISION, MISSION, CORE VALUES & GOALS -->
+      <div id="vision-values">
+        <GroupCorporateDirection />
+      </div>
+
+      <!-- MILESTONES & RECOGNITION -->
+      <section id="milestones" class="section bg-white">
+        <div class="container">
+          <span class="eyebrow">{{ isKhmer ? 'ដំណើរសមិទ្ធផល' : 'Milestones' }}</span>
+          <h2 class="ab-title">{{ isKhmer ? 'ប្រវត្តិសមិទ្ធផលសំខាន់ៗ' : 'Key Group Milestones' }}</h2>
+          <div class="timeline">
+            <article v-for="m in aboutContent.milestones" :key="m.year" class="tl-item">
+              <span class="tl-year">{{ m.year }}</span>
+              <div>
+                <h3>{{ t(m.title) }}</h3>
+                <p>{{ t(m.detail) }}</p>
+              </div>
+            </article>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- FOUNDERS & LEADERSHIP -->
-    <section id="leadership" class="section bg-white">
-      <div class="container">
-        <span class="eyebrow">{{ isKhmer ? 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' : 'Founders & Leadership' }}</span>
-        <h2 class="ab-title">{{ isKhmer ? 'ភាពជាអ្នកដឹកនាំ និងចក្ខុវិស័យស្ថាបនិក' : 'Leadership rooted in Cambodian purpose' }}</h2>
-        <blockquote class="ab-quote">“{{ t(aboutContent.foundersMessage.quote) }}”</blockquote>
-
-        <div class="team-grid">
-          <article v-for="member in aboutContent.teamProfiles" :key="member.id" class="team-card">
-            <div class="team-avatar">
-              <span>{{ member.name.en.split(' ').map((n) => n[0]).join('') }}</span>
-            </div>
-            <div>
-              <h3>{{ t(member.name) }}</h3>
-              <p class="team-role">{{ t(member.role) }}</p>
-              <p class="team-unit">{{ t(member.unit) }}</p>
-              <p class="team-bio">{{ t(member.bio) }}</p>
-            </div>
-          </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- VISION, MISSION & VALUES -->
-    <section id="vision-values" class="section bg-ivory">
-      <div class="container">
-        <span class="eyebrow">{{ isKhmer ? 'ចក្ខុវិស័យ បេសកកម្ម និងគុណតម្លៃ' : 'Vision, Mission & Values' }}</span>
-        <h2 class="ab-title">{{ t(globalSettings.brand.promise) }}</h2>
-
-        <div class="vm-grid">
-          <article class="vm-box">
-            <h3>{{ isKhmer ? 'ចក្ខុវិស័យ (Vision)' : 'Vision' }}</h3>
-            <p>{{ t(aboutContent.vision) }}</p>
-          </article>
-          <article class="vm-box">
-            <h3>{{ isKhmer ? 'បេសកកម្ម (Mission)' : 'Mission' }}</h3>
-            <p>{{ t(aboutContent.mission) }}</p>
-          </article>
+      <section id="recognition" class="section bg-ivory">
+        <div class="container">
+          <span class="eyebrow">{{ isKhmer ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
+          <h2 class="ab-title">{{ isKhmer ? 'កិច្ចសហប្រតិបត្តិការ និងការទទួលស្គាល់សាធារណៈ' : 'Public Cooperation & Recognition' }}</h2>
+          <div class="rec-grid">
+            <article v-for="r in aboutContent.recognition" :key="r.title.en" class="rec-card">
+              <span class="rec-source">{{ t(r.source) }}</span>
+              <h3>{{ t(r.title) }}</h3>
+              <p>{{ t(r.summary) }}</p>
+            </article>
+          </div>
         </div>
-
-        <div class="vals-grid">
-          <article v-for="(v, idx) in aboutContent.values" :key="v.title.en" class="val-box">
-            <span class="val-idx">0{{ idx + 1 }}</span>
-            <h4>{{ t(v.title) }}</h4>
-            <p>{{ t(v.desc) }}</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- MILESTONES & RECOGNITION -->
-    <section id="milestones" class="section bg-white">
-      <div class="container">
-        <span class="eyebrow">{{ isKhmer ? 'ដំណើរសមិទ្ធផល' : 'Milestones' }}</span>
-        <h2 class="ab-title">{{ isKhmer ? 'ប្រវត្តិសមិទ្ធផលសំខាន់ៗ' : 'Key Group Milestones' }}</h2>
-        <div class="timeline">
-          <article v-for="m in aboutContent.milestones" :key="m.year" class="tl-item">
-            <span class="tl-year">{{ m.year }}</span>
-            <div>
-              <h3>{{ t(m.title) }}</h3>
-              <p>{{ t(m.detail) }}</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="recognition" class="section bg-ivory">
-      <div class="container">
-        <span class="eyebrow">{{ isKhmer ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
-        <h2 class="ab-title">{{ isKhmer ? 'កិច្ចសហប្រតិបត្តិការ និងការទទួលស្គាល់សាធារណៈ' : 'Public Cooperation & Recognition' }}</h2>
-        <div class="rec-grid">
-          <article v-for="r in aboutContent.recognition" :key="r.title.en" class="rec-card">
-            <span class="rec-source">{{ t(r.source) }}</span>
-            <h3>{{ t(r.title) }}</h3>
-            <p>{{ t(r.summary) }}</p>
-          </article>
-        </div>
-      </div>
-    </section>
+      </section>
+    </template>
   </div>
 </template>
 
@@ -245,6 +262,26 @@ watchEffect(() => {
 
 .bg-white {
   background-color: #ffffff;
+}
+
+.hero-pillars {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.hero-pillars li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(226, 190, 118, 0.35);
+  color: #f6ead4;
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .subnav-bar {
@@ -286,30 +323,10 @@ watchEffect(() => {
   scroll-margin-top: 104px;
 }
 
-/* OUR STORY (Unobstructed Full-Bleed Banner + Open Editorial Text Below) */
+/* OUR STORY (Clean Open Editorial Section) */
 .story-section {
-  padding: 0 0 88px;
+  padding: 72px 0 88px;
   overflow-x: clip;
-}
-
-.story-fullbleed {
-  position: relative;
-  width: 100%;
-  height: clamp(300px, 48vh, 520px);
-  overflow: hidden;
-  background-color: #2f121a;
-}
-
-.story-fullbleed img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 48%;
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.story-fullbleed-scrim {
-  display: none;
 }
 
 .story-sheet-wrap {
@@ -319,7 +336,7 @@ watchEffect(() => {
 .story-sheet {
   max-width: 980px;
   margin: 0 auto;
-  padding: 64px 0 0;
+  padding: 0;
   background-color: transparent;
   border: none;
   border-radius: 0;
@@ -538,57 +555,6 @@ html[lang='km'] .story-col p {
   color: #3a3035;
 }
 
-.vm-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
-.vm-box {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-top: 3px solid #a67c35;
-  border-radius: 14px;
-  padding: 26px;
-}
-
-.vm-box h3 {
-  font-size: 1.3rem;
-  color: #481d29;
-  margin-bottom: 8px;
-}
-
-.vals-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.val-box {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-radius: 12px;
-  padding: 22px;
-}
-
-.val-idx {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: #a67c35;
-}
-
-.val-box h4 {
-  font-size: 1.15rem;
-  color: #481d29;
-  margin: 4px 0 6px;
-}
-
-.val-box p {
-  font-size: 0.88rem;
-  color: #52464c;
-}
-
 .timeline {
   display: flex;
   flex-direction: column;
@@ -631,11 +597,22 @@ html[lang='km'] .story-col p {
 }
 
 .rec-card {
+  position: relative;
+  overflow: hidden;
   background-color: #ffffff;
   border: 1px solid #e4d9c5;
-  border-top: 3px solid #481d29;
   border-radius: 14px;
   padding: 26px;
+}
+
+.rec-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #481d29 0%, #c9a45c 70%, transparent 100%);
 }
 
 .rec-source {
@@ -655,16 +632,9 @@ html[lang='km'] .story-col p {
   color: #52464c;
 }
 
-@media (max-width: 960px) {
-  .vals-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
   .story-columns,
   .team-grid,
-  .vm-grid,
   .rec-grid,
   .tl-item {
     grid-template-columns: 1fr;
@@ -718,17 +688,11 @@ html[lang='km'] .story-col p {
 }
 
 @media (max-width: 640px) {
-  .vals-grid {
-    grid-template-columns: 1fr;
-  }
-
   .ab-quote {
     padding-left: 14px;
     margin-bottom: 24px;
   }
 
-  .vm-box,
-  .val-box,
   .rec-card {
     padding: 20px 18px;
   }

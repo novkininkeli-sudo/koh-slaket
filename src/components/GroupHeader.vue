@@ -24,6 +24,7 @@ const searchIndex = computed(() => [
     title: u.name,
     desc: u.descriptor,
     to: `/business-units/${u.slug}`,
+    externalUrl: u.externalUrl || null,
   })),
   ...diningOutlets.map((d) => ({
     type: { en: 'Dining Outlet', km: 'ភោជនីយដ្ឋាន' },
@@ -276,16 +277,28 @@ onUnmounted(() => {
             :class="{ 'align-right': item.key === 'partnerships' || item.key === 'contact' || item.key === 'news-media' }"
           >
             <div class="ks-dropdown-panel">
-              <RouterLink
-                v-for="child in item.children"
-                :key="child.path"
-                :to="lp(child.path)"
-                class="ks-dd-link"
-                @click="openMenuKey = null"
-              >
-                <span class="ks-dd-title">{{ t(child.label) }}</span>
-                <span v-if="child.desc" class="ks-dd-desc">{{ t(child.desc) }}</span>
-              </RouterLink>
+              <template v-for="child in item.children" :key="child.path">
+                <a
+                  v-if="child.externalUrl"
+                  :href="child.externalUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ks-dd-link"
+                  @click="openMenuKey = null"
+                >
+                  <span class="ks-dd-title">{{ t(child.label) }} ↗</span>
+                  <span v-if="child.desc" class="ks-dd-desc">{{ t(child.desc) }}</span>
+                </a>
+                <RouterLink
+                  v-else
+                  :to="lp(child.path)"
+                  class="ks-dd-link"
+                  @click="openMenuKey = null"
+                >
+                  <span class="ks-dd-title">{{ t(child.label) }}</span>
+                  <span v-if="child.desc" class="ks-dd-desc">{{ t(child.desc) }}</span>
+                </RouterLink>
+              </template>
             </div>
           </div>
         </div>
@@ -376,15 +389,26 @@ onUnmounted(() => {
                 v-if="item.children?.length && mobileExpandedKey === item.key"
                 class="ks-mobile-children"
               >
-                <RouterLink
-                  v-for="child in item.children"
-                  :key="child.path"
-                  :to="lp(child.path)"
-                  class="ks-mobile-child"
-                  @click="mobileOpen = false"
-                >
-                  {{ t(child.label) }}
-                </RouterLink>
+                <template v-for="child in item.children" :key="child.path">
+                  <a
+                    v-if="child.externalUrl"
+                    :href="child.externalUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ks-mobile-child"
+                    @click="mobileOpen = false"
+                  >
+                    {{ t(child.label) }} ↗
+                  </a>
+                  <RouterLink
+                    v-else
+                    :to="lp(child.path)"
+                    class="ks-mobile-child"
+                    @click="mobileOpen = false"
+                  >
+                    {{ t(child.label) }}
+                  </RouterLink>
+                </template>
               </div>
             </div>
 
@@ -417,17 +441,30 @@ onUnmounted(() => {
           </div>
 
           <div class="ks-search-results">
-            <RouterLink
-              v-for="item in searchResults"
-              :key="item.to"
-              :to="lp(item.to)"
-              class="ks-search-item"
-              @click="searchOpen = false"
-            >
-              <span class="ks-search-type">{{ t(item.type) }}</span>
-              <strong>{{ t(item.title) }}</strong>
-              <p>{{ t(item.desc) }}</p>
-            </RouterLink>
+            <template v-for="item in searchResults" :key="item.to">
+              <a
+                v-if="item.externalUrl"
+                :href="item.externalUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ks-search-item"
+                @click="searchOpen = false"
+              >
+                <span class="ks-search-type">{{ t(item.type) }}</span>
+                <strong>{{ t(item.title) }} ↗</strong>
+                <p>{{ t(item.desc) }}</p>
+              </a>
+              <RouterLink
+                v-else
+                :to="lp(item.to)"
+                class="ks-search-item"
+                @click="searchOpen = false"
+              >
+                <span class="ks-search-type">{{ t(item.type) }}</span>
+                <strong>{{ t(item.title) }}</strong>
+                <p>{{ t(item.desc) }}</p>
+              </RouterLink>
+            </template>
             <p v-if="!searchResults.length" class="ks-search-empty">
               {{ isKhmer ? 'មិនមានលទ្ធផលដែលត្រូវនឹងពាក្យស្វែងរកទេ។' : 'No matching pages found.' }}
             </p>

@@ -1,12 +1,15 @@
 <script setup>
-import { computed, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
+import { realDiningMedia } from '@/data/cms/diningAndVenues'
 import { partnershipSectors } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import { useScrollReveal } from '@/composables/useScrollReveal'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
+const pageRoot = ref(null)
 
 const activeSectorSlug = computed(() =>
   typeof route.params.sector === 'string' && route.params.sector ? route.params.sector : 'all',
@@ -18,6 +21,10 @@ const visibleSectors = computed(() => {
   return match.length ? match : partnershipSectors
 })
 
+const { revealReady } = useScrollReveal(pageRoot, {
+  watchSource: () => route.params.sector,
+})
+
 watchEffect(() => {
   if (typeof document !== 'undefined') {
     document.title = `${isKhmer.value ? 'ដៃគូសហការ និងវិនិយោគ' : 'Partnerships Gateway'} — ${t(globalSettings.brand.name)}`
@@ -26,9 +33,13 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="v2-page">
-    <section class="page-hero">
-      <div class="container">
+  <div ref="pageRoot" class="v2-page partner-page" :class="{ 'reveal-ready': revealReady }">
+    <section class="page-hero has-photo">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img :src="realDiningMedia.kampingKrom" :alt="t(globalSettings.brand.name)" />
+        <div class="page-hero-scrim"></div>
+      </div>
+      <div class="container page-hero-inner">
         <span class="eyebrow">{{ isKhmer ? 'ដៃគូសហការ និងភាគីពាក់ព័ន្ធ' : 'Partner & Stakeholder Gateway' }}</span>
         <h1>{{ isKhmer ? 'សហការជាមួយក្រុមអាជីវកម្ម កោះស្លាកែត' : 'Partnerships & Institutional Collaboration' }}</h1>
         <p class="lead">
@@ -41,9 +52,8 @@ watchEffect(() => {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section bg-white">
       <div class="container">
-        <!-- SECTOR FILTERS (Brief V2, Pages 4–5) -->
         <div class="sector-bar">
           <RouterLink
             :to="lp('/partnerships')"
@@ -63,8 +73,15 @@ watchEffect(() => {
           </RouterLink>
         </div>
 
-        <div class="sector-grid">
-          <article v-for="sec in visibleSectors" :key="sec.slug" class="sector-card">
+        <!-- OPEN AIRY EDITORIAL DIRECTORY — ZERO HEAVY CARDS -->
+        <div class="sector-list">
+          <article
+            v-for="(sec, sIdx) in visibleSectors"
+            :key="sec.slug"
+            class="sector-item"
+            data-reveal
+            :style="{ '--reveal-delay': `${(sIdx % 2) * 85}ms` }"
+          >
             <span class="sector-unit">{{ t(sec.linkedUnitName) }}</span>
             <h2>{{ t(sec.stakeholder) }}</h2>
             <p class="sector-summary">{{ t(sec.summary) }}</p>
@@ -80,11 +97,21 @@ watchEffect(() => {
               >
                 {{ isKhmer ? 'ផ្ញើសំណើសហការ' : 'Submit Partnership Enquiry' }} →
               </RouterLink>
-              <RouterLink
-                :to="lp(`/business-units/${sec.linkedUnitSlug}`)"
-                class="btn btn-outline-burgundy"
+              <a
+                v-if="sec.linkedUnitSlug === 'harmony-development'"
+                href="https://www.kouprengpret.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sector-link"
               >
-                {{ isKhmer ? 'មើលព័ត៌មានអង្គភាព' : 'View Unit Profile' }}
+                {{ isKhmer ? 'ចូលមើល KouPrengPret.com ↗' : 'Visit KouPrengPret.com ↗' }}
+              </a>
+              <RouterLink
+                v-else
+                :to="lp(`/business-units/${sec.linkedUnitSlug}`)"
+                class="sector-link"
+              >
+                {{ isKhmer ? 'មើលព័ត៌មានអង្គភាព' : 'View Unit Profile' }} →
               </RouterLink>
             </div>
           </article>
@@ -95,11 +122,19 @@ watchEffect(() => {
 </template>
 
 <style scoped>
+.partner-page {
+  overflow-x: clip;
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
 .sector-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 36px;
+  margin-bottom: 48px;
 }
 
 .sec-pill {
@@ -110,6 +145,7 @@ watchEffect(() => {
   color: #481d29;
   font-size: 0.83rem;
   font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .sec-pill.active,
@@ -119,22 +155,19 @@ watchEffect(() => {
   color: #ffffff;
 }
 
-.sector-grid {
+.sector-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  row-gap: 52px;
 }
 
-.sector-card {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-top: 3px solid #a67c35;
-  border-radius: 16px;
-  padding: 28px;
+.sector-item {
+  padding-top: 26px;
+  border-top: 2px solid #a67c35;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: var(--shadow-soft);
 }
 
 .sector-unit {
@@ -142,17 +175,25 @@ watchEffect(() => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #7f5a1b;
+  color: #8c6623;
 }
 
-.sector-card h2 {
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+html[lang='km'] .sector-unit {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.86rem;
+}
+
+.sector-item h2 {
+  font-size: clamp(1.32rem, 2.4vw, 1.68rem);
   color: #481d29;
+  line-height: 1.3;
 }
 
 .sector-summary {
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   color: #3f353a;
+  line-height: 1.84;
 }
 
 .sector-points {
@@ -160,28 +201,52 @@ watchEffect(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 6px 0 12px;
+  margin: 4px 0 12px;
 }
 
 .sector-points li {
-  padding: 10px 14px;
-  border-radius: 8px;
-  background-color: #faf7f1;
-  border: 1px solid #ebe2d2;
-  font-size: 0.86rem;
-  color: #272024;
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.92rem;
+  color: #4a3f44;
+  line-height: 1.72;
+}
+
+.sector-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #a67c35;
 }
 
 .sector-actions {
   margin-top: auto;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.sector-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #481d29;
+  transition: color 0.2s ease;
+}
+
+.sector-link:hover {
+  color: #8c6623;
 }
 
 @media (max-width: 900px) {
-  .sector-grid {
+  .sector-list {
     grid-template-columns: 1fr;
+    row-gap: 40px;
   }
 }
 
@@ -191,7 +256,7 @@ watchEffect(() => {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin-bottom: 26px;
+    margin-bottom: 34px;
     padding-bottom: 4px;
   }
 
@@ -205,18 +270,7 @@ watchEffect(() => {
   }
 }
 
-@media (max-width: 600px) {
-  .sector-card {
-    padding: 22px 18px;
-  }
-}
-
 @media (max-width: 480px) {
-  .sector-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .sector-actions .btn {
     width: 100%;
   }

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import {
@@ -8,14 +8,36 @@ import {
   venues,
   getExperienceBySlug,
 } from '@/data/cms/diningAndVenues'
-import { programmes } from '@/data/cms/programmesAndPartnerships'
+import { foodBeverageCategories } from '@/data/cms/lifestyleResortFoodBeverage'
+import {
+  recreationCategories,
+  retailsCategories,
+  preWeddingCategories,
+  wellnessRetreatCollection,
+} from '@/data/cms/resortExperiencesMedia'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import { useScrollReveal } from '@/composables/useScrollReveal'
+import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
+import WellnessRetreatCollection from '@/components/WellnessRetreatCollection.vue'
+import FoodBeverageShowcase from '@/components/FoodBeverageShowcase.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
+const expRoot = ref(null)
+const { revealReady } = useScrollReveal(expRoot, {
+  watchSource: () => route.params.category,
+})
+
+const photoCountByOutlet = Object.fromEntries(
+  foodBeverageCategories.map((c) => [c.slug, c.items.length]),
+)
 
 const activeCategory = computed(() =>
   route.params.category ? getExperienceBySlug(route.params.category) : null,
+)
+
+const heroBannerImage = computed(
+  () => activeCategory.value?.image || experienceCategories[0]?.image || globalSettings.brand.heroImage,
 )
 
 watchEffect(() => {
@@ -31,9 +53,16 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="v2-page">
-    <section class="page-hero">
-      <div class="container">
+  <div ref="expRoot" class="v2-page exp-page" :class="{ 'reveal-ready': revealReady }">
+    <section class="page-hero exp-hero">
+      <div class="exp-hero-bg" aria-hidden="true">
+        <img
+          :src="heroBannerImage"
+          :alt="activeCategory ? t(activeCategory.title) : 'Koh Slaket Experiences'"
+        />
+        <div class="exp-hero-scrim"></div>
+      </div>
+      <div class="container exp-hero-inner">
         <span class="eyebrow">{{ isKhmer ? 'បទពិសោធន៍នៅកោះស្លាកែត' : 'Experiences' }}</span>
         <h1>
           {{
@@ -44,7 +73,16 @@ watchEffect(() => {
                 : 'Signature Experiences'
           }}
         </h1>
-        <p class="lead">
+        <p
+          v-if="activeCategory?.slug === 'retreats'"
+          class="lead"
+        >
+          {{ t(wellnessRetreatCollection.subtitle) }}
+        </p>
+        <p
+          v-else-if="!activeCategory || !['dining', 'weddings', 'recreation', 'stays'].includes(activeCategory.slug)"
+          class="lead"
+        >
           {{
             activeCategory
               ? t(activeCategory.shortDesc)
@@ -56,7 +94,7 @@ watchEffect(() => {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section exp-content-section">
       <div class="container">
         <!-- CATEGORY FILTER TABS -->
         <div class="tabs-bar">
@@ -88,67 +126,74 @@ watchEffect(() => {
           </div>
           <div class="card-grid-3">
             <RouterLink
-              v-for="outlet in diningOutlets"
+              v-for="(outlet, oIdx) in diningOutlets"
               :key="outlet.slug"
               :to="lp(`/dining/${outlet.slug}`)"
               class="e-card"
+              data-reveal="media"
+              :style="{ '--reveal-delay': `${(oIdx % 3) * 80}ms` }"
             >
-              <img :src="outlet.image" :alt="t(outlet.name)" loading="lazy" />
+              <div class="e-card-media">
+                <img
+                  :src="outlet.image"
+                  :alt="t(outlet.name)"
+                  :style="{ objectPosition: outlet.imagePosition || 'center center' }"
+                  loading="lazy"
+                />
+                <span v-if="photoCountByOutlet[outlet.slug]" class="e-photo-badge">
+                  {{
+                    isKhmer
+                      ? `${photoCountByOutlet[outlet.slug]} រូបភាព`
+                      : `${photoCountByOutlet[outlet.slug]} Photos`
+                  }}
+                </span>
+              </div>
               <div class="e-body">
                 <span class="e-meta">{{ t(outlet.cuisine) }}</span>
                 <h3>{{ t(outlet.name) }}</h3>
                 <p>{{ t(outlet.concept) }}</p>
-                <span class="e-foot">{{ t(outlet.hours) }}</span>
+                <div class="e-foot e-foot-action">
+                  <span>{{ t(outlet.hours) }}</span>
+                  <strong class="e-cta-link">
+                    {{ isKhmer ? 'មើលម៉ឺនុយ និងរូបភាព' : 'View Menu & Photos' }} →
+                  </strong>
+                </div>
               </div>
             </RouterLink>
           </div>
         </div>
 
-        <!-- WEDDINGS, MICE & STAYS VENUES -->
+        <!-- MICE VENUES -->
         <div
-          v-if="
-            !activeCategory ||
-            ['weddings', 'mice-events', 'stays'].includes(activeCategory.slug)
-          "
+          v-if="!activeCategory || activeCategory.slug === 'mice-events'"
           class="exp-block"
         >
           <div class="block-head">
             <h2>
               {{
-                activeCategory?.slug === 'weddings'
+                activeCategory?.slug === 'mice-events'
                   ? isKhmer
-                    ? 'ទីតាំងពិធីមង្គលការ និងការគាំទ្រជីវិតគូ'
-                    : 'Wedding Venues & Marriage-Support Value'
-                  : activeCategory?.slug === 'stays'
-                    ? isKhmer
-                      ? 'ខ្ចូសលើទឹក និងការស្នាក់នៅ'
-                      : 'Floating Huts & Lakeside Stays'
-                    : isKhmer
-                      ? 'ទីតាំងពិធីមង្គលការ MICE និងការស្នាក់នៅ'
-                      : 'Venues for Weddings, MICE & Stays'
+                    ? 'ទីតាំងកិច្ចប្រជុំ សន្និសីទ និងកម្មវិធី (MICE)'
+                    : 'MICE & Event Venues'
+                  : isKhmer
+                    ? 'ទីតាំង MICE និងការស្នាក់នៅ'
+                    : 'Venues for MICE & Stays'
               }}
             </h2>
-            <RouterLink
-              :to="lp(activeCategory?.slug === 'weddings' ? '/contact/wedding' : '/contact/mice')"
-              class="btn btn-burgundy"
-            >
-              {{
-                activeCategory?.slug === 'weddings'
-                  ? isKhmer
-                    ? 'ពិគ្រោះយោបល់ពិធីមង្គលការ'
-                    : 'Wedding Consultation'
-                  : isKhmer
-                    ? 'សាកសួរអំពីកម្មវិធី'
-                    : 'Event Enquiry'
-              }}
+            <RouterLink :to="lp('/contact/mice')" class="btn btn-burgundy">
+              {{ isKhmer ? 'សាកសួរអំពីកម្មវិធី' : 'Event Enquiry' }}
             </RouterLink>
           </div>
           <div class="card-grid-3">
             <RouterLink
-              v-for="v in venues"
+              v-for="(v, vIdx) in activeCategory?.slug === 'mice-events'
+                ? venues.filter((item) => item.slug !== 'floating-huts')
+                : venues"
               :key="v.slug"
               :to="lp(`/venues/${v.slug}`)"
               class="e-card"
+              data-reveal="media"
+              :style="{ '--reveal-delay': `${vIdx * 90}ms` }"
             >
               <img :src="v.image" :alt="t(v.name)" loading="lazy" />
               <div class="e-body">
@@ -161,41 +206,53 @@ watchEffect(() => {
           </div>
         </div>
 
-        <!-- RETREATS & PROGRAMMES -->
-        <div
-          v-if="!activeCategory || activeCategory.slug === 'retreats'"
-          class="exp-block"
-        >
+        <!-- STAYS / FLOATING HUTS (6. Kompingpouy Krom (done) — Photos Only) -->
+        <div v-if="activeCategory?.slug === 'stays'" class="exp-block">
           <div class="block-head">
-            <h2>{{ isKhmer ? 'កម្មវិធីសម្រាក និងវគ្គសិក្សា' : 'Retreats & Guided Programmes' }}</h2>
-            <RouterLink :to="lp('/contact/wellness')" class="btn btn-burgundy">
-              {{ isKhmer ? 'កក់កម្មវិធីសម្រាក' : 'Book a Retreat' }}
-            </RouterLink>
+            <h2>
+              {{
+                isKhmer
+                  ? 'កំពីងពួយក្រោម — ខ្ចូសលើទឹក និងការស្នាក់នៅ'
+                  : 'Kamping Pouy Krom — Floating Huts & Stays'
+              }}
+            </h2>
           </div>
-          <div class="card-grid-3">
-            <RouterLink
-              v-for="p in programmes"
-              :key="p.slug"
-              :to="lp(`/programmes/${p.slug}`)"
-              class="e-card"
-            >
-              <img :src="p.image" :alt="t(p.title)" loading="lazy" />
-              <div class="e-body">
-                <span class="e-meta">{{ t(p.unitName) }}</span>
-                <h3>{{ t(p.title) }}</h3>
-                <p>{{ t(p.objectives) }}</p>
-                <span class="e-foot">{{ t(p.duration) }}</span>
-              </div>
-            </RouterLink>
-          </div>
+          <FoodBeverageShowcase outlet-slug="kamping-pouy-krom" embedded show-all-by-default />
         </div>
 
-        <!-- RECREATION & CULTURAL EXPERIENCES -->
+        <!-- PRE-WEDDING & COMMERCIAL PHOTOGRAPHY (Weddings Tab — Photos Only) -->
+        <div v-if="activeCategory?.slug === 'weddings'" class="exp-block">
+          <MediaCategoryGallery
+            :title="{ en: 'Pre-Wedding & Commercial Photography', km: 'ការថតរូប Pre-Wedding និងពាណិជ្ជកម្ម' }"
+            :categories="preWeddingCategories"
+          />
+        </div>
+
+        <!-- RETREATS (Wellness PDF Content Only) -->
+        <div v-if="activeCategory?.slug === 'retreats'" class="exp-block">
+          <WellnessRetreatCollection embedded />
+        </div>
+
+        <!-- RECREATION & RETAILS (Sports Activities + C&C Mart + Romdoul Malis Rout — Photos Only) -->
+        <template v-if="activeCategory?.slug === 'recreation'">
+          <div class="exp-block">
+            <MediaCategoryGallery
+              :title="{ en: 'Sports Activities', km: 'សកម្មភាពកីឡា និងការកម្សាន្ត' }"
+              :categories="recreationCategories"
+            />
+          </div>
+
+          <div class="exp-block">
+            <MediaCategoryGallery
+              :title="{ en: 'Retails', km: 'ហាងទំនិញ (Retails)' }"
+              :categories="retailsCategories"
+            />
+          </div>
+        </template>
+
+        <!-- CULTURAL EXPERIENCES -->
         <div
-          v-if="
-            activeCategory &&
-            ['recreation', 'cultural-experiences'].includes(activeCategory.slug)
-          "
+          v-if="activeCategory?.slug === 'cultural-experiences'"
           class="exp-block"
         >
           <div class="spotlight-box">
@@ -203,14 +260,7 @@ watchEffect(() => {
             <div class="spotlight-text">
               <h2>{{ t(activeCategory.title) }}</h2>
               <p>{{ t(activeCategory.shortDesc) }}</p>
-              <p v-if="activeCategory.slug === 'recreation'">
-                {{
-                  isKhmer
-                    ? 'រីករាយនឹងទីធ្លាបៃតងធំទូលាយ ជិះកង់មាត់ទឹក ខ្ចូសគ្រួសារ និងហាងលក់ទំនិញ C & C Mart និង Romdoul Malis Rout នៅរមណីយដ្ឋាន កោះស្លាកែត។'
-                    : 'Enjoy shaded family lawns, waterside walkways, cycling, floating huts, C & C Mart and Romdoul Malis Rout Cambodian craft boutique across our 100,000 m² grounds.'
-                }}
-              </p>
-              <p v-else>
+              <p>
                 {{
                   isKhmer
                     ? 'ស្វែងយល់ពីការថតរូបឈុតប្រពៃណីខ្មែរ វគ្គចម្អិនម្ហូប តន្ត្រីបុរាណ និងស្ថាបត្យកម្មខ្មែរពិតប្រាកដនៅកោះស្លាកែត។'
@@ -229,6 +279,49 @@ watchEffect(() => {
 </template>
 
 <style scoped>
+.exp-page {
+  position: relative;
+}
+
+.exp-hero {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.exp-content-section {
+  position: relative;
+  z-index: 1;
+}
+
+.exp-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.exp-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.exp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(39, 17, 25, 0.52) 0%,
+    rgba(47, 18, 26, 0.88) 100%
+  );
+}
+
+.exp-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
 .tabs-bar {
   display: flex;
   flex-wrap: wrap;
@@ -297,7 +390,40 @@ watchEffect(() => {
   border-color: #a67c35;
 }
 
-.e-card img {
+.e-card-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: #f3ede2;
+}
+
+.e-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.e-card:hover .e-card-media img {
+  transform: scale(1.04);
+}
+
+.e-photo-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(34, 14, 21, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(226, 190, 118, 0.45);
+  color: #f7f2e8;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.e-card > img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
@@ -333,6 +459,27 @@ watchEffect(() => {
   border-top: 1px solid #efe7d8;
   font-size: 0.78rem;
   color: #6b5e64;
+}
+
+.e-foot-action {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.e-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #481d29;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.e-card:hover .e-cta-link {
+  color: #7f5a1b;
+  transform: translateX(3px);
 }
 
 .spotlight-box {

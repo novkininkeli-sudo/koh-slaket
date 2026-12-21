@@ -1,0 +1,360 @@
+import wellnessDayTripperImg from '@/assets/images/wellness/day-tripper.webp'
+import wellnessOvernightImg from '@/assets/images/wellness/overnight-reset.webp'
+import wellnessRelaxImg from '@/assets/images/wellness/relax-reconnect.webp'
+import wellnessMealImg from '@/assets/images/wellness/wellness-meal.webp'
+import wellnessDessertImg from '@/assets/images/wellness/wellness-dessert.webp'
+import wellnessBoatImg from '@/assets/images/wellness/wellness-boat-cruise.webp'
+
+const retailsModules = import.meta.glob('../../assets/images/2. Retails */**/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+const recreationModules = import.meta.glob('../../assets/images/3. Recreation */**/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+const preWeddingModules = import.meta.glob('../../assets/images/5. Pre-wedding */**/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+function naturalCompare(a, b) {
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+}
+
+function collectFromGlob(modules, marker, labelEn, labelKm, frame = 'photo') {
+  const normalizedMarker = marker.normalize('NFC')
+  return Object.entries(modules)
+    .filter(([path]) => path.normalize('NFC').includes(normalizedMarker))
+    .sort(([a], [b]) => naturalCompare(a, b))
+    .map(([path, src], idx) => ({
+      id: `${marker}-${idx}-${path.split('/').pop()}`,
+      src,
+      frame,
+      label: {
+        en: `${labelEn} #${idx + 1}`,
+        km: `${labelKm} #${idx + 1}`,
+      },
+    }))
+}
+
+/* ============================================================================
+ * RECREATION (3. Recreation (done) — Sports Activities subfolders)
+ * ============================================================================ */
+const quadBikePhotos = collectFromGlob(
+  recreationModules,
+  '/Sports Activities/ម៉ូតូកង់៤/',
+  'Quad Bike Riding',
+  'ជិះម៉ូតូកង់ ៤',
+  'photo',
+)
+const pedalBoatPhotos = collectFromGlob(
+  recreationModules,
+  '/Sports Activities/ជិះទាទឹក/',
+  'Swan Pedal Boating',
+  'ជិះទាទឹក',
+  'photo',
+)
+const tugOfWarPhotos = collectFromGlob(
+  recreationModules,
+  '/Sports Activities/ទាញព្រាត់/',
+  'Tug of War & Team Games',
+  'ល្បែងទាញព្រាត់ និងសកម្មភាពក្រុម',
+  'photo',
+)
+const otherRecreationPhotos = collectFromGlob(
+  recreationModules,
+  '/Sports Activities/other/',
+  'Outdoor Recreation & Lakeside Grounds',
+  'ការកម្សាន្ត និងទីធ្លាធម្មជាតិ',
+  'photo',
+)
+
+export const recreationCategories = [
+  {
+    id: 'quad-bike',
+    label: { en: 'Quad Bike (ATV)', km: 'ជិះម៉ូតូកង់ ៤' },
+    items: quadBikePhotos,
+  },
+  {
+    id: 'pedal-boat',
+    label: { en: 'Water Pedal Boats', km: 'ជិះទាទឹក' },
+    items: pedalBoatPhotos,
+  },
+  {
+    id: 'tug-of-war',
+    label: { en: 'Team Games & Tug of War', km: 'ទាញព្រាត់ និងល្បែងក្រុម' },
+    items: tugOfWarPhotos,
+  },
+  {
+    id: 'outdoor-leisure',
+    label: { en: 'Sports & Resort Grounds', km: 'កីឡា និងសកម្មភាពផ្សេងៗ' },
+    items: otherRecreationPhotos,
+  },
+]
+
+/* ============================================================================
+ * RETAILS (2. Retails (done) — C&C Mart & Romdoul Malis Rout)
+ * ============================================================================ */
+const ccMartPhotos = collectFromGlob(
+  retailsModules,
+  '/1.  C&C Mart (done)/Mart/',
+  'C & C Mart',
+  'ហាង C & C Mart',
+  'photo',
+)
+const romdoulPhotos = collectFromGlob(
+  retailsModules,
+  '/2. Romdoul Malis Rout (done)/ម្លិះរួត/',
+  'Romdoul Malis Rout — Cambodian Craft',
+  'រំដួលម្លិះរួត — ស្នាដៃសិប្បកម្មខ្មែរ',
+  'poster-34',
+)
+
+export const retailsCategories = [
+  {
+    id: 'cc-mart',
+    label: { en: 'C & C Mart', km: 'C & C Mart' },
+    items: ccMartPhotos,
+  },
+  {
+    id: 'romdoul-malis-rout',
+    label: { en: 'Romdoul Malis Rout', km: 'រំដួលម្លិះរួត' },
+    items: romdoulPhotos,
+  },
+]
+
+/* ============================================================================
+ * PRE-WEDDING & COMMERCIAL PHOTOGRAPHY
+ * (5. Pre-wedding & Commercial Photography (done))
+ * ============================================================================ */
+const cheatChornayPhotos = collectFromGlob(
+  preWeddingModules,
+  '/Pre-wedding/Cheat & Chornay/',
+  'Pre-Wedding — Cheat & Chornay',
+  'ថតរូប Pre-Wedding — Cheat & Chornay',
+  'portrait-safe',
+)
+const reachNataPhotos = collectFromGlob(
+  preWeddingModules,
+  '/Pre-wedding/Reach & Nata/',
+  'Pre-Wedding — Reach & Nata',
+  'ថតរូប Pre-Wedding — Reach & Nata',
+  'portrait-safe',
+)
+const commercialPhotos = collectFromGlob(
+  preWeddingModules,
+  '/Pre-wedding & commercial photos/',
+  'Pre-Wedding & Commercial Photography',
+  'ថតរូប Pre-Wedding និងពាណិជ្ជកម្ម',
+  'portrait-safe',
+)
+
+export const preWeddingCategories = [
+  {
+    id: 'cheat-chornay',
+    label: { en: 'Cheat & Chornay', km: 'គូស្វាមីភរិយា Cheat & Chornay' },
+    items: cheatChornayPhotos,
+  },
+  {
+    id: 'reach-nata',
+    label: { en: 'Reach & Nata', km: 'គូស្វាមីភរិយា Reach & Nata' },
+    items: reachNataPhotos,
+  },
+  {
+    id: 'commercial-shoot',
+    label: { en: 'Pre-Wedding & Commercial Grounds', km: 'ទីតាំងថត Pre-Wedding និងពាណិជ្ជកម្ម' },
+    items: commercialPhotos,
+  },
+]
+
+/* ============================================================================
+ * REAL FEATURED COVERS (Used across Experiences & Business Units)
+ * ============================================================================ */
+export const realExperienceCovers = {
+  recreation: quadBikePhotos[0]?.src || '',
+  retails: ccMartPhotos[0]?.src || '',
+  preWedding: cheatChornayPhotos[0]?.src || commercialPhotos[0]?.src || '',
+  wellnessDayTripper: wellnessDayTripperImg,
+  wellnessOvernight: wellnessOvernightImg,
+  wellnessRelax: wellnessRelaxImg,
+  wellnessMeal: wellnessMealImg,
+  wellnessDessert: wellnessDessertImg,
+  wellnessBoat: wellnessBoatImg,
+}
+
+/* ============================================================================
+ * WELLNESS RETREAT COLLECTION (Extracted from Wellness content.pdf)
+ * ============================================================================ */
+export const wellnessRetreatCollection = {
+  eyebrow: {
+    en: 'Koh Slaket · A Natural Wellness Sanctuary',
+    km: 'សុខុមាលភាព កោះស្លាកែត · ទីសម្រាកក្នុងធម្មជាតិ',
+  },
+  title: {
+    en: 'Wellness Retreat Collection',
+    km: 'កញ្ចប់កម្មវិធីសម្រាកសុខុមាលភាព',
+  },
+  subtitle: {
+    en: 'Reconnect with nature. Restore your balance.',
+    km: 'ភ្ជាប់ខ្លួនឡើងវិញជាមួយធម្មជាតិ។ ស្ដារតុល្យភាពជីវិតរបស់អ្នក។',
+  },
+  intro: {
+    en: 'Immerse yourself in a tranquil natural sanctuary surrounded by cascading waterfalls, lush greenery, and the soothing sounds of birdsong. Enjoy Nature Sound Immersion, mindfulness practices, meditation, and a rejuvenating foot reflexology walk—designed to relax your body, ease stress, and reconnect with nature.',
+    km: 'សម្រាកលំហែកាយ និងផ្លូវចិត្តនៅក្នុងទីជម្រកធម្មជាតិដ៏ស្ងប់ស្ងាត់ ហ៊ុមព័ទ្ធដោយទឹកធ្លាក់ រុក្ខជាតិបៃតងខ្ចី និងសំឡេងបក្សីធម្មជាតិ។ រីករាយជាមួយការស្តាប់សំឡេងធម្មជាតិ ការអនុវត្តសតិ សមាធិ និងការដើរម៉ាស្សាបាតជើងបែបធម្មជាតិ ដើម្បីបន្ធូរភាពតានតឹង និងស្ដារថាមពលរាងកាយឡើងវិញ។',
+  },
+  packages: [
+    {
+      id: 'day-tripper',
+      number: '01',
+      title: { en: 'Day Tripper', km: 'កម្មវិធីសម្រាកមួយថ្ងៃ (Day Tripper)' },
+      tag: null,
+      duration: { en: '7 hours (10 AM – 5 PM)', km: 'រយៈពេល ៧ ម៉ោង (១០:០០ ព្រឹក – ៥:០០ ល្ងាច)' },
+      image: wellnessDayTripperImg,
+      imageAlt: {
+        en: 'Guests walking along the shaded botanical garden pathway at Koh Slaket Wellness',
+        km: 'ភ្ញៀវដើរលំហែតាមផ្លូវសួនរុក្ខជាតិបៃតងនៅសុខុមាលភាព កោះស្លាកែត',
+      },
+      highlights: [
+        {
+          en: 'Welcome orientation & Koh Slaket history',
+          km: 'ការស្វាគមន៍ ការណែនាំកម្មវិធី និងប្រវត្តិកោះស្លាកែត',
+        },
+        {
+          en: 'Botanical garden walk, Rong Pka Sla meditation and foot massage',
+          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា និងម៉ាស្សាបាតជើង',
+        },
+        {
+          en: 'Mindfulness session, kayaking, cycling or billiards',
+          km: 'វគ្គអនុវត្តសតិ ជិះទូកកាយ៉ាក់ ជិះកង់ ឬលេងប៊ីយ៉ា',
+        },
+        {
+          en: 'Traditional boat cruise on the lake with herbal tea and snacks',
+          km: 'ជិះទូកប្រពៃណីលើផ្ទៃបឹង អមដោយតែឱសថធម្មជាតិ និងអាហារសម្រន់',
+        },
+        {
+          en: 'Wellness lunch & two refreshments',
+          km: 'អាហារថ្ងៃត្រង់សុខភាព និងភេសជ្ជៈបំប៉នសុខភាព ២ ដង',
+        },
+      ],
+    },
+    {
+      id: 'overnight-reset',
+      number: '02',
+      title: { en: 'Overnight Reset', km: 'កម្មវិធីស្ដារថាមពលមួយយប់ (Overnight Reset)' },
+      tag: null,
+      duration: { en: '2 days / 1 night · For two guests', km: '២ ថ្ងៃ / ១ យប់ · សម្រាប់ភ្ញៀវ ២ នាក់' },
+      image: wellnessOvernightImg,
+      imageAlt: {
+        en: 'Tranquil lakeside private villa suite overlooking the lotus water garden',
+        km: 'វីឡាឯកជនមាត់ទឹកមើលឃើញទេសភាពស្រះឈូក និងធម្មជាតិ',
+      },
+      highlights: [
+        {
+          en: 'Private villa or Khmer bungalow; welcome & orientation',
+          km: 'ស្នាក់នៅវីឡាឯកជន ឬផ្ទះឈើខ្មែរ រួមជាមួយការស្វាគមន៍ និងណែនាំកម្មវិធី',
+        },
+        {
+          en: 'Botanical garden walk, Rong Pka Sla meditation and foot massage',
+          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា និងម៉ាស្សាបាតជើង',
+        },
+        {
+          en: 'Mindfulness session, kayaking, cycling or billiards',
+          km: 'វគ្គអនុវត្តសតិ ជិះទូកកាយ៉ាក់ ជិះកង់ ឬលេងប៊ីយ៉ា',
+        },
+        {
+          en: 'Traditional boat cruise on the lake & Traditional Khmer Dance Class',
+          km: 'ជិះទូកប្រពៃណីលើផ្ទៃបឹង និងថ្នាក់រៀនរបាំប្រពៃណីខ្មែរ',
+        },
+        {
+          en: 'Healthy Lifestyle consultation',
+          km: 'វគ្គប្រឹក្សាអំពីរបៀបរស់នៅប្រកបដោយសុខភាពល្អ',
+        },
+        {
+          en: 'Wellness dinner, Slow Morning Breakfast & refreshments',
+          km: 'អាហារពេលល្ងាចសុខភាព អាហារពេលព្រឹកបែបស្ងប់ស្ងាត់ និងភេសជ្ជៈសុខភាព',
+        },
+      ],
+    },
+    {
+      id: 'relax-reconnect',
+      number: '03',
+      title: { en: 'Relax & Reconnect', km: 'សម្រាក និងភ្ជាប់ទំនាក់ទំនងឡើងវិញ (Relax & Reconnect)' },
+      tag: { en: 'Couple Retreat (Wed–Thu–Fri)', km: 'កម្មវិធីសម្រាប់គូស្វាមីភរិយា (ពុធ–ព្រហស្បតិ៍–សុក្រ)' },
+      duration: { en: '3 days / 2 nights · For two guests', km: '៣ ថ្ងៃ / ២ យប់ · សម្រាប់ភ្ញៀវ ២ នាក់' },
+      image: wellnessRelaxImg,
+      imageAlt: {
+        en: 'Couple enjoying outdoor quad bike riding across the Koh Slaket sanctuary grounds',
+        km: 'គូស្វាមីភរិយារីករាយនឹងការជិះម៉ូតូកង់ ៤ ក្នុងធម្មជាតិកោះស្លាកែត',
+      },
+      highlights: [
+        {
+          en: 'Private villa or Khmer bungalow; welcome & orientation',
+          km: 'ស្នាក់នៅវីឡាឯកជន ឬផ្ទះឈើខ្មែរ រួមជាមួយការស្វាគមន៍ និងណែនាំកម្មវិធី',
+        },
+        {
+          en: 'Botanical garden walk, Rong Pka Sla meditation and foot massage',
+          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា និងម៉ាស្សាបាតជើង',
+        },
+        {
+          en: 'Mindfulness session, kayaking, cycling or billiards & Traditional Khmer Dance Class',
+          km: 'វគ្គអនុវត្តសតិ ជិះទូកកាយ៉ាក់ ជិះកង់ ឬប៊ីយ៉ា និងថ្នាក់រៀនរបាំប្រពៃណីខ្មែរ',
+        },
+        {
+          en: 'Healthy Lifestyle Consultation (2 sessions) & Brand Management Consultation by Brand expert',
+          km: 'វគ្គប្រឹក្សារបៀបរស់នៅសុខភាពល្អ (២ វគ្គ) និងការប្រឹក្សាគ្រប់គ្រងម៉ាកដោយអ្នកជំនាញ',
+        },
+        {
+          en: 'Quad bike riding, outdoor activities & sunset traditional boat cruise on the lake',
+          km: 'ជិះម៉ូតូកង់ ៤ សកម្មភាពក្រៅផ្ទះ និងជិះទូកប្រពៃណីទស្សនាថ្ងៃលិចលើផ្ទៃបឹង',
+        },
+        {
+          en: 'Wellness meals, Slow Morning Breakfast & refreshments',
+          km: 'អាហារសុខភាពគ្រប់ពេល អាហារពេលព្រឹកបែបស្ងប់ស្ងាត់ និងភេសជ្ជៈបំប៉នសុខភាព',
+        },
+      ],
+    },
+  ],
+  highlightsGallery: [
+    {
+      id: 'wellness-meal',
+      src: wellnessMealImg,
+      caption: {
+        en: 'Nourishing Wellness Cuisine & Fresh Garden Greens',
+        km: 'ម្ហូបសុខភាពចម្អិនថ្មីៗ និងបន្លែធម្មជាតិស្រស់',
+      },
+    },
+    {
+      id: 'wellness-dessert',
+      src: wellnessDessertImg,
+      caption: {
+        en: 'Traditional Khmer Lotus & Herbal Sweet Refreshment',
+        km: 'បង្អែមប្រពៃណីខ្មែរ និងឱសថធម្មជាតិ',
+      },
+    },
+    {
+      id: 'wellness-boat',
+      src: wellnessBoatImg,
+      caption: {
+        en: 'Traditional Boat Cruise Across Koh Slaket Lake',
+        km: 'ជិះទូកប្រពៃណីទស្សនាទេសភាពលើផ្ទៃបឹងកោះស្លាកែត',
+      },
+    },
+  ],
+  complimentaryFacilities: [
+    { en: 'Wi-Fi', km: 'Wi-Fi ឥតគិតថ្លៃ' },
+    { en: 'Gym', km: 'បន្ទប់ហាត់ប្រាណ (Gym)' },
+    { en: 'Swimming pool', km: 'អាងហែលទឹក' },
+    { en: 'Bicycles', km: 'កង់សម្រាប់ជិះលំហែ' },
+    { en: 'Drinking water', km: 'ទឹកពិសាស្អាត' },
+    { en: 'Guided sunrise countryside cycling', km: 'ជិះកង់ទស្សនាថ្ងៃរះតាមជនបទមានអ្នកនាំផ្លូវ' },
+    { en: 'Traditional Khmer costume', km: 'ឈុតសម្លៀកបំពាក់ប្រពៃណីខ្មែរ' },
+    { en: 'Playhouse billiards', km: 'តុប៊ីយ៉ាកម្សាន្ត (Playhouse Billiards)' },
+  ],
+  note: {
+    en: 'Activities are subject to weather, lake conditions and the stay schedule.',
+    km: 'សកម្មភាពនានាអាចប្រែប្រួលទៅតាមអាកាសធាតុ ស្ថានភាពទឹកបឹង និងកាលវិភាគស្នាក់នៅ។',
+  },
+}

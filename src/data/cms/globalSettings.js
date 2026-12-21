@@ -3,6 +3,7 @@ import logoKouprengpret from '@/assets/images/logo-kouprengpret.jpg'
 import logoDavitraInstitute from '@/assets/images/image8.png'
 import logoKohSlaketStudios from '@/assets/images/image9.png'
 import logoWellness from '@/assets/images/logo-wellness.png'
+import realResortHero from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/5.webp'
 
 export const mediaAssets = {
   logoDavitraMedia,
@@ -46,7 +47,7 @@ export const globalSettings = {
       en: 'Where Culture, Nature and Life Come Together.',
       km: 'ទីកន្លែងដែលវប្បធម៌ ធម្មជាតិ និងជីវិតរួបរួមគ្នា។',
     },
-    heroImage: '/images/hero-koh-slaket.jpg',
+    heroImage: realResortHero,
   },
   contact: {
     address: {
@@ -108,7 +109,7 @@ export const mainNavigation = [
     children: [
       { path: '/about/our-story', label: { en: 'Our Story', km: 'ប្រវត្តិរបស់យើង' } },
       { path: '/about/leadership', label: { en: 'Founders & Leadership', km: 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' } },
-      { path: '/about/vision-values', label: { en: 'Vision, Mission & Values', km: 'ចក្ខុវិស័យ បេសកកម្ម និងគុណតម្លៃ' } },
+      { path: '/about/vision-values', label: { en: 'Vision, Mission, Values & Goals', km: 'ចក្ខុវិស័យ បេសកកម្ម គុណតម្លៃស្នូល និងគោលដៅ' } },
       { path: '/about/milestones', label: { en: 'Milestones', km: 'សមិទ្ធផលសំខាន់ៗ' } },
       { path: '/about/recognition', label: { en: 'Recognition', km: 'ការទទួលស្គាល់' } },
     ],
@@ -140,6 +141,7 @@ export const mainNavigation = [
       },
       {
         path: '/business-units/harmony-development',
+        externalUrl: 'https://www.kouprengpret.com/',
         label: { en: 'Harmony Development Center', km: 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
         desc: { en: 'Kou Preng Pret — Couple, Career & Family', km: 'គូព្រេងព្រឹទ្ធ — ជីវិតគូ អាជីព និងគ្រួសារ' },
       },

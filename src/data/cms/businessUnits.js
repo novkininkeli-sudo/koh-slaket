@@ -1,4 +1,7 @@
 import { mediaAssets } from './globalSettings'
+import { realDiningMedia } from './diningAndVenues'
+import { realExperienceCovers } from './resortExperiencesMedia'
+import { davitraInstituteContent, davitraPhotos } from './davitraInstituteContent'
 
 /**
  * Five Mandatory Business Units (Brief V2, Sections 2 & 7)
@@ -38,10 +41,10 @@ export const businessUnits = [
       km: 'ក្រុមការងារទំនាក់ទំនងភ្ញៀវ និងរៀបចំកម្មវិធីរមណីយដ្ឋាន',
     },
     hero: {
-      image: '/images/hero-koh-slaket.jpg',
+      image: realDiningMedia.kampingKromAerial,
       alt: {
-        en: 'Koh Slaket Lifestyle Resort lakeside timber pavilions surrounded by palms in Kien Svay',
-        km: 'សាលាឈើមាត់ទឹកនៅរមណីយដ្ឋាន កោះស្លាកែត ស្រុកកៀនស្វាយ',
+        en: 'Aerial view of Koh Slaket Lifestyle Resort floating huts, lotus pond and lakeside pavilions in Kien Svay',
+        km: 'ទិដ្ឋភាពពីលើអាកាសនៃរមណីយដ្ឋាន កោះស្លាកែត ខ្ចូសលើទឹក ស្រះឈូក និងសាលាឈើមាត់ទឹកនៅកៀនស្វាយ',
       },
       valueProp: {
         en: 'A 100,000 m² Cambodian lakeside destination in Kien Svay — 20 minutes from Phnom Penh — where families dine, couples celebrate and teams gather in nature.',
@@ -126,19 +129,19 @@ export const businessUnits = [
       {
         title: { en: 'Lotus Pond Restaurant', km: 'ភោជនីយដ្ឋាន Lotus Pond' },
         meta: { en: 'Signature Khmer Dining', km: 'ម្ហូបខ្មែរប្រចាំត្រកូល' },
-        image: '/images/pillar-hospitality.jpg',
+        image: realDiningMedia.lotusPond,
         to: '/dining/lotus-pond',
       },
       {
         title: { en: 'Harmony Hall — Weddings & MICE', km: 'សាលសុខដុមរមនា — មង្គលការ និង MICE' },
         meta: { en: 'Up to 400 Guests', km: 'ទទួលភ្ញៀវរហូតដល់ ៤០០ នាក់' },
-        image: '/images/hero-koh-slaket.jpg',
+        image: realDiningMedia.lotusPondAerial,
         to: '/venues/harmony-hall',
       },
       {
         title: { en: 'The Shore Café', km: 'The Shore Café' },
         meta: { en: 'Lakeside Coffee & Pastries', km: 'កាហ្វេ និងនំដុតមាត់ទឹក' },
-        image: '/images/fb-the-shore-cafe.jpg',
+        image: realDiningMedia.shoreCafe,
         to: '/dining/the-shore-cafe',
       },
     ],
@@ -149,10 +152,10 @@ export const businessUnits = [
       { value: '2020', label: { en: 'Destination foundation established', km: 'ឆ្នាំចាប់ផ្ដើមអភិវឌ្ឍន៍គោលដៅ' } },
     ],
     gallery: [
-      { image: '/images/hero-koh-slaket.jpg', caption: { en: 'Lakeside Khmer timber pavilions at golden hour', km: 'សាលាឈើខ្មែរមាត់ទឹកនាពេលថ្ងៃលិច' } },
-      { image: '/images/fb-lertek.jpg', caption: { en: 'LERTEK elevated over-water terrace', km: 'សាលាអាហារលើផ្ទៃទឹក LERTEK' } },
-      { image: '/images/fb-the-shore-cafe.jpg', caption: { en: 'The Shore Café morning waterfront views', km: 'ទេសភាពពេលព្រឹកនៅ The Shore Café' } },
-      { image: '/images/fb-bokleak.jpg', caption: { en: 'Bok Leak Food Court fresh Cambodian flavours', km: 'រសជាតិម្ហូបខ្មែរនៅ Bok Leak Food Court' } },
+      { image: realDiningMedia.lotusPondAerial, caption: { en: 'Lakeside pavilions and lotus waters at Koh Slaket', km: 'សាលាឈើមាត់ទឹក និងស្រះឈូកកោះស្លាកែត' } },
+      { image: realDiningMedia.shoreCafe, caption: { en: 'The Shore Café warm timber interior', km: 'បរិយាកាសកក់ក្តៅនៅ The Shore Café' } },
+      { image: realDiningMedia.kampingLer, caption: { en: 'Kamping Pouy Ler waterside dining pavilion', km: 'សាលាអាហារមាត់ទឹក កំពីងពួយលើ' } },
+      { image: realDiningMedia.kampingKrom, caption: { en: 'Kamping Pouy Krom floating huts', km: 'ខ្ចូសលើផ្ទៃទឹក កំពីងពួយក្រោម' } },
     ],
     relatedUnits: ['wellness', 'harmony-development', 'media-entertainment'],
   },
@@ -189,10 +192,10 @@ export const businessUnits = [
       km: 'ក្រុមការងារសុខុមាលភាព កោះស្លាកែត',
     },
     hero: {
-      image: '/images/pillar-wellness.jpg',
+      image: realExperienceCovers.wellnessDayTripper,
       alt: {
-        en: 'Koh Slaket Wellness open-air timber sanctuary pavilion overlooking tranquil water and bamboo',
-        km: 'សាលាសុខុមាលភាព កោះស្លាកែត នៅមាត់ទឹក និងដើមឫស្សី',
+        en: 'Koh Slaket Wellness botanical garden sanctuary',
+        km: 'សួនរុក្ខជាតិសុខុមាលភាព កោះស្លាកែត',
       },
       valueProp: {
         en: 'Natural Wellness Sanctuary and Healthspan — helping guests cultivate physical wellbeing, emotional balance and more years in good health through time in nature and restorative daily habits.',
@@ -257,32 +260,33 @@ export const businessUnits = [
     ],
     featuredExperiences: [
       {
-        title: { en: 'Healthspan Sanctuary Retreat', km: 'កម្មវិធីសម្រាកសុខភាពល្អបានយូរ' },
-        meta: { en: 'Full-Day & Weekend Immersion', km: 'កម្មវិធីពេញមួយថ្ងៃ និងចុងសប្តាហ៍' },
-        image: '/images/pillar-wellness.jpg',
-        to: '/programmes/healthspan-sanctuary-retreat',
-      },
-      {
-        title: { en: 'Lakeside Retreats & Calm Spaces', km: 'កម្មវិធីសម្រាកស្ដារសុខភាពមាត់ទឹក' },
-        meta: { en: 'Individuals & Couples', km: 'សម្រាប់បុគ្គល និងគូស្វាមីភរិយា' },
-        image: '/images/hero-koh-slaket.jpg',
+        title: { en: 'Day Tripper Retreat', km: 'កម្មវិធីសម្រាកមួយថ្ងៃ (Day Tripper)' },
+        meta: { en: '7 Hours (10 AM – 5 PM)', km: 'រយៈពេល ៧ ម៉ោង (១០:០០ – ១៧:០០)' },
+        image: realExperienceCovers.wellnessDayTripper,
         to: '/experiences/retreats',
       },
       {
-        title: { en: 'Wellness Practitioner & Product Partnerships', km: 'ដៃគូសហការផ្នែកសុខុមាលភាព' },
-        meta: { en: 'Institutional & Brand Collaboration', km: 'កិច្ចសហការជាមួយអ្នកជំនាញ និងដៃគូ' },
-        image: '/images/pillar-harmony.jpg',
-        to: '/partnerships/wellness',
+        title: { en: 'Overnight Reset', km: 'កម្មវិធីស្ដារថាមពលមួយយប់ (Overnight Reset)' },
+        meta: { en: '2 Days / 1 Night · For Two Guests', km: '២ ថ្ងៃ / ១ យប់ · សម្រាប់ភ្ញៀវ ២ នាក់' },
+        image: realExperienceCovers.wellnessOvernight,
+        to: '/experiences/retreats',
+      },
+      {
+        title: { en: 'Relax & Reconnect — Couple Retreat', km: 'សម្រាក និងភ្ជាប់ទំនាក់ទំនង (Couple Retreat)' },
+        meta: { en: '3 Days / 2 Nights (Wed–Thu–Fri)', km: '៣ ថ្ងៃ / ២ យប់ (ពុធ–ព្រហស្បតិ៍–សុក្រ)' },
+        image: realExperienceCovers.wellnessRelax,
+        to: '/experiences/retreats',
       },
     ],
     proof: [
       { value: '100%', label: { en: 'Nature-centred sanctuary environment', km: 'បរិយាកាសធម្មជាតិស្ងប់ស្ងាត់សុទ្ធសាធ' } },
-      { value: '3 Pillars', label: { en: 'Physical wellbeing, emotional balance & healthspan', km: 'ផ្លូវកាយ តុល្យភាពផ្លូវចិត្ត និងសុខភាពល្អបានយូរ' } },
-      { value: 'Khmer', label: { en: 'Rooted in authentic Cambodian herbal heritage', km: 'ឈរលើប្រពៃណីឱសថបុរាណខ្មែរ' } },
+      { value: '3 Retreats', label: { en: 'Day Tripper, Overnight Reset & Couple Retreat', km: 'Day Tripper, Overnight Reset និង Couple Retreat' } },
+      { value: '8+', label: { en: 'Complimentary sanctuary facilities included', km: 'គ្រឿងបរិក្ខារ និងសកម្មភាពឥតគិតថ្លៃ' } },
     ],
     gallery: [
-      { image: '/images/pillar-wellness.jpg', caption: { en: 'Lakeside wellness pavilion and reflection pool', km: 'សាលាសុខុមាលភាព និងអាងទឹកស្ងប់ស្ងាត់' } },
-      { image: '/images/pillar-harmony.jpg', caption: { en: 'Open-air timber meditation courtyard', km: 'ទីធ្លាសមាធិបើកទូលាយក្នុងធម្មជាតិ' } },
+      { image: realExperienceCovers.wellnessDayTripper, caption: { en: 'Botanical garden walk and nature sound immersion', km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិបៃតង' } },
+      { image: realExperienceCovers.wellnessOvernight, caption: { en: 'Lakeside private villa and Khmer bungalow stays', km: 'វីឡាឯកជនមាត់ទឹក និងផ្ទះឈើខ្មែរ' } },
+      { image: realExperienceCovers.wellnessBoat, caption: { en: 'Traditional lake boat cruise with herbal tea', km: 'ជិះទូកប្រពៃណីលើផ្ទៃបឹងអមដោយតែឱសថ' } },
     ],
     relatedUnits: ['lifestyle-resort', 'harmony-development', 'davitra-institute'],
   },
@@ -318,10 +322,10 @@ export const businessUnits = [
       km: 'ការិយាល័យសិក្សា និងដៃគូ វិទ្យាស្ថាន ដាវីត្រា',
     },
     hero: {
-      image: '/images/pillar-education.jpg',
+      image: davitraInstituteContent.heroImage,
       alt: {
-        en: 'Davitra Institute timber and glass tropical campus pavilions and study courtyards',
-        km: 'បរិវេណសិក្សា វិទ្យាស្ថាន ដាវីត្រា',
+        en: 'Davitra Institute students and Khmer timber pavilion',
+        km: 'សិស្សានុសិស្ស និងអគារឈើប្រពៃណីខ្មែរ វិទ្យាស្ថានដាវីត្រា',
       },
       valueProp: {
         en: 'Building practical capability for work and life — uniting applied hospitality training, structured education pathways and leadership development in Cambodia.',
@@ -388,13 +392,13 @@ export const businessUnits = [
       {
         title: { en: 'Hospitality & Service Capability Track', km: 'វគ្គបណ្តុះបណ្តាលសមត្ថភាពបដិសណ្ឋារកិច្ច' },
         meta: { en: 'Applied Skills · Cohort Enrolment', km: 'ជំនាញជាក់ស្តែង · ចុះឈ្មោះតាមវគ្គ' },
-        image: '/images/pillar-education.jpg',
+        image: davitraPhotos[0]?.src || davitraInstituteContent.heroImage,
         to: '/programmes/hospitality-service-excellence',
       },
       {
         title: { en: 'Education & Institutional Partnerships', km: 'ដៃគូសហការផ្នែកអប់រំ និងស្ថាប័ន' },
         meta: { en: 'NGOs · Universities · Employers', km: 'អង្គការ · សាកលវិទ្យាល័យ · ក្រុមហ៊ុន' },
-        image: '/images/hero-koh-slaket.jpg',
+        image: davitraPhotos[1]?.src || davitraInstituteContent.heroImage,
         to: '/partnerships/education',
       },
     ],
@@ -404,8 +408,8 @@ export const businessUnits = [
       { value: 'Verified', label: { en: 'Programme schedules confirmed directly by Admissions', km: 'កាលវិភាគ និងសញ្ញាបត្របញ្ជាក់ផ្ទាល់ដោយការិយាល័យសិក្សា' } },
     ],
     gallery: [
-      { image: '/images/pillar-education.jpg', caption: { en: 'Timber-and-glass learning pavilions at Davitra Institute', km: 'សាលាសិក្សានៅវិទ្យាស្ថាន ដាវីត្រា' } },
-      { image: '/images/pillar-hospitality.jpg', caption: { en: 'Applied hospitality training environment', km: 'បរិយាកាសហ្វឹកហាត់បដិសណ្ឋារកិច្ចជាក់ស្តែង' } },
+      { image: davitraPhotos[2]?.src || davitraInstituteContent.heroImage, caption: { en: 'Davitra Institute campus and student activities', km: 'បរិវេណ និងសកម្មភាពសិស្សានុសិស្ស វិទ្យាស្ថានដាវីត្រា' } },
+      { image: davitraPhotos[3]?.src || davitraInstituteContent.heroImage, caption: { en: 'Applied learning and training environment', km: 'បរិយាកាសសិក្សា និងបណ្តុះបណ្តាលជាក់ស្តែង' } },
     ],
     relatedUnits: ['lifestyle-resort', 'harmony-development', 'media-entertainment'],
   },

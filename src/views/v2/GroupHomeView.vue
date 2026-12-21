@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { businessUnits } from '@/data/cms/businessUnits'
-import { diningOutlets, experienceCategories, venues } from '@/data/cms/diningAndVenues'
+import { diningOutlets, experienceCategories, venues, realDiningMedia } from '@/data/cms/diningAndVenues'
 import { impactPillars, aboutContent, partnershipSectors } from '@/data/cms/programmesAndPartnerships'
 import { newsArticles, getUpcomingEvents } from '@/data/cms/newsEventsAndEnquiries'
 import { useSiteLocale } from '@/composables/useSiteLocale'
@@ -322,7 +322,15 @@ watchEffect(() => {
               </div>
 
               <h3 class="unit-split-title">
-                <RouterLink :to="lp(`/business-units/${unit.slug}`)">
+                <a
+                  v-if="unit.externalUrl"
+                  :href="unit.externalUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ t(unit.name) }}
+                </a>
+                <RouterLink v-else :to="lp(`/business-units/${unit.slug}`)">
                   {{ t(unit.name) }}
                 </RouterLink>
               </h3>
@@ -361,18 +369,19 @@ watchEffect(() => {
                     />
                   </svg>
                 </RouterLink>
-
-                <RouterLink
-                  v-if="unit.externalUrl"
-                  :to="lp(`/business-units/${unit.slug}`)"
-                  class="unit-split-secondary"
-                >
-                  {{ isKhmer ? 'មើលទំព័រអង្គភាព' : 'Unit Profile' }} →
-                </RouterLink>
               </div>
             </div>
 
-            <RouterLink :to="lp(`/business-units/${unit.slug}`)" class="unit-split-media">
+            <a
+              v-if="unit.externalUrl"
+              :href="unit.externalUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="unit-split-media"
+            >
+              <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
+            </a>
+            <RouterLink v-else :to="lp(`/business-units/${unit.slug}`)" class="unit-split-media">
               <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
             </RouterLink>
           </article>
@@ -467,10 +476,10 @@ watchEffect(() => {
     <!-- 5. FLAGSHIP DESTINATION -->
     <section class="section bg-burgundy">
       <div class="container flagship-grid">
-        <div class="flagship-media">
-          <img src="/images/hero-koh-slaket.jpg" alt="Koh Slaket Lifestyle Resort in Kien Svay" loading="lazy" />
+        <div class="flagship-media" data-reveal="media">
+          <img :src="realDiningMedia.lotusPondAerial" alt="Koh Slaket Lifestyle Resort in Kien Svay" loading="lazy" />
         </div>
-        <div class="flagship-body">
+        <div class="flagship-body" data-reveal="right" style="--reveal-delay: 100ms">
           <span class="eyebrow light">{{ isKhmer ? 'គោលដៅធំរបស់ក្រុមអាជីវកម្ម' : 'Flagship Destination' }}</span>
           <h2 class="sec-title light">{{ isKhmer ? 'រមណីយដ្ឋាន កោះស្លាកែត' : 'Koh Slaket Lifestyle Resort' }}</h2>
           <p class="flagship-lead">{{ t(globalSettings.brand.destinationStatement) }}</p>
@@ -512,7 +521,7 @@ watchEffect(() => {
     <!-- 6. DIVERSE CULINARY EXPERIENCES (Six Dining Brands) -->
     <section class="section bg-white">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <div>
             <span class="eyebrow">{{ isKhmer ? 'បទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែប' : 'Diverse Culinary Experiences' }}</span>
             <h2 class="sec-title">
@@ -526,20 +535,32 @@ watchEffect(() => {
 
         <div class="dining-grid">
           <RouterLink
-            v-for="outlet in diningOutlets"
+            v-for="(outlet, dIdx) in diningOutlets"
             :key="outlet.slug"
             :to="lp(`/dining/${outlet.slug}`)"
             class="dining-card"
+            data-reveal="media"
+            :style="{ '--reveal-delay': `${(dIdx % 3) * 85}ms` }"
           >
             <div class="dining-img">
-              <img :src="outlet.image" :alt="t(outlet.name)" loading="lazy" />
+              <img
+                :src="outlet.image"
+                :alt="t(outlet.name)"
+                :style="{ objectPosition: outlet.imagePosition || 'center center' }"
+                loading="lazy"
+              />
               <span class="dining-order">{{ outlet.order }}</span>
             </div>
             <div class="dining-body">
               <h3>{{ t(outlet.name) }}</h3>
               <p class="dining-cuisine">{{ t(outlet.cuisine) }}</p>
               <p class="dining-concept">{{ t(outlet.concept) }}</p>
-              <span class="dining-hours">{{ t(outlet.hours) }}</span>
+              <div class="dining-foot">
+                <span class="dining-hours">{{ t(outlet.hours) }}</span>
+                <strong class="dining-cta">
+                  {{ isKhmer ? 'មើលម៉ឺនុយ និងរូបភាព' : 'View Menu & Photos' }} →
+                </strong>
+              </div>
             </div>
           </RouterLink>
         </div>
@@ -549,7 +570,7 @@ watchEffect(() => {
     <!-- 7. WEDDINGS, MICE AND CELEBRATIONS -->
     <section class="section bg-ivory">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <div>
             <span class="eyebrow">{{ isKhmer ? 'ពិធីមង្គលការ និងកិច្ចប្រជុំស្ថាប័ន' : 'Weddings, MICE & Celebrations' }}</span>
             <h2 class="sec-title">
@@ -572,10 +593,12 @@ watchEffect(() => {
 
         <div class="venues-grid">
           <RouterLink
-            v-for="v in venues"
+            v-for="(v, vIdx) in venues"
             :key="v.slug"
             :to="lp(`/venues/${v.slug}`)"
             class="venue-card"
+            data-reveal="media"
+            :style="{ '--reveal-delay': `${vIdx * 95}ms` }"
           >
             <img :src="v.image" :alt="t(v.name)" loading="lazy" />
             <div class="venue-body">
@@ -861,7 +884,7 @@ watchEffect(() => {
     <!-- 10. LATEST NEWS AND EVENTS (Max 4 Current Cards, Auto-Archived Expired Events) -->
     <section class="section bg-white">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <div>
             <span class="eyebrow">{{ isKhmer ? 'ព័ត៌មាន និងព្រឹត្តិការណ៍ថ្មីៗ' : 'Latest News & Events' }}</span>
             <h2 class="sec-title">
@@ -875,10 +898,12 @@ watchEffect(() => {
 
         <div class="news-grid">
           <RouterLink
-            v-for="item in latestUpdates"
+            v-for="(item, nIdx) in latestUpdates"
             :key="item.key"
             :to="lp(item.to)"
             class="news-card"
+            data-reveal="media"
+            :style="{ '--reveal-delay': `${nIdx * 85}ms` }"
           >
             <div class="news-img">
               <img :src="item.image" :alt="t(item.title)" loading="lazy" />
@@ -900,7 +925,7 @@ watchEffect(() => {
     <!-- 11. FINAL ACTION BLOCK -->
     <section class="section bg-ivory">
       <div class="container">
-        <div class="final-cta-box">
+        <div class="final-cta-box" data-reveal>
           <div class="final-cta-head">
             <span class="eyebrow light">{{ t(globalSettings.brand.name) }}</span>
             <h2>{{ isKhmer ? 'ចាប់ផ្ដើមដំណើររបស់អ្នកជាមួយកោះស្លាកែត' : 'Choose your next step with Koh Slaket Group' }}</h2>
@@ -1513,6 +1538,14 @@ html[lang='km'] .unit-split-desc {
 }
 
 /* Luxury Scroll-Reveal Choreography */
+.reveal-ready .story-columns[data-reveal],
+.reveal-ready .unit-split[data-reveal],
+.reveal-ready .impact-showcase[data-reveal],
+.reveal-ready .founders-grid[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
 .reveal-ready .story-header[data-reveal],
 .reveal-ready .story-actions[data-reveal],
 .reveal-ready .units-head[data-reveal] {
@@ -2043,11 +2076,30 @@ html[lang='km'] .unit-split-desc {
   color: #52464c;
 }
 
-.dining-hours {
+.dining-foot {
   margin-top: auto;
   padding-top: 10px;
+  border-top: 1px solid #ebe2d2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dining-hours {
   font-size: 0.78rem;
   color: #6b5e64;
+}
+
+.dining-cta {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #481d29;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.dining-card:hover .dining-cta {
+  color: #7f5a1b;
+  transform: translateX(3px);
 }
 
 /* 7. VENUES */

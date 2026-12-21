@@ -1,11 +1,14 @@
 <script setup>
-import { watchEffect } from 'vue'
+import { ref, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { businessUnits } from '@/data/cms/businessUnits'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import { useScrollReveal } from '@/composables/useScrollReveal'
 
 const { isKhmer, t, lp } = useSiteLocale()
+const pageRoot = ref(null)
+const { revealReady } = useScrollReveal(pageRoot)
 
 watchEffect(() => {
   if (typeof document !== 'undefined') {
@@ -15,9 +18,13 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="v2-page">
-    <section class="page-hero">
-      <div class="container">
+  <div ref="pageRoot" class="v2-page bu-index-page" :class="{ 'reveal-ready': revealReady }">
+    <section class="page-hero has-photo">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img :src="businessUnits[0].hero.image" :alt="t(globalSettings.brand.name)" />
+        <div class="page-hero-scrim"></div>
+      </div>
+      <div class="container page-hero-inner">
         <span class="eyebrow">{{ isKhmer ? 'ស្ថាបត្យកម្មម៉ាក' : 'Brand Architecture' }}</span>
         <h1>{{ isKhmer ? 'អង្គភាពអាជីវកម្មទាំង ៥ របស់កោះស្លាកែត' : 'Our Five Business Units' }}</h1>
         <p class="lead">
@@ -30,48 +37,79 @@ watchEffect(() => {
       </div>
     </section>
 
-    <section class="section">
-      <div class="container unit-stack">
-        <article v-for="unit in businessUnits" :key="unit.slug" class="unit-row">
-          <RouterLink :to="lp(`/business-units/${unit.slug}`)" class="unit-row-img">
-            <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
-            <span class="unit-badge">Unit {{ unit.unitNumber }}</span>
-          </RouterLink>
-          <div class="unit-row-body">
-            <div class="unit-head">
-              <h2>
-                <RouterLink :to="lp(`/business-units/${unit.slug}`)">{{ t(unit.name) }}</RouterLink>
-              </h2>
-              <p class="unit-pos">{{ t(unit.descriptor) }}</p>
-            </div>
-            <p class="unit-desc">{{ t(unit.benefitSummary) }}</p>
-
-            <div class="unit-services-chips">
-              <span v-for="srv in unit.services" :key="srv.code">{{ t(srv.title) }}</span>
-            </div>
-
-            <div class="unit-row-actions">
-              <RouterLink :to="lp(`/business-units/${unit.slug}`)" class="btn btn-burgundy">
-                {{ isKhmer ? 'មើលទំព័រអង្គភាព' : 'Explore Unit Page' }} →
-              </RouterLink>
+    <!-- ALTERNATING 50/50 OCIC EDITORIAL SPLITS — ZERO BOXED CARDS -->
+    <section class="section bg-white">
+      <div class="container unit-splits">
+        <article
+          v-for="(unit, idx) in businessUnits"
+          :key="unit.slug"
+          class="unit-split-row"
+          :class="{ 'is-reversed': idx % 2 === 1 }"
+        >
+          <div
+            class="unit-split-text"
+            :data-reveal="idx % 2 === 1 ? 'right' : 'left'"
+            style="--reveal-delay: 90ms"
+          >
+            <span class="unit-kicker">{{ unit.unitNumber }} · {{ t(unit.shortName) }}</span>
+            <h2>
               <a
                 v-if="unit.externalUrl"
                 :href="unit.externalUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-outline-burgundy"
+              >
+                {{ t(unit.name) }}
+              </a>
+              <RouterLink v-else :to="lp(`/business-units/${unit.slug}`)">
+                {{ t(unit.name) }}
+              </RouterLink>
+            </h2>
+            <p class="unit-pos">{{ t(unit.descriptor) }}</p>
+            <p class="unit-desc">{{ t(unit.benefitSummary) }}</p>
+
+            <div class="unit-actions">
+              <a
+                v-if="unit.externalUrl"
+                :href="unit.externalUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-burgundy"
               >
                 {{ t(unit.ctaLabel) }} ↗
               </a>
-              <RouterLink
-                v-else
-                :to="lp(`/contact/${unit.enquiryType}`)"
-                class="btn btn-outline-burgundy"
-              >
-                {{ t(unit.ctaLabel) }}
-              </RouterLink>
+              <template v-else>
+                <RouterLink :to="lp(`/business-units/${unit.slug}`)" class="btn btn-burgundy">
+                  {{ isKhmer ? 'មើលទំព័រអង្គភាព' : 'Explore Unit' }} →
+                </RouterLink>
+                <RouterLink
+                  :to="lp(`/contact/${unit.enquiryType}`)"
+                  class="unit-text-link"
+                >
+                  {{ t(unit.ctaLabel) }} →
+                </RouterLink>
+              </template>
             </div>
           </div>
+
+          <a
+            v-if="unit.externalUrl"
+            :href="unit.externalUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="unit-split-media"
+            data-reveal="media"
+          >
+            <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
+          </a>
+          <RouterLink
+            v-else
+            :to="lp(`/business-units/${unit.slug}`)"
+            class="unit-split-media"
+            data-reveal="media"
+          >
+            <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
+          </RouterLink>
         </article>
       </div>
     </section>
@@ -79,123 +117,136 @@ watchEffect(() => {
 </template>
 
 <style scoped>
-.unit-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.bu-index-page {
+  overflow-x: clip;
 }
 
-.unit-row {
-  display: grid;
-  grid-template-columns: 360px 1fr;
+.bg-white {
   background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
 }
 
-.unit-row-img {
-  position: relative;
-  min-height: 260px;
-  background-color: #481d29;
-}
-
-.unit-row-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.unit-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background-color: rgba(72, 29, 41, 0.9);
-  color: #e2be76;
-  font-size: 0.74rem;
-  font-weight: 700;
-}
-
-.unit-row-body {
-  padding: 30px;
+.unit-splits {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 80px;
 }
 
-.unit-head h2 {
-  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+.unit-split-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.unit-split-row.is-reversed .unit-split-media {
+  order: -1;
+}
+
+.unit-split-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.unit-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8c6623;
+}
+
+html[lang='km'] .unit-kicker {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.88rem;
+}
+
+.unit-split-text h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
   color: #481d29;
-  margin-bottom: 4px;
+  line-height: 1.24;
+}
+
+.unit-split-text h2 a:hover {
+  color: #8c6623;
 }
 
 .unit-pos {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   color: #7f5a1b;
 }
 
 .unit-desc {
-  color: #463c41;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
+  color: #4a3d42;
+  line-height: 1.88;
 }
 
-.unit-services-chips {
+.unit-actions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 18px;
+  margin-top: 8px;
 }
 
-.unit-services-chips span {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background-color: #f7f2e8;
-  border: 1px solid #e2d5bf;
+.unit-text-link {
+  font-size: 0.88rem;
+  font-weight: 700;
   color: #481d29;
+  transition: color 0.2s ease;
 }
 
-.unit-row-actions {
-  margin-top: auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.unit-text-link:hover {
+  color: #8c6623;
 }
 
-@media (max-width: 1080px) {
-  .unit-row {
-    grid-template-columns: 300px 1fr;
+.unit-split-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #f3eee5;
+}
+
+.unit-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.unit-split-media:hover img {
+  transform: scale(1.035);
+}
+
+@media (max-width: 860px) {
+  .unit-splits {
+    gap: 54px;
   }
-}
 
-@media (max-width: 900px) {
-  .unit-row {
+  .unit-split-row {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
 
-  .unit-row-img {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
-  }
-}
-
-@media (max-width: 600px) {
-  .unit-row-body {
-    padding: 22px 18px;
+  .unit-split-media,
+  .unit-split-row.is-reversed .unit-split-media {
+    order: -1;
   }
 }
 
 @media (max-width: 480px) {
-  .unit-row-actions {
-    flex-direction: column;
-    align-items: stretch;
+  .unit-actions {
+    width: 100%;
   }
 
-  .unit-row-actions .btn {
+  .unit-actions .btn {
     width: 100%;
   }
 }

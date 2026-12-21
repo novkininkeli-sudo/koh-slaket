@@ -1,12 +1,14 @@
 <script setup>
-import { computed, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { impactPillars } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import { useScrollReveal } from '@/composables/useScrollReveal'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
+const pageRoot = ref(null)
 
 const activePillar = computed(() =>
   route.params.pillar
@@ -18,6 +20,10 @@ const visiblePillars = computed(() =>
   activePillar.value ? [activePillar.value] : impactPillars,
 )
 
+const { revealReady } = useScrollReveal(pageRoot, {
+  watchSource: () => route.params.pillar,
+})
+
 watchEffect(() => {
   if (typeof document !== 'undefined') {
     document.title = `${isKhmer.value ? 'ផលជះវិជ្ជមាន' : 'Impact'} — ${t(globalSettings.brand.name)}`
@@ -26,9 +32,16 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="v2-page">
-    <section class="page-hero">
-      <div class="container">
+  <div ref="pageRoot" class="v2-page impact-page" :class="{ 'reveal-ready': revealReady }">
+    <section class="page-hero has-photo">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img
+          :src="activePillar?.image || impactPillars[impactPillars.length - 1].image"
+          :alt="activePillar ? t(activePillar.title) : 'Koh Slaket Impact'"
+        />
+        <div class="page-hero-scrim"></div>
+      </div>
+      <div class="container page-hero-inner">
         <span class="eyebrow">{{ isKhmer ? 'វប្បធម៌ និងផលជះសង្គម' : 'Culture & Impact' }}</span>
         <h1>
           {{
@@ -49,7 +62,7 @@ watchEffect(() => {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section bg-white">
       <div class="container">
         <div class="filter-bar">
           <RouterLink :to="lp('/impact')" class="f-pill" :class="{ active: !activePillar }">
@@ -66,16 +79,30 @@ watchEffect(() => {
           </RouterLink>
         </div>
 
-        <div class="impact-list">
-          <article v-for="item in visiblePillars" :key="item.slug" class="impact-row">
-            <img :src="item.image" :alt="t(item.title)" loading="lazy" />
-            <div class="impact-row-body">
+        <!-- ALTERNATING 50/50 OCIC EDITORIAL SPLITS — ZERO BOXED CARDS -->
+        <div class="impact-splits">
+          <article
+            v-for="(item, idx) in visiblePillars"
+            :key="item.slug"
+            class="impact-split-row"
+            :class="{ 'is-reversed': idx % 2 === 1 }"
+          >
+            <div
+              class="impact-split-text"
+              :data-reveal="idx % 2 === 1 ? 'right' : 'left'"
+              style="--reveal-delay: 90ms"
+            >
+              <span class="imp-num">0{{ idx + 1 }}</span>
               <h2>{{ t(item.title) }}</h2>
               <p class="imp-sum">{{ t(item.summary) }}</p>
               <p class="imp-det">{{ t(item.detail) }}</p>
-              <RouterLink :to="lp('/partnerships/government-culture')" class="btn btn-outline-burgundy">
+              <RouterLink :to="lp('/partnerships/government-culture')" class="imp-link">
                 {{ isKhmer ? 'សហការជាដៃគូសង្គម និងវប្បធម៌' : 'Partner on Culture & Impact' }} →
               </RouterLink>
+            </div>
+
+            <div class="impact-split-media" data-reveal="media">
+              <img :src="item.image" :alt="t(item.title)" loading="lazy" />
             </div>
           </article>
         </div>
@@ -85,11 +112,19 @@ watchEffect(() => {
 </template>
 
 <style scoped>
+.impact-page {
+  overflow-x: clip;
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 34px;
+  margin-bottom: 52px;
 }
 
 .f-pill {
@@ -100,6 +135,7 @@ watchEffect(() => {
   color: #481d29;
   font-size: 0.84rem;
   font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .f-pill.active,
@@ -109,65 +145,96 @@ watchEffect(() => {
   color: #ffffff;
 }
 
-.impact-list {
+.impact-splits {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 72px;
 }
 
-.impact-row {
+.impact-split-row {
   display: grid;
-  grid-template-columns: 340px 1fr;
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-radius: 16px;
-  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
 }
 
-.impact-row img {
-  width: 100%;
-  height: 100%;
-  min-height: 240px;
-  object-fit: cover;
+.impact-split-row.is-reversed .impact-split-media {
+  order: -1;
 }
 
-.impact-row-body {
-  padding: 30px;
+.impact-split-text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
 }
 
-.impact-row-body h2 {
-  font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+.imp-num {
+  font-family: var(--font-display-en);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #a67c35;
+}
+
+.impact-split-text h2 {
+  font-size: clamp(1.45rem, 2.7vw, 2.05rem);
   color: #481d29;
+  line-height: 1.26;
 }
 
 .imp-sum {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.96rem;
   color: #7f5a1b;
+  line-height: 1.72;
 }
 
 .imp-det {
   color: #4a3f44;
-  font-size: 0.94rem;
+  font-size: 0.96rem;
+  line-height: 1.88;
 }
 
-@media (max-width: 1040px) {
-  .impact-row {
-    grid-template-columns: 280px 1fr;
-  }
+.imp-link {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #481d29;
+  transition: color 0.2s ease;
+}
+
+.imp-link:hover {
+  color: #8c6623;
+}
+
+.impact-split-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #f3eee5;
+}
+
+.impact-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 860px) {
-  .impact-row {
-    grid-template-columns: 1fr;
+  .impact-splits {
+    gap: 48px;
   }
 
-  .impact-row img {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
+  .impact-split-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .impact-split-media,
+  .impact-split-row.is-reversed .impact-split-media {
+    order: -1;
   }
 }
 
@@ -177,7 +244,7 @@ watchEffect(() => {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin-bottom: 26px;
+    margin-bottom: 34px;
     padding-bottom: 4px;
   }
 
@@ -188,18 +255,6 @@ watchEffect(() => {
   .f-pill {
     flex-shrink: 0;
     white-space: nowrap;
-  }
-}
-
-@media (max-width: 600px) {
-  .impact-row-body {
-    padding: 22px 18px;
-  }
-}
-
-@media (max-width: 480px) {
-  .impact-row-body .btn {
-    width: 100%;
   }
 }
 </style>

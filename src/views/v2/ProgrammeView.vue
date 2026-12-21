@@ -68,7 +68,17 @@ watchEffect(() => {
             >
               {{ t(programme.ctaLabel) }} →
             </RouterLink>
+            <a
+              v-if="programme.unitSlug === 'harmony-development'"
+              href="https://www.kouprengpret.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-burgundy p-full"
+            >
+              {{ t(programme.unitName) }} ↗
+            </a>
             <RouterLink
+              v-else
               :to="lp(`/business-units/${programme.unitSlug}`)"
               class="btn btn-outline-burgundy p-full"
             >

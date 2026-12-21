@@ -33,7 +33,15 @@ const { isKhmer, t, lp } = useSiteLocale()
         <h4>{{ isKhmer ? 'អង្គភាពអាជីវកម្មទាំង ៥' : 'Five Business Units' }}</h4>
         <ul>
           <li v-for="unit in businessUnits" :key="unit.slug">
-            <RouterLink :to="lp(`/business-units/${unit.slug}`)">
+            <a
+              v-if="unit.externalUrl"
+              :href="unit.externalUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ t(unit.name) }} ↗
+            </a>
+            <RouterLink v-else :to="lp(`/business-units/${unit.slug}`)">
               {{ t(unit.name) }}
             </RouterLink>
           </li>
@@ -87,6 +95,8 @@ const { isKhmer, t, lp } = useSiteLocale()
 
 <style scoped>
 .ks-footer {
+  position: relative;
+  z-index: 2;
   background-color: #481d29;
   color: #f7f2e8;
   border-top: 3px solid #a67c35;

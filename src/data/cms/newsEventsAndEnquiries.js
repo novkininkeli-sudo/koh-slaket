@@ -1,3 +1,8 @@
+import realLotusDinner from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/DJI_20260508192540_0097_D.webp'
+import realLotusFood from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_8448.webp'
+import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
+import realWellnessOvernight from '@/assets/images/wellness/overnight-reset.webp'
+
 /**
  * Reusable CMS Content Types: News/Stories, Events (with auto-archival),
  * Testimonials, Media Kit & Central Enquiry Routing System (Brief V2, Sections 8 & 9)
@@ -37,7 +42,7 @@ export const newsArticles = [
     type: 'news',
     date: '2026-11-28',
     author: { en: 'Koh Slaket Lifestyle Resort', km: 'រមណីយដ្ឋាន កោះស្លាកែត' },
-    image: '/images/pillar-hospitality.jpg',
+    image: realLotusFood,
     title: {
       en: 'Six distinct dining concepts welcome families for breakfast, lunch and dinner in Kien Svay',
       km: 'ភោជនីយដ្ឋានទាំង ៦ ស្វាគមន៍គ្រួសារសម្រាប់អាហារពេលព្រឹក ថ្ងៃត្រង់ និងល្ងាចនៅកៀនស្វាយ',
@@ -60,7 +65,7 @@ export const newsArticles = [
     type: 'news',
     date: '2026-12-05',
     author: { en: 'Koh Slaket Wellness', km: 'សុខុមាលភាព កោះស្លាកែត' },
-    image: '/images/pillar-wellness.jpg',
+    image: realWellnessGarden,
     title: {
       en: 'Koh Slaket Wellness introduces Natural Wellness Sanctuary and Healthspan retreats',
       km: 'សុខុមាលភាព កោះស្លាកែត ណែនាំកម្មវិធីទីសម្រាកក្នុងធម្មជាតិ និងការរស់នៅប្រកបដោយសុខភាពល្អបានយូរ',
@@ -109,7 +114,7 @@ export const eventsList = [
     archiveDate: '2027-02-15',
     organiser: { en: 'Koh Slaket Lifestyle Resort & Davitra Media', km: 'រមណីយដ្ឋាន កោះស្លាកែត និង ដាវីត្រា មេឌា' },
     venue: { en: 'Lotus Pond Pavilion, Koh Slaket', km: 'សាលាស្រះឈូក កោះស្លាកែត' },
-    image: '/images/lotuspond-lanterns.jpg',
+    image: realLotusDinner,
     title: {
       en: 'Lakeside Lantern Dining & Live Khmer Music Evening',
       km: 'កម្មវិធីអាហារពេលល្ងាចក្រោមពន្លឺចង្កៀង និងតន្ត្រីខ្មែរផ្ទាល់',
@@ -127,7 +132,7 @@ export const eventsList = [
     archiveDate: '2026-10-11',
     organiser: { en: 'Koh Slaket Wellness', km: 'សុខុមាលភាព កោះស្លាកែត' },
     venue: { en: 'Wellness Sanctuary Pavilion', km: 'សាលាសុខុមាលភាព កោះស្លាកែត' },
-    image: '/images/pillar-wellness.jpg',
+    image: realWellnessOvernight,
     title: {
       en: 'Autumn Botanical Wellness & Herbal Care Open Day',
       km: 'ទិវាបើកទូលាយសុខុមាលភាព និងឱសថធម្មជាតិ ឆ្នាំ ២០២៦',
