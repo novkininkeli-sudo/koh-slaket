@@ -2,6 +2,7 @@ import realDavitraCampus from '@/assets/images/davitra insitute photo/10.webp'
 import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
 import realWellnessBoat from '@/assets/images/wellness/wellness-boat-cruise.webp'
 import realCommunityGathering from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/IMG_2511.webp'
+import realRecordingStudio from '@/assets/images/6-Recording Studio/studio2.webp'
 
 /**
  * Reusable CMS Content Types: Programmes/Retreats, Partnerships Gateway,
@@ -242,7 +243,7 @@ export const impactPillars = [
       en: 'Through Koh Slaket Studios, Davitra Media, resort cultural programming and our February 2025 MoU with the Ministry of Culture and Fine Arts, we celebrate Cambodian artists and traditional crafts with authentic credit and care.',
       km: 'តាមរយៈស្ទូឌីយោ កោះស្លាកែត ដាវីត្រា មេឌា និងអនុស្សរណៈជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ (កុម្ភៈ ២០២៥) យើងលើកស្ទួយសិល្បករ និងសិប្បកម្មខ្មែរប្រកបដោយការគោរព។',
     },
-    image: '/images/pillar-film-media.jpg',
+    image: realRecordingStudio,
   },
   {
     slug: 'people-skills',
@@ -302,21 +303,13 @@ export const aboutContent = {
   story: {
     eyebrow: { en: 'Our Story', km: 'ប្រវត្តិរបស់យើង' },
     title: {
-      en: 'From a creative sanctuary in 2020 to a five-unit Cambodian lifestyle and development group.',
-      km: 'ចាប់ពីទីជម្រកច្នៃប្រឌិតក្នុងឆ្នាំ ២០២០ ទៅជាក្រុមអាជីវកម្មកម្ពុជាដែលមានអង្គភាពទាំង ៥។',
+      en: 'The Story of Koh Slaket Studios',
+      km: 'សាវតាកោះស្លាកែតស្ទូឌីយោ',
     },
     paragraphs: [
       {
-        en: 'Koh Slaket Group began its journey in 2020 with the founding of Koh Slaket Studios in Kien Svay, Kandal — envisioned as a tranquil 100,000 m² destination celebrating Cambodian culture, waterways and natural beauty just 20 minutes from Phnom Penh.',
-        km: 'ក្រុមអាជីវកម្ម កោះស្លាកែត បានចាប់ផ្ដើមដំណើរក្នុងឆ្នាំ ២០២០ ជាមួយការបង្កើតស្ទូឌីយោ កោះស្លាកែត នៅស្រុកកៀនស្វាយ ខេត្តកណ្តាល លើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ ដើម្បីលើកតម្កើងវប្បធម៌ និងធម្មជាតិខ្មែរ។',
-      },
-      {
-        en: 'As families, artists and visitors gathered on the grounds, that foundation grew naturally into five distinct yet connected business units: Koh Slaket Lifestyle Resort, Koh Slaket Wellness, Davitra Institute, Davitra Media and Kou Preng Pret — Harmony Development Center (launched in January 2023).',
-        km: 'ជាមួយការគាំទ្រពីគ្រួសារ សិល្បករ និងភ្ញៀវទេសចរ មូលដ្ឋាននោះបានរីកចម្រើនជាអង្គភាពអាជីវកម្មទាំង ៥ រួមមាន រមណីយដ្ឋាន កោះស្លាកែត, សុខុមាលភាព កោះស្លាកែត, វិទ្យាស្ថាន ដាវីត្រា, ដាវីត្រា មេឌា និងគូព្រេងព្រឹទ្ធ (បង្កើតខែមករា ២០២៣)។',
-      },
-      {
-        en: 'Owned and built in Cambodia, our Group is guided by one simple purpose: Creating Meaningful Experiences. Enriching Lives. Building Harmony.',
-        km: 'ដោយជាកម្មសិទ្ធិ និងស្នាដៃកូនខ្មែរ ក្រុមអាជីវកម្មយើងប្រកាន់ខ្ជាប់គោលបំណងតែមួយ៖ បង្កើតបទពិសោធន៍ដ៏មានអត្ថន័យ លើកកម្ពស់គុណភាពជីវិត និងកសាងសុខដុមរមនា។',
+        en: 'Our journey began with the inspirational story of "Koh Slaket," a name deeply revered in the community as a symbol of peace and happiness. Protected by celestial guardians, Koh Slaket represents a sanctuary where joy thrives. Inspired by the rich history of the ancient Khmer Empire and a deep respect for its traditions, our founders embarked on a transformative journey in 2020. Their vision turned a vast stretch of undeveloped mudland into a 100,000-square-meter paradise, blending culture and nature seamlessly.',
+        km: 'ដំណើររឿងរបស់កោះស្លាកែតស្ទូឌីយោចាប់ផ្តើមពីការដំណាលតគ្នាពីឈ្មោះ "កោះស្លាកែត" ដែលប្រជាជនរស់នៅក្នុងតំបន់នេះតែងតែពោលដំណាលបន្តគ្នាថា "កោះស្លាកែត" ជាទីតាំងស្ងប់សុខ។ ដោយបានចងចាំជាប់ក្នុងចិត្តពីការពោលដំណាលគ្នានេះ ហើយស្របជាមួយនិងការស្រលាញ់ និងគោរពនូវវប្បធម៌ ប្រពៃណី និងអរិយធម៌ខ្មែរដែលមានភាពរុងរឿងតាំងពីសម័យអង្គរមកនោះ ក្នុងឆ្នាំ២០២០ ស្ថាបនិករបស់កោះស្លាកែតស្ទូឌីយោ ក៏បានប្រែក្លាយទីតាំងមួយ ដែលធ្លាប់ជាទីតាំងពុំទាន់មានការអភិវឌ្ឍន៍ទៅជាស្ទូឌីយោបែបវប្បធម៌ និងធម្មជាតិដែលសង់លើផ្ទៃដីចំនួន១០ហិកតា។',
       },
     ],
   },

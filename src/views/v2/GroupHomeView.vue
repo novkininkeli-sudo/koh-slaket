@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { businessUnits } from '@/data/cms/businessUnits'
 import { diningOutlets, experienceCategories, venues, realDiningMedia } from '@/data/cms/diningAndVenues'
+import { davitraMediaAssets } from '@/data/cms/davitraMediaContent'
 import { impactPillars, aboutContent, partnershipSectors } from '@/data/cms/programmesAndPartnerships'
 import { newsArticles, getUpcomingEvents } from '@/data/cms/newsEventsAndEnquiries'
 import { useSiteLocale } from '@/composables/useSiteLocale'
@@ -82,7 +83,7 @@ const signatureExperiences = computed(() => [
       en: 'Original Cambodian film, music production and authentic Khmer studio settings.',
       km: 'សេវាផលិតភាពយន្ត បទចម្រៀងដើម និងទីតាំងថតនៅស្ទូឌីយោ កោះស្លាកែត។',
     },
-    image: '/images/business-davitra-media.jpg',
+    image: davitraMediaAssets.studioConsole,
     to: '/business-units/media-entertainment',
   },
 ])
@@ -187,10 +188,8 @@ watchEffect(() => {
         <div class="story-columns" data-reveal>
           <div class="story-col">
             <p>{{ t(aboutContent.story.paragraphs[0]) }}</p>
-            <p>{{ t(aboutContent.story.paragraphs[2]) }}</p>
           </div>
           <div class="story-col">
-            <p>{{ t(aboutContent.story.paragraphs[1]) }}</p>
             <p>{{ t(aboutContent.mission) }}</p>
           </div>
         </div>
@@ -378,10 +377,16 @@ watchEffect(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="unit-split-media"
+              :class="{ 'is-logo-media': unit.hero.isLogo }"
             >
               <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
             </a>
-            <RouterLink v-else :to="lp(`/business-units/${unit.slug}`)" class="unit-split-media">
+            <RouterLink
+              v-else
+              :to="lp(`/business-units/${unit.slug}`)"
+              class="unit-split-media"
+              :class="{ 'is-logo-media': unit.hero.isLogo }"
+            >
               <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
             </RouterLink>
           </article>
@@ -1044,17 +1049,18 @@ watchEffect(() => {
   background:
     linear-gradient(
       90deg,
-      rgba(36, 13, 20, 0.86) 0%,
-      rgba(62, 23, 34, 0.62) 52%,
-      rgba(32, 22, 26, 0.34) 100%
+      rgba(22, 10, 14, 0.56) 0%,
+      rgba(28, 12, 18, 0.28) 54%,
+      rgba(20, 12, 16, 0.08) 100%
     ),
-    linear-gradient(180deg, rgba(24, 10, 14, 0.14) 0%, rgba(24, 10, 14, 0) 35%, rgba(24, 10, 14, 0.45) 100%);
+    linear-gradient(180deg, rgba(16, 10, 14, 0.14) 0%, rgba(16, 10, 14, 0) 42%, rgba(20, 10, 14, 0.45) 100%);
 }
 
 .h-hero-content {
   position: relative;
   z-index: 2;
   max-width: 780px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
 }
 
 .h-hero-scroll {
@@ -1525,6 +1531,22 @@ html[lang='km'] .units-heading {
 
 .unit-split-media:hover img {
   transform: scale(1.035);
+}
+
+.unit-split-media.is-logo-media {
+  background-color: #ffffff;
+  border: 1px solid #eadfce;
+  box-shadow: 0 18px 44px rgba(72, 29, 41, 0.08);
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unit-split-media.is-logo-media img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
 }
 
 html[lang='km'] .unit-split-title {

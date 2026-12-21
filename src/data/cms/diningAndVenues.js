@@ -16,6 +16,7 @@ import realKampingLerDining from '@/assets/images/Food & Beverage/5. Kompingpouy
 import realKampingKromCover from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/DJI_0538.webp'
 import realKampingKromAerial from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/1.webp'
 import { realExperienceCovers } from './resortExperiencesMedia'
+import { davitraMediaAssets } from './davitraMediaContent'
 
 export const realDiningMedia = {
   shoreCafe: realShoreCafeCover,
@@ -415,7 +416,7 @@ export const experienceCategories = [
       en: 'Khmer traditional costume sessions, cooking classes, heritage architecture and live arts & film showcases.',
       km: 'ការថតរូបឈុតប្រពៃណីខ្មែរ វគ្គចម្អិនម្ហូប ស្ថាបត្យកម្មបុរាណ និងការសម្តែងសិល្បៈវប្បធម៌។',
     },
-    image: '/images/pillar-film-media.jpg',
+    image: davitraMediaAssets.studioHero,
     enquiryType: 'visit',
     ctaLabel: { en: 'Book Cultural Experience', km: 'កក់បទពិសោធន៍វប្បធម៌' },
   },

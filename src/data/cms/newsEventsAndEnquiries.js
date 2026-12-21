@@ -2,6 +2,7 @@ import realLotusDinner from '@/assets/images/Food & Beverage/2. LotusPond (done)
 import realLotusFood from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_8448.webp'
 import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
 import realWellnessOvernight from '@/assets/images/wellness/overnight-reset.webp'
+import realRecordingStudio from '@/assets/images/6-Recording Studio/studio2.webp'
 
 /**
  * Reusable CMS Content Types: News/Stories, Events (with auto-archival),
@@ -15,7 +16,7 @@ export const newsArticles = [
     type: 'press',
     date: '2025-02-18',
     author: { en: 'Koh Slaket Group Communications', km: 'ផ្នែកទំនាក់ទំនង ក្រុមអាជីវកម្ម កោះស្លាកែត' },
-    image: '/images/pillar-film-media.jpg',
+    image: realRecordingStudio,
     title: {
       en: 'Koh Slaket cooperates with Ministry of Culture and Fine Arts to advance Khmer traditions and creative production',
       km: 'កោះស្លាកែតសហការជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ដើម្បីលើកស្ទួយប្រពៃណីខ្មែរ និងផលិតកម្មច្នៃប្រឌិត',

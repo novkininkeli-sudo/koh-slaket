@@ -98,6 +98,7 @@ watchEffect(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="unit-split-media"
+            :class="{ 'is-logo-media': unit.hero.isLogo }"
             data-reveal="media"
           >
             <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
@@ -106,6 +107,7 @@ watchEffect(() => {
             v-else
             :to="lp(`/business-units/${unit.slug}`)"
             class="unit-split-media"
+            :class="{ 'is-logo-media': unit.hero.isLogo }"
             data-reveal="media"
           >
             <img :src="unit.hero.image" :alt="t(unit.hero.alt)" loading="lazy" />
@@ -223,6 +225,19 @@ html[lang='km'] .unit-kicker {
 
 .unit-split-media:hover img {
   transform: scale(1.035);
+}
+
+.unit-split-media.is-logo-media {
+  background-color: #ffffff;
+  border: 1px solid #eadfce;
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unit-split-media.is-logo-media img {
+  object-fit: contain;
 }
 
 @media (max-width: 860px) {

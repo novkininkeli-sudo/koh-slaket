@@ -396,15 +396,16 @@ html[lang='km'] .priority-badge {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(36, 13, 20, 0.44) 0%,
-    rgba(47, 18, 26, 0.72) 55%,
-    rgba(47, 18, 26, 0.9) 100%
+    rgba(18, 10, 14, 0.14) 0%,
+    rgba(18, 10, 14, 0.08) 44%,
+    rgba(28, 12, 18, 0.6) 100%
   );
 }
 
 .page-hero-inner {
   position: relative;
   z-index: 2;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
 .page-hero h1 {

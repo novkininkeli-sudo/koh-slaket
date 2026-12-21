@@ -4,10 +4,12 @@ import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { businessUnits, getBusinessUnitBySlug } from '@/data/cms/businessUnits'
 import { wellnessRetreatCollection } from '@/data/cms/resortExperiencesMedia'
+import { recordingStudioCategories } from '@/data/cms/davitraMediaContent'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import WellnessRetreatCollection from '@/components/WellnessRetreatCollection.vue'
 import DavitraInstitutePage from '@/components/DavitraInstitutePage.vue'
+import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -283,21 +285,29 @@ watchEffect(() => {
     <!-- MODULE 6: GALLERY -->
     <section class="section bg-white">
       <div class="container">
-        <span class="eyebrow" data-reveal>{{ isKhmer ? 'វិចិត្រសាលរូបភាព' : 'Gallery' }}</span>
-        <h2 class="u-sec-title" data-reveal>{{ isKhmer ? 'រូបភាពបរិយាកាសជាក់ស្តែង' : 'Inside this business unit' }}</h2>
+        <MediaCategoryGallery
+          v-if="unit.slug === 'media-entertainment'"
+          :title="{ en: 'Recording Studio Gallery', km: 'វិចិត្រសាលរូបភាពស្ទូឌីយោថតសំឡេង' }"
+          :categories="recordingStudioCategories"
+          :initial-visible="12"
+        />
+        <template v-else>
+          <span class="eyebrow" data-reveal>{{ isKhmer ? 'វិចិត្រសាលរូបភាព' : 'Gallery' }}</span>
+          <h2 class="u-sec-title" data-reveal>{{ isKhmer ? 'រូបភាពបរិយាកាសជាក់ស្តែង' : 'Inside this business unit' }}</h2>
 
-        <div class="gallery-grid">
-          <figure
-            v-for="(photo, gIdx) in unit.gallery"
-            :key="photo.image + photo.caption.en"
-            class="gal-figure"
-            data-reveal="media"
-            :style="{ '--reveal-delay': `${gIdx * 90}ms` }"
-          >
-            <img :src="photo.image" :alt="t(photo.caption)" loading="lazy" />
-            <figcaption>{{ t(photo.caption) }}</figcaption>
-          </figure>
-        </div>
+          <div class="gallery-grid">
+            <figure
+              v-for="(photo, gIdx) in unit.gallery"
+              :key="photo.image + photo.caption.en"
+              class="gal-figure"
+              data-reveal="media"
+              :style="{ '--reveal-delay': `${gIdx * 90}ms` }"
+            >
+              <img :src="photo.image" :alt="t(photo.caption)" loading="lazy" />
+              <figcaption>{{ t(photo.caption) }}</figcaption>
+            </figure>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -470,13 +480,19 @@ watchEffect(() => {
 .u-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(39, 32, 36, 0.45) 0%, rgba(47, 18, 26, 0.92) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(18, 10, 14, 0.14) 0%,
+    rgba(18, 10, 14, 0.08) 44%,
+    rgba(28, 12, 18, 0.6) 100%
+  );
 }
 
 .u-hero-inner {
   position: relative;
   z-index: 2;
   max-width: 820px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
 .u-breadcrumb {

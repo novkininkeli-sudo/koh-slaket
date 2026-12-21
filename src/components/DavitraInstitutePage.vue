@@ -261,13 +261,19 @@ function photoAt(index) {
 .di-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 42, 87, 0.5) 0%, rgba(16, 42, 87, 0.92) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 18, 34, 0.14) 0%,
+    rgba(10, 18, 34, 0.06) 44%,
+    rgba(10, 20, 40, 0.58) 100%
+  );
 }
 
 .di-hero-inner {
   position: relative;
   z-index: 2;
   max-width: 820px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
 .di-breadcrumb {

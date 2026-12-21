@@ -79,14 +79,16 @@ watchEffect(() => {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(39, 17, 25, 0.56) 0%,
-    rgba(47, 18, 26, 0.9) 100%
+    rgba(18, 10, 14, 0.14) 0%,
+    rgba(18, 10, 14, 0.08) 44%,
+    rgba(28, 12, 18, 0.6) 100%
   );
 }
 
 .outlet-hero-inner {
   position: relative;
   z-index: 2;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
 .outlet-back-link {

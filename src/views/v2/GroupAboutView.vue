@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
+import { realDiningMedia } from '@/data/cms/diningAndVenues'
 import { aboutContent } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import GroupCorporateDirection from '@/components/GroupCorporateDirection.vue'
@@ -154,63 +155,57 @@ watchEffect(() => {
     <GroupCorporateDirection v-if="isVisionValuesOnly" id="vision-values" />
 
     <template v-else>
-      <!-- OUR STORY (Clean Open Editorial Section) -->
-      <section id="our-story" class="story-section bg-ivory">
-        <div class="container story-sheet-wrap">
-          <article class="story-sheet" data-reveal data-reveal-repeat>
-            <header class="story-head">
-              <span class="story-eyebrow">{{ t(aboutContent.story.eyebrow) }}</span>
+      <!-- OUR STORY (Clean Left-Aligned OCIC Editorial Split) -->
+      <section id="our-story" class="story-section bg-white">
+        <div class="container">
+          <div class="story-split">
+            <article class="story-text-col" data-reveal="left">
+              <span class="eyebrow">{{ t(aboutContent.story.eyebrow) }}</span>
               <h2 class="story-heading">{{ t(aboutContent.story.title) }}</h2>
-              <span class="story-divider" aria-hidden="true"></span>
-            </header>
+              <div class="story-body">
+                <p v-for="para in aboutContent.story.paragraphs" :key="para.en">{{ t(para) }}</p>
+              </div>
+            </article>
 
-            <div class="story-columns">
-              <div class="story-col">
-                <p>{{ t(aboutContent.story.paragraphs[0]) }}</p>
-                <p class="story-closing">{{ t(aboutContent.story.paragraphs[2]) }}</p>
-              </div>
-              <div class="story-col">
-                <p>{{ t(aboutContent.story.paragraphs[1]) }}</p>
-                <p>{{ t(aboutContent.mission) }}</p>
-              </div>
+            <div class="story-media-col" data-reveal="media">
+              <img
+                :src="realDiningMedia.kampingKromAerial"
+                :alt="t(aboutContent.story.title)"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-
-            <div class="story-metrics">
-              <div class="story-metric">
-                <strong>2020</strong>
-                <span>{{ isKhmer ? 'ឆ្នាំចាប់ផ្ដើម' : 'Founded in Kien Svay' }}</span>
-              </div>
-              <div class="story-metric">
-                <strong>100,000 m²</strong>
-                <span>{{ isKhmer ? 'ទីជម្រកធម្មជាតិមាត់ទឹក' : 'Lakeside Sanctuary' }}</span>
-              </div>
-              <div class="story-metric">
-                <strong>5</strong>
-                <span>{{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Distinct Business Units' }}</span>
-              </div>
-            </div>
-          </article>
+          </div>
         </div>
       </section>
 
-      <!-- FOUNDERS & LEADERSHIP -->
-      <section id="leadership" class="section bg-white">
+      <!-- FOUNDERS & LEADERSHIP (Executive Editorial — Zero Boxed Cards) -->
+      <section id="leadership" class="section bg-ivory">
         <div class="container">
-          <span class="eyebrow">{{ isKhmer ? 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' : 'Founders & Leadership' }}</span>
-          <h2 class="ab-title">{{ isKhmer ? 'ភាពជាអ្នកដឹកនាំ និងចក្ខុវិស័យស្ថាបនិក' : 'Leadership rooted in Cambodian purpose' }}</h2>
-          <blockquote class="ab-quote">“{{ t(aboutContent.foundersMessage.quote) }}”</blockquote>
+          <div class="lead-top-split">
+            <div class="lead-heading-col" data-reveal="left">
+              <span class="eyebrow">{{ isKhmer ? 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' : 'Founders & Leadership' }}</span>
+              <h2 class="ab-title">{{ isKhmer ? 'ភាពជាអ្នកដឹកនាំ និងចក្ខុវិស័យស្ថាបនិក' : 'Leadership rooted in Cambodian purpose' }}</h2>
+            </div>
 
-          <div class="team-grid">
-            <article v-for="member in aboutContent.teamProfiles" :key="member.id" class="team-card">
-              <div class="team-avatar">
-                <span>{{ member.name.en.split(' ').map((n) => n[0]).join('') }}</span>
-              </div>
-              <div>
-                <h3>{{ t(member.name) }}</h3>
-                <p class="team-role">{{ t(member.role) }}</p>
-                <p class="team-unit">{{ t(member.unit) }}</p>
-                <p class="team-bio">{{ t(member.bio) }}</p>
-              </div>
+            <blockquote class="ab-quote" data-reveal="right" style="--reveal-delay: 80ms">
+              <span class="ab-quote-mark" aria-hidden="true">“</span>
+              <p>{{ t(aboutContent.foundersMessage.quote) }}</p>
+            </blockquote>
+          </div>
+
+          <div class="team-editorial-grid">
+            <article
+              v-for="(member, mIdx) in aboutContent.teamProfiles"
+              :key="member.id"
+              class="team-editorial-col"
+              data-reveal
+              :style="{ '--reveal-delay': `${mIdx * 100}ms` }"
+            >
+              <span class="team-role">{{ t(member.role) }}</span>
+              <h3>{{ t(member.name) }}</h3>
+              <p class="team-unit">{{ t(member.unit) }}</p>
+              <p class="team-bio">{{ t(member.bio) }}</p>
             </article>
           </div>
         </div>
@@ -221,15 +216,23 @@ watchEffect(() => {
         <GroupCorporateDirection />
       </div>
 
-      <!-- MILESTONES & RECOGNITION -->
-      <section id="milestones" class="section bg-white">
+      <!-- MILESTONES (Clean Hairline Editorial Timeline — Zero Boxed Cards) -->
+      <section id="milestones" class="section bg-ivory">
         <div class="container">
-          <span class="eyebrow">{{ isKhmer ? 'ដំណើរសមិទ្ធផល' : 'Milestones' }}</span>
-          <h2 class="ab-title">{{ isKhmer ? 'ប្រវត្តិសមិទ្ធផលសំខាន់ៗ' : 'Key Group Milestones' }}</h2>
+          <div class="ab-sec-head" data-reveal>
+            <span class="eyebrow">{{ isKhmer ? 'ដំណើរសមិទ្ធផល' : 'Milestones' }}</span>
+            <h2 class="ab-title">{{ isKhmer ? 'ប្រវត្តិសមិទ្ធផលសំខាន់ៗ' : 'Key Group Milestones' }}</h2>
+          </div>
           <div class="timeline">
-            <article v-for="m in aboutContent.milestones" :key="m.year" class="tl-item">
+            <article
+              v-for="(m, idx) in aboutContent.milestones"
+              :key="m.year"
+              class="tl-row"
+              data-reveal
+              :style="{ '--reveal-delay': `${idx * 70}ms` }"
+            >
               <span class="tl-year">{{ m.year }}</span>
-              <div>
+              <div class="tl-body">
                 <h3>{{ t(m.title) }}</h3>
                 <p>{{ t(m.detail) }}</p>
               </div>
@@ -238,12 +241,21 @@ watchEffect(() => {
         </div>
       </section>
 
-      <section id="recognition" class="section bg-ivory">
+      <!-- RECOGNITION (Clean Open 2-Column Editorial — Zero Boxed Cards) -->
+      <section id="recognition" class="section bg-white">
         <div class="container">
-          <span class="eyebrow">{{ isKhmer ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
-          <h2 class="ab-title">{{ isKhmer ? 'កិច្ចសហប្រតិបត្តិការ និងការទទួលស្គាល់សាធារណៈ' : 'Public Cooperation & Recognition' }}</h2>
-          <div class="rec-grid">
-            <article v-for="r in aboutContent.recognition" :key="r.title.en" class="rec-card">
+          <div class="ab-sec-head" data-reveal>
+            <span class="eyebrow">{{ isKhmer ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
+            <h2 class="ab-title">{{ isKhmer ? 'កិច្ចសហប្រតិបត្តិការ និងការទទួលស្គាល់សាធារណៈ' : 'Public Cooperation & Recognition' }}</h2>
+          </div>
+          <div class="rec-editorial-grid">
+            <article
+              v-for="(r, rIdx) in aboutContent.recognition"
+              :key="r.title.en"
+              class="rec-editorial-col"
+              data-reveal
+              :style="{ '--reveal-delay': `${rIdx * 90}ms` }"
+            >
               <span class="rec-source">{{ t(r.source) }}</span>
               <h3>{{ t(r.title) }}</h3>
               <p>{{ t(r.summary) }}</p>
@@ -323,109 +335,72 @@ watchEffect(() => {
   scroll-margin-top: 104px;
 }
 
-/* OUR STORY (Clean Open Editorial Section) */
+/* OUR STORY (Clean Left-Aligned OCIC Editorial Split) */
 .story-section {
-  padding: 72px 0 88px;
+  padding: 84px 0;
   overflow-x: clip;
 }
 
-.story-sheet-wrap {
-  position: relative;
+.story-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
 }
 
-.story-sheet {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0;
-  background-color: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.story-head {
+.story-text-col {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 740px;
-  margin: 0 auto 38px;
-}
-
-.story-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #7f5a1b;
-  margin-bottom: 14px;
-}
-
-.story-eyebrow::before,
-.story-eyebrow::after {
-  content: '';
-  width: 28px;
-  height: 1px;
-  background-color: #c9a45c;
-}
-
-html[lang='km'] .story-eyebrow {
-  letter-spacing: 0.02em;
-  text-transform: none;
-  font-size: 0.88rem;
+  align-items: flex-start;
+  text-align: left;
+  gap: 16px;
 }
 
 .story-heading {
-  font-size: clamp(1.75rem, 2.9vw, 2.45rem);
+  font-size: clamp(1.75rem, 2.9vw, 2.4rem);
   color: #481d29;
   line-height: 1.24;
   letter-spacing: -0.015em;
-  text-wrap: balance;
 }
 
 html[lang='km'] .story-heading {
-  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+  font-size: clamp(1.42rem, 2.4vw, 1.95rem);
   line-height: 1.5;
 }
 
-.story-divider {
-  display: block;
-  width: 52px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(166, 124, 53, 0.2), #c9a45c, rgba(166, 124, 53, 0.2));
-  margin-top: 26px;
-}
-
-.story-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
-}
-
-.story-col {
+.story-body {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
-.story-col p {
-  font-size: 0.96rem;
-  color: #44232d;
-  line-height: 1.88;
+.story-body p {
+  font-size: 0.98rem;
+  color: #3f2b32;
+  line-height: 1.92;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.story-col .story-closing {
-  font-weight: 600;
-  color: #481d29;
+html[lang='km'] .story-body p {
+  font-size: 0.98rem;
+  line-height: 2;
+  text-align: left;
 }
 
-html[lang='km'] .story-col p {
-  font-size: 0.97rem;
-  line-height: 1.95;
+.story-media-col {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #f3eee5;
+}
+
+.story-media-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .story-metrics {
@@ -492,178 +467,193 @@ html[lang='km'] .story-col p {
   }
 }
 
+.ab-sec-head {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+
+.ab-sec-head .ab-title {
+  margin-bottom: 0;
+}
+
+.lead-top-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  margin-bottom: 56px;
+}
+
+.lead-heading-col .ab-title {
+  margin-bottom: 0;
+}
+
 .ab-quote {
+  position: relative;
+  padding-top: 8px;
+}
+
+.ab-quote-mark {
+  display: block;
   font-family: var(--font-display-en);
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-size: 3.4rem;
+  line-height: 0.7;
+  color: #c9a45c;
+  margin-bottom: 10px;
+}
+
+.ab-quote p {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.22rem, 2.1vw, 1.56rem);
   color: #481d29;
-  border-left: 3px solid #a67c35;
-  padding-left: 20px;
-  margin-bottom: 32px;
-  max-width: 820px;
+  line-height: 1.55;
 }
 
-.team-grid {
+html[lang='km'] .ab-quote p {
+  font-family: var(--font-display-km);
+  font-size: clamp(1.06rem, 1.8vw, 1.3rem);
+  line-height: 1.85;
+}
+
+.team-editorial-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 68px);
 }
 
-.team-card {
+.team-editorial-col {
+  padding-top: 26px;
+  border-top: 2px solid #a67c35;
   display: flex;
-  gap: 20px;
-  padding: 26px;
-  border-radius: 14px;
-  background-color: #faf7f1;
-  border: 1px solid #e4d9c5;
-}
-
-.team-avatar {
-  flex-shrink: 0;
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background-color: #481d29;
-  color: #e2be76;
-  border: 2px solid #a67c35;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display-en);
-  font-size: 1.35rem;
-  font-weight: 700;
-}
-
-.team-card h3 {
-  font-size: 1.3rem;
-  color: #481d29;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .team-role {
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: #7f5a1b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c6623;
+}
+
+html[lang='km'] .team-role {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.86rem;
+}
+
+.team-editorial-col h3 {
+  font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+  color: #481d29;
   margin-top: 2px;
 }
 
 .team-unit {
-  font-size: 0.78rem;
+  font-size: 0.86rem;
+  font-weight: 600;
   color: #6b5e64;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .team-bio {
-  font-size: 0.9rem;
-  color: #3a3035;
+  font-size: 0.96rem;
+  color: #3f3137;
+  line-height: 1.88;
 }
 
 .timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  border-top: 1px solid rgba(72, 29, 41, 0.16);
 }
 
-.tl-item {
+.tl-row {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 20px;
-  padding: 22px;
-  border-radius: 12px;
-  background-color: #faf7f1;
-  border: 1px solid #e4d9c5;
+  grid-template-columns: 140px 1fr;
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(72, 29, 41, 0.12);
   align-items: start;
 }
 
 .tl-year {
   font-family: var(--font-display-en);
-  font-size: 1.25rem;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
   font-weight: 700;
   color: #a67c35;
 }
 
-.tl-item h3 {
-  font-size: 1.2rem;
+.tl-body h3 {
+  font-size: 1.24rem;
   color: #481d29;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-.tl-item p {
-  font-size: 0.9rem;
+.tl-body p {
+  font-size: 0.95rem;
   color: #52464c;
+  line-height: 1.82;
+  max-width: 740px;
 }
 
-.rec-grid {
+.rec-editorial-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 68px);
 }
 
-.rec-card {
-  position: relative;
-  overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-radius: 14px;
-  padding: 26px;
-}
-
-.rec-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #481d29 0%, #c9a45c 70%, transparent 100%);
+.rec-editorial-col {
+  padding-top: 24px;
+  border-top: 2px solid #481d29;
 }
 
 .rec-source {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: #7f5a1b;
+  color: #8c6623;
 }
 
-.rec-card h3 {
-  font-size: 1.25rem;
+.rec-editorial-col h3 {
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
   color: #481d29;
-  margin: 6px 0 8px;
+  margin: 8px 0 10px;
+  line-height: 1.36;
 }
 
-.rec-card p {
-  font-size: 0.9rem;
+.rec-editorial-col p {
+  font-size: 0.95rem;
   color: #52464c;
+  line-height: 1.85;
 }
 
 @media (max-width: 900px) {
-  .story-columns,
-  .team-grid,
-  .rec-grid,
-  .tl-item {
+  .story-split,
+  .lead-top-split,
+  .team-editorial-grid,
+  .rec-editorial-grid,
+  .tl-row {
     grid-template-columns: 1fr;
   }
 
-  .tl-item {
-    gap: 8px;
-    padding: 18px;
+  .story-split {
+    gap: 24px;
+  }
+
+  .story-media-col {
+    order: -1;
+  }
+
+  .lead-top-split {
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .tl-row {
+    gap: 6px;
+    padding: 22px 0;
   }
 
   .story-section {
-    padding-bottom: 56px;
-  }
-
-  .story-fullbleed {
-    height: clamp(220px, 38vh, 300px);
-  }
-
-  .story-sheet {
-    margin-top: 0;
-    padding: 36px 0 0;
-  }
-
-  .story-columns {
-    gap: 20px;
-  }
-
-  .story-head {
-    margin-bottom: 26px;
+    padding: 56px 0;
   }
 }
 

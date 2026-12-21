@@ -2,6 +2,7 @@ import { mediaAssets } from './globalSettings'
 import { realDiningMedia } from './diningAndVenues'
 import { realExperienceCovers } from './resortExperiencesMedia'
 import { davitraInstituteContent, davitraPhotos } from './davitraInstituteContent'
+import { davitraMediaAssets } from './davitraMediaContent'
 
 /**
  * Five Mandatory Business Units (Brief V2, Sections 2 & 7)
@@ -445,10 +446,10 @@ export const businessUnits = [
       km: 'ក្រុមផលិតកម្ម ដាវីត្រា មេឌា',
     },
     hero: {
-      image: '/images/pillar-film-media.jpg',
+      image: davitraMediaAssets.studioHero,
       alt: {
-        en: 'Davitra Media and Koh Slaket Studios boutique film and music production space',
-        km: 'ស្ទូឌីយោផលិតភាពយន្ត និងតន្ត្រី ដាវីត្រា មេឌា',
+        en: 'Davitra Media and Koh Slaket Studios acoustic recording studio and production space',
+        km: 'ស្ទូឌីយោថតសំឡេង និងផលិតកម្ម ដាវីត្រា មេឌា / ស្ទូឌីយោ កោះស្លាកែត',
       },
       valueProp: {
         en: 'Original Cambodian film, music and cultural storytelling — uniting Davitra Media’s production capabilities with Koh Slaket Studios’ heritage filming facilities established in 2020.',
@@ -515,13 +516,13 @@ export const businessUnits = [
       {
         title: { en: 'Davitra Media Studio Production', km: 'ស្ទូឌីយោផលិតតន្ត្រី និងវីដេអូ ដាវីត្រា មេឌា' },
         meta: { en: 'Original Songs · Short Educational Films', km: 'បទចម្រៀងដើម · ភាពយន្តអប់រំខ្លីៗ' },
-        image: '/images/business-davitra-media.jpg',
+        image: davitraMediaAssets.studioConsole,
         to: '/contact/media',
       },
       {
         title: { en: 'Koh Slaket Studios Heritage Locations', km: 'ទីតាំងថតបែបខ្មែរ ស្ទូឌីយោ កោះស្លាកែត' },
         meta: { en: 'Est. 2020 · Filming & Commercial Shoots', km: 'បង្កើតឆ្នាំ ២០២០ · ទីតាំងថតភាពយន្ត' },
-        image: '/images/pillar-film-media.jpg',
+        image: davitraMediaAssets.studioVocal,
         to: '/partnerships/production',
       },
     ],
@@ -531,8 +532,8 @@ export const businessUnits = [
       { value: 'Original', label: { en: 'Cambodian film, music & educational storytelling', km: 'ស្នាដៃភាពយន្ត តន្ត្រី និងវីដេអូអប់រំខ្មែរដើម' } },
     ],
     gallery: [
-      { image: '/images/pillar-film-media.jpg', caption: { en: 'Boutique cinema set and production studio', km: 'ទីតាំងថតភាពយន្ត និងស្ទូឌីយោ' } },
-      { image: '/images/business-davitra-media.jpg', caption: { en: 'Davitra Media acoustic recording and music space', km: 'បន្ទប់ថតសំឡេង និងតន្ត្រី ដាវីត្រា មេឌា' } },
+      { image: davitraMediaAssets.studioConsole, caption: { en: 'Koh Slaket Studios audio production and mixing desk', km: 'តុបញ្ជាសំឡេង និងផលិតកម្មនៅស្ទូឌីយោ កោះស្លាកែត' } },
+      { image: davitraMediaAssets.studioHall, caption: { en: 'Davitra Media acoustic recording and music space', km: 'បន្ទប់ថតសំឡេង និងតន្ត្រី ដាវីត្រា មេឌា' } },
     ],
     relatedUnits: ['lifestyle-resort', 'davitra-institute', 'harmony-development'],
   },
@@ -569,10 +570,11 @@ export const businessUnits = [
       km: 'ក្រុមការងារ គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
     },
     hero: {
-      image: '/images/pillar-harmony.jpg',
+      image: mediaAssets.logoKouprengpret,
+      isLogo: true,
       alt: {
-        en: 'Circular open-air timber harmony hall at Kou Preng Pret Harmony Development Center',
-        km: 'សាលសុខដុមរមនានៅ គូព្រេងព្រឹទ្ធ',
+        en: 'Kou Preng Pret — Harmony Development Center official logo',
+        km: 'និមិត្តសញ្ញាផ្លូវការ គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
       },
       valueProp: {
         en: 'Part of Koh Slaket Group since January 2023 — sharing real couple and family stories while equipping people with practical skills for stronger marriages, careers and homes.',
