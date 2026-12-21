@@ -638,7 +638,7 @@ export const aboutContent = {
     {
       id: 'chan-davy',
       name: { en: 'Chan Davy', km: 'លោកស្រី ចាន់ ដាវី' },
-      role: { en: 'Co-Founder · Koh Slaket Group & Kou Preng Pret', km: 'សហស្ថាបនិក · ក្រុមអាជីវកម្ម កោះស្លាកែត និង គូព្រេងព្រឹទ្ធ' },
+      role: null,
       unit: { en: 'Group Leadership & Harmony Development Center', km: 'ថ្នាក់ដឹកនាំក្រុមអាជីវកម្ម និងមជ្ឈមណ្ឌលសុខដុមរមនា' },
       bio: {
         en: 'Co-founder dedicated to nurturing warm Cambodian hospitality, women and youth capability building, natural wellness sanctuary experiences and thriving family communities.',

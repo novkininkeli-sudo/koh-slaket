@@ -13,6 +13,15 @@ const { isKhmer, t, lp } = useSiteLocale()
 const aboutRoot = ref(null)
 const cd = aboutContent.corporateDirection
 
+function getInitials(nameEn) {
+  return nameEn
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+}
+
 const subNav = [
   { id: 'our-story', label: { en: 'Our Story', km: 'ប្រវត្តិរបស់យើង' } },
   { id: 'leadership', label: { en: 'Founders & Leadership', km: 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' } },
@@ -159,18 +168,23 @@ watchEffect(() => {
           </blockquote>
         </div>
 
-        <div class="team-editorial-grid">
+        <div class="leader-grid">
           <article
             v-for="(member, mIdx) in aboutContent.teamProfiles"
             :key="member.id"
-            class="team-editorial-col"
+            class="leader-showcase"
             data-reveal
             :style="{ '--reveal-delay': `${mIdx * 100}ms` }"
           >
-            <span class="team-role">{{ t(member.role) }}</span>
-            <h3>{{ t(member.name) }}</h3>
-            <p class="team-unit">{{ t(member.unit) }}</p>
-            <p class="team-bio">{{ t(member.bio) }}</p>
+            <div class="leader-header">
+              <div class="leader-monogram" aria-hidden="true">{{ getInitials(member.name.en) }}</div>
+              <div class="leader-meta">
+                <h3>{{ t(member.name) }}</h3>
+                <p v-if="member.role" class="leader-role">{{ t(member.role) }}</p>
+                <p v-if="member.unit" class="leader-unit">{{ t(member.unit) }}</p>
+              </div>
+            </div>
+            <p class="leader-bio">{{ t(member.bio) }}</p>
           </article>
         </div>
       </div>
@@ -466,51 +480,76 @@ html[lang='km'] .ab-quote p {
   line-height: 1.85;
 }
 
-.team-editorial-grid {
+.leader-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 5vw, 68px);
+  gap: clamp(32px, 5vw, 64px);
 }
 
-.team-editorial-col {
-  padding-top: 26px;
-  border-top: 2px solid #a67c35;
+.leader-showcase {
+  padding-top: 32px;
+  border-top: 1px solid rgba(72, 29, 41, 0.14);
+}
+
+.leader-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.leader-monogram {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: #481d29;
+  border: 2.5px solid #a67c35;
+  color: #e2be76;
+  font-family: var(--font-display-en);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leader-meta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
 }
 
-.team-role {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8c6623;
-}
-
-html[lang='km'] .team-role {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.86rem;
-}
-
-.team-editorial-col h3 {
-  font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+.leader-meta h3 {
+  font-size: clamp(1.42rem, 2.2vw, 1.78rem);
   color: #481d29;
-  margin-top: 2px;
+  line-height: 1.24;
 }
 
-.team-unit {
-  font-size: 0.86rem;
-  font-weight: 600;
+.leader-role {
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  font-weight: 700;
+  color: #8c6623;
+  line-height: 1.45;
+}
+
+.leader-unit {
+  font-size: 0.88rem;
+  font-weight: 500;
   color: #6b5e64;
-  margin-bottom: 8px;
+  line-height: 1.5;
 }
 
-.team-bio {
-  font-size: 0.96rem;
+.leader-bio {
+  margin-top: 18px;
+  padding-left: 96px;
+  font-size: 0.95rem;
   color: #3f3137;
   line-height: 1.88;
+}
+
+html[lang='km'] .leader-bio {
+  line-height: 2;
 }
 
 .timeline {
@@ -579,7 +618,7 @@ html[lang='km'] .team-role {
 @media (max-width: 900px) {
   .story-split,
   .lead-top-split,
-  .team-editorial-grid,
+  .leader-grid,
   .rec-editorial-grid,
   .tl-row {
     grid-template-columns: 1fr;
@@ -640,16 +679,20 @@ html[lang='km'] .team-role {
 }
 
 @media (max-width: 540px) {
-  .team-card {
-    flex-direction: column;
-    gap: 14px;
-    padding: 20px 18px;
+  .leader-header {
+    align-items: flex-start;
+    gap: 16px;
   }
 
-  .team-avatar {
-    width: 56px;
-    height: 56px;
-    font-size: 1.15rem;
+  .leader-monogram {
+    width: 64px;
+    height: 64px;
+    font-size: 1.4rem;
+  }
+
+  .leader-bio {
+    padding-left: 0;
+    margin-top: 18px;
   }
 
   .story-metrics {
