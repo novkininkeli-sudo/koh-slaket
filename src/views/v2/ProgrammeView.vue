@@ -123,10 +123,10 @@ watchEffect(() => {
 
 .p-outcomes li {
   padding: 14px 18px;
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-left: 3px solid #a67c35;
+  background: var(--card-surface);
+  border: none;
   border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(72, 29, 41, 0.05);
 }
 
 .p-cards {
@@ -136,10 +136,11 @@ watchEffect(() => {
 }
 
 .p-card {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
+  background: var(--card-surface);
+  border: none;
   border-radius: 12px;
   padding: 20px;
+  box-shadow: 0 8px 22px rgba(72, 29, 41, 0.05);
 }
 
 .p-card h3 {
@@ -154,14 +155,14 @@ watchEffect(() => {
 }
 
 .p-box {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-top: 3px solid #a67c35;
+  background: var(--card-surface);
+  border: none;
   border-radius: 14px;
   padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow: 0 8px 22px rgba(72, 29, 41, 0.05);
 }
 
 .p-box h3 {

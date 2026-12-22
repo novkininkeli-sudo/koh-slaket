@@ -189,7 +189,7 @@ function closeLightbox() {
   padding: 7px 16px;
   border-radius: 999px;
   border: 1px solid #d9cbb3;
-  background-color: #ffffff;
+  background-color: var(--card-surface-solid);
   color: #481d29;
   font-size: 0.84rem;
   font-weight: 700;
@@ -228,17 +228,17 @@ function closeLightbox() {
 
 .mcg-card {
   width: 100%;
-  border: 1px solid #e4d9c5;
+  border: none;
   border-radius: 12px;
   overflow: hidden;
-  background-color: #ffffff;
+  background: var(--card-surface);
   padding: 0;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  box-shadow: 0 6px 18px rgba(72, 29, 41, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .mcg-card:hover {
   transform: translateY(-3px);
-  border-color: #a67c35;
   box-shadow: 0 12px 26px rgba(72, 29, 41, 0.14);
 }
 

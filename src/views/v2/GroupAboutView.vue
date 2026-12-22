@@ -24,6 +24,16 @@ function getInitials(member) {
     .toUpperCase()
 }
 
+function splitBioColumns(member) {
+  const paras = member.bioParagraphs?.length
+    ? member.bioParagraphs
+    : member.bio
+      ? [member.bio]
+      : []
+  const mid = Math.ceil(paras.length / 2)
+  return [paras.slice(0, mid), paras.slice(mid)]
+}
+
 const subNav = [
   { id: 'our-story', label: { en: 'Our Story', km: 'ប្រវត្តិរបស់យើង' } },
   { id: 'leadership', label: { en: 'Founders & Leadership', km: 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' } },
@@ -159,12 +169,12 @@ watchEffect(() => {
     <section v-else-if="activeSection === 'leadership'" id="leadership" class="section bg-white">
       <div class="container">
         <div class="lead-top-split">
-          <div class="lead-heading-col" data-reveal="left">
+          <div class="lead-heading-col" data-reveal>
             <span class="eyebrow">{{ isKhmer ? 'ស្ថាបនិក និងថ្នាក់ដឹកនាំ' : 'Founders & Leadership' }}</span>
             <h2 class="ab-title">{{ isKhmer ? 'ភាពជាអ្នកដឹកនាំ និងចក្ខុវិស័យស្ថាបនិក' : 'Leadership rooted in Cambodian purpose' }}</h2>
           </div>
 
-          <blockquote class="ab-quote" data-reveal="right" style="--reveal-delay: 80ms">
+          <blockquote class="ab-quote" data-reveal style="--reveal-delay: 80ms">
             <span class="ab-quote-mark" aria-hidden="true">“</span>
             <p>{{ t(aboutContent.foundersMessage.quote) }}</p>
           </blockquote>
@@ -178,28 +188,50 @@ watchEffect(() => {
             data-reveal
             :style="{ '--reveal-delay': `${mIdx * 100}ms` }"
           >
-            <div class="leader-header">
+            <header class="leader-header">
               <div class="leader-monogram" aria-hidden="true">{{ getInitials(member) }}</div>
-              <div class="leader-meta">
+              <div class="leader-title-row">
+                <svg class="leader-ornament" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.5c1.1 2.7 2.8 4.4 5.5 5.5-2.7 1.1-4.4 2.8-5.5 5.5-1.1-2.7-2.8-4.4-5.5-5.5 2.7-1.1 4.4-2.8 5.5-5.5Z"
+                    transform="translate(0 4)"
+                  />
+                  <circle cx="12" cy="4.2" r="1.8" />
+                  <circle cx="12" cy="19.8" r="1.8" />
+                  <circle cx="4.2" cy="12" r="1.8" />
+                  <circle cx="19.8" cy="12" r="1.8" />
+                </svg>
                 <h3>{{ t(member.name) }}</h3>
-                <p v-if="member.role" class="leader-role">{{ t(member.role) }}</p>
-                <p v-if="member.unit" class="leader-unit">{{ t(member.unit) }}</p>
+                <svg class="leader-ornament" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.5c1.1 2.7 2.8 4.4 5.5 5.5-2.7 1.1-4.4 2.8-5.5 5.5-1.1-2.7-2.8-4.4-5.5-5.5 2.7-1.1 4.4-2.8 5.5-5.5Z"
+                    transform="translate(0 4)"
+                  />
+                  <circle cx="12" cy="4.2" r="1.8" />
+                  <circle cx="12" cy="19.8" r="1.8" />
+                  <circle cx="4.2" cy="12" r="1.8" />
+                  <circle cx="19.8" cy="12" r="1.8" />
+                </svg>
               </div>
-            </div>
-
-            <div class="leader-bio">
-              <p v-if="member.bioHeading" class="leader-bio-heading">{{ t(member.bioHeading) }}</p>
+              <p v-if="member.role" class="leader-role">{{ t(member.role) }}</p>
+              <p v-if="member.unit" class="leader-unit">{{ t(member.unit) }}</p>
               <p v-if="member.businessFocus" class="leader-focus">{{ t(member.businessFocus) }}</p>
-              <template v-if="member.bioParagraphs?.length">
+            </header>
+
+            <div class="leader-bio leader-bio-columns">
+              <div
+                v-for="(colParas, cIdx) in splitBioColumns(member)"
+                :key="cIdx"
+                class="leader-bio-col"
+              >
                 <p
-                  v-for="(para, pIdx) in member.bioParagraphs"
+                  v-for="(para, pIdx) in colParas"
                   :key="pIdx"
                   class="leader-bio-para"
                 >
                   {{ t(para) }}
                 </p>
-              </template>
-              <p v-else-if="member.bio" class="leader-bio-para">{{ t(member.bio) }}</p>
+              </div>
             </div>
           </article>
         </div>
@@ -458,11 +490,19 @@ html[lang='km'] .story-body p {
 }
 
 .lead-top-split {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: start;
-  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  max-width: 820px;
+  margin: 0 auto 64px;
+}
+
+.lead-heading-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .lead-heading-col .ab-title {
@@ -471,82 +511,111 @@ html[lang='km'] .story-body p {
 
 .ab-quote {
   position: relative;
-  padding-top: 8px;
+  margin: 0;
+  padding: 0;
+  border-left: none;
+  max-width: 760px;
+  text-align: center;
 }
 
 .ab-quote-mark {
   display: block;
   font-family: var(--font-display-en);
-  font-size: 3.4rem;
-  line-height: 0.7;
-  color: #c9a45c;
-  margin-bottom: 10px;
+  font-size: 2.8rem;
+  line-height: 0.65;
+  color: #a67c35;
+  margin: 0 auto 8px;
 }
 
 .ab-quote p {
   font-family: var(--font-display-en);
-  font-size: clamp(1.22rem, 2.1vw, 1.56rem);
+  font-size: clamp(1.15rem, 1.9vw, 1.42rem);
   color: #481d29;
-  line-height: 1.55;
+  line-height: 1.65;
+  margin: 0;
 }
 
 html[lang='km'] .ab-quote p {
-  font-family: var(--font-display-km);
-  font-size: clamp(1.06rem, 1.8vw, 1.3rem);
-  line-height: 1.85;
+  font-family: var(--font-body-km);
+  font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.95;
+  color: #481d29;
 }
 
 .leader-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  max-width: 1060px;
+  margin: 0 auto;
 }
 
 .leader-showcase {
-  padding-top: 32px;
-  border-top: 1px solid rgba(166, 124, 53, 0.26);
+  padding-top: 56px;
+  border-top: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .leader-header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 20px;
+  text-align: center;
+  gap: 10px;
+  margin-bottom: 40px;
 }
 
 .leader-monogram {
   flex-shrink: 0;
-  width: 76px;
-  height: 76px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background-color: #481d29;
-  border: 2.5px solid #a67c35;
+  border: 2px solid #a67c35;
   color: #e2be76;
   font-family: var(--font-display-en);
-  font-size: 1.7rem;
+  font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 4px;
 }
 
-.leader-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+.leader-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
-.leader-meta h3 {
-  font-size: clamp(1.42rem, 2.2vw, 1.78rem);
+.leader-ornament {
+  width: 20px;
+  height: 20px;
+  color: #a67c35;
+  flex-shrink: 0;
+}
+
+.leader-title-row h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
   color: #481d29;
-  line-height: 1.24;
+  line-height: 1.25;
+  margin: 0;
+}
+
+html[lang='km'] .leader-title-row h3 {
+  font-size: clamp(1.24rem, 2.1vw, 1.68rem);
+  line-height: 1.58;
+  font-weight: 400;
 }
 
 .leader-role {
-  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  font-size: 0.96rem;
   font-weight: 700;
   color: #8c6623;
   line-height: 1.45;
+  margin: 0;
 }
 
 .leader-unit {
@@ -554,49 +623,54 @@ html[lang='km'] .ab-quote p {
   font-weight: 500;
   color: #6b5e64;
   line-height: 1.5;
+  margin: 0;
 }
 
 .leader-bio {
-  margin-top: 18px;
-  padding-left: 96px;
-  font-size: 0.95rem;
-  color: #3f3137;
-  line-height: 1.88;
+  margin-top: 0;
+  padding-left: 0;
+}
+
+.leader-bio-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+  align-items: start;
+}
+
+.leader-bio-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.leader-bio-heading {
-  font-family: var(--font-display-en);
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: #481d29;
-}
-
-html[lang='km'] .leader-bio-heading {
-  font-family: var(--font-display-km);
-  font-size: 1rem;
-  font-weight: 400;
+  gap: 22px;
 }
 
 .leader-focus {
+  max-width: 780px;
+  margin: 4px auto 0;
+  padding: 0;
+  background: none;
+  border: none;
   font-size: 0.88rem;
   font-weight: 600;
   color: #7f5a1b;
-  padding: 10px 14px;
-  background-color: #faf7f1;
-  border-left: 3px solid #a67c35;
-  border-radius: 6px;
   line-height: 1.65;
 }
 
 .leader-bio-para {
   margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.88;
+  color: #44232d;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
 }
 
-html[lang='km'] .leader-bio {
-  line-height: 2;
+html[lang='km'] .leader-bio-para {
+  font-size: 0.98rem;
+  line-height: 1.98;
+  text-align: left;
+  hyphens: none;
 }
 
 .timeline {
@@ -664,8 +738,6 @@ html[lang='km'] .leader-bio {
 
 @media (max-width: 900px) {
   .story-split,
-  .lead-top-split,
-  .leader-grid,
   .rec-editorial-grid,
   .tl-row {
     grid-template-columns: 1fr;
@@ -680,8 +752,8 @@ html[lang='km'] .leader-bio {
   }
 
   .lead-top-split {
-    gap: 20px;
-    margin-bottom: 40px;
+    gap: 18px;
+    margin-bottom: 38px;
   }
 
   .tl-row {
@@ -695,6 +767,23 @@ html[lang='km'] .leader-bio {
 }
 
 @media (max-width: 768px) {
+  .leader-grid {
+    gap: 52px;
+  }
+
+  .leader-showcase {
+    padding-top: 40px;
+  }
+
+  .leader-bio-columns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .leader-bio-col {
+    gap: 18px;
+  }
+
   .subnav-links {
     flex-wrap: nowrap;
     justify-content: flex-start;
@@ -716,13 +805,26 @@ html[lang='km'] .leader-bio {
 
 @media (max-width: 640px) {
   .ab-quote {
-    padding-left: 14px;
-    margin-bottom: 24px;
+    padding: 0;
+    margin-bottom: 0;
+  }
+
+  .leader-header {
+    margin-bottom: 28px;
+  }
+
+  .leader-title-row {
+    gap: 10px;
+  }
+
+  .leader-ornament {
+    width: 16px;
+    height: 16px;
   }
 
   .leader-bio {
     padding-left: 0;
-    margin-top: 18px;
+    margin-top: 0;
   }
 
   .rec-card {

@@ -422,7 +422,7 @@ watchEffect(() => {
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid #d7c7ad;
-  background-color: #ffffff;
+  background-color: var(--card-surface-solid);
   color: #481d29;
   font-size: 0.82rem;
   font-weight: 600;
@@ -436,15 +436,15 @@ watchEffect(() => {
 }
 
 .info-banner {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-top: 3px solid #a67c35;
+  background: var(--card-surface);
+  border: none;
   border-radius: 16px;
   padding: 36px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
+  box-shadow: var(--shadow-soft);
 }
 
 .info-banner h2 {
@@ -467,9 +467,8 @@ watchEffect(() => {
 
 .form-card,
 .side-card {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-top: 3px solid #a67c35;
+  background: var(--card-surface);
+  border: none;
   border-radius: 16px;
   padding: 32px;
   box-shadow: var(--shadow-soft);
@@ -555,7 +554,7 @@ watchEffect(() => {
   border-radius: 8px;
   font-size: 0.94rem;
   color: #272024;
-  background-color: #ffffff;
+  background-color: #fbf7ef;
 }
 
 .field input:focus,

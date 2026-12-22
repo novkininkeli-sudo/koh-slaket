@@ -106,15 +106,15 @@ watchEffect(() => {
 }
 
 .event-meta-box {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-top: 3px solid #a67c35;
+  background: var(--card-surface);
+  border: none;
   border-radius: 14px;
   padding: 26px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+  box-shadow: 0 8px 22px rgba(72, 29, 41, 0.05);
 }
 
 .article-body {

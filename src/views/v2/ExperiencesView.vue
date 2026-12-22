@@ -354,18 +354,19 @@ watchEffect(() => {
 }
 
 .e-card {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
+  background: var(--card-surface);
+  border: none;
   border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .e-card:hover {
   transform: translateY(-4px);
-  border-color: #a67c35;
+  box-shadow: 0 16px 34px rgba(72, 29, 41, 0.12);
 }
 
 .e-card-media {
@@ -434,7 +435,7 @@ watchEffect(() => {
 .e-foot {
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid #efe7d8;
+  border-top: 1px solid rgba(166, 124, 53, 0.24);
   font-size: 0.78rem;
   color: #6b5e64;
 }
@@ -464,10 +465,11 @@ watchEffect(() => {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   gap: 32px;
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
+  background: var(--card-surface);
+  border: none;
   border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 10px 28px rgba(72, 29, 41, 0.06);
 }
 
 .spotlight-box img {

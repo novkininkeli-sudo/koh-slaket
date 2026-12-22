@@ -404,7 +404,7 @@ html[lang='km'] .vms-eyebrow {
   gap: 6px;
   padding: 7px 14px;
   border-radius: 999px;
-  background-color: #ffffff;
+  background-color: var(--card-surface-solid);
   border: 1px solid rgba(166, 124, 53, 0.35);
   color: var(--site-primary, #481d29);
   font-size: 0.82rem;
@@ -426,7 +426,7 @@ html[lang='km'] .vms-eyebrow {
 
 .vms-tab {
   border: 1px solid rgba(166, 124, 53, 0.4);
-  background-color: #ffffff;
+  background-color: var(--card-surface-solid);
   color: var(--site-primary, #481d29);
   font: inherit;
   font-size: 0.84rem;
@@ -452,18 +452,18 @@ html[lang='km'] .vms-eyebrow {
 
 .vms-menu-card {
   position: relative;
-  border: 1px solid rgba(72, 29, 41, 0.12);
+  border: none;
   border-radius: 12px;
   overflow: hidden;
-  background-color: #ffffff;
+  background: var(--card-surface);
   padding: 0;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 6px 18px rgba(72, 29, 41, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .vms-menu-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(166, 124, 53, 0.65);
   box-shadow: 0 12px 26px rgba(72, 29, 41, 0.14);
 }
 

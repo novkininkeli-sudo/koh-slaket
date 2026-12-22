@@ -121,11 +121,12 @@ watchEffect(() => {
 }
 
 .cap-table {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
+  background: var(--card-surface);
+  border: none;
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 24px;
+  box-shadow: 0 8px 22px rgba(72, 29, 41, 0.05);
 }
 
 .cap-row {
@@ -153,10 +154,11 @@ watchEffect(() => {
 }
 
 .v-spec-card {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
+  background: var(--card-surface);
+  border: none;
   border-radius: 12px;
   padding: 20px;
+  box-shadow: 0 8px 22px rgba(72, 29, 41, 0.05);
 }
 
 .v-spec-card h3 {
@@ -171,14 +173,14 @@ watchEffect(() => {
 }
 
 .v-cta-card {
-  background-color: #ffffff;
-  border: 1px solid #e4d9c5;
-  border-top: 3px solid #a67c35;
+  background: var(--card-surface);
+  border: none;
   border-radius: 14px;
   padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow: 0 8px 22px rgba(72, 29, 41, 0.05);
 }
 
 .v-cta-card h3 {
