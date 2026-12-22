@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings, mainNavigation } from '@/data/cms/globalSettings'
 import { businessUnits } from '@/data/cms/businessUnits'
@@ -17,6 +17,17 @@ const mobileOpen = ref(false)
 const mobileExpandedKey = ref(null)
 const searchOpen = ref(false)
 const searchQuery = ref('')
+const searchInputRef = ref(null)
+const visualViewportHeight = ref('')
+
+const quickSearchChips = [
+  { key: 'resort', label: { en: 'Resort', km: 'រមណីយដ្ឋាន' }, query: { en: 'Resort', km: 'រមណីយដ្ឋាន' } },
+  { key: 'dining', label: { en: 'Dining', km: 'ភោជនីយដ្ឋាន' }, query: { en: 'Dining', km: 'ភោជនីយដ្ឋាន' } },
+  { key: 'wellness', label: { en: 'Wellness', km: 'សុខុមាលភាព' }, query: { en: 'Wellness', km: 'សុខុមាលភាព' } },
+  { key: 'davitra', label: { en: 'Davitra Institute', km: 'វិទ្យាស្ថាន ដាវីត្រា' }, query: { en: 'Davitra', km: 'ដាវីត្រា' } },
+  { key: 'wedding', label: { en: 'Weddings', km: 'ពិធីមង្គលការ' }, query: { en: 'Wedding', km: 'មង្គលការ' } },
+  { key: 'studio', label: { en: 'Studio', km: 'ស្ទូឌីយោ' }, query: { en: 'Studio', km: 'ស្ទូឌីយោ' } },
+]
 
 const searchIndex = computed(() => [
   ...businessUnits.map((u) => ({
@@ -69,11 +80,45 @@ const searchResults = computed(() => {
   if (!q) return searchIndex.value.slice(0, 6)
   return searchIndex.value
     .filter((entry) => {
-      const hay = `${entry.title.en} ${entry.title.km} ${entry.desc.en} ${entry.desc.km}`.toLowerCase()
+      const hay = `${entry.type.en} ${entry.type.km} ${entry.title.en} ${entry.title.km} ${entry.desc.en} ${entry.desc.km}`.toLowerCase()
       return hay.includes(q)
     })
-    .slice(0, 8)
+    .slice(0, 10)
 })
+
+function isChipActive(chip) {
+  const q = searchQuery.value.trim().toLowerCase()
+  return Boolean(q) && q === t(chip.query).toLowerCase()
+}
+
+function toggleQuickChip(chip) {
+  if (isChipActive(chip)) {
+    searchQuery.value = ''
+    return
+  }
+  searchQuery.value = t(chip.query)
+  if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+    searchInputRef.value?.blur()
+  }
+}
+
+function clearSearchQuery() {
+  searchQuery.value = ''
+  nextTick(() => {
+    searchInputRef.value?.focus({ preventScroll: true })
+  })
+}
+
+function handleSearchSubmit() {
+  searchInputRef.value?.blur()
+}
+
+function syncVisualViewport() {
+  if (typeof window === 'undefined') return
+  visualViewportHeight.value = window.visualViewport
+    ? `${Math.round(window.visualViewport.height)}px`
+    : ''
+}
 
 function isNavActive(item) {
   const target = lp(item.path)
@@ -128,15 +173,32 @@ watch([mobileOpen, searchOpen], ([isMobile, isSearch]) => {
   }
 })
 
+watch(searchOpen, (isOpen) => {
+  if (!isOpen) {
+    visualViewportHeight.value = ''
+    return
+  }
+  syncVisualViewport()
+  nextTick(() => {
+    searchInputRef.value?.focus({ preventScroll: true })
+  })
+})
+
 onMounted(() => {
   handleScroll()
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('keydown', handleKeydown)
+  if (typeof window !== 'undefined' && window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncVisualViewport)
+  }
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('keydown', handleKeydown)
+  if (typeof window !== 'undefined' && window.visualViewport) {
+    window.visualViewport.removeEventListener('resize', syncVisualViewport)
+  }
   if (typeof document !== 'undefined') {
     document.body.style.overflow = ''
   }
@@ -503,56 +565,122 @@ onUnmounted(() => {
       </transition>
     </Teleport>
 
-    <!-- QUICK SITE SEARCH OVERLAY -->
-    <transition name="ks-fade">
-      <div v-if="searchOpen" class="ks-search-backdrop" @click.self="searchOpen = false">
-        <div class="ks-search-modal" role="dialog" aria-modal="true" aria-label="Search Koh Slaket Group">
-          <div class="ks-search-bar">
-            <input
-              v-model="searchQuery"
-              type="search"
-              autofocus
-              :placeholder="
-                isKhmer
-                  ? 'ស្វែងរកអង្គភាពអាជីវកម្ម ភោជនីយដ្ឋាន ពិធីមង្គលការ ឬកម្មវិធី...'
-                  : 'Search business units, dining, weddings, MICE, wellness, programmes...'
-              "
-            />
-            <button type="button" class="ks-search-close" @click="searchOpen = false">✕</button>
-          </div>
+    <!-- QUICK SITE SEARCH OVERLAY (Luxury Deep Burgundy & Antique Gold) -->
+    <Teleport to="body">
+      <transition name="ks-search-sheet" :duration="{ enter: 360, leave: 240 }">
+        <div
+          v-if="searchOpen"
+          class="ks-search-backdrop"
+          :style="visualViewportHeight ? { '--ks-vv-height': visualViewportHeight } : null"
+          @click.self="searchOpen = false"
+        >
+          <div class="ks-search-modal" role="dialog" aria-modal="true" aria-label="Search Koh Slaket Group">
+            <form class="ks-search-bar" @submit.prevent="handleSearchSubmit">
+              <svg class="ks-search-lead-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                ref="searchInputRef"
+                v-model="searchQuery"
+                type="search"
+                inputmode="search"
+                enterkeyhint="search"
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+                :placeholder="
+                  isKhmer
+                    ? 'ស្វែងរកទីតាំង ភោជនីយដ្ឋាន ឬកម្មវិធី...'
+                    : 'Search units, dining, wellness, events...'
+                "
+              />
+              <button
+                v-if="searchQuery"
+                type="button"
+                class="ks-search-clear"
+                :aria-label="isKhmer ? 'សម្អាត' : 'Clear search'"
+                @click="clearSearchQuery"
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="ks-search-close"
+                :aria-label="isKhmer ? 'បិទ' : 'Close search'"
+                @click="searchOpen = false"
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M5 5l10 10M15 5l-10 10" stroke-linecap="round" />
+                </svg>
+              </button>
+            </form>
 
-          <div class="ks-search-results">
-            <template v-for="item in searchResults" :key="item.to">
-              <a
-                v-if="item.externalUrl"
-                :href="item.externalUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ks-search-item"
-                @click="searchOpen = false"
+            <div class="ks-search-chips" role="group" :aria-label="isKhmer ? 'ពាក្យស្វែងរករហ័ស' : 'Quick search topics'">
+              <button
+                v-for="chip in quickSearchChips"
+                :key="chip.key"
+                type="button"
+                class="ks-search-chip"
+                :class="{ active: isChipActive(chip) }"
+                @click="toggleQuickChip(chip)"
               >
-                <span class="ks-search-type">{{ t(item.type) }}</span>
-                <strong>{{ t(item.title) }} ↗</strong>
-                <p>{{ t(item.desc) }}</p>
-              </a>
-              <RouterLink
-                v-else
-                :to="lp(item.to)"
-                class="ks-search-item"
-                @click="searchOpen = false"
-              >
-                <span class="ks-search-type">{{ t(item.type) }}</span>
-                <strong>{{ t(item.title) }}</strong>
-                <p>{{ t(item.desc) }}</p>
-              </RouterLink>
-            </template>
-            <p v-if="!searchResults.length" class="ks-search-empty">
-              {{ isKhmer ? 'មិនមានលទ្ធផលដែលត្រូវនឹងពាក្យស្វែងរកទេ។' : 'No matching pages found.' }}
-            </p>
+                {{ t(chip.label) }}
+              </button>
+            </div>
+
+            <div class="ks-search-meta">
+              <span v-if="!searchQuery.trim()">
+                {{ isKhmer ? 'ទំព័រពេញនិយម' : 'Popular Destinations' }}
+              </span>
+              <span v-else>
+                {{ isKhmer ? `លទ្ធផល ${searchResults.length}` : `${searchResults.length} results` }}
+              </span>
+            </div>
+
+            <div class="ks-search-results">
+              <template v-for="(item, idx) in searchResults" :key="item.to">
+                <a
+                  v-if="item.externalUrl"
+                  :href="item.externalUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ks-search-item"
+                  :style="{ '--idx': idx }"
+                  @click="searchOpen = false"
+                >
+                  <div class="ks-search-item-body">
+                    <span class="ks-search-type">{{ t(item.type) }}</span>
+                    <strong>{{ t(item.title) }}</strong>
+                    <p>{{ t(item.desc) }}</p>
+                  </div>
+                  <span class="ks-search-arrow" aria-hidden="true">↗</span>
+                </a>
+                <RouterLink
+                  v-else
+                  :to="lp(item.to)"
+                  class="ks-search-item"
+                  :style="{ '--idx': idx }"
+                  @click="searchOpen = false"
+                >
+                  <div class="ks-search-item-body">
+                    <span class="ks-search-type">{{ t(item.type) }}</span>
+                    <strong>{{ t(item.title) }}</strong>
+                    <p>{{ t(item.desc) }}</p>
+                  </div>
+                  <span class="ks-search-arrow" aria-hidden="true">→</span>
+                </RouterLink>
+              </template>
+              <p v-if="!searchResults.length" class="ks-search-empty">
+                {{ isKhmer ? 'មិនមានលទ្ធផលដែលត្រូវនឹងពាក្យស្វែងរកទេ។' : 'No matching pages found.' }}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </transition>
+      </transition>
+    </Teleport>
   </header>
 </template>
 
@@ -1326,114 +1454,340 @@ html[lang='km'] .ks-drawer-label {
   }
 }
 
-/* SEARCH MODAL */
+/* SEARCH MODAL — LUXURY DEEP BURGUNDY & ANTIQUE GOLD */
 .ks-search-backdrop {
   pointer-events: auto;
   position: fixed;
   inset: 0;
-  background-color: rgba(39, 32, 36, 0.56);
-  backdrop-filter: blur(4px);
-  z-index: 90;
+  color-scheme: dark;
+  background-color: rgba(18, 6, 10, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1001;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 96px 16px 24px;
+  padding: 88px 16px 24px;
 }
 
 .ks-search-modal {
+  color-scheme: dark;
   width: 100%;
-  max-width: 640px;
-  max-height: min(78vh, 80dvh);
+  max-width: 660px;
+  max-height: min(80vh, 82dvh);
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #dfd3be;
-  box-shadow: 0 28px 70px rgba(24, 9, 14, 0.3);
+  background: linear-gradient(168deg, #481d29 0%, #3a1520 58%, #2e1019 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(226, 190, 118, 0.34);
+  box-shadow: 0 28px 72px rgba(12, 4, 7, 0.56);
+  color: #f7f2e8;
   overflow: hidden;
 }
 
 .ks-search-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border-bottom: 1px solid #ebe2d2;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(226, 190, 118, 0.22);
+  flex-shrink: 0;
+}
+
+.ks-search-lead-ico {
+  width: 20px;
+  height: 20px;
+  color: #e2be76;
+  flex-shrink: 0;
 }
 
 .ks-search-bar input {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
-  font-size: 1rem;
-  color: #272024;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #fbf5e8;
+  caret-color: #e2be76;
+  color-scheme: dark;
   background: transparent;
+  font-family: inherit;
+}
+
+.ks-search-bar input::placeholder {
+  color: rgba(226, 190, 118, 0.62);
+}
+
+.ks-search-bar input::-webkit-search-decoration,
+.ks-search-bar input::-webkit-search-cancel-button,
+.ks-search-bar input::-webkit-search-results-button,
+.ks-search-bar input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.ks-search-clear {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(226, 190, 118, 0.14);
+  color: #e8ca89;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ks-search-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ks-search-clear:hover {
+  background: rgba(226, 190, 118, 0.26);
+  color: #fbf5e8;
 }
 
 .ks-search-close {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1px solid #dfd3be;
-  background: #faf7f1;
-  color: #481d29;
+  border: 1px solid rgba(226, 190, 118, 0.35);
+  background: rgba(226, 190, 118, 0.08);
+  color: #e8ca89;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.ks-search-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ks-search-close:hover {
+  border-color: #e2be76;
+  background: rgba(226, 190, 118, 0.18);
+  color: #f6e1b2;
+}
+
+/* Quick-tap chips */
+.ks-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(226, 190, 118, 0.14);
+  flex-shrink: 0;
+}
+
+.ks-search-chip {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 190, 118, 0.32);
+  background: rgba(226, 190, 118, 0.08);
+  color: #e8ca89;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+html[lang='km'] .ks-search-chip {
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.ks-search-chip:hover {
+  border-color: rgba(226, 190, 118, 0.65);
+  background: rgba(226, 190, 118, 0.16);
+  color: #f6e1b2;
+}
+
+.ks-search-chip.active {
+  background: linear-gradient(135deg, #c69a4a 0%, #a67c35 100%);
+  border-color: #e2be76;
+  color: #272024;
   font-weight: 700;
 }
 
+.ks-search-chip:active {
+  transform: scale(0.97);
+}
+
+.ks-search-meta {
+  padding: 12px 20px 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(226, 190, 118, 0.7);
+  flex-shrink: 0;
+}
+
+html[lang='km'] .ks-search-meta {
+  font-size: 0.76rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .ks-search-results {
-  max-height: 60vh;
+  max-height: 56vh;
   overflow-y: auto;
-  padding: 10px;
+  padding: 4px 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .ks-search-item {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 11px 14px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
   border-radius: 10px;
-  transition: background-color 0.16s ease;
+  border-bottom: 1px solid rgba(226, 190, 118, 0.12);
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
-.ks-search-item:hover {
-  background-color: #f7f2e8;
+.ks-search-item:last-child {
+  border-bottom-color: transparent;
+}
+
+.ks-search-item:hover,
+.ks-search-item:focus-visible {
+  background-color: rgba(226, 190, 118, 0.1);
+}
+
+.ks-search-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
 }
 
 .ks-search-type {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #a67c35;
+  color: #d4ac5e;
+}
+
+html[lang='km'] .ks-search-type {
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .ks-search-item strong {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #f3ddb0;
+  line-height: 1.4;
+}
+
+html[lang='km'] .ks-search-item strong {
   font-size: 0.94rem;
-  color: #481d29;
+  line-height: 1.62;
+  font-weight: 500;
 }
 
 .ks-search-item p {
-  font-size: 0.8rem;
-  color: #5c5056;
+  font-size: 0.82rem;
+  color: rgba(247, 242, 232, 0.74);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+html[lang='km'] .ks-search-item p {
+  font-size: 0.82rem;
+  line-height: 1.68;
+}
+
+.ks-search-arrow {
+  color: #e2be76;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.ks-search-item:hover .ks-search-arrow {
+  transform: translateX(3px);
+  color: #f6e1b2;
 }
 
 .ks-search-empty {
-  padding: 20px;
+  padding: 28px 18px;
   text-align: center;
-  color: #5c5056;
+  color: rgba(226, 190, 118, 0.82);
+  font-size: 0.9rem;
 }
 
-.ks-fade-enter-active,
-.ks-fade-leave-active {
-  transition: opacity 0.2s ease;
+/* Search sheet transition */
+.ks-search-sheet-enter-active,
+.ks-search-sheet-leave-active {
+  transition: opacity 0.26s ease;
 }
 
-.ks-fade-enter-from,
-.ks-fade-leave-to {
+.ks-search-sheet-enter-active .ks-search-modal {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+}
+
+.ks-search-sheet-leave-active .ks-search-modal {
+  transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease;
+}
+
+.ks-search-sheet-enter-from,
+.ks-search-sheet-leave-to {
   opacity: 0;
+}
+
+.ks-search-sheet-enter-from .ks-search-modal,
+.ks-search-sheet-leave-to .ks-search-modal {
+  transform: translateY(-16px) scale(0.985);
+  opacity: 0;
+}
+
+.ks-search-sheet-enter-active .ks-search-item {
+  transition: opacity 0.28s ease calc(min(var(--idx, 0), 6) * 32ms),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) calc(min(var(--idx, 0), 6) * 32ms),
+    background-color 0.18s ease;
+}
+
+.ks-search-sheet-enter-from .ks-search-item {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-search-sheet-enter-active,
+  .ks-search-sheet-leave-active,
+  .ks-search-sheet-enter-active .ks-search-modal,
+  .ks-search-sheet-leave-active .ks-search-modal,
+  .ks-search-sheet-enter-active .ks-search-item {
+    transition: none !important;
+  }
 }
 
 @media (max-width: 1480px) {
@@ -1568,17 +1922,45 @@ html[lang='km'] .ks-drawer-label {
   }
 
   .ks-search-backdrop {
-    padding: 16px 12px;
+    padding: 0;
+    align-items: stretch;
+    height: var(--ks-vv-height, 100dvh);
   }
 
   .ks-search-modal {
-    max-height: 84dvh;
-    border-radius: 14px;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    border: none;
+  }
+
+  .ks-search-bar {
+    padding: max(14px, env(safe-area-inset-top)) 16px 14px;
+  }
+
+  .ks-search-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 16px;
+  }
+
+  .ks-search-chips::-webkit-scrollbar {
+    display: none;
   }
 
   .ks-search-results {
     max-height: none;
     flex: 1;
+    padding: 8px 14px max(18px, env(safe-area-inset-bottom));
+  }
+
+  .ks-search-sheet-enter-from .ks-search-modal,
+  .ks-search-sheet-leave-to .ks-search-modal {
+    transform: translateY(18px);
+    opacity: 0;
   }
 }
 
