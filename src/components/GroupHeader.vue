@@ -709,11 +709,11 @@ onUnmounted(() => {
   padding: 0 18px;
   height: 64px;
   border-radius: 18px;
-  background-color: rgba(251, 246, 236, 0.92);
+  background-color: rgba(72, 29, 41, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(166, 124, 53, 0.34);
-  box-shadow: 0 10px 30px rgba(38, 11, 20, 0.1);
+  border: 1px solid rgba(201, 161, 82, 0.44);
+  box-shadow: 0 12px 32px rgba(24, 9, 14, 0.28);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -725,9 +725,9 @@ onUnmounted(() => {
 }
 
 .ks-header.scrolled .ks-header-inner {
-  background-color: rgba(251, 246, 236, 0.98);
-  border-color: rgba(166, 124, 53, 0.52);
-  box-shadow: 0 14px 38px rgba(38, 11, 20, 0.14);
+  background-color: rgba(72, 29, 41, 0.98);
+  border-color: rgba(226, 190, 118, 0.58);
+  box-shadow: 0 16px 40px rgba(20, 7, 12, 0.36);
 }
 
 .ks-brand {
@@ -743,9 +743,9 @@ onUnmounted(() => {
   height: 36px;
   flex-shrink: 0;
   border-radius: 9px;
-  background: linear-gradient(135deg, #481d29 0%, #632839 100%);
+  background: rgba(54, 20, 30, 0.72);
   color: #e2be76;
-  border: 1px solid rgba(166, 124, 53, 0.65);
+  border: 1px solid #c9a152;
   display: grid;
   place-items: center;
   font-family: var(--font-display-en);
@@ -763,7 +763,7 @@ onUnmounted(() => {
 .ks-brand-text strong {
   font-family: var(--font-display-en);
   font-size: 1.02rem;
-  color: #481d29;
+  color: #e2be76;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -783,7 +783,7 @@ html[lang='km'] .ks-brand-text strong {
   font-size: 0.62rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #7f5a1b;
+  color: #c9a152;
 }
 
 html[lang='km'] .ks-brand-text small {
@@ -810,11 +810,12 @@ html[lang='km'] .ks-brand-text small {
   gap: 4px;
   padding: 7px 7px;
   border-radius: 10px;
+  border: 1px solid transparent;
   font-size: 0.76rem;
   font-weight: 600;
-  color: #3a3035;
+  color: rgba(226, 190, 118, 0.9);
   white-space: nowrap;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 html[lang='km'] .ks-nav-link {
@@ -829,8 +830,8 @@ html[lang='km'] .ks-nav-link {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #a67c35;
-  opacity: 0.92;
+  color: #c9a152;
+  opacity: 0.9;
   transition: opacity 0.18s ease, color 0.18s ease;
 }
 
@@ -840,29 +841,31 @@ html[lang='km'] .ks-nav-link {
 }
 
 .ks-nav-link:hover {
-  color: #481d29;
-  background-color: #f3e6cc;
+  color: #f6e1b2;
+  background-color: rgba(226, 190, 118, 0.12);
 }
 
 .ks-nav-link:hover .ks-nav-ico {
   opacity: 1;
-  color: #8f6724;
+  color: #f6e1b2;
 }
 
 .ks-nav-link.active {
-  color: #481d29;
-  background-color: #efe2c6;
+  color: #f6e1b2;
+  background-color: rgba(226, 190, 118, 0.16);
+  border-color: rgba(226, 190, 118, 0.38);
 }
 
 .ks-nav-link.active .ks-nav-ico {
   opacity: 1;
-  color: #8f6724;
+  color: #f6e1b2;
 }
 
 .ks-chev {
   width: 11px;
   height: 11px;
-  opacity: 0.65;
+  color: #c9a152;
+  opacity: 0.8;
   transition: transform 0.2s ease;
 }
 
@@ -896,11 +899,11 @@ html[lang='km'] .ks-nav-link {
 
 .ks-dropdown-panel {
   min-width: 265px;
-  background-color: #ffffff;
-  border: 1px solid #e6dcc8;
+  background: linear-gradient(170deg, #481d29 0%, #3a1520 100%);
+  border: 1px solid rgba(201, 161, 82, 0.4);
   border-radius: 14px;
   padding: 10px;
-  box-shadow: 0 20px 50px rgba(39, 32, 36, 0.14);
+  box-shadow: 0 22px 54px rgba(18, 6, 10, 0.44);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -916,18 +919,18 @@ html[lang='km'] .ks-nav-link {
 }
 
 .ks-dd-link:hover {
-  background-color: #f7f2e8;
+  background-color: rgba(226, 190, 118, 0.12);
 }
 
 .ks-dd-title {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #481d29;
+  color: #e8ca89;
 }
 
 .ks-dd-desc {
   font-size: 0.74rem;
-  color: #5c5056;
+  color: rgba(226, 190, 118, 0.78);
   line-height: 1.4;
 }
 
@@ -942,9 +945,9 @@ html[lang='km'] .ks-nav-link {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(166, 124, 53, 0.42);
-  background-color: #f7f2e8;
-  color: #481d29;
+  border: 1px solid rgba(201, 161, 82, 0.45);
+  background-color: rgba(54, 20, 30, 0.6);
+  color: #e2be76;
   display: grid;
   place-items: center;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -956,15 +959,15 @@ html[lang='km'] .ks-nav-link {
 }
 
 .ks-icon-btn:hover {
-  background-color: #481d29;
-  color: #e8ca89;
-  border-color: #a67c35;
+  background-color: rgba(226, 190, 118, 0.18);
+  color: #f6e1b2;
+  border-color: #e2be76;
 }
 
 .ks-lang-switch {
   display: inline-flex;
-  background-color: #f3e6cc;
-  border: 1px solid rgba(166, 124, 53, 0.42);
+  background-color: rgba(54, 20, 30, 0.75);
+  border: 1px solid rgba(201, 161, 82, 0.45);
   border-radius: 999px;
   padding: 2px;
 }
@@ -976,13 +979,13 @@ html[lang='km'] .ks-nav-link {
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #52464c;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  color: rgba(226, 190, 118, 0.8);
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .ks-lang-btn.active {
-  background-color: #481d29;
-  color: #e8ca89;
+  background: linear-gradient(135deg, #c69a4a 0%, #a67c35 100%);
+  color: #272024;
 }
 
 .ks-cta-btn {
@@ -992,7 +995,7 @@ html[lang='km'] .ks-nav-link {
   padding: 8px 15px;
   border-radius: 999px;
   background: linear-gradient(135deg, #c69a4a 0%, #a67c35 100%);
-  border: 1px solid #a67c35;
+  border: 1px solid rgba(226, 190, 118, 0.75);
   color: #272024;
   font-size: 0.77rem;
   font-weight: 700;
@@ -1015,16 +1018,16 @@ html[lang='km'] .ks-nav-link {
   width: 40px;
   height: 40px;
   padding: 0 10px;
-  border: 1px solid rgba(166, 124, 53, 0.42);
+  border: 1px solid rgba(201, 161, 82, 0.45);
   border-radius: 10px;
-  background-color: #f7f2e8;
+  background-color: rgba(54, 20, 30, 0.6);
 }
 
 .ks-mobile-toggle span {
   display: block;
   height: 2px;
   width: 100%;
-  background-color: #481d29;
+  background-color: #e2be76;
   transition: transform 0.22s ease;
 }
 
