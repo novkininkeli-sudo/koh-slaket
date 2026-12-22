@@ -132,8 +132,8 @@ export const mainNavigation = [
       },
       {
         path: '/business-units/davitra-institute',
-        label: { en: 'Davitra Institute', km: 'វិទ្យាស្ថាន ដាវីត្រា' },
-        desc: { en: 'Education, hospitality training & leadership', km: 'ការអប់រំ ការបណ្តុះបណ្តាលវិជ្ជាជីវៈ និងភាពជាអ្នកដឹកនាំ' },
+        label: { en: 'Education', km: 'ការអប់រំ' },
+        desc: { en: 'Davitra Institute', km: 'វិទ្យាស្ថាន ដាវីត្រា' },
       },
       {
         path: '/business-units/media-entertainment',
@@ -143,8 +143,8 @@ export const mainNavigation = [
       {
         path: '/business-units/harmony-development',
         externalUrl: 'https://www.kouprengpret.com/',
-        label: { en: 'Harmony Development Center', km: 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
-        desc: { en: 'Kou Preng Pret — Couple, Career & Family', km: 'គូព្រេងព្រឹទ្ធ — ជីវិតគូ អាជីព និងគ្រួសារ' },
+        label: { en: 'Harmony Center', km: 'មជ្ឈមណ្ឌលសុខដុមរមនា' },
+        desc: { en: 'KouPrenGPret — Couple, Career & Family', km: 'គូព្រេងព្រឹទ្ធ — ជីវិតគូ អាជីព និងគ្រួសារ' },
       },
     ],
   },
