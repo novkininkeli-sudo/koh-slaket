@@ -3,6 +3,7 @@ import realLotusFood from '@/assets/images/Food & Beverage/2. LotusPond (done)/L
 import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
 import realWellnessOvernight from '@/assets/images/wellness/overnight-reset.webp'
 import realRecordingStudio from '@/assets/images/6-Recording Studio/studio2.webp'
+import realHarmonyRetreat2027 from '@/assets/images/events/harmony-retreat-2027.webp'
 
 /**
  * Reusable CMS Content Types: News/Stories, Events (with auto-archival),
@@ -97,7 +98,7 @@ export const eventsList = [
     archiveDate: '2027-01-18',
     organiser: { en: 'Kou Preng Pret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
     venue: { en: 'Harmony Hall & Lakeside Gardens, Koh Slaket', km: 'សាលសុខដុមរមនា និងសួនមាត់ទឹក កោះស្លាកែត' },
-    image: '/images/pillar-harmony.jpg',
+    image: realHarmonyRetreat2027,
     title: {
       en: 'New Year Couple & Family Harmony Retreat 2027',
       km: 'កម្មវិធីសម្រាកសុខដុមរមនា ជីវិតគូ និងគ្រួសារ ឆ្នាំថ្មី ២០២៧',

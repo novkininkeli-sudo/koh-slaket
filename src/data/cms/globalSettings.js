@@ -51,8 +51,8 @@ export const globalSettings = {
   },
   contact: {
     address: {
-      en: 'Kien Svay District, Kandal Province, Cambodia (approx. 20 minutes from Phnom Penh)',
-      km: 'ស្រុកកៀនស្វាយ ខេត្តកណ្តាល ប្រទេសកម្ពុជា (ចម្ងាយប្រមាណ ២០ នាទីពីរាជធានីភ្នំពេញ)',
+      en: 'Koh Slaket Studios, National Road 1, Phum Dey Eth Koh Phos, Khum Dey Eth, Kien Svay District, Kandal Province, Cambodia (approx. 20 minutes from Phnom Penh)',
+      km: 'កោះស្លាកែតស្ទូឌីយោ ផ្លូវជាតិលេខ ១ ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល ប្រទេសកម្ពុជា ( ចម្ងាយប្រមាណ ២០នាទី ពីរាជធានីភ្នំពេញ )',
     },
     phone: '+855 23 000 000',
     phoneNote: {
@@ -69,7 +69,8 @@ export const globalSettings = {
       en: 'Kien Svay, Kandal Province — Koh Slaket Flagship Destination',
       km: 'ស្រុកកៀនស្វាយ ខេត្តកណ្តាល — គោលដៅធំ កោះស្លាកែត',
     },
-    mapUrl: 'https://maps.google.com/?q=Kien+Svay,Kandal,Cambodia',
+    mapUrl:
+      'https://www.google.com/maps/place/Koh+slaket+resort,+081003,+Davitra+Institute,+National+street1+Dey+Et+Koh+Phos+Village,+Dey+Et+Commune,+Kien+Svay+081003/data=!4m2!3m1!1s0x310bfd4456fa473b:0x351404f6acd4de19!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBzI2LjMyLjYYACDXggMqnwEsOTQyNjc3MjcsOTQyOTIxOTUsOTQyOTk1MzIsMTAwNzk2NDk4LDEwMDc5Nzc2MSwxMDA3OTY1MzUsOTQyODA1NzYsOTQyMDczOTQsOTQyMDc1MDYsOTQyMDg1MDYsOTQyMTg2NTMsOTQyMjk4MzksOTQyNzUxNjgsOTQyNzk2MTksMTAwODE1NjQwLDEwMDgyMDIzNywxMDA4MjI0ODlCAktI&skid=6c5d870b-4a55-4b1d-8274-67cfe9367022&g_st=atm',
     responseSla: {
       en: 'Our responsible unit team responds within one business day.',
       km: 'ក្រុមការងារទទួលខុសត្រូវរបស់យើងនឹងឆ្លើយតបវិញក្នុងរយៈពេល ១ ថ្ងៃធ្វើការ។',
