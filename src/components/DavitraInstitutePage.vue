@@ -240,7 +240,7 @@ function photoAt(index) {
   display: flex;
   align-items: flex-end;
   padding: calc(var(--header-offset, 94px) + 74px) 0 60px;
-  background-color: #102a57;
+  background-color: #2f121a;
   color: #ffffff;
   border-bottom: 3px solid #a67c35;
   overflow: hidden;
@@ -263,9 +263,9 @@ function photoAt(index) {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(10, 18, 34, 0.14) 0%,
-    rgba(10, 18, 34, 0.06) 44%,
-    rgba(10, 20, 40, 0.58) 100%
+    rgba(24, 10, 15, 0.14) 0%,
+    rgba(24, 10, 15, 0.06) 44%,
+    rgba(36, 14, 21, 0.58) 100%
   );
 }
 
@@ -352,13 +352,13 @@ html[lang='km'] .di-eyebrow {
 
 .di-sec-title {
   font-size: clamp(1.6rem, 3vw, 2.35rem);
-  color: #153a7b;
+  color: #481d29;
   margin-bottom: 42px;
 }
 
 .di-sub-title {
   font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-  color: #153a7b;
+  color: #481d29;
   margin-bottom: 24px;
 }
 
@@ -388,7 +388,7 @@ html[lang='km'] .di-eyebrow {
 
 .di-split-text h3 {
   font-size: clamp(1.35rem, 2.3vw, 1.8rem);
-  color: #153a7b;
+  color: #481d29;
   line-height: 1.3;
 }
 
@@ -407,7 +407,7 @@ html[lang='km'] .di-body-para {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 4px;
-  background-color: #eef1f6;
+  background-color: #f3ede2;
 }
 
 .di-split-media img {
@@ -452,14 +452,14 @@ html[lang='km'] .di-body-para {
 .di-values-block {
   margin-top: 76px;
   padding-top: 56px;
-  border-top: 1px solid rgba(21, 58, 123, 0.14);
+  border-top: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .di-values-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 52px;
-  border-top: 1px solid rgba(21, 58, 123, 0.14);
+  border-top: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .di-val-row {
@@ -467,7 +467,7 @@ html[lang='km'] .di-body-para {
   grid-template-columns: 38px 1fr;
   gap: 14px;
   padding: 24px 0;
-  border-bottom: 1px solid rgba(21, 58, 123, 0.12);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.22);
   align-items: start;
 }
 
@@ -481,7 +481,7 @@ html[lang='km'] .di-body-para {
 
 .di-val-body h4 {
   font-size: 1.18rem;
-  color: #153a7b;
+  color: #481d29;
   margin-bottom: 6px;
   line-height: 1.35;
 }
@@ -506,7 +506,7 @@ html[lang='km'] .di-body-para {
   color: #481d29;
   margin-bottom: 34px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(72, 29, 41, 0.18);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.3);
 }
 
 .di-prog-head {
@@ -518,7 +518,7 @@ html[lang='km'] .di-body-para {
 
 .di-prog-head h4 {
   font-size: clamp(1.24rem, 2.1vw, 1.55rem);
-  color: #153a7b;
+  color: #481d29;
   line-height: 1.32;
 }
 
@@ -527,7 +527,7 @@ html[lang='km'] .di-body-para {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #8f6823;
+  color: #a67c35;
 }
 
 html[lang='km'] .di-status-text {
@@ -539,7 +539,7 @@ html[lang='km'] .di-status-text {
 .di-duration {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #481d29;
+  color: #8c6623;
 }
 
 .di-dl {
@@ -593,7 +593,7 @@ html[lang='km'] .di-dl-row dt {
   align-items: baseline;
   gap: 10px;
   padding: 6px 0;
-  border-bottom: 1px solid rgba(21, 58, 123, 0.1);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.2);
   font-size: 0.92rem;
   color: #272024;
   line-height: 1.55;
@@ -609,7 +609,7 @@ html[lang='km'] .di-dl-row dt {
 
 .di-skills-block {
   padding-top: 44px;
-  border-top: 1px solid rgba(21, 58, 123, 0.14);
+  border-top: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .di-tracks-grid {
@@ -626,7 +626,7 @@ html[lang='km'] .di-dl-row dt {
 
 .di-track-col h5 {
   font-size: 1.04rem;
-  color: #153a7b;
+  color: #481d29;
   margin-bottom: 14px;
   line-height: 1.48;
 }

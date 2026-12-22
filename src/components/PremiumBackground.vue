@@ -120,25 +120,25 @@ onBeforeUnmount(() => {
     >
       <defs>
         <linearGradient id="ksBgFacetBurgundy" x1="-220" y1="-160" x2="660" y2="520" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#481D29" stop-opacity="0.045" />
-          <stop offset="100%" stop-color="#481D29" stop-opacity="0.006" />
+          <stop offset="0%" stop-color="#481D29" stop-opacity="0.032" />
+          <stop offset="100%" stop-color="#481D29" stop-opacity="0.004" />
         </linearGradient>
 
         <linearGradient id="ksBgFacetGold" x1="1680" y1="1080" x2="800" y2="360" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#A67C35" stop-opacity="0.058" />
-          <stop offset="100%" stop-color="#A67C35" stop-opacity="0.008" />
+          <stop offset="0%" stop-color="#A67C35" stop-opacity="0.075" />
+          <stop offset="100%" stop-color="#A67C35" stop-opacity="0.012" />
         </linearGradient>
 
         <linearGradient id="ksBgWaveGold" x1="-260" y1="980" x2="1700" y2="180" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#A67C35" stop-opacity="0.056" />
-          <stop offset="55%" stop-color="#D4AC5E" stop-opacity="0.034" />
-          <stop offset="100%" stop-color="#A67C35" stop-opacity="0.01" />
+          <stop offset="0%" stop-color="#A67C35" stop-opacity="0.072" />
+          <stop offset="55%" stop-color="#C99E4E" stop-opacity="0.044" />
+          <stop offset="100%" stop-color="#DFBE7A" stop-opacity="0.012" />
         </linearGradient>
 
         <linearGradient id="ksBgWaveBurgundy" x1="1720" y1="820" x2="-260" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#481D29" stop-opacity="0.036" />
-          <stop offset="60%" stop-color="#481D29" stop-opacity="0.016" />
-          <stop offset="100%" stop-color="#481D29" stop-opacity="0.004" />
+          <stop offset="0%" stop-color="#481D29" stop-opacity="0.028" />
+          <stop offset="60%" stop-color="#481D29" stop-opacity="0.012" />
+          <stop offset="100%" stop-color="#481D29" stop-opacity="0.003" />
         </linearGradient>
       </defs>
 
@@ -155,8 +155,8 @@ onBeforeUnmount(() => {
           />
           <path
             d="M 960 -220 L 1780 -220 L 1780 360 Z"
-            fill="#481D29"
-            fill-opacity="0.018"
+            fill="#A67C35"
+            fill-opacity="0.032"
           />
         </g>
       </g>
@@ -215,8 +215,8 @@ onBeforeUnmount(() => {
   right: -16%;
   background: radial-gradient(
     ellipse at center,
-    rgba(196, 152, 74, 0.15) 0%,
-    rgba(212, 172, 94, 0.06) 42%,
+    rgba(198, 154, 74, 0.19) 0%,
+    rgba(198, 154, 74, 0.075) 42%,
     transparent 72%
   );
   animation: ksFloatGlowGold 13s ease-in-out infinite alternate;
@@ -227,8 +227,8 @@ onBeforeUnmount(() => {
   left: -16%;
   background: radial-gradient(
     ellipse at center,
-    rgba(72, 29, 41, 0.095) 0%,
-    rgba(166, 124, 53, 0.042) 44%,
+    rgba(166, 124, 53, 0.11) 0%,
+    rgba(72, 29, 41, 0.055) 44%,
     transparent 72%
   );
   animation: ksFloatGlowBurgundy 16s ease-in-out infinite alternate;

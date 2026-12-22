@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
+import BaseCategoryFilter from '@/components/BaseCategoryFilter.vue'
 
 const props = defineProps({
   eyebrow: {
@@ -66,6 +67,14 @@ const viewerItems = computed(() =>
   })),
 )
 
+const filterOptions = computed(() =>
+  props.categories.map((cat) => ({
+    id: cat.id,
+    label: t(cat.label),
+    count: cat.items.length,
+  })),
+)
+
 function selectCategory(id) {
   if (activeCatId.value === id) return
   activeCatId.value = id
@@ -90,21 +99,14 @@ function closeLightbox() {
       <p v-if="subtitle" class="mcg-sub">{{ t(subtitle) }}</p>
     </div>
 
-    <div v-if="categories.length > 1" class="mcg-tabs" role="tablist">
-      <button
-        v-for="cat in categories"
-        :key="cat.id"
-        type="button"
-        role="tab"
-        class="mcg-tab"
-        :class="{ active: activeCategory?.id === cat.id }"
-        :aria-selected="activeCategory?.id === cat.id"
-        @click="selectCategory(cat.id)"
-      >
-        <span>{{ t(cat.label) }}</span>
-        <span class="mcg-count">{{ cat.items.length }}</span>
-      </button>
-    </div>
+    <BaseCategoryFilter
+      v-if="categories.length > 1"
+      :options="filterOptions"
+      :model-value="activeCategory?.id || ''"
+      :aria-label="isKhmer ? 'ប្រភេទរូបភាព' : 'Gallery categories'"
+      :mobile-label="isKhmer ? 'ជ្រើសរើសប្រភេទ' : 'Category'"
+      @update:model-value="selectCategory"
+    />
 
     <div class="mcg-grid">
       <button

@@ -98,7 +98,7 @@ const { isKhmer, t, lp } = useSiteLocale()
   position: relative;
   z-index: 2;
   background-color: #481d29;
-  color: #f7f2e8;
+  color: #d4ac5e;
   border-top: 3px solid #a67c35;
   padding-top: 64px;
 }
@@ -121,7 +121,7 @@ const { isKhmer, t, lp } = useSiteLocale()
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  border: 1px solid #d4ac5e;
+  border: 1px solid #c9a152;
   color: #e2be76;
   display: grid;
   place-items: center;
@@ -131,25 +131,36 @@ const { isKhmer, t, lp } = useSiteLocale()
 
 .ks-footer-logo h3 {
   font-size: 1.35rem;
-  color: #ffffff;
+  color: #e2be76;
+}
+
+html[lang='km'] .ks-footer-logo h3 {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: 1.12rem;
+  line-height: 1.5;
 }
 
 .ks-footer-tag {
   font-size: 0.78rem;
-  color: #e2be76;
+  color: #c9a152;
   letter-spacing: 0.08em;
 }
 
 .ks-footer-desc {
   font-size: 0.9rem;
-  color: rgba(247, 242, 232, 0.88);
+  color: rgba(226, 190, 118, 0.9);
   margin-bottom: 14px;
 }
 
 .ks-footer-meta {
   font-size: 0.82rem;
-  color: rgba(247, 242, 232, 0.78);
+  color: rgba(212, 172, 94, 0.85);
   margin-bottom: 6px;
+}
+
+.ks-footer-meta strong {
+  color: #e2be76;
 }
 
 .ks-footer-col h4 {
@@ -158,7 +169,7 @@ const { isKhmer, t, lp } = useSiteLocale()
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #e2be76;
+  color: #e8ca89;
   margin-bottom: 14px;
 }
 
@@ -180,18 +191,19 @@ html[lang='km'] .ks-footer-col h4 {
   display: inline-block;
   padding: 2px 0;
   font-size: 0.88rem;
-  color: rgba(247, 242, 232, 0.86);
+  color: rgba(226, 190, 118, 0.88);
   overflow-wrap: anywhere;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .ks-footer-col a:hover {
-  color: #e2be76;
+  color: #f6e1b2;
+  transform: translateX(2px);
 }
 
 .ks-footer-bottom {
   background-color: #36141e;
-  border-top: 1px solid rgba(226, 190, 118, 0.24);
+  border-top: 1px solid rgba(212, 172, 94, 0.24);
   padding: 18px 0;
 }
 
@@ -202,7 +214,7 @@ html[lang='km'] .ks-footer-col h4 {
   gap: 16px;
   flex-wrap: wrap;
   font-size: 0.78rem;
-  color: rgba(247, 242, 232, 0.72);
+  color: rgba(212, 172, 94, 0.8);
 }
 
 @media (max-width: 980px) {

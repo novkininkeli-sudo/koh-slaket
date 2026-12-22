@@ -289,10 +289,10 @@ watchEffect(() => {
 }
 
 .subnav-bar {
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(251, 246, 236, 0.88);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(72, 29, 41, 0.12);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
   padding: 16px 0 0;
 }
 
@@ -504,7 +504,7 @@ html[lang='km'] .ab-quote p {
 
 .leader-showcase {
   padding-top: 32px;
-  border-top: 1px solid rgba(72, 29, 41, 0.14);
+  border-top: 1px solid rgba(166, 124, 53, 0.26);
 }
 
 .leader-header {
@@ -600,7 +600,7 @@ html[lang='km'] .leader-bio {
 }
 
 .timeline {
-  border-top: 1px solid rgba(72, 29, 41, 0.16);
+  border-top: 1px solid rgba(166, 124, 53, 0.26);
 }
 
 .tl-row {
@@ -608,7 +608,7 @@ html[lang='km'] .leader-bio {
   grid-template-columns: 140px 1fr;
   gap: 28px;
   padding: 28px 0;
-  border-bottom: 1px solid rgba(72, 29, 41, 0.12);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.26);
   align-items: start;
 }
 
@@ -718,6 +718,11 @@ html[lang='km'] .leader-bio {
   .ab-quote {
     padding-left: 14px;
     margin-bottom: 24px;
+  }
+
+  .leader-bio {
+    padding-left: 0;
+    margin-top: 18px;
   }
 
   .rec-card {

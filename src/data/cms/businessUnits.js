@@ -164,7 +164,7 @@ export const businessUnits = [
   {
     slug: 'wellness',
     unitNumber: '02',
-    accentColor: '#1E4026',
+    accentColor: '#481D29',
     logo: mediaAssets.logoWellness,
     name: {
       en: 'Koh Slaket Wellness',
@@ -295,7 +295,7 @@ export const businessUnits = [
   {
     slug: 'davitra-institute',
     unitNumber: '03',
-    accentColor: '#153A7B',
+    accentColor: '#481D29',
     logo: mediaAssets.logoDavitraInstitute,
     name: {
       en: 'Davitra Institute',
@@ -418,7 +418,7 @@ export const businessUnits = [
   {
     slug: 'media-entertainment',
     unitNumber: '04',
-    accentColor: '#9E2326',
+    accentColor: '#481D29',
     logo: mediaAssets.logoDavitraMedia,
     name: {
       en: 'Davitra Media — Media & Entertainment',
@@ -541,7 +541,7 @@ export const businessUnits = [
   {
     slug: 'harmony-development',
     unitNumber: '05',
-    accentColor: '#8B5E2A',
+    accentColor: '#481D29',
     logo: mediaAssets.logoKouprengpret,
     externalUrl: 'https://www.kouprengpret.com/',
     name: {

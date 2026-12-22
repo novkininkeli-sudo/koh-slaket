@@ -199,12 +199,17 @@ watchEffect(() => {
 
 @media (max-width: 860px) {
   .impact-splits {
-    gap: 48px;
+    gap: 44px;
   }
 
   .impact-split-row {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+
+  .impact-split-row + .impact-split-row {
+    padding-top: 44px;
+    border-top: 1px solid rgba(72, 29, 41, 0.1);
   }
 
   .impact-split-media,

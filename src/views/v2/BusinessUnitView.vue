@@ -608,19 +608,32 @@ watchEffect(() => {
 }
 
 html[lang='km'] .u-center-eyebrow {
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   text-transform: none;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .u-ov-head .u-sec-title {
   margin: 12px 0 8px;
 }
 
+html[lang='km'] .u-ov-head .u-sec-title {
+  font-size: clamp(1.18rem, 2.3vw, 1.82rem);
+  line-height: 1.65;
+  font-weight: 400;
+}
+
 .u-ov-subtitle {
   font-size: clamp(1rem, 1.7vw, 1.14rem);
   font-weight: 700;
   color: #8f6823;
+}
+
+html[lang='km'] .u-ov-subtitle {
+  font-size: clamp(0.9rem, 1.4vw, 1.02rem);
+  font-weight: 600;
+  line-height: 1.78;
 }
 
 .u-hero h1 {
@@ -631,8 +644,9 @@ html[lang='km'] .u-center-eyebrow {
 }
 
 html[lang='km'] .u-hero h1 {
-  font-size: clamp(1.48rem, 3.8vw, 2.7rem);
-  line-height: 1.48;
+  font-size: clamp(1.32rem, 3.2vw, 2.35rem);
+  line-height: 1.62;
+  font-weight: 400;
 }
 
 .u-positioning {
@@ -640,6 +654,12 @@ html[lang='km'] .u-hero h1 {
   font-weight: 700;
   color: #e2be76;
   margin-bottom: 12px;
+}
+
+html[lang='km'] .u-positioning {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.65;
 }
 
 .u-value-prop {
@@ -726,7 +746,7 @@ html[lang='km'] .ov-para-item p {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 48px;
-  border-top: 1px solid rgba(72, 29, 41, 0.14);
+  border-top: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .srv-row {
@@ -734,7 +754,7 @@ html[lang='km'] .ov-para-item p {
   grid-template-columns: 42px 1fr;
   gap: 16px;
   padding: 26px 0;
-  border-bottom: 1px solid rgba(72, 29, 41, 0.12);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.22);
   align-items: start;
   transition: opacity 0.2s ease;
 }
@@ -760,6 +780,14 @@ html[lang='km'] .ov-para-item p {
   color: #481d29;
   line-height: 1.35;
   transition: color 0.2s ease;
+}
+
+html[lang='km'] .srv-content h3,
+html[lang='km'] .feat-body h3,
+html[lang='km'] .rel-body h3 {
+  font-size: 1.04rem;
+  line-height: 1.62;
+  font-weight: 400;
 }
 
 .srv-row:hover .srv-content h3 {
@@ -868,7 +896,7 @@ html[lang='km'] .feat-body span {
 
 .proof-item {
   padding-top: 22px;
-  border-top: 1px solid rgba(226, 190, 118, 0.38);
+  border-top: 1px solid rgba(212, 172, 94, 0.52);
 }
 
 .proof-item strong {
@@ -876,7 +904,7 @@ html[lang='km'] .feat-body span {
   font-family: var(--font-display-en);
   font-size: clamp(1.85rem, 2.8vw, 2.25rem);
   font-weight: 700;
-  color: #e2be76;
+  color: #e8ca89;
   margin-bottom: 8px;
   line-height: 1.15;
 }
@@ -884,7 +912,7 @@ html[lang='km'] .feat-body span {
 .proof-item span {
   display: block;
   font-size: 0.9rem;
-  color: rgba(247, 242, 232, 0.9);
+  color: rgba(232, 202, 137, 0.9);
   line-height: 1.65;
 }
 
@@ -1068,12 +1096,12 @@ html[lang='km'] .rel-body p {
 
 .unit-contact-box h2 {
   font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  color: #ffffff;
+  color: #e8ca89;
   margin: 10px 0 8px;
 }
 
 .unit-contact-box p {
-  color: rgba(247, 242, 232, 0.86);
+  color: rgba(232, 202, 137, 0.88);
 }
 
 .unit-contact-actions {

@@ -242,12 +242,17 @@ html[lang='km'] .unit-kicker {
 
 @media (max-width: 860px) {
   .unit-splits {
-    gap: 54px;
+    gap: 44px;
   }
 
   .unit-split-row {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+
+  .unit-split-row + .unit-split-row {
+    padding-top: 44px;
+    border-top: 1px solid rgba(72, 29, 41, 0.1);
   }
 
   .unit-split-media,

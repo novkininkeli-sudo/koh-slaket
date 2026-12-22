@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { foodBeverageCategories } from '@/data/cms/lifestyleResortFoodBeverage'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
+import BaseCategoryFilter from '@/components/BaseCategoryFilter.vue'
 
 const props = defineProps({
   outletSlug: {
@@ -81,6 +82,23 @@ const viewerItems = computed(() =>
   })),
 )
 
+const outletFilterOptions = computed(() =>
+  foodBeverageCategories.map((cat) => ({
+    id: cat.slug,
+    prefix: cat.order,
+    label: t(cat.name),
+    count: cat.items.length,
+  })),
+)
+
+const subgroupFilterOptions = computed(() =>
+  (activeCategory.value?.subgroups || []).map((sub) => ({
+    id: sub.id,
+    label: t(sub.label),
+    count: sub.count,
+  })),
+)
+
 function selectCategory(slug) {
   if (activeCategorySlug.value === slug) return
   activeCategorySlug.value = slug
@@ -138,28 +156,15 @@ watch(filteredItems, () => {
         </div>
       </div>
 
-      <!-- 6 CATEGORY TABS (Matching the 6 Food & Beverage folders) -->
-      <div
+      <!-- 6 CATEGORY TABS (Desktop: Editorial Underline · Mobile: Luxury Dropdown) -->
+      <BaseCategoryFilter
         v-if="!isSingleOutlet"
-        class="fb-tabs"
-        role="tablist"
+        :options="outletFilterOptions"
+        :model-value="activeCategory?.slug || ''"
         :aria-label="isKhmer ? 'ប្រភេទអាហារ និងភេសជ្ជៈ' : 'Food and Beverage categories'"
-      >
-        <button
-          v-for="cat in foodBeverageCategories"
-          :key="cat.slug"
-          type="button"
-          role="tab"
-          class="fb-tab"
-          :class="{ active: activeCategory?.slug === cat.slug }"
-          :aria-selected="activeCategory?.slug === cat.slug"
-          @click="selectCategory(cat.slug)"
-        >
-          <span class="fb-tab-num">{{ cat.order }}</span>
-          <span class="fb-tab-name">{{ t(cat.name) }}</span>
-          <span class="fb-tab-count">{{ cat.items.length }}</span>
-        </button>
-      </div>
+        :mobile-label="isKhmer ? 'ជ្រើសរើសភោជនីយដ្ឋាន' : 'Dining Brand'"
+        @update:model-value="selectCategory"
+      />
 
       <!-- ACTIVE CATEGORY DETAILS PANEL -->
       <div v-if="activeCategory" class="fb-panel" :class="{ 'fb-panel-compact': isSingleOutlet }">
@@ -189,21 +194,15 @@ watch(filteredItems, () => {
           </div>
         </div>
 
-        <!-- OPTIONAL SUB-CATEGORY FILTER (e.g. Café Space vs Menu Posters) -->
-        <div v-if="activeCategory.subgroups?.length" class="fb-subtabs" role="tablist">
-          <button
-            v-for="sub in activeCategory.subgroups"
-            :key="sub.id"
-            type="button"
-            role="tab"
-            class="fb-subtab"
-            :class="{ active: activeSubgroup === sub.id }"
-            :aria-selected="activeSubgroup === sub.id"
-            @click="selectSubgroup(sub.id)"
-          >
-            {{ t(sub.label) }} ({{ sub.count }})
-          </button>
-        </div>
+        <!-- OPTIONAL SUB-CATEGORY FILTER (Desktop: Underline Tabs · Mobile: Luxury Dropdown) -->
+        <BaseCategoryFilter
+          v-if="activeCategory.subgroups?.length"
+          :options="subgroupFilterOptions"
+          :model-value="activeSubgroup"
+          :aria-label="isKhmer ? 'ប្រភេទរូបភាព' : 'Photo categories'"
+          :mobile-label="isKhmer ? 'ជ្រើសរើសប្រភេទ' : 'Filter View'"
+          @update:model-value="selectSubgroup"
+        />
 
         <!-- GALLERY GRID -->
         <div class="fb-grid">

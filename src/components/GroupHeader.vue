@@ -354,73 +354,154 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- MOBILE NAVIGATION (Large Touch Targets, Max 2 Levels — Brief V2, Section 4) -->
-    <transition name="ks-fade">
-      <div
-        v-if="mobileOpen"
-        class="ks-mobile-backdrop"
-        @click.self="mobileOpen = false"
-      >
-        <div class="ks-mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-          <div class="ks-mobile-scroll">
-            <div v-for="item in mainNavigation" :key="item.key" class="ks-mobile-group">
-              <div class="ks-mobile-row">
-                <RouterLink
-                  :to="lp(item.path)"
-                  class="ks-mobile-link"
-                  :class="{ active: isNavActive(item) }"
-                  @click="mobileOpen = false"
-                >
-                  {{ t(item.label) }}
-                </RouterLink>
-                <button
-                  v-if="item.children?.length"
-                  type="button"
-                  class="ks-mobile-expand"
-                  :aria-expanded="mobileExpandedKey === item.key"
-                  :aria-label="t(item.label)"
-                  @click="mobileExpandedKey = mobileExpandedKey === item.key ? null : item.key"
-                >
-                  {{ mobileExpandedKey === item.key ? '−' : '+' }}
-                </button>
-              </div>
+    <!-- MOBILE NAVIGATION (Luxury Editorial Full-Height Slide-Over Drawer) -->
+    <Teleport to="body">
+      <transition name="ks-drawer" :duration="{ enter: 560, leave: 360 }">
+        <div
+          v-if="mobileOpen"
+          class="ks-mobile-backdrop"
+          @click.self="mobileOpen = false"
+        >
+          <aside class="ks-mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+            <!-- Drawer Top Brand Bar + Close -->
+            <div class="ks-drawer-head">
+              <RouterLink :to="lp('')" class="ks-drawer-brand" @click="mobileOpen = false">
+                <span class="ks-drawer-monogram" aria-hidden="true">KS</span>
+                <span class="ks-drawer-brand-text">
+                  <strong>{{ t(globalSettings.brand.name) }}</strong>
+                  <small>{{ t(globalSettings.brand.tagline) }}</small>
+                </span>
+              </RouterLink>
 
-              <div
-                v-if="item.children?.length && mobileExpandedKey === item.key"
-                class="ks-mobile-children"
+              <button
+                type="button"
+                class="ks-drawer-close"
+                :aria-label="isKhmer ? 'បិទម៉ឺនុយ' : 'Close menu'"
+                @click="mobileOpen = false"
               >
-                <template v-for="child in item.children" :key="child.path">
-                  <a
-                    v-if="child.externalUrl"
-                    :href="child.externalUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ks-mobile-child"
-                    @click="mobileOpen = false"
-                  >
-                    {{ t(child.label) }} ↗
-                  </a>
-                  <RouterLink
-                    v-else
-                    :to="lp(child.path)"
-                    class="ks-mobile-child"
-                    @click="mobileOpen = false"
-                  >
-                    {{ t(child.label) }}
-                  </RouterLink>
-                </template>
-              </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+                </svg>
+              </button>
             </div>
 
-            <div class="ks-mobile-cta-wrap">
-              <RouterLink :to="lp('/contact/visit')" class="btn btn-burgundy ks-mobile-cta" @click="mobileOpen = false">
-                {{ isKhmer ? 'រៀបចំដំណើរទស្សនកិច្ច' : 'Plan Your Visit' }}
+            <!-- Scrollable Editorial Menu Items -->
+            <nav class="ks-drawer-nav" aria-label="Mobile menu">
+              <div
+                v-for="(item, idx) in mainNavigation"
+                :key="item.key"
+                class="ks-drawer-group"
+                :class="{ 'is-open': mobileExpandedKey === item.key }"
+                :style="{ '--item-delay': `${70 + idx * 32}ms` }"
+              >
+                <div class="ks-drawer-row">
+                  <RouterLink
+                    :to="lp(item.path)"
+                    class="ks-drawer-link"
+                    :class="{ active: isNavActive(item) }"
+                    @click="mobileOpen = false"
+                  >
+                    <span class="ks-drawer-num">{{ String(idx + 1).padStart(2, '0') }}</span>
+                    <span class="ks-drawer-label">{{ t(item.label) }}</span>
+                  </RouterLink>
+
+                  <button
+                    v-if="item.children?.length"
+                    type="button"
+                    class="ks-drawer-chevron"
+                    :class="{ rotated: mobileExpandedKey === item.key }"
+                    :aria-expanded="mobileExpandedKey === item.key"
+                    :aria-label="t(item.label)"
+                    @click="mobileExpandedKey = mobileExpandedKey === item.key ? null : item.key"
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M5.5 7.75 10 12.25l4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div
+                  v-if="item.children?.length"
+                  class="ks-drawer-sub-wrap"
+                  :class="{ open: mobileExpandedKey === item.key }"
+                >
+                  <div class="ks-drawer-sub">
+                    <template v-for="child in item.children" :key="child.path">
+                      <a
+                        v-if="child.externalUrl"
+                        :href="child.externalUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ks-drawer-child"
+                        @click="mobileOpen = false"
+                      >
+                        <span>{{ t(child.label) }}</span>
+                        <span class="ks-drawer-child-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <RouterLink
+                        v-else
+                        :to="lp(child.path)"
+                        class="ks-drawer-child"
+                        @click="mobileOpen = false"
+                      >
+                        <span>{{ t(child.label) }}</span>
+                        <span class="ks-drawer-child-arrow" aria-hidden="true">→</span>
+                      </RouterLink>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </nav>
+
+            <!-- Pinned Luxury Footer -->
+            <div class="ks-drawer-foot">
+              <div class="ks-drawer-utils">
+                <button
+                  type="button"
+                  class="ks-drawer-search-btn"
+                  @click="mobileOpen = false; searchOpen = true"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                  </svg>
+                  <span>{{ isKhmer ? 'ស្វែងរកក្នុងគេហទំព័រ' : 'Search site' }}</span>
+                </button>
+
+                <div class="ks-drawer-lang" role="group" aria-label="Language switcher">
+                  <button
+                    type="button"
+                    class="ks-drawer-lang-btn"
+                    :class="{ active: urlLang === 'kh' }"
+                    @click="switchLang('kh')"
+                  >
+                    ខ្មែរ
+                  </button>
+                  <span aria-hidden="true">/</span>
+                  <button
+                    type="button"
+                    class="ks-drawer-lang-btn"
+                    :class="{ active: urlLang === 'en' }"
+                    @click="switchLang('en')"
+                  >
+                    EN
+                  </button>
+                </div>
+              </div>
+
+              <RouterLink
+                :to="lp('/contact/visit')"
+                class="ks-drawer-cta"
+                @click="mobileOpen = false"
+              >
+                <span>{{ isKhmer ? 'រៀបចំដំណើរទស្សនកិច្ច' : 'Plan Your Visit' }}</span>
+                <span class="ks-drawer-cta-arrow" aria-hidden="true">→</span>
               </RouterLink>
             </div>
-          </div>
+          </aside>
         </div>
-      </div>
-    </transition>
+      </transition>
+    </Teleport>
 
     <!-- QUICK SITE SEARCH OVERLAY -->
     <transition name="ks-fade">
@@ -500,10 +581,10 @@ onUnmounted(() => {
   padding: 0 18px;
   height: 64px;
   border-radius: 18px;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(251, 246, 236, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(72, 29, 41, 0.1);
+  border: 1px solid rgba(166, 124, 53, 0.34);
   box-shadow: 0 10px 30px rgba(38, 11, 20, 0.1);
   display: flex;
   align-items: center;
@@ -516,8 +597,8 @@ onUnmounted(() => {
 }
 
 .ks-header.scrolled .ks-header-inner {
-  background-color: rgba(255, 255, 255, 0.98);
-  border-color: rgba(166, 124, 53, 0.25);
+  background-color: rgba(251, 246, 236, 0.98);
+  border-color: rgba(166, 124, 53, 0.52);
   box-shadow: 0 14px 38px rgba(38, 11, 20, 0.14);
 }
 
@@ -620,8 +701,8 @@ html[lang='km'] .ks-nav-link {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #7f5a1b;
-  opacity: 0.82;
+  color: #a67c35;
+  opacity: 0.92;
   transition: opacity 0.18s ease, color 0.18s ease;
 }
 
@@ -632,22 +713,22 @@ html[lang='km'] .ks-nav-link {
 
 .ks-nav-link:hover {
   color: #481d29;
-  background-color: #f7f2e8;
+  background-color: #f3e6cc;
 }
 
 .ks-nav-link:hover .ks-nav-ico {
   opacity: 1;
-  color: #481d29;
+  color: #8f6724;
 }
 
 .ks-nav-link.active {
   color: #481d29;
-  background-color: #f4ead6;
+  background-color: #efe2c6;
 }
 
 .ks-nav-link.active .ks-nav-ico {
   opacity: 1;
-  color: #481d29;
+  color: #8f6724;
 }
 
 .ks-chev {
@@ -733,8 +814,8 @@ html[lang='km'] .ks-nav-link {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid #dfd3be;
-  background-color: #faf7f1;
+  border: 1px solid rgba(166, 124, 53, 0.42);
+  background-color: #f7f2e8;
   color: #481d29;
   display: grid;
   place-items: center;
@@ -748,14 +829,14 @@ html[lang='km'] .ks-nav-link {
 
 .ks-icon-btn:hover {
   background-color: #481d29;
-  color: #ffffff;
-  border-color: #481d29;
+  color: #e8ca89;
+  border-color: #a67c35;
 }
 
 .ks-lang-switch {
   display: inline-flex;
-  background-color: #f3ede1;
-  border: 1px solid #dfd3be;
+  background-color: #f3e6cc;
+  border: 1px solid rgba(166, 124, 53, 0.42);
   border-radius: 999px;
   padding: 2px;
 }
@@ -773,25 +854,28 @@ html[lang='km'] .ks-nav-link {
 
 .ks-lang-btn.active {
   background-color: #481d29;
-  color: #ffffff;
+  color: #e8ca89;
 }
 
 .ks-cta-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 14px;
+  padding: 8px 15px;
   border-radius: 999px;
-  background-color: #481d29;
-  color: #ffffff;
+  background: linear-gradient(135deg, #c69a4a 0%, #a67c35 100%);
+  border: 1px solid #a67c35;
+  color: #272024;
   font-size: 0.77rem;
   font-weight: 700;
   white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .ks-cta-btn:hover {
-  background-color: #632839;
+  background: linear-gradient(135deg, #d6ad5e 0%, #b5893c 100%);
+  border-color: #d6ad5e;
+  box-shadow: 0 8px 20px rgba(166, 124, 53, 0.34);
   transform: translateY(-1px);
 }
 
@@ -803,9 +887,9 @@ html[lang='km'] .ks-nav-link {
   width: 40px;
   height: 40px;
   padding: 0 10px;
-  border: 1px solid #d7c7ad;
+  border: 1px solid rgba(166, 124, 53, 0.42);
   border-radius: 10px;
-  background-color: #faf7f1;
+  background-color: #f7f2e8;
 }
 
 .ks-mobile-toggle span {
@@ -828,98 +912,418 @@ html[lang='km'] .ks-nav-link {
   pointer-events: auto;
   position: fixed;
   inset: 0;
-  background-color: rgba(24, 10, 15, 0.42);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  z-index: 67;
+  background-color: rgba(20, 7, 12, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 120;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .ks-mobile-drawer {
   pointer-events: auto;
-  position: fixed;
-  top: var(--header-offset, 82px);
-  left: 14px;
-  right: 14px;
-  bottom: max(14px, env(safe-area-inset-bottom));
-  max-width: 520px;
-  margin-left: auto;
-  border-radius: 18px;
-  background-color: #ffffff;
-  z-index: 68;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  border: 1px solid #e6dcc8;
-  box-shadow: 0 24px 60px rgba(38, 11, 20, 0.22);
-}
-
-.ks-mobile-scroll {
-  padding: 18px 20px 36px;
+  width: min(88vw, 390px);
+  height: 100vh;
+  height: 100dvh;
+  background: linear-gradient(180deg, #481d29 0%, #3a1520 100%);
+  color: #e2be76;
+  border-left: 1.5px solid rgba(212, 172, 94, 0.34);
+  box-shadow: -24px 0 64px rgba(16, 5, 9, 0.48);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  overflow: hidden;
+  will-change: transform;
 }
 
-.ks-mobile-group {
-  border-bottom: 1px solid #f0e8d9;
-  padding-bottom: 6px;
-}
-
-.ks-mobile-row {
+.ks-drawer-head {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  gap: 12px;
+  padding: max(18px, env(safe-area-inset-top)) 20px 16px 24px;
+  border-bottom: 1px solid rgba(212, 172, 94, 0.22);
 }
 
-.ks-mobile-link {
-  flex: 1;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #272024;
-  padding: 10px 4px;
-}
-
-.ks-mobile-link.active {
-  color: #481d29;
-}
-
-.ks-mobile-expand {
-  width: 44px;
-  height: 44px;
-  border: 1px solid #e6dcc8;
-  border-radius: 10px;
-  background-color: #faf7f1;
-  color: #481d29;
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.ks-mobile-children {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 4px 0 10px 14px;
-}
-
-.ks-mobile-child {
-  min-height: 44px;
+.ks-drawer-brand {
   display: flex;
   align-items: center;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ks-drawer-monogram {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: #36141e;
+  border: 1.5px solid #d4ac5e;
+  color: #e2be76;
+  font-family: var(--font-display-en);
+  font-size: 0.94rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ks-drawer-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ks-drawer-brand-text strong {
+  font-family: var(--font-display-en);
+  font-size: 0.98rem;
+  color: #e8ca89;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[lang='km'] .ks-drawer-brand-text strong {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.ks-drawer-brand-text small {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(212, 172, 94, 0.78);
+  margin-top: 2px;
+}
+
+.ks-drawer-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 172, 94, 0.36);
+  background-color: rgba(212, 172, 94, 0.08);
+  color: #e2be76;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ks-drawer-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ks-drawer-close:hover {
+  background-color: #d4ac5e;
+  border-color: #d4ac5e;
+  color: #36141e;
+  transform: rotate(90deg);
+}
+
+.ks-drawer-nav {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 24px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ks-drawer-group {
+  border-bottom: 1px solid rgba(212, 172, 94, 0.15);
+}
+
+.ks-drawer-group:last-child {
+  border-bottom: none;
+}
+
+.ks-drawer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 54px;
+}
+
+.ks-drawer-link {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  color: #e2be76;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ks-drawer-num {
+  font-family: var(--font-display-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(212, 172, 94, 0.65);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.ks-drawer-label {
+  font-family: var(--font-display-en);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+html[lang='km'] .ks-drawer-label {
+  font-family: var(--font-body-km);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.ks-drawer-link:hover,
+.ks-drawer-link.active {
+  color: #f8e4b6;
+}
+
+.ks-drawer-link:hover {
+  transform: translateX(3px);
+}
+
+.ks-drawer-link.active .ks-drawer-num {
+  color: #f8e4b6;
+}
+
+.ks-drawer-chevron {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border: none;
+  background: transparent;
+  color: #d4ac5e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ks-drawer-chevron svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ks-drawer-chevron.rotated {
+  color: #f8e4b6;
+  transform: rotate(180deg);
+}
+
+.ks-drawer-sub-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ks-drawer-sub-wrap.open {
+  grid-template-rows: 1fr;
+}
+
+.ks-drawer-sub {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-left: 26px;
+  border-left: 1.5px solid rgba(212, 172, 94, 0.45);
+  padding-left: 16px;
+}
+
+.ks-drawer-sub-wrap.open .ks-drawer-sub {
+  padding-bottom: 14px;
+}
+
+.ks-drawer-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 0;
   font-size: 0.92rem;
   font-weight: 500;
-  color: #481d29;
-  background-color: #faf7f1;
-  margin-bottom: 4px;
+  color: rgba(226, 190, 118, 0.88);
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
-.ks-mobile-cta-wrap {
-  padding-top: 16px;
+.ks-drawer-child:hover {
+  color: #fae8be;
+  transform: translateX(4px);
 }
 
-.ks-mobile-cta {
+.ks-drawer-child-arrow {
+  font-size: 0.85rem;
+  color: #d4ac5e;
+  flex-shrink: 0;
+}
+
+.ks-drawer-foot {
+  flex-shrink: 0;
+  padding: 16px 24px max(22px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(212, 172, 94, 0.24);
+  background-color: #36141e;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ks-drawer-utils {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ks-drawer-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 6px 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(226, 190, 118, 0.88);
+  transition: color 0.2s ease;
+}
+
+.ks-drawer-search-btn svg {
+  width: 16px;
+  height: 16px;
+  color: #d4ac5e;
+}
+
+.ks-drawer-search-btn:hover {
+  color: #f8e4b6;
+}
+
+.ks-drawer-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(212, 172, 94, 0.35);
+  font-size: 0.82rem;
+}
+
+.ks-drawer-lang-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 2px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(212, 172, 94, 0.68);
+  transition: color 0.2s ease;
+}
+
+.ks-drawer-lang-btn.active {
+  color: #f8e4b6;
+  font-weight: 700;
+  border-bottom: 1.5px solid #d4ac5e;
+}
+
+.ks-drawer-cta {
   width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d4ac5e 0%, #e4c17a 100%);
+  color: #36141e;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.ks-drawer-cta-arrow {
+  color: #36141e;
+  font-size: 1.05rem;
+  transition: transform 0.2s ease;
+}
+
+.ks-drawer-cta:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.ks-drawer-cta:hover .ks-drawer-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Smooth Luxury Slide-In & Slide-Out Motion + Staggered Menu Cascade */
+.ks-drawer-enter-active {
+  transition: opacity 0.36s ease;
+}
+
+.ks-drawer-leave-active {
+  transition: opacity 0.32s ease;
+}
+
+.ks-drawer-enter-active .ks-mobile-drawer {
+  transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ks-drawer-leave-active .ks-mobile-drawer {
+  transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ks-drawer-enter-active .ks-drawer-group {
+  transition:
+    opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1) var(--item-delay, 80ms),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1) var(--item-delay, 80ms);
+}
+
+.ks-drawer-enter-active .ks-drawer-foot {
+  transition:
+    opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1) 200ms,
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1) 200ms;
+}
+
+.ks-drawer-enter-from,
+.ks-drawer-leave-to {
+  opacity: 0;
+}
+
+.ks-drawer-enter-from .ks-mobile-drawer,
+.ks-drawer-leave-to .ks-mobile-drawer {
+  transform: translate3d(100%, 0, 0);
+}
+
+.ks-drawer-enter-from .ks-drawer-group {
+  opacity: 0;
+  transform: translate3d(22px, 0, 0);
+}
+
+.ks-drawer-enter-from .ks-drawer-foot {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-drawer-enter-active,
+  .ks-drawer-leave-active,
+  .ks-drawer-enter-active .ks-mobile-drawer,
+  .ks-drawer-leave-active .ks-mobile-drawer,
+  .ks-drawer-enter-active .ks-drawer-group,
+  .ks-drawer-enter-active .ks-drawer-foot {
+    transition: none !important;
+  }
 }
 
 /* SEARCH MODAL */
@@ -1148,14 +1552,19 @@ html[lang='km'] .ks-nav-link {
   }
 
   .ks-mobile-drawer {
-    left: 12px;
-    right: 12px;
-    max-width: none;
-    border-radius: 16px;
+    width: min(92vw, 390px);
   }
 
-  .ks-mobile-scroll {
-    padding: 14px 16px 28px;
+  .ks-drawer-head {
+    padding: max(16px, env(safe-area-inset-top)) 18px 14px 20px;
+  }
+
+  .ks-drawer-nav {
+    padding: 10px 20px 18px;
+  }
+
+  .ks-drawer-foot {
+    padding: 14px 20px max(20px, env(safe-area-inset-bottom));
   }
 
   .ks-search-backdrop {

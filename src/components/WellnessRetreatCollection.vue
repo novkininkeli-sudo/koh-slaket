@@ -177,13 +177,13 @@ function closePhoto() {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7f5a1b;
+  color: #8c6623;
 }
 
 .wrc-eyebrow::before,
 .wrc-eyebrow::after {
   content: '';
-  width: 24px;
+  width: 26px;
   height: 1.5px;
   background-color: #a67c35;
 }
@@ -196,20 +196,20 @@ html[lang='km'] .wrc-eyebrow {
 
 .wrc-title {
   font-size: clamp(1.75rem, 3.4vw, 2.55rem);
-  color: #1e4026;
+  color: #481d29;
   margin: 12px 0 8px;
 }
 
 .wrc-subtitle {
   font-size: clamp(1rem, 1.7vw, 1.14rem);
   font-weight: 700;
-  color: #8f6823;
+  color: #a67c35;
   margin-bottom: 14px;
 }
 
 .wrc-intro {
   font-size: 0.96rem;
-  color: #3f4842;
+  color: #4a3d42;
   line-height: 1.88;
 }
 
@@ -240,21 +240,21 @@ html[lang='km'] .wrc-eyebrow {
 
 .wrc-split-text h3 {
   font-size: clamp(1.45rem, 2.5vw, 1.95rem);
-  color: #1e4026;
+  color: #481d29;
   line-height: 1.28;
 }
 
 .wrc-pkg-tag {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
   font-style: italic;
-  color: #2f5738;
+  color: #8c6623;
 }
 
 .wrc-pkg-duration {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #8f6823;
+  color: #a67c35;
   margin-bottom: 6px;
 }
 
@@ -269,7 +269,7 @@ html[lang='km'] .wrc-eyebrow {
   position: relative;
   padding-left: 16px;
   font-size: 0.95rem;
-  color: #2c332e;
+  color: #3a2e33;
   line-height: 1.78;
 }
 
@@ -289,7 +289,7 @@ html[lang='km'] .wrc-eyebrow {
   width: 100%;
   border: none;
   padding: 0;
-  background-color: #f2f4ef;
+  background-color: #f3ede2;
   overflow: hidden;
   border-radius: 4px;
   aspect-ratio: 16 / 10;
@@ -313,7 +313,7 @@ html[lang='km'] .wrc-eyebrow {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   padding-top: 48px;
-  border-top: 1px solid rgba(30, 64, 38, 0.12);
+  border-top: 1px solid rgba(166, 124, 53, 0.28);
   margin-bottom: 56px;
 }
 
@@ -332,7 +332,7 @@ html[lang='km'] .wrc-eyebrow {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 4px;
-  background-color: #f2f4ef;
+  background-color: #f3ede2;
 }
 
 .wrc-hl-media img {
@@ -350,14 +350,19 @@ html[lang='km'] .wrc-eyebrow {
 .wrc-hl-caption {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1e4026;
+  color: #481d29;
   line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.wrc-hl-item:hover .wrc-hl-caption {
+  color: #8c6623;
 }
 
 /* COMPLIMENTARY FACILITIES (CLEAN OPEN EDITORIAL FOOTER) */
 .wrc-facilities {
   padding-top: 40px;
-  border-top: 1px solid rgba(30, 64, 38, 0.12);
+  border-top: 1px solid rgba(166, 124, 53, 0.28);
   max-width: 860px;
   margin: 0 auto;
   text-align: center;
@@ -367,7 +372,7 @@ html[lang='km'] .wrc-eyebrow {
   font-size: 0.84rem;
   font-family: inherit;
   font-weight: 700;
-  color: #8f6823;
+  color: #a67c35;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   margin-bottom: 12px;
@@ -381,14 +386,14 @@ html[lang='km'] .wrc-facilities h3 {
 
 .wrc-fac-line {
   font-size: 0.96rem;
-  color: #2c332e;
+  color: #3a2e33;
   line-height: 1.9;
   margin-bottom: 12px;
 }
 
 .wrc-note {
   font-size: 0.84rem;
-  color: #6b746d;
+  color: #7b6650;
   font-style: italic;
 }
 
