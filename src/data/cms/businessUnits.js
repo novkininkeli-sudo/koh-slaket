@@ -305,8 +305,8 @@ export const businessUnits = [
       km: 'វិទ្យាស្ថាន ដាវីត្រា',
     },
     shortName: {
-      en: 'Davitra Institute',
-      km: 'វិទ្យាស្ថាន ដាវីត្រា',
+      en: 'Education',
+      km: 'ការអប់រំ',
     },
     descriptor: {
       en: 'Education, capability building, hospitality training and leadership development.',
@@ -424,8 +424,8 @@ export const businessUnits = [
     accentColor: '#481D29',
     logo: mediaAssets.logoDavitraMedia,
     name: {
-      en: 'Davitra Media — Media & Entertainment',
-      km: 'ដាវីត្រា មេឌា — ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត',
+      en: 'Davitra Media & Koh Slaket Studios',
+      km: 'ដាវីត្រា មេឌា និងស្ទូឌីយោ កោះស្លាកែត',
     },
     shortName: {
       en: 'Media & Entertainment',
