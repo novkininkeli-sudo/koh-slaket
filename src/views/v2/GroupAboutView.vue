@@ -7,6 +7,7 @@ import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import GroupCorporateDirection from '@/components/GroupCorporateDirection.vue'
 import storyVideoPoster from '@/assets/images/lifestyle-resort/pavilion-garden-hero.webp'
+import aboutHeroImage from '@/assets/images/lifestyle-resort/pavilion-courtyard-hero.webp'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -174,8 +175,9 @@ watchEffect(() => {
     <section class="page-hero has-photo">
       <div class="page-hero-bg" aria-hidden="true">
         <img
-          :src="globalSettings.brand.heroImage"
+          :src="aboutHeroImage"
           :alt="t(globalSettings.brand.name)"
+          style="object-position: center 45%"
         />
         <div class="page-hero-scrim"></div>
       </div>

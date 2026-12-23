@@ -3,7 +3,7 @@ import logoKouprengpret from '@/assets/images/logo-kouprengpret.jpg'
 import logoDavitraInstitute from '@/assets/images/image8.png'
 import logoKohSlaketStudios from '@/assets/images/image9.png'
 import logoWellness from '@/assets/images/logo-wellness.png'
-import realResortHero from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/5.webp'
+import realResortHero from '@/assets/images/lifestyle-resort/pavilion-courtyard-hero.webp'
 
 export const mediaAssets = {
   logoDavitraMedia,
