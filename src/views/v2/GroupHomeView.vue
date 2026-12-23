@@ -307,8 +307,6 @@ watchEffect(() => {
                     />
                   </svg>
                 </span>
-                <span class="unit-split-num">{{ unit.unitNumber }}</span>
-                <span class="unit-split-sep" aria-hidden="true">·</span>
                 <span class="unit-split-cat">{{ t(unit.shortName) }}</span>
               </div>
 
@@ -417,7 +415,6 @@ watchEffect(() => {
             >
               <img :src="exp.image" :alt="t(exp.title)" loading="lazy" />
               <div class="exp-card-top" aria-hidden="true">
-                <span class="exp-index">{{ exp.index }}</span>
                 <span class="exp-arrow">
                   <svg viewBox="0 0 20 20" fill="none">
                     <path
@@ -447,7 +444,6 @@ watchEffect(() => {
             >
               <img :src="exp.image" :alt="t(exp.title)" loading="lazy" />
               <div class="exp-card-top" aria-hidden="true">
-                <span class="exp-index">{{ exp.index }}</span>
                 <span class="exp-arrow">
                   <svg viewBox="0 0 20 20" fill="none">
                     <path
@@ -546,7 +542,6 @@ watchEffect(() => {
                 :style="{ objectPosition: outlet.imagePosition || 'center center' }"
                 loading="lazy"
               />
-              <span class="dining-order">{{ outlet.order }}</span>
             </div>
             <div class="dining-body">
               <h3>{{ t(outlet.name) }}</h3>
@@ -651,14 +646,6 @@ watchEffect(() => {
                 <img :src="activeImpact.image" :alt="t(activeImpact.title)" loading="lazy" />
                 <div class="impact-stage-scrim" aria-hidden="true"></div>
 
-                <div class="impact-stage-top">
-                  <span class="impact-stage-badge">
-                    <span class="impact-stage-num">{{ String(activeImpactIndex + 1).padStart(2, '0') }}</span>
-                    <span class="impact-stage-sep">/</span>
-                    <span>{{ String(impactPillars.length).padStart(2, '0') }}</span>
-                  </span>
-                </div>
-
                 <div class="impact-stage-body">
                   <h3>{{ t(activeImpact.title) }}</h3>
                   <p>{{ t(activeImpact.detail) }}</p>
@@ -690,8 +677,6 @@ watchEffect(() => {
               @focusin="activeImpactIndex = idx"
               @click="activeImpactIndex = idx"
             >
-              <span class="impact-row-num">{{ String(idx + 1).padStart(2, '0') }}</span>
-
               <div class="impact-row-body">
                 <div class="impact-row-top">
                   <span class="impact-row-ico" aria-hidden="true">
@@ -1873,7 +1858,7 @@ html[lang='km'] .unit-split-desc {
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .exp-index {
@@ -2396,7 +2381,7 @@ html[lang='km'] .impact-heading {
 .impact-row {
   position: relative;
   display: grid;
-  grid-template-columns: 34px 1fr 38px;
+  grid-template-columns: 1fr 38px;
   gap: 16px;
   align-items: center;
   padding: 20px 18px 20px 22px;
@@ -3156,7 +3141,7 @@ html[lang='km'] .partner-entry-card h3 {
   }
 
   .impact-row {
-    grid-template-columns: 28px 1fr 34px;
+    grid-template-columns: 1fr 34px;
     gap: 12px;
     padding: 16px 12px 16px 14px;
   }

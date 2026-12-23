@@ -52,7 +52,7 @@ watchEffect(() => {
             :data-reveal="idx % 2 === 1 ? 'right' : 'left'"
             style="--reveal-delay: 90ms"
           >
-            <span class="unit-kicker">{{ unit.unitNumber }} · {{ t(unit.shortName) }}</span>
+            <span class="unit-kicker">{{ t(unit.shortName) }}</span>
             <h2>
               <a
                 v-if="unit.externalUrl"

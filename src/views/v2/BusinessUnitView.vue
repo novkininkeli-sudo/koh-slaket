@@ -132,7 +132,7 @@ watchEffect(() => {
             {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
           </RouterLink>
           <span>/</span>
-          <span>Unit {{ unit.unitNumber }}</span>
+          <span>{{ t(unit.shortName) }}</span>
         </nav>
 
         <h1>{{ t(unit.name) }}</h1>
@@ -230,7 +230,6 @@ watchEffect(() => {
             data-reveal
             :style="{ '--reveal-delay': `${(sIdx % 2) * 90}ms` }"
           >
-            <span class="srv-code">{{ srv.code }}</span>
             <div class="srv-content">
               <div class="srv-head">
                 <h3>{{ t(srv.title) }}</h3>
@@ -372,7 +371,7 @@ watchEffect(() => {
                 <img :src="rel.hero.image" :alt="t(rel.hero.alt)" loading="lazy" />
               </div>
               <div class="rel-body">
-                <span class="rel-kicker">{{ rel.unitNumber }} · {{ t(rel.shortName) }}</span>
+                <span class="rel-kicker">{{ t(rel.shortName) }}</span>
                 <h3>{{ t(rel.name) }}</h3>
                 <p>{{ t(rel.descriptor) }}</p>
                 <span class="rel-cta">
@@ -391,7 +390,7 @@ watchEffect(() => {
                 <img :src="rel.hero.image" :alt="t(rel.hero.alt)" loading="lazy" />
               </div>
               <div class="rel-body">
-                <span class="rel-kicker">{{ rel.unitNumber }} · {{ t(rel.shortName) }}</span>
+                <span class="rel-kicker">{{ t(rel.shortName) }}</span>
                 <h3>{{ t(rel.name) }}</h3>
                 <p>{{ t(rel.descriptor) }}</p>
                 <span class="rel-cta">
@@ -751,7 +750,7 @@ html[lang='km'] .ov-para-item p {
 
 .srv-row {
   display: grid;
-  grid-template-columns: 42px 1fr;
+  grid-template-columns: 1fr;
   gap: 16px;
   padding: 26px 0;
   border-bottom: 1px solid rgba(166, 124, 53, 0.22);
@@ -1179,7 +1178,7 @@ html[lang='km'] .rel-body p {
   }
 
   .srv-row {
-    grid-template-columns: 32px 1fr;
+    grid-template-columns: 1fr;
     gap: 12px;
     padding: 20px 0;
   }

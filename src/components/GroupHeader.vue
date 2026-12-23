@@ -463,7 +463,6 @@ onUnmounted(() => {
                     :class="{ active: isNavActive(item) }"
                     @click="mobileOpen = false"
                   >
-                    <span class="ks-drawer-num">{{ String(idx + 1).padStart(2, '0') }}</span>
                     <span class="ks-drawer-label">{{ t(item.label) }}</span>
                   </RouterLink>
 

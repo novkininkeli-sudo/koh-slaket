@@ -85,7 +85,6 @@ const viewerItems = computed(() =>
 const outletFilterOptions = computed(() =>
   foodBeverageCategories.map((cat) => ({
     id: cat.slug,
-    prefix: cat.order,
     label: t(cat.name),
     count: cat.items.length,
   })),
@@ -170,9 +169,8 @@ watch(filteredItems, () => {
       <div v-if="activeCategory" class="fb-panel" :class="{ 'fb-panel-compact': isSingleOutlet }">
         <div v-if="!isSingleOutlet" class="fb-panel-head">
           <div class="fb-panel-info">
-            <div class="fb-panel-kicker">
-              <span class="fb-badge">{{ activeCategory.order }}</span>
-              <span v-if="activeCategory.cuisine?.en" class="fb-cuisine">
+            <div v-if="activeCategory.cuisine?.en" class="fb-panel-kicker">
+              <span class="fb-cuisine">
                 {{ t(activeCategory.cuisine) }}
               </span>
             </div>

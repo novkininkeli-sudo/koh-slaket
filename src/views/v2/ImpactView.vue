@@ -92,7 +92,6 @@ watchEffect(() => {
               :data-reveal="idx % 2 === 1 ? 'right' : 'left'"
               style="--reveal-delay: 90ms"
             >
-              <span class="imp-num">0{{ idx + 1 }}</span>
               <h2>{{ t(item.title) }}</h2>
               <p class="imp-sum">{{ t(item.summary) }}</p>
               <p class="imp-det">{{ t(item.detail) }}</p>

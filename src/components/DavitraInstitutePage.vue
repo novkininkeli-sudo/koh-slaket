@@ -94,7 +94,6 @@ function photoAt(index) {
               data-reveal
               :style="{ '--reveal-delay': `${(idx % 2) * 80}ms` }"
             >
-              <span class="di-val-num">0{{ idx + 1 }}</span>
               <div class="di-val-body">
                 <h4>{{ t(val.name) }}</h4>
                 <p>{{ t(val.desc) }}</p>
@@ -463,7 +462,7 @@ html[lang='km'] .di-body-para {
 
 .di-val-row {
   display: grid;
-  grid-template-columns: 38px 1fr;
+  grid-template-columns: 1fr;
   gap: 14px;
   padding: 24px 0;
   border-bottom: 1px solid rgba(166, 124, 53, 0.22);
@@ -685,7 +684,7 @@ html[lang='km'] .di-dl-row dt {
   }
 
   .di-val-row {
-    grid-template-columns: 30px 1fr;
+    grid-template-columns: 1fr;
     gap: 10px;
     padding: 18px 0;
   }
