@@ -552,7 +552,7 @@ export const businessUnits = [
       km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
     },
     shortName: {
-      en: 'Harmony Development Center',
+      en: 'Harmony Center',
       km: 'មជ្ឈមណ្ឌលសុខដុមរមនា',
     },
     descriptor: {
