@@ -306,6 +306,8 @@ export const aboutContent = {
       en: 'The Story of Koh Slaket Studios',
       km: 'សាវតាកោះស្លាកែតស្ទូឌីយោ',
     },
+    videoUrl: 'https://www.facebook.com/reel/1855042635513670/',
+    videoShareUrl: 'https://www.facebook.com/share/v/1FJDLpYEyv/',
     paragraphs: [
       {
         en: 'Our journey began with the inspirational story of "Koh Slaket," a name deeply revered in the community as a symbol of peace and happiness. Protected by celestial guardians, Koh Slaket represents a sanctuary where joy thrives. Inspired by the rich history of the ancient Khmer Empire and a deep respect for its traditions, our founders embarked on a transformative journey in 2020. Their vision turned a vast stretch of undeveloped mudland into a 100,000-square-meter paradise, blending culture and nature seamlessly.',

@@ -1,12 +1,12 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
-import { realDiningMedia } from '@/data/cms/diningAndVenues'
 import { aboutContent } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import GroupCorporateDirection from '@/components/GroupCorporateDirection.vue'
+import storyVideoPoster from '@/assets/images/lifestyle-resort/pavilion-garden-hero.webp'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -98,6 +98,70 @@ const { revealReady } = useScrollReveal(aboutRoot, {
   watchSource: () => activeSection.value,
 })
 
+const videoModalOpen = ref(false)
+const modalVideoWidth = ref(380)
+
+function computeModalVideoWidth() {
+  if (typeof window === 'undefined') return 380
+  const maxH = Math.min(760, window.innerHeight - 108)
+  const maxW = Math.min(428, window.innerWidth - 32)
+  return Math.max(240, Math.floor(Math.min(maxW, (maxH * 9) / 16)))
+}
+
+function syncModalVideoSize() {
+  const nextW = computeModalVideoWidth()
+  if (Math.abs(nextW - modalVideoWidth.value) >= 6) {
+    modalVideoWidth.value = nextW
+  }
+}
+
+const modalVideoHeight = computed(() => Math.round((modalVideoWidth.value * 16) / 9))
+
+const storyVideoEmbedSrc = computed(() => {
+  const w = modalVideoWidth.value
+  const h = modalVideoHeight.value
+  const href = encodeURIComponent(aboutContent.story.videoUrl)
+  return `https://www.facebook.com/plugins/video.php?href=${href}&width=${w}&height=${h}&show_text=false&autoplay=true`
+})
+
+function openStoryVideo() {
+  modalVideoWidth.value = computeModalVideoWidth()
+  videoModalOpen.value = true
+}
+
+function closeStoryVideo() {
+  videoModalOpen.value = false
+}
+
+function handleStoryKeydown(e) {
+  if (e.key === 'Escape' && videoModalOpen.value) {
+    closeStoryVideo()
+  }
+}
+
+watch(videoModalOpen, (isOpen) => {
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = isOpen ? 'hidden' : ''
+  }
+})
+
+watch(activeSection, () => {
+  if (videoModalOpen.value) closeStoryVideo()
+})
+
+onMounted(() => {
+  window.addEventListener('keydown', handleStoryKeydown)
+  window.addEventListener('resize', syncModalVideoSize, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleStoryKeydown)
+  window.removeEventListener('resize', syncModalVideoSize)
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
+})
+
 watchEffect(() => {
   if (typeof document !== 'undefined') {
     document.title = `${t(activeHero.value.title)} — ${t(globalSettings.brand.name)}`
@@ -154,12 +218,33 @@ watchEffect(() => {
           </article>
 
           <div class="story-media-col" data-reveal="media">
-            <img
-              :src="realDiningMedia.kampingKromAerial"
-              :alt="t(aboutContent.story.title)"
-              loading="lazy"
-              decoding="async"
-            />
+            <button
+              type="button"
+              class="story-video-cover"
+              :aria-label="
+                isKhmer
+                  ? 'ចាក់វីដេអូ សាវតាកោះស្លាកែតស្ទូឌីយោ'
+                  : 'Play video: The Story of Koh Slaket Studios'
+              "
+              @click="openStoryVideo"
+            >
+              <img
+                :src="storyVideoPoster"
+                :alt="t(aboutContent.story.title)"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="story-video-scrim" aria-hidden="true" />
+              <span class="story-play-medallion" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8.5 6.8v10.4c0 .7.78 1.12 1.38.74l8.15-5.2a.88.88 0 0 0 0-1.48l-8.15-5.2a.88.88 0 0 0-1.38.74Z" />
+                </svg>
+              </span>
+              <span class="story-video-pill">
+                <span class="story-video-dot" aria-hidden="true" />
+                <span>{{ isKhmer ? 'ទស្សនាវីដេអូ' : 'Watch Video' }}</span>
+              </span>
+            </button>
           </div>
         </div>
       </div>
@@ -288,6 +373,61 @@ watchEffect(() => {
         </div>
       </div>
     </section>
+
+    <Teleport to="body">
+      <Transition name="ks-cinema-fade">
+        <div
+          v-if="videoModalOpen"
+          class="story-cinema-backdrop"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="t(aboutContent.story.title)"
+          @click.self="closeStoryVideo"
+        >
+          <div class="story-cinema-dialog" :style="{ width: `${modalVideoWidth}px` }">
+            <div class="story-cinema-head">
+              <span class="story-cinema-title">{{ t(aboutContent.story.title) }}</span>
+              <div class="story-cinema-actions">
+                <a
+                  :href="aboutContent.story.videoShareUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="story-cinema-ext"
+                >
+                  Facebook ↗
+                </a>
+                <button
+                  type="button"
+                  class="story-cinema-close"
+                  :aria-label="isKhmer ? 'បិទវីដេអូ' : 'Close video'"
+                  @click="closeStoryVideo"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="story-cinema-player"
+              :style="{ width: `${modalVideoWidth}px`, height: `${modalVideoHeight}px` }"
+            >
+              <iframe
+                :src="storyVideoEmbedSrc"
+                :width="modalVideoWidth"
+                :height="modalVideoHeight"
+                :title="t(aboutContent.story.title)"
+                scrolling="no"
+                frameborder="0"
+                allowfullscreen="true"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              />
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
@@ -403,17 +543,277 @@ html[lang='km'] .story-body p {
 
 .story-media-col {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 4px;
-  background-color: #f3eee5;
 }
 
-.story-media-col img {
+.story-video-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #2f121a;
+  cursor: pointer;
+  box-shadow: 0 18px 42px rgba(38, 11, 20, 0.14);
+}
+
+.story-video-cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story-video-cover:hover img,
+.story-video-cover:focus-visible img {
+  transform: scale(1.045);
+}
+
+.story-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(28, 10, 16, 0.16) 0%,
+    rgba(28, 10, 16, 0.46) 100%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.story-play-medallion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(72, 29, 41, 0.9);
+  border: 2px solid #e2be76;
+  color: #f6e1b2;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 30px rgba(18, 6, 10, 0.42);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.story-play-medallion svg {
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+}
+
+.story-play-medallion::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(226, 190, 118, 0.6);
+  animation: ksPlayPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes ksPlayPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.story-video-cover:hover .story-play-medallion,
+.story-video-cover:focus-visible .story-play-medallion {
+  transform: translate(-50%, -50%) scale(1.08);
+  background-color: #481d29;
+  border-color: #f6e1b2;
+}
+
+.story-video-pill {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(46, 16, 25, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 190, 118, 0.42);
+  color: #f3ddb0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+html[lang='km'] .story-video-pill {
+  letter-spacing: 0;
+}
+
+.story-video-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #e2be76;
+  box-shadow: 0 0 8px rgba(226, 190, 118, 0.8);
+}
+
+/* Cinema Video Lightbox Modal */
+.story-cinema-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(16, 5, 9, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.story-cinema-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.story-cinema-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f3ddb0;
+}
+
+.story-cinema-title {
+  font-family: var(--font-display-en);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #e8ca89;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[lang='km'] .story-cinema-title {
+  font-family: var(--font-body-km);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.story-cinema-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.story-cinema-ext {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(226, 190, 118, 0.82);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 190, 118, 0.28);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.story-cinema-ext:hover {
+  color: #f6e1b2;
+  border-color: rgba(226, 190, 118, 0.65);
+}
+
+.story-cinema-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 190, 118, 0.42);
+  background: rgba(72, 29, 41, 0.85);
+  color: #e8ca89;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.story-cinema-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.story-cinema-close:hover {
+  background: #481d29;
+  border-color: #f6e1b2;
+  color: #f6e1b2;
+}
+
+.story-cinema-player {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #16070b;
+  border: 1px solid rgba(226, 190, 118, 0.35);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.6);
+}
+
+.story-cinema-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.ks-cinema-fade-enter-active,
+.ks-cinema-fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.ks-cinema-fade-enter-active .story-cinema-dialog,
+.ks-cinema-fade-leave-active .story-cinema-dialog {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.ks-cinema-fade-enter-from,
+.ks-cinema-fade-leave-to {
+  opacity: 0;
+}
+
+.ks-cinema-fade-enter-from .story-cinema-dialog,
+.ks-cinema-fade-leave-to .story-cinema-dialog {
+  transform: scale(0.95) translateY(10px);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-play-medallion::after {
+    animation: none;
+    display: none;
+  }
+
+  .ks-cinema-fade-enter-active,
+  .ks-cinema-fade-leave-active,
+  .ks-cinema-fade-enter-active .story-cinema-dialog,
+  .ks-cinema-fade-leave-active .story-cinema-dialog,
+  .story-video-cover img,
+  .story-play-medallion {
+    transition: none !important;
+  }
 }
 
 .story-metrics {
