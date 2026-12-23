@@ -438,8 +438,7 @@ html[lang='km'] .priority-badge {
     radial-gradient(circle at 86% 24%, rgba(198, 154, 74, 0.22) 0%, transparent 52%),
     linear-gradient(135deg, var(--brand-burgundy-deep) 0%, #3a1520 100%);
   color: #ffffff;
-  margin-top: calc(var(--header-offset) * -1);
-  padding: calc(var(--header-offset) + 56px) 0 58px;
+  padding: 56px 0 58px;
   position: relative;
   border-bottom: 3px solid #a67c35;
 }
@@ -450,7 +449,7 @@ html[lang='km'] .priority-badge {
   min-height: clamp(320px, 46vh, 460px);
   display: flex;
   align-items: flex-end;
-  padding: calc(var(--header-offset) + 64px) 0 60px;
+  padding: 64px 0 52px;
 }
 
 .page-hero-bg {
@@ -472,9 +471,9 @@ html[lang='km'] .priority-badge {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(18, 10, 14, 0.14) 0%,
-    rgba(18, 10, 14, 0.08) 44%,
-    rgba(28, 12, 18, 0.6) 100%
+    rgba(18, 10, 14, 0.04) 0%,
+    rgba(18, 10, 14, 0.05) 54%,
+    rgba(24, 10, 15, 0.64) 100%
   );
 }
 
@@ -514,7 +513,7 @@ html[lang='km'] .page-hero h1 {
 
 @media (max-width: 1240px) {
   .page-hero {
-    padding: calc(var(--header-offset) + 44px) 0 50px;
+    padding: 44px 0 46px;
   }
 }
 
@@ -589,7 +588,7 @@ html[lang='km'] :is(
   }
 
   .page-hero {
-    padding: calc(var(--header-offset) + 34px) 0 42px;
+    padding: 34px 0 38px;
   }
 }
 
@@ -603,7 +602,7 @@ html[lang='km'] :is(
   }
 
   .page-hero {
-    padding: calc(var(--header-offset) + 28px) 0 36px;
+    padding: 28px 0 32px;
   }
 
   .btn {

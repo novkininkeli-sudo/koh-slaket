@@ -515,11 +515,10 @@ watchEffect(() => {
 
 .u-hero {
   position: relative;
-  margin-top: calc(var(--header-offset, 94px) * -1);
-  min-height: 60vh;
+  min-height: min(84svh, max(340px, 50vw));
   display: flex;
   align-items: flex-end;
-  padding: calc(var(--header-offset, 94px) + 52px) 0 60px;
+  padding: 56px 0 48px;
   background-color: #2f121a;
   color: #ffffff;
   border-bottom: 3px solid #a67c35;
@@ -528,7 +527,7 @@ watchEffect(() => {
 
 @media (max-width: 1240px) {
   .u-hero {
-    padding: calc(var(--header-offset, 82px) + 42px) 0 50px;
+    padding: 44px 0 42px;
   }
 }
 
@@ -541,6 +540,7 @@ watchEffect(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 46%;
 }
 
 .u-hero-scrim {
@@ -548,9 +548,9 @@ watchEffect(() => {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(18, 10, 14, 0.14) 0%,
-    rgba(18, 10, 14, 0.08) 44%,
-    rgba(28, 12, 18, 0.6) 100%
+    rgba(18, 10, 14, 0.04) 0%,
+    rgba(18, 10, 14, 0.05) 52%,
+    rgba(24, 10, 15, 0.64) 100%
   );
 }
 
@@ -1135,7 +1135,7 @@ html[lang='km'] .rel-body p {
 @media (max-width: 768px) {
   .u-hero {
     min-height: 52vh;
-    padding: calc(var(--header-offset, 82px) + 34px) 0 42px;
+    padding: 36px 0 38px;
   }
 
   .services-list {
@@ -1150,7 +1150,7 @@ html[lang='km'] .rel-body p {
 @media (max-width: 640px) {
   .u-hero {
     min-height: auto;
-    padding: calc(var(--header-offset, 74px) + 28px) 0 38px;
+    padding: 28px 0 34px;
   }
 
   .u-positioning {

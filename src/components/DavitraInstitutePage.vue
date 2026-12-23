@@ -235,11 +235,10 @@ function photoAt(index) {
 
 .di-hero {
   position: relative;
-  margin-top: calc(var(--header-offset, 94px) * -1);
-  min-height: 58vh;
+  min-height: min(78svh, max(340px, 46vw));
   display: flex;
   align-items: flex-end;
-  padding: calc(var(--header-offset, 94px) + 74px) 0 60px;
+  padding: 64px 0 52px;
   background-color: #2f121a;
   color: #ffffff;
   border-bottom: 3px solid #a67c35;
@@ -639,7 +638,7 @@ html[lang='km'] .di-dl-row dt {
 
 @media (max-width: 860px) {
   .di-hero {
-    padding: calc(var(--header-offset, 82px) + 56px) 0 48px;
+    padding: 48px 0 44px;
   }
 
   .di-splits {
@@ -669,7 +668,7 @@ html[lang='km'] .di-dl-row dt {
 @media (max-width: 640px) {
   .di-hero {
     min-height: auto;
-    padding: calc(var(--header-offset, 74px) + 46px) 0 40px;
+    padding: 38px 0 36px;
   }
 
   .di-profile-head {

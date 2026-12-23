@@ -3,6 +3,8 @@ import { realDiningMedia } from './diningAndVenues'
 import { realExperienceCovers } from './resortExperiencesMedia'
 import { davitraInstituteContent, davitraPhotos } from './davitraInstituteContent'
 import { davitraMediaAssets } from './davitraMediaContent'
+import lifestyleResortHero from '@/assets/images/lifestyle-resort/pavilion-garden-hero.webp'
+import lifestyleResortCourtyard from '@/assets/images/lifestyle-resort/pavilion-courtyard-hero.webp'
 
 /**
  * Five Mandatory Business Units (Brief V2, Sections 2 & 7)
@@ -42,10 +44,10 @@ export const businessUnits = [
       km: 'ក្រុមការងារទំនាក់ទំនងភ្ញៀវ និងរៀបចំកម្មវិធីរមណីយដ្ឋាន',
     },
     hero: {
-      image: realDiningMedia.kampingKromAerial,
+      image: lifestyleResortHero,
       alt: {
-        en: 'Aerial view of Koh Slaket Lifestyle Resort floating huts, lotus pond and lakeside pavilions in Kien Svay',
-        km: 'ទិដ្ឋភាពពីលើអាកាសនៃរមណីយដ្ឋាន កោះស្លាកែត ខ្ចូសលើទឹក ស្រះឈូក និងសាលាឈើមាត់ទឹកនៅកៀនស្វាយ',
+        en: 'Traditional Khmer wooden pavilion surrounded by lush tropical gardens at Koh Slaket Lifestyle Resort',
+        km: 'សាលាឈើប្រពៃណីខ្មែរហ៊ុមព័ទ្ធដោយសួនផ្កាធម្មជាតិនៅរមណីយដ្ឋាន កោះស្លាកែត',
       },
       valueProp: {
         en: 'A 100,000 m² Cambodian lakeside destination in Kien Svay — 20 minutes from Phnom Penh — where families dine, couples celebrate and teams gather in nature.',
@@ -153,6 +155,7 @@ export const businessUnits = [
       { value: '2020', label: { en: 'Destination foundation established', km: 'ឆ្នាំចាប់ផ្ដើមអភិវឌ្ឍន៍គោលដៅ' } },
     ],
     gallery: [
+      { image: lifestyleResortCourtyard, caption: { en: 'Traditional Khmer wooden pavilion and heritage courtyard at Koh Slaket Lifestyle Resort', km: 'សាលាឈើប្រពៃណីខ្មែរ និងទីធ្លាស្វាគមន៍នៅរមណីយដ្ឋាន កោះស្លាកែត' } },
       { image: realDiningMedia.lotusPondAerial, caption: { en: 'Lakeside pavilions and lotus waters at Koh Slaket', km: 'សាលាឈើមាត់ទឹក និងស្រះឈូកកោះស្លាកែត' } },
       { image: realDiningMedia.shoreCafe, caption: { en: 'The Shore Café warm timber interior', km: 'បរិយាកាសកក់ក្តៅនៅ The Shore Café' } },
       { image: realDiningMedia.kampingLer, caption: { en: 'Kamping Pouy Ler waterside dining pavilion', km: 'សាលាអាហារមាត់ទឹក កំពីងពួយលើ' } },

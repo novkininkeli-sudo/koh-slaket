@@ -5,6 +5,7 @@ import { globalSettings } from '@/data/cms/globalSettings'
 import { businessUnits } from '@/data/cms/businessUnits'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+import buHeroBanner from '@/assets/images/lifestyle-resort/pavilion-courtyard-hero.webp'
 
 const { isKhmer, t, lp } = useSiteLocale()
 const pageRoot = ref(null)
@@ -21,7 +22,7 @@ watchEffect(() => {
   <div ref="pageRoot" class="v2-page bu-index-page" :class="{ 'reveal-ready': revealReady }">
     <section class="page-hero has-photo">
       <div class="page-hero-bg" aria-hidden="true">
-        <img :src="businessUnits[0].hero.image" :alt="t(globalSettings.brand.name)" />
+        <img :src="buHeroBanner" :alt="t(globalSettings.brand.name)" />
         <div class="page-hero-scrim"></div>
       </div>
       <div class="container page-hero-inner">
@@ -121,6 +122,16 @@ watchEffect(() => {
 <style scoped>
 .bu-index-page {
   overflow-x: clip;
+}
+
+.bu-index-page :deep(.page-hero.has-photo),
+.bu-index-page .page-hero.has-photo {
+  min-height: min(84svh, max(320px, 50vw));
+  padding: 56px 0 42px;
+}
+
+.bu-index-page .page-hero-bg img {
+  object-position: center 44%;
 }
 
 .bg-white {
