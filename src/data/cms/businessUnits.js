@@ -441,6 +441,15 @@ export const businessUnits = [
         divisions: [
           {
             id: 'song-mv',
+            coverImage: 'https://i.ytimg.com/vi/dY93ZDeoIh0/maxresdefault.jpg',
+            kicker: {
+              en: 'Davitra Media · Original Music & MV',
+              km: 'ដាវីត្រា មេឌា · ចម្រៀង និង MV',
+            },
+            metaLine: {
+              en: 'YouTube · Official MV & Video Lyrics',
+              km: 'YouTube · វីដេអូចម្រៀងផ្លូវការ',
+            },
             title: { en: 'Song & MV', km: 'បទចម្រៀង និងវីដេអូចម្រៀង (Song & MV)' },
             description: {
               en: 'Original Khmer songwriting, studio recording, sound production, and music video (MV) production spotlighting Cambodian artists and heritage.',
@@ -456,7 +465,7 @@ export const businessUnits = [
                   en: 'ខកស្នេហ៍មុខរោងចក្រ — វឿន ជីវ៉ា [Video Lyrics]',
                   km: 'ខកស្នេហ៍មុខរោងចក្រ — វឿន ជីវ៉ា [Video Lyrics]',
                 },
-                thumbnail: 'https://i.ytimg.com/vi/pHDJmP3D-Z4/hqdefault.jpg',
+                thumbnail: 'https://i.ytimg.com/vi/pHDJmP3D-Z4/maxresdefault.jpg',
                 url: 'https://youtu.be/pHDJmP3D-Z4?si=oNRX10lT8bOcjAv3',
                 embedUrl: 'https://www.youtube.com/embed/pHDJmP3D-Z4?autoplay=1&rel=0',
               },
@@ -469,7 +478,7 @@ export const businessUnits = [
                   en: 'អូនលែងប្តីហើយ — ខាត់ សុឃីម [Official MV]',
                   km: 'អូនលែងប្តីហើយ — ខាត់ សុឃីម [Official MV]',
                 },
-                thumbnail: 'https://i.ytimg.com/vi/dY93ZDeoIh0/hqdefault.jpg',
+                thumbnail: 'https://i.ytimg.com/vi/dY93ZDeoIh0/maxresdefault.jpg',
                 url: 'https://youtu.be/dY93ZDeoIh0?si=40XSJewv0qfrAH-b',
                 embedUrl: 'https://www.youtube.com/embed/dY93ZDeoIh0?autoplay=1&rel=0',
               },
@@ -477,6 +486,15 @@ export const businessUnits = [
           },
           {
             id: 'educational-funny-clip',
+            coverImage: davitraMediaAssets.studioHall,
+            kicker: {
+              en: 'Davitra Media · Short Films & Comedy',
+              km: 'ដាវីត្រា មេឌា · វីដេអូអប់រំ និងកំប្លែង',
+            },
+            metaLine: {
+              en: 'Facebook & TikTok · Short-Form Clips',
+              km: 'Facebook និង TikTok · វីដេអូខ្លី',
+            },
             title: {
               en: 'Educational & Funny Clip',
               km: 'វីដេអូអប់រំ និងកំប្លែងខ្លី (Educational & Funny Clip)',
@@ -491,6 +509,7 @@ export const businessUnits = [
                 platform: 'facebook',
                 platformLabel: 'Facebook ↗',
                 openExternal: true,
+                thumbnail: davitraMediaAssets.studioHall,
                 title: {
                   en: 'Watch Educational & Funny Clip on Facebook',
                   km: 'ទស្សនាវីដេអូអប់រំ និងកំប្លែងខ្លី លើ Facebook',
@@ -502,6 +521,7 @@ export const businessUnits = [
                 platform: 'tiktok',
                 platformLabel: 'TikTok ↗',
                 openExternal: true,
+                thumbnail: davitraMediaAssets.studioVocal,
                 title: {
                   en: 'Watch Educational & Funny Clip on TikTok (@chetradavy1)',
                   km: 'ទស្សនាវីដេអូអប់រំ និងកំប្លែងខ្លី លើ TikTok (@chetradavy1)',

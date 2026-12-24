@@ -34,6 +34,11 @@ const router = createRouter({
       component: () => import('../views/v2/BusinessUnitsIndexView.vue'),
     },
     {
+      path: '/:lang(en|kh)/business-units/media-entertainment/:divisionId(song-mv|educational-funny-clip|all)',
+      name: 'davitra-media-videos',
+      component: () => import('../views/v2/DavitraMediaVideosView.vue'),
+    },
+    {
       path: '/:lang(en|kh)/business-units/:slug',
       name: 'business-unit-detail',
       component: () => import('../views/v2/BusinessUnitView.vue'),

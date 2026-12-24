@@ -542,7 +542,9 @@ html:not([lang='km']) :is(
   .cd-goal-desc,
   .wrc-intro,
   .nm-body p,
-  .mediakit-row p
+  .mediakit-row p,
+  .me-lead-para,
+  .me-studios-paras p
 ) {
   text-align: justify;
   text-align-last: left;
@@ -573,7 +575,9 @@ html[lang='km'] :is(
   .cd-goal-desc,
   .wrc-intro,
   .nm-body p,
-  .mediakit-row p
+  .mediakit-row p,
+  .me-lead-para,
+  .me-studios-paras p
 ) {
   text-align: left;
 }
