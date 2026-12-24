@@ -2,10 +2,10 @@
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
-import { davitraMediaAssets, recordingStudioCategories } from '@/data/cms/davitraMediaContent'
+import { davitraMediaAssets, recordingStudioPhotos } from '@/data/cms/davitraMediaContent'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
+import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
 
 const props = defineProps({
   unit: {
@@ -25,38 +25,136 @@ const studiosBrand = computed(
   () => props.unit.brandCards?.find((b) => b.id === 'koh-slaket-studios') || null,
 )
 
-const davitraDivisions = computed(() =>
-  (davitraBrand.value?.divisions || []).map((div) => ({
-    id: div.id,
-    image: div.coverImage || davitraMediaAssets.studioConsole,
-    badge: {
-      en: `${div.videos?.length || 0} Videos`,
-      km: `${div.videos?.length || 0} វីដេអូ`,
+const songMvDiv = computed(
+  () => davitraBrand.value?.divisions?.find((d) => d.id === 'song-mv') || null,
+)
+const eduClipDiv = computed(
+  () => davitraBrand.value?.divisions?.find((d) => d.id === 'educational-funny-clip') || null,
+)
+
+// Tilted 3-card fan showcase items (strictly real Davitra Media assets)
+const fanPosters = computed(() => {
+  const mv1 = songMvDiv.value?.videos?.[0]
+  const mv2 = songMvDiv.value?.videos?.[1]
+  return [
+    {
+      id: 'fan-left',
+      slot: 'is-left',
+      image: mv1?.thumbnail || davitraMediaAssets.studioConsole,
+      label: { en: 'Video Lyrics', km: 'វីដេអូអត្ថបទចម្រៀង' },
+      title: mv1?.title || { en: 'Song & MV', km: 'បទចម្រៀង និង MV' },
+      to: `/business-units/${props.unit.slug}/song-mv`,
     },
-    meta: div.kicker || { en: 'Davitra Media', km: 'ដាវីត្រា មេឌា' },
-    title: div.title,
-    desc: div.description,
-    footMeta: div.metaLine || {
-      en: 'Davitra Media Productions',
-      km: 'ស្នាដៃផលិតកម្ម ដាវីត្រា មេឌា',
+    {
+      id: 'fan-right',
+      slot: 'is-right',
+      image: davitraMediaAssets.studioHall,
+      label: { en: 'Short Clips', km: 'វីដេអូខ្លីៗ' },
+      title: eduClipDiv.value?.title || { en: 'Educational & Funny Clip', km: 'វីដេអូអប់រំ និងកំប្លែងខ្លី' },
+      to: `/business-units/${props.unit.slug}/educational-funny-clip`,
     },
-    ctaLabel: { en: 'View Videos', km: 'មើលវីដេអូ' },
-    to: `/business-units/${props.unit.slug}/${div.id}`,
+    {
+      id: 'fan-center',
+      slot: 'is-center',
+      image: mv2?.thumbnail || davitraMediaAssets.studioHero,
+      label: { en: 'Official MV', km: 'វីដេអូចម្រៀងផ្លូវការ' },
+      title: mv2?.title || { en: 'Davitra Media', km: 'ដាវីត្រា មេឌា' },
+      to: `/business-units/${props.unit.slug}/song-mv`,
+    },
+  ]
+})
+
+// Cinema poster row (click into category page to view & play videos)
+const posterShowcase = computed(() => {
+  const items = []
+  if (songMvDiv.value?.videos?.[1]) {
+    items.push({
+      id: 'poster-mv-2',
+      image: songMvDiv.value.videos[1].thumbnail,
+      tag: { en: 'Official MV', km: 'MV ផ្លូវការ' },
+      category: { en: 'Song & MV', km: 'បទចម្រៀង និង MV' },
+      title: songMvDiv.value.videos[1].title,
+      to: `/business-units/${props.unit.slug}/song-mv`,
+    })
+  }
+  if (songMvDiv.value?.videos?.[0]) {
+    items.push({
+      id: 'poster-mv-1',
+      image: songMvDiv.value.videos[0].thumbnail,
+      tag: { en: 'Video Lyrics', km: 'Video Lyrics' },
+      category: { en: 'Song & MV', km: 'បទចម្រៀង និង MV' },
+      title: songMvDiv.value.videos[0].title,
+      to: `/business-units/${props.unit.slug}/song-mv`,
+    })
+  }
+  if (eduClipDiv.value?.videos?.[0]) {
+    items.push({
+      id: 'poster-fb',
+      image: eduClipDiv.value.videos[0].thumbnail || davitraMediaAssets.studioHall,
+      tag: { en: 'Facebook', km: 'Facebook' },
+      category: { en: 'Educational & Funny Clip', km: 'វីដេអូអប់រំ និងកំប្លែងខ្លី' },
+      title: eduClipDiv.value.videos[0].title,
+      to: `/business-units/${props.unit.slug}/educational-funny-clip`,
+    })
+  }
+  if (eduClipDiv.value?.videos?.[1]) {
+    items.push({
+      id: 'poster-tt',
+      image: eduClipDiv.value.videos[1].thumbnail || davitraMediaAssets.studioVocal,
+      tag: { en: 'TikTok', km: 'TikTok' },
+      category: { en: 'Educational & Funny Clip', km: 'វីដេអូអប់រំ និងកំប្លែងខ្លី' },
+      title: eduClipDiv.value.videos[1].title,
+      to: `/business-units/${props.unit.slug}/educational-funny-clip`,
+    })
+  }
+  if (studiosBrand.value) {
+    items.push({
+      id: 'poster-studios',
+      image: davitraMediaAssets.studioConsole,
+      tag: { en: 'In Development', km: 'កំពុងអភិវឌ្ឍ' },
+      category: { en: 'Film Production', km: 'ការផលិតភាពយន្ត' },
+      title: studiosBrand.value.name,
+      to: studiosBrand.value.to || '/partnerships/production',
+    })
+  }
+  return items
+})
+
+// Recording Studio Gallery (dark cinema strip + vertical viewer)
+const showAllStudio = ref(false)
+const visibleStudioPhotos = computed(() =>
+  showAllStudio.value ? recordingStudioPhotos : recordingStudioPhotos.slice(0, 8),
+)
+
+const viewerOpen = ref(false)
+const viewerIndex = ref(0)
+const studioViewerItems = computed(() =>
+  recordingStudioPhotos.map((item) => ({
+    id: item.id,
+    src: item.src,
+    alt: t(item.label),
+    caption: t(item.label),
+    eyebrow: isKhmer.value ? 'ស្ទូឌីយោថតសំឡេង កោះស្លាកែត' : 'Koh Slaket Recording Studio',
   })),
 )
+
+function openStudioPhoto(idx) {
+  viewerIndex.value = idx
+  viewerOpen.value = true
+}
 </script>
 
 <template>
-  <div ref="pageRoot" class="me-page" :class="{ 'reveal-ready': revealReady }">
-    <!-- 1. CINEMATIC HERO -->
-    <section class="me-hero">
-      <div class="me-hero-bg" aria-hidden="true">
+  <div ref="pageRoot" class="cin-page" :class="{ 'reveal-ready': revealReady }">
+    <!-- 1. FULL-BLEED CENTERED CINEMA HERO -->
+    <section class="cin-hero">
+      <div class="cin-hero-bg" aria-hidden="true">
         <img :src="unit.hero.image" :alt="t(unit.hero.alt)" />
-        <div class="me-hero-scrim" />
+        <div class="cin-hero-scrim" />
       </div>
 
-      <div class="container me-hero-inner">
-        <nav class="me-breadcrumb" aria-label="Breadcrumb">
+      <div class="container cin-hero-inner">
+        <nav class="cin-breadcrumb" aria-label="Breadcrumb">
           <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
           <span>/</span>
           <RouterLink :to="lp('/business-units')">
@@ -66,403 +164,1115 @@ const davitraDivisions = computed(() =>
           <span>{{ t(unit.shortName) }}</span>
         </nav>
 
-        <h1>{{ t(unit.name) }}</h1>
-        <p class="me-positioning">{{ t(unit.descriptor) }}</p>
-        <p class="me-value-prop">{{ t(unit.hero.valueProp) }}</p>
+        <span class="cin-hero-kicker">
+          {{ isKhmer ? 'ដាវីត្រា មេឌា · កោះស្លាកែតស្ទូឌីយោ' : 'DAVITRA MEDIA · KOH SLAKET STUDIOS' }}
+        </span>
 
-        <div class="me-hero-actions">
-          <RouterLink :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
-            {{ t(unit.ctaLabel) }} →
+        <h1 class="cin-hero-title">{{ t(unit.name) }}</h1>
+        <p class="cin-hero-sub">{{ t(unit.descriptor) }}</p>
+
+        <div class="cin-hero-cta">
+          <RouterLink :to="lp(`/business-units/${unit.slug}/all`)" class="cin-gold-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8.5 6.8v10.4c0 .7.78 1.12 1.38.74l8.15-5.2a.88.88 0 0 0 0-1.48l-8.15-5.2a.88.88 0 0 0-1.38.74Z" />
+            </svg>
+            <span>{{ isKhmer ? 'ទស្សនាស្នាដៃវីដេអូ' : 'Watch Productions' }}</span>
           </RouterLink>
-          <a href="#davitra-productions" class="btn btn-outline-ivory">
-            {{ isKhmer ? 'ទស្សនាស្នាដៃវីដេអូ' : 'Explore Productions' }} ↓
+        </div>
+
+        <nav class="cin-hero-cats" :aria-label="isKhmer ? 'ប្រភេទផលិតកម្ម' : 'Production categories'">
+          <RouterLink :to="lp(`/business-units/${unit.slug}/song-mv`)">
+            {{ isKhmer ? 'បទចម្រៀង និង MV' : 'Song & MV' }}
+          </RouterLink>
+          <RouterLink :to="lp(`/business-units/${unit.slug}/educational-funny-clip`)">
+            {{ isKhmer ? 'វីដេអូអប់រំ និងកំប្លែងខ្លី' : 'Educational & Funny Clip' }}
+          </RouterLink>
+          <a href="#koh-slaket-studios">
+            {{ isKhmer ? 'កោះស្លាកែតស្ទូឌីយោ' : 'Koh Slaket Studios' }}
           </a>
+          <a href="#recording-studio">
+            {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេង' : 'Recording Studio' }}
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. TILTED 3-POSTER FAN SPOTLIGHT (DAVITRA MEDIA) -->
+    <section v-if="davitraBrand" class="cin-section cin-spotlight">
+      <div class="cin-ambient-glow" aria-hidden="true" />
+      <div class="container cin-spotlight-grid">
+        <div class="cin-fan-stage" data-reveal="left">
+          <RouterLink
+            v-for="poster in fanPosters"
+            :key="poster.id"
+            :to="lp(poster.to)"
+            class="cin-fan-card"
+            :class="poster.slot"
+          >
+            <img :src="poster.image" :alt="t(poster.title)" loading="lazy" />
+            <div class="cin-fan-overlay">
+              <span class="cin-fan-tag">{{ t(poster.label) }}</span>
+              <strong>{{ t(poster.title) }}</strong>
+            </div>
+          </RouterLink>
+        </div>
+
+        <div class="cin-spotlight-copy" data-reveal="right" style="--reveal-delay: 80ms">
+          <span class="cin-eyebrow">{{ t(davitraBrand.badge) }}</span>
+          <h2>{{ t(davitraBrand.name) }}</h2>
+          <p v-for="para in davitraBrand.paragraphs" :key="para.en" class="cin-copy-para">
+            {{ t(para) }}
+          </p>
+
+          <div class="cin-spotlight-actions">
+            <RouterLink :to="lp(`/business-units/${unit.slug}/song-mv`)" class="cin-gold-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8.5 6.8v10.4c0 .7.78 1.12 1.38.74l8.15-5.2a.88.88 0 0 0 0-1.48l-8.15-5.2a.88.88 0 0 0-1.38.74Z" />
+              </svg>
+              <span>{{ isKhmer ? 'ចូលមើលវីដេអូ' : 'Watch Now' }}</span>
+            </RouterLink>
+            <RouterLink :to="lp(davitraBrand.to)" class="cin-ghost-btn">
+              {{ t(davitraBrand.ctaLabel) }} →
+            </RouterLink>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. DAVITRA MEDIA — OPEN EDITORIAL HEADER + SIX DINING OUTLETS STYLE VIDEO CARDS -->
-    <section v-if="davitraBrand" id="davitra-productions" class="section bg-white">
-      <div class="container">
-        <div class="me-brand-banner" data-reveal>
-          <div class="me-brand-identity">
+    <!-- 3. STUDIO & BRAND EMBLEM STRIP -->
+    <section class="cin-brand-strip">
+      <div class="container cin-brand-strip-inner" data-reveal>
+        <RouterLink :to="lp(`/business-units/${unit.slug}/all`)" class="cin-strip-brand">
+          <span class="cin-strip-logo-pill">
             <img
+              v-if="davitraBrand?.logo"
               :src="davitraBrand.logo"
               :alt="t(davitraBrand.name)"
-              class="me-logo-wide"
-              loading="lazy"
+              class="cin-strip-logo-wide"
             />
-            <span class="eyebrow">{{ t(davitraBrand.badge) }}</span>
-            <h2>{{ t(davitraBrand.name) }}</h2>
-          </div>
+          </span>
+        </RouterLink>
 
-          <div class="me-brand-intro-copy">
-            <p
-              v-for="para in davitraBrand.paragraphs"
-              :key="para.en"
-              class="me-lead-para"
-            >
-              {{ t(para) }}
-            </p>
-            <div class="me-brand-actions">
-              <RouterLink :to="lp(davitraBrand.to)" class="btn btn-burgundy">
-                {{ t(davitraBrand.ctaLabel) }} →
-              </RouterLink>
-              <RouterLink
-                :to="lp(`/business-units/${unit.slug}/all`)"
-                class="me-text-link"
-              >
-                {{ isKhmer ? 'មើលវីដេអូទាំងអស់' : 'View All Videos' }} →
-              </RouterLink>
-            </div>
+        <a href="#koh-slaket-studios" class="cin-strip-brand">
+          <img
+            v-if="studiosBrand?.logo"
+            :src="studiosBrand.logo"
+            :alt="t(studiosBrand.name)"
+            class="cin-strip-logo-emblem"
+          />
+          <span class="cin-strip-wordmark">KOH SLAKET STUDIOS</span>
+        </a>
+
+        <RouterLink :to="lp(`/business-units/${unit.slug}/song-mv`)" class="cin-strip-text-mark">
+          <strong>SONG &amp; MV</strong>
+          <small>{{ isKhmer ? 'បទចម្រៀងដើម' : 'ORIGINAL KHMER MUSIC' }}</small>
+        </RouterLink>
+
+        <RouterLink :to="lp(`/business-units/${unit.slug}/educational-funny-clip`)" class="cin-strip-text-mark">
+          <strong>SHORT CLIPS</strong>
+          <small>{{ isKhmer ? 'អប់រំ និងកំប្លែងខ្លី' : 'EDUCATIONAL & COMEDY' }}</small>
+        </RouterLink>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PRODUCTIONS POSTER ROW (CLICK IN TO WATCH VIDEOS) -->
+    <section class="cin-section cin-posters-sec">
+      <div class="container">
+        <div class="cin-row-head" data-reveal>
+          <div>
+            <span class="cin-eyebrow">{{ isKhmer ? 'ស្នាដៃលេចធ្លោ' : 'Featured Productions' }}</span>
+            <h2>{{ isKhmer ? 'បទចម្រៀង MV និងវីដេអូខ្លីៗ' : 'Davitra Media Productions' }}</h2>
           </div>
+          <RouterLink :to="lp(`/business-units/${unit.slug}/all`)" class="cin-row-link">
+            {{ isKhmer ? 'មើលទាំងអស់' : 'View All Videos' }} →
+          </RouterLink>
         </div>
 
-        <div class="me-prod-grid">
+        <div class="cin-poster-row">
           <RouterLink
-            v-for="(card, cIdx) in davitraDivisions"
-            :key="card.id"
-            :to="lp(card.to)"
-            class="me-card"
+            v-for="(item, idx) in posterShowcase"
+            :key="item.id"
+            :to="lp(item.to)"
+            class="cin-poster-card"
             data-reveal="media"
-            :style="{ '--reveal-delay': `${cIdx * 90}ms` }"
+            :style="{ '--reveal-delay': `${idx * 70}ms` }"
           >
-            <div class="me-card-media">
-              <img :src="card.image" :alt="t(card.title)" loading="lazy" />
-              <span class="me-card-badge">{{ t(card.badge) }}</span>
-            </div>
-            <div class="me-card-body">
-              <span class="me-card-meta">{{ t(card.meta) }}</span>
-              <h3>{{ t(card.title) }}</h3>
-              <p>{{ t(card.desc) }}</p>
-              <div class="me-card-foot">
-                <span>{{ t(card.footMeta) }}</span>
-                <strong class="me-card-cta">{{ t(card.ctaLabel) }} →</strong>
-              </div>
+            <img :src="item.image" :alt="t(item.title)" loading="lazy" />
+            <div class="cin-poster-scrim" aria-hidden="true" />
+            <span class="cin-poster-tag">{{ t(item.tag) }}</span>
+            <span class="cin-poster-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8.5 6.8v10.4c0 .7.78 1.12 1.38.74l8.15-5.2a.88.88 0 0 0 0-1.48l-8.15-5.2a.88.88 0 0 0-1.38.74Z" />
+              </svg>
+            </span>
+            <div class="cin-poster-info">
+              <span class="cin-poster-cat">{{ t(item.category) }}</span>
+              <h3>{{ t(item.title) }}</h3>
             </div>
           </RouterLink>
         </div>
       </div>
     </section>
 
-    <!-- 3. KOH SLAKET STUDIOS — DEDICATED OPEN EDITORIAL SPLIT -->
-    <section v-if="studiosBrand" id="koh-slaket-studios" class="section bg-ivory">
-      <div class="container">
-        <div class="me-studios-grid">
-          <div class="me-studios-story" data-reveal="left">
-            <div class="me-studios-head">
-              <img
-                :src="studiosBrand.logo"
-                :alt="t(studiosBrand.name)"
-                class="me-logo-emblem"
-                loading="lazy"
-              />
-              <div>
-                <span class="eyebrow">{{ t(studiosBrand.badge) }}</span>
-                <h2>{{ t(studiosBrand.name) }}</h2>
-              </div>
-            </div>
-
-            <div class="me-studios-paras">
-              <p v-for="para in studiosBrand.paragraphs" :key="para.en">
-                {{ t(para) }}
-              </p>
-            </div>
-
-            <div v-if="studiosBrand.noteSection" class="me-upcoming-callout">
-              <span class="me-callout-label">{{ t(studiosBrand.noteSection.title) }}</span>
-              <p>{{ t(studiosBrand.noteSection.text) }}</p>
-            </div>
-
-            <div class="me-studios-actions">
-              <RouterLink :to="lp(studiosBrand.to)" class="btn btn-burgundy">
-                {{ t(studiosBrand.ctaLabel) }} →
-              </RouterLink>
+    <!-- 5. KOH SLAKET STUDIOS — FILM & MEDIA PRODUCTION IN DEVELOPMENT -->
+    <section v-if="studiosBrand" id="koh-slaket-studios" class="cin-section cin-studios-sec">
+      <div class="container cin-studios-grid">
+        <div class="cin-studios-story" data-reveal="left">
+          <div class="cin-studios-head">
+            <img
+              :src="studiosBrand.logo"
+              :alt="t(studiosBrand.name)"
+              class="cin-studios-emblem"
+              loading="lazy"
+            />
+            <div>
+              <span class="cin-eyebrow">{{ t(studiosBrand.badge) }}</span>
+              <h2>{{ t(studiosBrand.name) }}</h2>
             </div>
           </div>
 
-          <div class="me-studios-aside" data-reveal="right" style="--reveal-delay: 90ms">
-            <div class="me-studios-photo">
-              <img
-                :src="davitraMediaAssets.studioConsole"
-                :alt="t(studiosBrand.name)"
-                loading="lazy"
-              />
-            </div>
+          <div class="cin-studios-paras">
+            <p v-for="para in studiosBrand.paragraphs" :key="para.en" class="cin-copy-para">
+              {{ t(para) }}
+            </p>
+          </div>
 
-            <div v-if="studiosBrand.focusSection" class="me-focus-block">
-              <h3>{{ t(studiosBrand.focusSection.title) }}</h3>
-              <ul class="me-focus-list">
-                <li v-for="(item, idx) in studiosBrand.focusSection.items" :key="item.en">
-                  <span class="me-focus-num">0{{ idx + 1 }}</span>
-                  <span>{{ t(item) }}</span>
-                </li>
-              </ul>
+          <div v-if="studiosBrand.noteSection" class="cin-note-bar">
+            <span class="cin-note-title">{{ t(studiosBrand.noteSection.title) }}</span>
+            <p>{{ t(studiosBrand.noteSection.text) }}</p>
+          </div>
+
+          <div class="cin-spotlight-actions">
+            <RouterLink :to="lp(studiosBrand.to)" class="cin-gold-btn">
+              <span>{{ t(studiosBrand.ctaLabel) }} →</span>
+            </RouterLink>
+          </div>
+        </div>
+
+        <div class="cin-studios-focus" data-reveal="right" style="--reveal-delay: 80ms">
+          <div v-if="studiosBrand.focusSection" class="cin-focus-panel">
+            <span class="cin-eyebrow">{{ t(studiosBrand.focusSection.title) }}</span>
+            <ul class="cin-focus-list">
+              <li v-for="(item, idx) in studiosBrand.focusSection.items" :key="item.en">
+                <span class="cin-focus-num">0{{ idx + 1 }}</span>
+                <span>{{ t(item) }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div v-if="unit.proof?.length" class="cin-proof-mini">
+            <div v-for="stat in unit.proof" :key="stat.value" class="cin-proof-cell">
+              <strong>{{ stat.value }}</strong>
+              <span>{{ t(stat.label) }}</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. PROOF & MILESTONES BAND -->
-    <section v-if="unit.proof?.length" class="section me-proof-band">
+    <!-- 6. RECORDING STUDIO GALLERY (DARK CINEMA SHOWCASE) -->
+    <section id="recording-studio" class="cin-section cin-studio-gallery">
       <div class="container">
-        <span class="eyebrow light" data-reveal>
-          {{ isKhmer ? 'សមិទ្ធផល និងការទទួលស្គាល់' : 'Proof & Verified Facts' }}
-        </span>
-        <div class="me-proof-grid">
-          <div
-            v-for="(stat, pIdx) in unit.proof"
-            :key="stat.value"
-            class="me-proof-item"
-            data-reveal
-            :style="{ '--reveal-delay': `${pIdx * 80}ms` }"
-          >
-            <strong>{{ stat.value }}</strong>
-            <span>{{ t(stat.label) }}</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. RECORDING STUDIO GALLERY -->
-    <section class="section bg-white">
-      <div class="container">
-        <MediaCategoryGallery
-          :title="{ en: 'Recording Studio Gallery', km: 'វិចិត្រសាលរូបភាពស្ទូឌីយោថតសំឡេង' }"
-          :categories="recordingStudioCategories"
-          :initial-visible="8"
-        />
-      </div>
-    </section>
-
-    <!-- 6. DIRECT PRODUCTION ENQUIRY -->
-    <section class="section bg-ivory">
-      <div class="container">
-        <div class="me-contact-box" data-reveal>
+        <div class="cin-row-head" data-reveal>
           <div>
-            <span class="eyebrow light">{{ t(unit.enquiryOwner) }}</span>
+            <span class="cin-eyebrow">
+              {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេង' : 'Production Facilities' }}
+            </span>
             <h2>
-              {{
-                isKhmer
-                  ? `ទាក់ទងផ្ទាល់ទៅកាន់ ${t(unit.name)}`
-                  : `Direct enquiry for ${t(unit.name)}`
-              }}
+              {{ isKhmer ? 'វិចិត្រសាលរូបភាពស្ទូឌីយោថតសំឡេង' : 'Recording Studio Gallery' }}
             </h2>
-            <p>{{ t(globalSettings.contact.responseSla) }}</p>
           </div>
-          <div class="me-contact-actions">
-            <RouterLink :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
-              {{ isKhmer ? 'ពិភាក្សាអំពីគម្រោង' : 'Discuss a Project' }} →
-            </RouterLink>
-            <RouterLink :to="lp('/partnerships/production')" class="btn btn-outline-ivory">
-              {{ isKhmer ? 'សហការផ្នែកផលិតកម្ម' : 'Production Partnerships' }} →
-            </RouterLink>
-          </div>
+          <span class="cin-count-meta">
+            {{ recordingStudioPhotos.length }} {{ isKhmer ? 'រូបភាព' : 'Photos' }}
+          </span>
+        </div>
+
+        <div class="cin-studio-grid">
+          <button
+            v-for="(photo, idx) in visibleStudioPhotos"
+            :key="photo.id"
+            type="button"
+            class="cin-studio-tile"
+            data-reveal="media"
+            :style="{ '--reveal-delay': `${(idx % 4) * 50}ms` }"
+            @click="openStudioPhoto(idx)"
+          >
+            <img :src="photo.src" :alt="t(photo.label)" loading="lazy" decoding="async" />
+          </button>
+        </div>
+
+        <div v-if="recordingStudioPhotos.length > 8" class="cin-gallery-more">
+          <button type="button" class="cin-ghost-btn" @click="showAllStudio = !showAllStudio">
+            {{
+              showAllStudio
+                ? isKhmer
+                  ? 'បង្ហាញតិចជាងមុន'
+                  : 'Show Fewer Photos'
+                : isKhmer
+                  ? `មើលរូបភាពទាំងអស់ (${recordingStudioPhotos.length})`
+                  : `View All ${recordingStudioPhotos.length} Photos`
+            }}
+          </button>
         </div>
       </div>
     </section>
+
+    <!-- 7. CENTERED CINEMA BOTTOM CTA -->
+    <section class="cin-bottom-cta">
+      <div class="cin-bottom-glow" aria-hidden="true" />
+      <div class="container cin-bottom-inner" data-reveal>
+        <span class="cin-eyebrow">{{ t(unit.enquiryOwner) }}</span>
+        <h2>
+          {{
+            isKhmer
+              ? 'សហការផលិតកម្មជាមួយពួកយើង'
+              : 'COLLABORATE WITH OUR STUDIO'
+          }}
+        </h2>
+        <p>{{ t(globalSettings.contact.responseSla) }}</p>
+        <div class="cin-bottom-actions">
+          <RouterLink :to="lp(`/contact/${unit.enquiryType}`)" class="cin-gold-btn">
+            <span>{{ isKhmer ? 'ពិភាក្សាអំពីគម្រោង' : 'Discuss a Project' }} →</span>
+          </RouterLink>
+          <RouterLink :to="lp('/partnerships/production')" class="cin-ghost-btn">
+            {{ isKhmer ? 'សហការផ្នែកផលិតកម្ម' : 'Production Partnerships' }} →
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <BaseVerticalImageViewer
+      :open="viewerOpen"
+      :items="studioViewerItems"
+      :initial-index="viewerIndex"
+      :title="isKhmer ? 'ស្ទូឌីយោថតសំឡេង កោះស្លាកែត' : 'Koh Slaket Recording Studio'"
+      @close="viewerOpen = false"
+      @update:index="viewerIndex = $event"
+    />
   </div>
 </template>
 
 <style scoped>
-.me-page {
+/* DARK VELVET BURGUNDY & LUMINOUS ANTIQUE GOLD CINEMA THEME */
+.cin-page {
+  background-color: #14060b;
+  color: #f7f2e8;
   overflow-x: clip;
 }
 
-/* 1. HERO */
-.me-hero {
+.cin-section {
   position: relative;
-  min-height: min(78svh, max(340px, 46vw));
-  display: flex;
-  align-items: flex-end;
-  padding: 56px 0 52px;
-  background-color: #2f121a;
-  color: #ffffff;
-  border-bottom: 3px solid #a67c35;
-  overflow: hidden;
+  padding: clamp(56px, 7vw, 88px) 0;
 }
 
-.me-hero-bg {
-  position: absolute;
-  inset: 0;
-}
-
-.me-hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 46%;
-}
-
-.me-hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 10, 14, 0.08) 0%,
-    rgba(18, 10, 14, 0.14) 48%,
-    rgba(24, 10, 15, 0.72) 100%
-  );
-}
-
-.me-hero-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 820px;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
-}
-
-.me-breadcrumb {
-  display: flex;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: rgba(247, 242, 232, 0.82);
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.me-breadcrumb a:hover {
-  color: #e2be76;
-}
-
-.me-hero h1 {
-  font-size: clamp(1.9rem, 4.4vw, 3.3rem);
-  color: #ffffff;
-  margin-bottom: 12px;
-}
-
-html[lang='km'] .me-hero h1 {
-  font-size: clamp(1.36rem, 3vw, 2.3rem);
-  line-height: 1.62;
-  font-weight: 400;
-}
-
-.me-positioning {
-  font-size: 1.06rem;
-  font-weight: 600;
+.cin-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: #e2be76;
   margin-bottom: 10px;
 }
 
-.me-value-prop {
-  font-size: 0.98rem;
-  color: rgba(247, 242, 232, 0.9);
-  margin-bottom: 24px;
-  max-width: 700px;
+html[lang='km'] .cin-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.86rem;
 }
 
-.me-hero-actions {
+/* Signature Glowing Brushed Antique Gold Button */
+.cin-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d8ae5d 0%, #a67c35 100%);
+  color: #210c13;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 0 28px rgba(198, 154, 74, 0.42), 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.cin-gold-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cin-gold-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 0 38px rgba(226, 190, 118, 0.58), 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+.cin-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 190, 118, 0.42);
+  background: rgba(72, 29, 41, 0.32);
+  color: #f3ddb0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.cin-ghost-btn:hover {
+  background: rgba(166, 124, 53, 0.22);
+  border-color: #e2be76;
+  color: #fff3d6;
+}
+
+/* 1. CENTERED CINEMA HERO */
+.cin-hero {
+  position: relative;
+  min-height: min(82svh, 680px);
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 64px 0 44px;
+  overflow: hidden;
 }
 
-/* 2. DAVITRA MEDIA BANNER + SIX DINING OUTLETS STYLE CARDS */
-.me-brand-banner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: end;
-  padding-bottom: 40px;
-  margin-bottom: 40px;
-  border-bottom: 1px solid rgba(166, 124, 53, 0.24);
+.cin-hero-bg {
+  position: absolute;
+  inset: 0;
 }
 
-.me-brand-identity {
+.cin-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.03);
+}
+
+.cin-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(72, 29, 41, 0.28) 0%, rgba(20, 6, 11, 0.72) 72%),
+    linear-gradient(
+      180deg,
+      rgba(20, 6, 11, 0.45) 0%,
+      rgba(20, 6, 11, 0.25) 38%,
+      rgba(20, 6, 11, 0.82) 78%,
+      #14060b 100%
+    );
+}
+
+.cin-hero-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  text-align: center;
+  max-width: 920px;
 }
 
-.me-logo-wide {
-  height: clamp(54px, 6vw, 72px);
-  width: auto;
-  max-width: 240px;
-  object-fit: contain;
-  margin-bottom: 6px;
+.cin-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: rgba(247, 242, 232, 0.7);
+  margin-bottom: 18px;
 }
 
-.me-brand-identity h2 {
-  font-size: clamp(1.7rem, 3vw, 2.45rem);
-  color: #481d29;
+.cin-breadcrumb a:hover {
+  color: #e2be76;
+}
+
+.cin-hero-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e2be76;
+  margin-bottom: 12px;
+}
+
+html[lang='km'] .cin-hero-kicker {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.88rem;
+}
+
+.cin-hero-title {
+  font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #fff5dc 0%, #e8c780 56%, #b88a3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.65));
+  margin: 0 0 14px;
+}
+
+html[lang='km'] .cin-hero-title {
+  font-size: clamp(1.5rem, 3.6vw, 2.75rem);
+  line-height: 1.56;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.cin-hero-sub {
+  max-width: 620px;
+  font-size: clamp(0.94rem, 1.3vw, 1.06rem);
+  color: rgba(247, 242, 232, 0.86);
+  line-height: 1.7;
+  margin: 0 0 28px;
+}
+
+.cin-hero-cta {
+  margin-bottom: 26px;
+}
+
+.cin-hero-cats {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  padding-top: 6px;
+}
+
+.cin-hero-cats a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(247, 242, 232, 0.86);
+  text-decoration: none;
+  position: relative;
+  padding: 4px 2px;
+  transition: color 0.2s ease;
+}
+
+.cin-hero-cats a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: #e2be76;
+  transform: scaleX(0);
+  transition: transform 0.22s ease;
+}
+
+.cin-hero-cats a:hover {
+  color: #f6e1b2;
+}
+
+.cin-hero-cats a:hover::after {
+  transform: scaleX(1);
+}
+
+/* 2. TILTED 3-POSTER FAN SPOTLIGHT */
+.cin-spotlight {
+  background: linear-gradient(180deg, #14060b 0%, #1d0911 55%, #14060b 100%);
+}
+
+.cin-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 26%;
+  width: min(520px, 80vw);
+  height: min(520px, 80vw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(166, 124, 53, 0.22) 0%,
+    rgba(72, 29, 41, 0.34) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.cin-spotlight-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.cin-fan-stage {
+  position: relative;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cin-fan-card {
+  position: absolute;
+  width: 215px;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #240c14;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(226, 190, 118, 0.26);
+  text-decoration: none;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+
+.cin-fan-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cin-fan-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 14px;
+  background: linear-gradient(180deg, transparent 42%, rgba(18, 5, 10, 0.88) 100%);
+}
+
+.cin-fan-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e2be76;
+}
+
+.cin-fan-overlay strong {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cin-fan-card.is-left {
+  transform: translate(-112px, -8px) rotate(-11deg) scale(0.92);
+  z-index: 1;
+}
+
+.cin-fan-card.is-right {
+  transform: translate(112px, -18px) rotate(10deg) scale(0.92);
+  z-index: 1;
+}
+
+.cin-fan-card.is-center {
+  transform: translate(0, 26px) scale(1.02);
+  z-index: 3;
+  border-color: rgba(226, 190, 118, 0.55);
+}
+
+.cin-fan-card.is-left:hover {
+  transform: translate(-124px, -18px) rotate(-7deg) scale(0.99);
+  z-index: 4;
+  border-color: #e2be76;
+}
+
+.cin-fan-card.is-right:hover {
+  transform: translate(124px, -26px) rotate(6deg) scale(0.99);
+  z-index: 4;
+  border-color: #e2be76;
+}
+
+.cin-fan-card.is-center:hover {
+  transform: translate(0, 16px) scale(1.06);
+  border-color: #f6e1b2;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.78), 0 0 28px rgba(198, 154, 74, 0.25);
+}
+
+.cin-spotlight-copy h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  color: #f7f2e8;
+  margin: 0 0 16px;
   line-height: 1.2;
 }
 
-html[lang='km'] .me-brand-identity h2 {
-  font-size: clamp(1.32rem, 2.3vw, 1.92rem);
+html[lang='km'] .cin-spotlight-copy h2 {
+  font-size: clamp(1.36rem, 2.4vw, 2rem);
   line-height: 1.58;
   font-weight: 400;
 }
 
-.me-brand-intro-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.cin-copy-para {
+  font-size: 0.96rem;
+  color: rgba(247, 242, 232, 0.78);
+  line-height: 1.86;
+  margin: 0 0 14px;
 }
 
-.me-lead-para {
-  font-size: 0.98rem;
-  color: #443138;
-  line-height: 1.88;
-  margin: 0;
-}
-
-html[lang='km'] .me-lead-para {
+html[lang='km'] .cin-copy-para {
   line-height: 1.98;
 }
 
-.me-brand-actions {
+.cin-spotlight-actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 18px;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
 }
 
-.me-text-link {
+/* 3. BRAND EMBLEM STRIP */
+.cin-brand-strip {
+  padding: 28px 0;
+  border-top: 1px solid rgba(226, 190, 118, 0.14);
+  border-bottom: 1px solid rgba(226, 190, 118, 0.14);
+  background: rgba(72, 29, 41, 0.2);
+}
+
+.cin-brand-strip-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+
+.cin-strip-brand,
+.cin-strip-text-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cin-strip-brand:hover,
+.cin-strip-text-mark:hover {
+  background: rgba(226, 190, 118, 0.08);
+  transform: translateY(-2px);
+}
+
+.cin-strip-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(251, 247, 239, 0.94);
+}
+
+.cin-strip-logo-wide {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cin-strip-logo-emblem {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.cin-strip-wordmark {
+  font-family: var(--font-display-en);
   font-size: 0.88rem;
   font-weight: 700;
-  color: #481d29;
+  letter-spacing: 0.12em;
+  color: #f3ddb0;
+}
+
+.cin-strip-text-mark {
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+
+.cin-strip-text-mark strong {
+  font-family: var(--font-display-en);
+  font-size: 1.02rem;
+  letter-spacing: 0.18em;
+  color: #f3ddb0;
+}
+
+.cin-strip-text-mark small {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: rgba(226, 190, 118, 0.72);
+}
+
+html[lang='km'] .cin-strip-text-mark small {
+  letter-spacing: 0;
+  font-size: 0.76rem;
+}
+
+/* 4. FEATURED PRODUCTIONS POSTER ROW */
+.cin-posters-sec {
+  background: linear-gradient(180deg, #14060b 0%, #1a0810 100%);
+}
+
+.cin-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.cin-row-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  color: #f7f2e8;
+  margin: 0;
+}
+
+html[lang='km'] .cin-row-head h2 {
+  font-size: clamp(1.24rem, 2vw, 1.72rem);
+  line-height: 1.56;
+  font-weight: 400;
+}
+
+.cin-row-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e2be76;
+  text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.me-text-link:hover {
-  color: #7f5a1b;
-  transform: translateX(2px);
+.cin-row-link:hover {
+  color: #fff0cc;
+  transform: translateX(3px);
 }
 
-.me-prod-grid {
+.cin-poster-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 3vw, 32px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
 }
 
-.me-card {
-  background: var(--card-surface);
-  border: none;
-  border-radius: 14px;
+.cin-poster-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
   overflow: hidden;
+  background: #240c14;
+  text-decoration: none;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.cin-poster-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.62), 0 0 0 1.5px rgba(226, 190, 118, 0.6);
+}
+
+.cin-poster-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cin-poster-card:hover img {
+  transform: scale(1.07);
+}
+
+.cin-poster-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 6, 11, 0.12) 0%,
+    rgba(20, 6, 11, 0.1) 42%,
+    rgba(20, 6, 11, 0.92) 100%
+  );
+}
+
+.cin-poster-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(20, 6, 11, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(226, 190, 118, 0.42);
+  color: #f3ddb0;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.cin-poster-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.88);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(72, 29, 41, 0.9);
+  border: 1.5px solid #e2be76;
+  color: #f6e1b2;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.cin-poster-play svg {
+  width: 19px;
+  height: 19px;
+  margin-left: 2px;
+}
+
+.cin-poster-card:hover .cin-poster-play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cin-poster-info {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
   display: flex;
   flex-direction: column;
-  text-decoration: none;
-  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  gap: 4px;
 }
 
-.me-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 34px rgba(72, 29, 41, 0.12);
+.cin-poster-cat {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e2be76;
 }
 
-.me-card-media {
-  position: relative;
+html[lang='km'] .cin-poster-cat {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.74rem;
+}
+
+.cin-poster-info h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background-color: #f3ede2;
 }
 
-.me-card-media img {
+html[lang='km'] .cin-poster-info h3 {
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+/* 5. KOH SLAKET STUDIOS DARK FEATURE */
+.cin-studios-sec {
+  background: linear-gradient(180deg, #1a0810 0%, #240c16 55%, #18070d 100%);
+  border-top: 1px solid rgba(226, 190, 118, 0.14);
+}
+
+.cin-studios-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.cin-studios-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.cin-studios-emblem {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cin-studios-head h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  color: #f7f2e8;
+  margin: 0;
+  line-height: 1.22;
+}
+
+html[lang='km'] .cin-studios-head h2 {
+  font-size: clamp(1.28rem, 2.2vw, 1.82rem);
+  line-height: 1.56;
+  font-weight: 400;
+}
+
+.cin-note-bar {
+  margin-top: 18px;
+  padding: 14px 0 14px 18px;
+  border-left: 2.5px solid #e2be76;
+}
+
+.cin-note-title {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e2be76;
+  margin-bottom: 6px;
+}
+
+html[lang='km'] .cin-note-title {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.84rem;
+}
+
+.cin-note-bar p {
+  font-size: 0.92rem;
+  color: rgba(247, 242, 232, 0.86);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.cin-studios-focus {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cin-focus-panel {
+  padding: 28px;
+  border-radius: 16px;
+  background: rgba(72, 29, 41, 0.34);
+  border: 1px solid rgba(226, 190, 118, 0.22);
+}
+
+.cin-focus-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(226, 190, 118, 0.18);
+}
+
+.cin-focus-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(226, 190, 118, 0.14);
+  font-size: 0.94rem;
+  color: rgba(247, 242, 232, 0.9);
+  line-height: 1.55;
+}
+
+.cin-focus-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cin-focus-num {
+  font-family: var(--font-display-en);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #e2be76;
+  flex-shrink: 0;
+}
+
+.cin-proof-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cin-proof-cell {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 2px solid rgba(226, 190, 118, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cin-proof-cell strong {
+  font-family: var(--font-display-en);
+  font-size: 1.28rem;
+  color: #e8ca89;
+  line-height: 1.2;
+}
+
+.cin-proof-cell span {
+  font-size: 0.78rem;
+  color: rgba(247, 242, 232, 0.74);
+  line-height: 1.5;
+}
+
+/* 6. RECORDING STUDIO GALLERY */
+.cin-studio-gallery {
+  background: #14060b;
+  border-top: 1px solid rgba(226, 190, 118, 0.14);
+}
+
+.cin-count-meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2be76;
+}
+
+.cin-studio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cin-studio-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #240c14;
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.cin-studio-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(226, 190, 118, 0.5);
+}
+
+.cin-studio-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -470,355 +1280,181 @@ html[lang='km'] .me-lead-para {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.me-card:hover .me-card-media img {
-  transform: scale(1.04);
+.cin-studio-tile:hover img {
+  transform: scale(1.06);
 }
 
-.me-card-badge {
+.cin-gallery-more {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 7. CENTERED BOTTOM CTA */
+.cin-bottom-cta {
+  position: relative;
+  padding: clamp(64px, 8vw, 96px) 0;
+  background: linear-gradient(180deg, #14060b 0%, #2b0f19 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cin-bottom-glow {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: rgba(34, 14, 21, 0.78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(226, 190, 118, 0.45);
+  left: 50%;
+  bottom: -140px;
+  width: min(760px, 100vw);
+  height: 360px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(198, 154, 74, 0.22) 0%,
+    rgba(72, 29, 41, 0.35) 50%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.cin-bottom-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cin-bottom-inner h2 {
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+  letter-spacing: 0.08em;
   color: #f7f2e8;
-  font-size: 0.72rem;
-  font-weight: 700;
+  margin: 0 0 12px;
 }
 
-.me-card-body {
-  padding: 22px 24px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-
-.me-card-meta {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #7f5a1b;
-}
-
-.me-card-body h3 {
-  font-size: 1.32rem;
-  color: #481d29;
-  margin: 0;
-}
-
-html[lang='km'] .me-card-body h3 {
-  font-size: 1.12rem;
-  line-height: 1.62;
-}
-
-.me-card-body p {
-  font-size: 0.9rem;
-  color: #52464c;
-  line-height: 1.72;
-  margin: 0;
-}
-
-html[lang='km'] .me-card-body p {
-  line-height: 1.88;
-}
-
-.me-card-foot {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid rgba(166, 124, 53, 0.24);
-  font-size: 0.78rem;
-  color: #6b5e64;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.me-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: #481d29;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.me-card:hover .me-card-cta {
-  color: #7f5a1b;
-  transform: translateX(3px);
-}
-
-/* 3. KOH SLAKET STUDIOS — OPEN EDITORIAL SPLIT */
-.me-studios-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(32px, 5vw, 68px);
-  align-items: start;
-}
-
-.me-studios-story {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.me-studios-head {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.me-logo-emblem {
-  width: 82px;
-  height: 82px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.me-studios-head h2 {
-  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
-  color: #481d29;
-  margin-top: 4px;
-  line-height: 1.22;
-}
-
-html[lang='km'] .me-studios-head h2 {
-  font-size: clamp(1.26rem, 2.2vw, 1.82rem);
+html[lang='km'] .cin-bottom-inner h2 {
+  letter-spacing: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
   line-height: 1.58;
   font-weight: 400;
 }
 
-.me-studios-paras {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.me-studios-paras p {
-  font-size: 0.96rem;
-  color: #3f2d34;
-  line-height: 1.88;
-  margin: 0;
-}
-
-html[lang='km'] .me-studios-paras p {
-  line-height: 1.98;
-}
-
-.me-upcoming-callout {
-  padding: 16px 0 16px 20px;
-  border-left: 3px solid #a67c35;
-}
-
-.me-callout-label {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8a6424;
-  margin-bottom: 6px;
-}
-
-html[lang='km'] .me-callout-label {
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 0.86rem;
-}
-
-.me-upcoming-callout p {
-  font-size: 0.92rem;
-  color: #481d29;
-  line-height: 1.78;
-  margin: 0;
-}
-
-.me-studios-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.me-studios-aside {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.me-studios-photo {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 16px 38px rgba(72, 29, 41, 0.1);
-}
-
-.me-studios-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.me-focus-block h3 {
-  font-family: var(--font-body-en);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a6424;
-  margin-bottom: 14px;
-}
-
-html[lang='km'] .me-focus-block h3 {
-  font-family: var(--font-body-km);
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 0.92rem;
-}
-
-.me-focus-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid rgba(166, 124, 53, 0.28);
-}
-
-.me-focus-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  padding: 13px 0;
-  border-bottom: 1px solid rgba(166, 124, 53, 0.22);
+.cin-bottom-inner p {
   font-size: 0.94rem;
-  color: #3f2d34;
-  line-height: 1.55;
+  color: rgba(247, 242, 232, 0.76);
+  margin: 0 0 28px;
+  line-height: 1.75;
 }
 
-.me-focus-num {
-  font-family: var(--font-display-en);
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #a67c35;
-  flex-shrink: 0;
-}
-
-/* 4. PROOF BAND */
-.me-proof-band {
-  background:
-    radial-gradient(circle at 84% 20%, rgba(198, 154, 74, 0.18) 0%, transparent 52%),
-    linear-gradient(135deg, #481d29 0%, #37131e 100%);
-  color: #f7f2e8;
-  border-top: 2px solid #a67c35;
-  border-bottom: 2px solid #a67c35;
-}
-
-.me-proof-grid {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.me-proof-item {
-  padding-top: 18px;
-  border-top: 1px solid rgba(226, 190, 118, 0.32);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.me-proof-item strong {
-  font-family: var(--font-display-en);
-  font-size: clamp(1.65rem, 3vw, 2.3rem);
-  color: #e8ca89;
-  line-height: 1.15;
-}
-
-.me-proof-item span {
-  font-size: 0.9rem;
-  color: rgba(247, 242, 232, 0.86);
-  line-height: 1.65;
-}
-
-/* 6. DIRECT CONTACT BOX */
-.me-contact-box {
-  background:
-    radial-gradient(circle at 90% 18%, rgba(198, 154, 74, 0.2) 0%, transparent 50%),
-    linear-gradient(135deg, #481d29 0%, #36131e 100%);
-  color: #f7f2e8;
-  border-radius: 18px;
-  padding: clamp(28px, 4vw, 44px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.me-contact-box h2 {
-  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
-  color: #f3ddb0;
-  margin: 10px 0 8px;
-}
-
-.me-contact-box p {
-  font-size: 0.92rem;
-  color: rgba(247, 242, 232, 0.84);
-  margin: 0;
-  max-width: 540px;
-}
-
-.me-contact-actions {
+.cin-bottom-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
 }
 
 /* RESPONSIVE */
-@media (max-width: 960px) {
-  .me-brand-banner,
-  .me-studios-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+@media (max-width: 1100px) {
+  .cin-poster-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .me-studios-aside {
-    order: -1;
+  .cin-brand-strip-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
-  .me-hero {
-    min-height: 50vh;
-    padding: 36px 0 38px;
+@media (max-width: 900px) {
+  .cin-spotlight-grid,
+  .cin-studios-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .me-prod-grid,
-  .me-proof-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .cin-spotlight-copy {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cin-spotlight-actions {
+    justify-content: center;
+  }
+
+  .cin-studio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .me-hero {
-    min-height: auto;
-    padding: 28px 0 34px;
+@media (max-width: 680px) {
+  .cin-hero {
+    min-height: 68svh;
+    padding: 44px 0 36px;
   }
 
-  .me-studios-head {
+  .cin-fan-stage {
+    height: 290px;
+  }
+
+  .cin-fan-card {
+    width: 162px;
+  }
+
+  .cin-fan-card.is-left {
+    transform: translate(-84px, -6px) rotate(-10deg) scale(0.92);
+  }
+
+  .cin-fan-card.is-right {
+    transform: translate(84px, -14px) rotate(9deg) scale(0.92);
+  }
+
+  .cin-fan-card.is-center {
+    transform: translate(0, 18px) scale(1);
+  }
+
+  .cin-poster-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .cin-poster-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cin-poster-card {
+    flex: 0 0 64vw;
+    max-width: 240px;
+    scroll-snap-align: start;
+  }
+
+  .cin-proof-mini {
+    grid-template-columns: 1fr;
+  }
+
+  .cin-brand-strip-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cin-studios-head {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
   }
 
-  .me-logo-emblem {
-    width: 68px;
-    height: 68px;
+  .cin-studios-emblem {
+    width: 64px;
+    height: 64px;
+  }
+
+  .cin-brand-strip-inner {
+    grid-template-columns: 1fr;
   }
 }
 </style>

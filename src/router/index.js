@@ -39,7 +39,7 @@ const router = createRouter({
       component: () => import('../views/v2/DavitraMediaVideosView.vue'),
     },
     {
-      path: '/:lang(en|kh)/business-units/:slug',
+      path: '/:lang(en|kh)/business-units/:slug(lifestyle-resort|wellness|davitra-institute|media-entertainment|harmony-development)',
       name: 'business-unit-detail',
       component: () => import('../views/v2/BusinessUnitView.vue'),
     },
@@ -104,10 +104,16 @@ const router = createRouter({
     { path: '/about', redirect: '/en/about/our-story' },
     { path: '/businesses', redirect: '/en/business-units' },
     { path: '/contact', redirect: '/en/contact' },
-    /* Controlled fallback — never a dead 404 (Brief V2, Section 5) */
+    /* Branded 404 Page Not Found (preserves /en or /kh locale when present) */
+    {
+      path: '/:lang(en|kh)/:pathMatch(.*)*',
+      name: 'not-found-localized',
+      component: () => import('../views/v2/NotFoundView.vue'),
+    },
     {
       path: '/:pathMatch(.*)*',
-      redirect: () => `/${getPreferredLang()}`,
+      name: 'not-found',
+      component: () => import('../views/v2/NotFoundView.vue'),
     },
   ],
   scrollBehavior(to, from, savedPosition) {

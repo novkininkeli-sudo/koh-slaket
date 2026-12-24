@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, watchEffect } from 'vue'
+import { ref, computed, watch, watchEffect, onMounted, onBeforeUnmount } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { diningOutlets } from '@/data/cms/diningAndVenues'
@@ -57,16 +57,49 @@ function createEmptyForm() {
 const form = ref(createEmptyForm())
 const errorMsg = ref('')
 const submittedRecord = ref(null)
+const topicMenuOpen = ref(false)
+const topicDropdownRef = ref(null)
+
+const isEnquiryMode = computed(() => activeSlug.value !== 'careers' && activeSlug.value !== 'map')
+
+function handleTopicDocClick(e) {
+  if (!topicMenuOpen.value) return
+  if (topicDropdownRef.value && !topicDropdownRef.value.contains(e.target)) {
+    topicMenuOpen.value = false
+  }
+}
+
+function handleTopicKeydown(e) {
+  if (e.key === 'Escape' && topicMenuOpen.value) {
+    topicMenuOpen.value = false
+  }
+}
+
+onMounted(() => {
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', handleTopicDocClick)
+    document.addEventListener('keydown', handleTopicKeydown)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('click', handleTopicDocClick)
+    document.removeEventListener('keydown', handleTopicKeydown)
+  }
+})
 
 watch(
   () => route.params.enquiryType,
   () => {
     submittedRecord.value = null
     errorMsg.value = ''
+    topicMenuOpen.value = false
   },
 )
 
 function selectEnquiry(slug) {
+  topicMenuOpen.value = false
   router.push(lp(`/contact/${slug}`))
 }
 
@@ -182,34 +215,92 @@ watchEffect(() => {
 
     <section class="section">
       <div class="container">
-        <!-- ENQUIRY TYPE ROUTER BAR -->
-        <div class="type-bar">
-          <button
-            v-for="et in enquiryTypes"
-            :key="et.slug"
-            type="button"
-            class="type-pill"
-            :class="{ active: activeSlug === et.slug }"
-            @click="selectEnquiry(et.slug)"
-          >
-            {{ t(et.label) }}
-          </button>
-          <button
-            type="button"
-            class="type-pill"
-            :class="{ active: activeSlug === 'careers' }"
-            @click="selectEnquiry('careers')"
-          >
-            {{ isKhmer ? 'ឱកាសការងារ' : 'Careers' }}
-          </button>
-          <button
-            type="button"
-            class="type-pill"
-            :class="{ active: activeSlug === 'map' }"
-            @click="selectEnquiry('map')"
-          >
-            {{ isKhmer ? 'ផែនទី និងការធ្វើដំណើរ' : 'Map & Directions' }}
-          </button>
+        <!-- CLEAN SINGLE-ROW EDITORIAL SWITCHER + TOPIC DROPDOWN -->
+        <div class="contact-top-bar">
+          <nav class="ks-editorial-tabs is-flush contact-mode-tabs" :aria-label="isKhmer ? 'ផ្នែកទំនាក់ទំនង' : 'Contact sections'">
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: isEnquiryMode }"
+              @click="selectEnquiry(isEnquiryMode ? activeSlug : 'general')"
+            >
+              {{ isKhmer ? 'ទម្រង់សំណួរ' : 'Enquiry Form' }}
+            </button>
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: activeSlug === 'careers' }"
+              @click="selectEnquiry('careers')"
+            >
+              {{ isKhmer ? 'ឱកាសការងារ' : 'Careers' }}
+            </button>
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: activeSlug === 'map' }"
+              @click="selectEnquiry('map')"
+            >
+              {{ isKhmer ? 'ផែនទី និងការធ្វើដំណើរ' : 'Map & Directions' }}
+            </button>
+          </nav>
+
+          <div ref="topicDropdownRef" class="topic-dropdown">
+            <button
+              type="button"
+              class="topic-trigger"
+              :class="{ open: topicMenuOpen }"
+              :aria-expanded="topicMenuOpen"
+              :aria-label="isKhmer ? 'ជ្រើសរើសប្រភេទសំណួរ' : 'Select enquiry topic'"
+              @click="topicMenuOpen = !topicMenuOpen"
+            >
+              <span class="topic-trigger-label">
+                <small>{{ isKhmer ? 'ប្រភេទសំណួរ' : 'Enquiry Topic' }}</small>
+                <strong>{{ t(currentEnquiryConfig.label) }}</strong>
+              </span>
+              <svg
+                class="topic-chevron"
+                :class="{ rotated: topicMenuOpen }"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                aria-hidden="true"
+              >
+                <path d="M5.5 7.75 10 12.25l4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <Transition name="topic-pop">
+              <div v-if="topicMenuOpen" class="topic-menu" role="listbox">
+                <button
+                  v-for="et in enquiryTypes"
+                  :key="et.slug"
+                  type="button"
+                  role="option"
+                  class="topic-option"
+                  :class="{ active: activeSlug === et.slug }"
+                  :aria-selected="activeSlug === et.slug"
+                  @click="selectEnquiry(et.slug)"
+                >
+                  <span class="topic-opt-main">
+                    <strong>{{ t(et.label) }}</strong>
+                    <small>{{ t(et.routeTo) }}</small>
+                  </span>
+                  <svg
+                    v-if="activeSlug === et.slug"
+                    class="topic-check"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M4.5 10.5 8.2 14l7.3-8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </Transition>
+          </div>
         </div>
 
         <!-- CAREERS VIEW -->
@@ -411,28 +502,167 @@ watchEffect(() => {
 </template>
 
 <style scoped>
-.type-bar {
+.contact-top-bar {
   display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
   flex-wrap: wrap;
-  gap: 8px;
+  padding-bottom: 16px;
   margin-bottom: 34px;
+  border-bottom: 1px solid rgba(166, 124, 53, 0.26);
 }
 
-.type-pill {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid #d7c7ad;
-  background-color: var(--card-surface-solid);
+.contact-mode-tabs {
+  margin-bottom: -17px;
+  border-bottom: none;
+}
+
+.topic-dropdown {
+  position: relative;
+  min-width: min(100%, 310px);
+}
+
+.topic-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 2px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(166, 124, 53, 0.55);
   color: #481d29;
-  font-size: 0.82rem;
-  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
 }
 
-.type-pill.active,
-.type-pill:hover {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
+.topic-trigger:hover,
+.topic-trigger.open {
+  border-bottom-color: #481d29;
+}
+
+.topic-trigger-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.topic-trigger-label small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a6424;
+}
+
+html[lang='km'] .topic-trigger-label small {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.76rem;
+}
+
+.topic-trigger-label strong {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #481d29;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topic-chevron {
+  width: 18px;
+  height: 18px;
+  color: #a67c35;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.topic-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.topic-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(360px, calc(100vw - 44px));
+  max-height: min(420px, 60vh);
+  overflow-y: auto;
+  z-index: 40;
+  padding: 8px;
+  border-radius: 14px;
+  background: linear-gradient(170deg, #481d29 0%, #37131e 100%);
+  border: 1px solid rgba(226, 190, 118, 0.36);
+  box-shadow: 0 22px 50px rgba(18, 6, 10, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topic-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.topic-option:hover {
+  background: rgba(226, 190, 118, 0.12);
+}
+
+.topic-option.active {
+  background: rgba(226, 190, 118, 0.18);
+}
+
+.topic-opt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.topic-opt-main strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f3ddb0;
+  line-height: 1.38;
+}
+
+.topic-opt-main small {
+  font-size: 0.72rem;
+  color: rgba(226, 190, 118, 0.72);
+  line-height: 1.35;
+}
+
+.topic-check {
+  width: 16px;
+  height: 16px;
+  color: #e8ca89;
+  flex-shrink: 0;
+}
+
+.topic-pop-enter-active,
+.topic-pop-leave-active {
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.topic-pop-enter-from,
+.topic-pop-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 .info-banner {
@@ -633,22 +863,29 @@ watchEffect(() => {
 }
 
 @media (max-width: 768px) {
-  .type-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    margin-bottom: 26px;
-    padding-bottom: 4px;
+  .contact-top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding-bottom: 0;
+    border-bottom: none;
+    margin-bottom: 24px;
   }
 
-  .type-bar::-webkit-scrollbar {
-    display: none;
+  .contact-mode-tabs {
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(166, 124, 53, 0.26);
   }
 
-  .type-pill {
-    flex-shrink: 0;
-    white-space: nowrap;
+  .topic-dropdown {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topic-menu {
+    left: 0;
+    right: 0;
+    width: 100%;
   }
 
   .field input,
