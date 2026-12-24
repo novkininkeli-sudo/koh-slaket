@@ -187,7 +187,7 @@ export const microsites = {
           {
             key: 'koh-slaket-studios',
             path: '/film-media-entertainments#koh-slaket-studios',
-            label: { en: 'Koh Slakét Studios', km: 'ស្ទូឌីយោ កោះស្លាកែត' },
+            label: { en: 'Koh Slakét Studios', km: 'កោះស្លាកែតស្ទូឌីយោ' },
             desc: { en: 'Feature film production & theatrical storytelling', km: 'ផលិតកម្មភាពយន្តខ្នាតធំ និងសិល្បៈភាពយន្ត' },
             items: [
               { key: 'movies', path: '/film-media-entertainments#movies', label: { en: 'Movies', km: 'ភាពយន្តខ្នាតធំ (Movies)' } },
@@ -1370,7 +1370,7 @@ export const microsites = {
         imageOnly: true,
         eyebrow: { en: '04 · Film, Media & Entertainments', km: '៤ · ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត' },
         storyTitle: { en: 'Film, Media & Entertainments', km: 'ភាពយន្ត និងកម្សាន្ត' },
-        title: { en: 'Koh Slakét Studios & Davitra Media', km: 'ស្ទូឌីយោ កោះស្លាកែត និង ដាវីត្រា មេឌា' },
+        title: { en: 'Koh Slakét Studios & Davitra Media', km: 'កោះស្លាកែតស្ទូឌីយោ និង ដាវីត្រា មេឌា' },
         lead: { en: '', km: '' },
         story: [],
         image: '/images/pillar-film-media.jpg',
@@ -1382,7 +1382,7 @@ export const microsites = {
             groupId: 'koh-slaket-studios',
             to: '/koh-slaket-studios',
             image: '/images/pillar-film-media.jpg',
-            title: { en: 'Koh Slakét Studios — Movies', km: 'ស្ទូឌីយោ កោះស្លាកែត — ភាពយន្តខ្នាតធំ' },
+            title: { en: 'Koh Slakét Studios — Movies', km: 'កោះស្លាកែតស្ទូឌីយោ — ភាពយន្តខ្នាតធំ' },
             description: { en: '', km: '' },
           },
           {
@@ -1597,7 +1597,7 @@ export const microsites = {
     id: 'koh-slaket-studios',
     basePath: '/koh-slaket-studios',
     domain: 'studios.kohslaket.com',
-    name: { en: 'Koh Slakèt Studios', km: 'ស្ទូឌីយោ កោះស្លាកែត' },
+    name: { en: 'Koh Slakèt Studios', km: 'កោះស្លាកែតស្ទូឌីយោ' },
     subBrand: { en: 'Khmer Film & Storytelling', km: 'ភាពយន្ត និងការនិទានរឿងខ្មែរ' },
     tagline: { en: 'Original Khmer Cinema', km: 'ភាពយន្តខ្មែរដើមប្រកបដោយគុណភាព' },
     logo: logoKohSlaketStudios,
@@ -1637,7 +1637,7 @@ export const microsites = {
       eyebrow: { en: 'Film · Storytelling · Entertainment', km: 'ភាពយន្ត · ការនិទានរឿង · ការកម្សាន្ត' },
       title: {
         en: 'Koh Slakèt Studios',
-        km: 'ស្ទូឌីយោ កោះស្លាកែត',
+        km: 'កោះស្លាកែតស្ទូឌីយោ',
       },
       subtitle: { en: '', km: '' },
       image: '/images/pillar-film-media.jpg',
@@ -1675,7 +1675,7 @@ export const microsites = {
     formPageKey: 'collaborate',
     form: {
       eyebrow: { en: 'Production Desk', km: 'ផ្នែកសហការផលិតកម្ម' },
-      title: { en: 'Collaborate with Koh Slakèt Studios', km: 'ទាក់ទងសហការជាមួយ ស្ទូឌីយោ កោះស្លាកែត' },
+      title: { en: 'Collaborate with Koh Slakèt Studios', km: 'ទាក់ទងសហការជាមួយ កោះស្លាកែតស្ទូឌីយោ' },
       lead: {
         en: 'Reach out for film co-productions, distribution licensing, casting inquiries or location partnerships.',
         km: 'ផ្ញើសំណើសម្រាប់ការសហការផលិតភាពយន្ត ការចែកចាយ ឬគម្រោងសិល្បៈផ្សេងៗ។',

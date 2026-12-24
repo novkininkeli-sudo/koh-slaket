@@ -33,7 +33,7 @@ export const newsArticles = [
       },
       {
         en: 'Through Davitra Media and Koh Slaket Studios, collaborative programmes continue to feature Khmer talent in original songs, educational short films and public cultural showcases.',
-        km: 'តាមរយៈដាវីត្រា មេឌា និងស្ទូឌីយោ កោះស្លាកែត កម្មវិធីសហការបន្តបង្ហាញទេពកោសល្យខ្មែរក្នុងបទចម្រៀងដើម ភាពយន្តអប់រំខ្លី និងកម្មវិធីវប្បធម៌នានា។',
+        km: 'តាមរយៈដាវីត្រា មេឌា និងកោះស្លាកែតស្ទូឌីយោ កម្មវិធីសហការបន្តបង្ហាញទេពកោសល្យខ្មែរក្នុងបទចម្រៀងដើម ភាពយន្តអប់រំខ្លី និងកម្មវិធីវប្បធម៌នានា។',
       },
     ],
     relatedUnit: 'media-entertainment',

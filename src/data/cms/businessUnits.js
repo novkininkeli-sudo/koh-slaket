@@ -5,6 +5,8 @@ import { davitraInstituteContent, davitraPhotos } from './davitraInstituteConten
 import { davitraMediaAssets } from './davitraMediaContent'
 import lifestyleResortHero from '@/assets/images/lifestyle-resort/pavilion-garden-hero.webp'
 import lifestyleResortCourtyard from '@/assets/images/lifestyle-resort/pavilion-courtyard-hero.webp'
+import logoDavitraMediaNew from '@/assets/images/media-entertainment/logo-davitra-media.webp'
+import logoKohSlaketStudiosNew from '@/assets/images/media-entertainment/logo-koh-slaket-studios.webp'
 
 /**
  * Five Mandatory Business Units (Brief V2, Sections 2 & 7)
@@ -422,10 +424,143 @@ export const businessUnits = [
     slug: 'media-entertainment',
     unitNumber: '04',
     accentColor: '#481D29',
-    logo: mediaAssets.logoDavitraMedia,
+    logo: logoDavitraMediaNew,
+    brandCards: [
+      {
+        id: 'davitra-media',
+        logo: logoDavitraMediaNew,
+        logoType: 'wide',
+        badge: { en: 'Media & Production', km: 'ប្រព័ន្ធផ្សព្វផ្សាយ និងផលិតកម្ម' },
+        name: { en: 'Davitra Media', km: 'ដាវីត្រា មេឌា (Davitra Media)' },
+        paragraphs: [
+          {
+            en: 'Davitra Media produces original Cambodian music, music videos, and creative short-form content that entertain, inspire, and share Khmer cultural values with audiences of all ages.',
+            km: 'ដាវីត្រា មេឌា ផលិតបទចម្រៀងខ្មែរដើម វីដេអូចម្រៀង និងមាតិកាវីដេអូខ្លីប្រកបដោយភាពច្នៃប្រឌិត ដែលផ្តល់ការកម្សាន្ត ការអប់រំ និងលើកស្ទួយតម្លៃវប្បធម៌ខ្មែរដល់ទស្សនិកជនគ្រប់វ័យ។',
+          },
+        ],
+        divisions: [
+          {
+            id: 'song-mv',
+            title: { en: 'Song & MV', km: 'បទចម្រៀង និងវីដេអូចម្រៀង (Song & MV)' },
+            description: {
+              en: 'Original Khmer songwriting, studio recording, sound production, and music video (MV) production spotlighting Cambodian artists and heritage.',
+              km: 'ការនិពន្ធបទចម្រៀងខ្មែរដើម ការថតសំឡេងក្នុងស្ទូឌីយោ និងការផលិតវីដេអូចម្រៀង (MV) ដែលលើកតម្កើងសិល្បករ និងវប្បធម៌ខ្មែរ។',
+            },
+            videos: [
+              {
+                id: 'yt-pHDJmP3D-Z4',
+                platform: 'youtube',
+                platformLabel: 'YouTube',
+                aspect: 'landscape',
+                title: {
+                  en: 'ខកស្នេហ៍មុខរោងចក្រ — វឿន ជីវ៉ា [Video Lyrics]',
+                  km: 'ខកស្នេហ៍មុខរោងចក្រ — វឿន ជីវ៉ា [Video Lyrics]',
+                },
+                thumbnail: 'https://i.ytimg.com/vi/pHDJmP3D-Z4/hqdefault.jpg',
+                url: 'https://youtu.be/pHDJmP3D-Z4?si=oNRX10lT8bOcjAv3',
+                embedUrl: 'https://www.youtube.com/embed/pHDJmP3D-Z4?autoplay=1&rel=0',
+              },
+              {
+                id: 'yt-dY93ZDeoIh0',
+                platform: 'youtube',
+                platformLabel: 'YouTube',
+                aspect: 'landscape',
+                title: {
+                  en: 'អូនលែងប្តីហើយ — ខាត់ សុឃីម [Official MV]',
+                  km: 'អូនលែងប្តីហើយ — ខាត់ សុឃីម [Official MV]',
+                },
+                thumbnail: 'https://i.ytimg.com/vi/dY93ZDeoIh0/hqdefault.jpg',
+                url: 'https://youtu.be/dY93ZDeoIh0?si=40XSJewv0qfrAH-b',
+                embedUrl: 'https://www.youtube.com/embed/dY93ZDeoIh0?autoplay=1&rel=0',
+              },
+            ],
+          },
+          {
+            id: 'educational-funny-clip',
+            title: {
+              en: 'Educational & Funny Clip',
+              km: 'វីដេអូអប់រំ និងកំប្លែងខ្លី (Educational & Funny Clip)',
+            },
+            description: {
+              en: 'Short educational films, light-hearted comedy sketches, and relatable everyday stories designed to bring joy and meaningful life lessons to families and youth.',
+              km: 'ភាពយន្តអប់រំខ្លីៗ វីដេអូកំប្លែងកម្សាន្ត និងរឿងរ៉ាវជីវិតប្រចាំថ្ងៃ ដែលផ្តល់ភាពរីករាយ និងមេរៀនជីវិតល្អៗដល់គ្រួសារ និងយុវជន។',
+            },
+            videos: [
+              {
+                id: 'fb-238545054519633',
+                platform: 'facebook',
+                platformLabel: 'Facebook ↗',
+                openExternal: true,
+                title: {
+                  en: 'Watch Educational & Funny Clip on Facebook',
+                  km: 'ទស្សនាវីដេអូអប់រំ និងកំប្លែងខ្លី លើ Facebook',
+                },
+                url: 'https://www.facebook.com/share/v/1Jd1qchozU/',
+              },
+              {
+                id: 'tt-6861090079247502593',
+                platform: 'tiktok',
+                platformLabel: 'TikTok ↗',
+                openExternal: true,
+                title: {
+                  en: 'Watch Educational & Funny Clip on TikTok (@chetradavy1)',
+                  km: 'ទស្សនាវីដេអូអប់រំ និងកំប្លែងខ្លី លើ TikTok (@chetradavy1)',
+                },
+                url: 'https://www.tiktok.com/@chetradavy1/video/6861090079247502593?is_from_webapp=1&sender_device=pc&web_id=7686763944250099221',
+              },
+            ],
+          },
+        ],
+        ctaLabel: { en: 'Discuss a Project', km: 'ពិភាក្សាអំពីគម្រោង' },
+        to: '/contact/media',
+      },
+      {
+        id: 'koh-slaket-studios',
+        logo: logoKohSlaketStudiosNew,
+        logoType: 'emblem',
+        badge: {
+          en: 'Film & Media Production — In Development',
+          km: 'ការផលិតភាពយន្ត និងប្រព័ន្ធផ្សព្វផ្សាយ — កំពុងអភិវឌ្ឍ',
+        },
+        name: { en: 'Koh Slaket Studios', km: 'កោះស្លាកែតស្ទូឌីយោ (Koh Slaket Studios)' },
+        paragraphs: [
+          {
+            en: 'Koh Slaket Studios is an emerging film and media production platform dedicated to bringing meaningful Cambodian stories to local and international audiences.',
+            km: 'កោះស្លាកែតស្ទូឌីយោ គឺជាវេទិកាផលិតភាពយន្ត និងប្រព័ន្ធផ្សព្វផ្សាយថ្មីមួយ ដែលប្តេជ្ញានាំយករឿងរ៉ាវកម្ពុជាប្រកបដោយអត្ថន័យ ទៅកាន់ទស្សនិកជនជាតិ និងអន្តរជាតិ។',
+          },
+          {
+            en: 'Currently in the development and pre-production stage, the studio is building its creative team, production capabilities, and strategic partnerships for upcoming film and media projects.',
+            km: 'បច្ចុប្បន្នស្ថិតក្នុងដំណាក់កាលអភិវឌ្ឍន៍ និងត្រៀមផលិត ស្ទូឌីយោកំពុងកសាងក្រុមការងារច្នៃប្រឌិត សមត្ថភាពផលិតកម្ម និងភាពជាដៃគូយុទ្ធសាស្ត្រសម្រាប់គម្រោងភាពយន្ត និងប្រព័ន្ធផ្សព្វផ្សាយនាពេលខាងមុខ។',
+          },
+          {
+            en: 'Inspired by Khmer culture, real-life experiences, and contemporary society, our ambition is to create compelling stories that entertain, educate, and contribute to preserving Cambodia’s cultural identity.',
+            km: 'ដោយទទួលបានការបំផុសគំនិតពីវប្បធម៌ខ្មែរ បទពិសោធន៍ជីវិតពិត និងសង្គមសហសម័យ មហិច្ឆតារបស់យើងគឺបង្កើតរឿងរ៉ាវដ៏ទាក់ទាញ ដែលផ្តល់ការកម្សាន្ត ការអប់រំ និងរួមចំណែកអភិរក្សអត្តសញ្ញាណវប្បធម៌កម្ពុជា។',
+          },
+        ],
+        focusSection: {
+          title: { en: 'Our Current Focus', km: 'ផ្នែកផ្តោតសំខាន់បច្ចុប្បន្ន' },
+          items: [
+            { en: 'Story and script development', km: 'ការអភិវឌ្ឍសាច់រឿង និងសេណារីយ៉ូ' },
+            { en: 'Film planning and pre-production', km: 'ការរៀបចំផែនការភាពយន្ត និងដំណាក់កាលមុនផលិត' },
+            { en: 'Creative talent and production team development', km: 'ការអភិវឌ្ឍទេពកោសល្យច្នៃប្រឌិត និងក្រុមផលិតកម្ម' },
+            { en: 'Local and international partnerships', km: 'ភាពជាដៃគូក្នុងស្រុក និងអន្តរជាតិ' },
+            { en: 'Filming locations and production facilities', km: 'ទីតាំងថតភាពយន្ត និងគ្រឿងបរិក្ខារផលិតកម្ម' },
+          ],
+        },
+        noteSection: {
+          title: { en: 'Upcoming Projects', km: 'គម្រោងនាពេលខាងមុខ' },
+          text: {
+            en: 'Our first film and media projects are currently in development. Further announcements will be shared as production progresses.',
+            km: 'គម្រោងភាពយន្ត និងប្រព័ន្ធផ្សព្វផ្សាយដំបូងរបស់យើងកំពុងស្ថិតក្នុងដំណាក់កាលអភិវឌ្ឍន៍។ ព័ត៌មានលម្អិតបន្ថែមនឹងត្រូវបានផ្សព្វផ្សាយតាមវឌ្ឍនភាពនៃការផលិត។',
+          },
+        },
+        ctaLabel: { en: 'Production Partnerships', km: 'សហការផ្នែកផលិតកម្ម' },
+        to: '/partnerships/production',
+      },
+    ],
     name: {
       en: 'Davitra Media & Koh Slaket Studios',
-      km: 'ដាវីត្រា មេឌា និងស្ទូឌីយោ កោះស្លាកែត',
+      km: 'ដាវីត្រា មេឌា និងកោះស្លាកែតស្ទូឌីយោ',
     },
     shortName: {
       en: 'Media & Entertainment',
@@ -437,7 +572,7 @@ export const businessUnits = [
     },
     benefitSummary: {
       en: 'Original Cambodian film, music, educational video and audio-visual production — supported by Koh Slaket Studios’ authentic filming locations.',
-      km: 'ការផលិតភាពយន្ត បទចម្រៀងដើម វីដេអូអប់រំ និងសេវាផលិតកម្មសោតទស្សន៍ គាំទ្រដោយទីតាំងថតប្រពៃណីនៃស្ទូឌីយោ កោះស្លាកែត។',
+      km: 'ការផលិតភាពយន្ត បទចម្រៀងដើម វីដេអូអប់រំ និងសេវាផលិតកម្មសោតទស្សន៍ គាំទ្រដោយទីតាំងថតប្រពៃណីនៃកោះស្លាកែតស្ទូឌីយោ។',
     },
     ctaLabel: {
       en: 'Discuss a Project',
@@ -452,11 +587,11 @@ export const businessUnits = [
       image: davitraMediaAssets.studioHero,
       alt: {
         en: 'Davitra Media and Koh Slaket Studios acoustic recording studio and production space',
-        km: 'ស្ទូឌីយោថតសំឡេង និងផលិតកម្ម ដាវីត្រា មេឌា / ស្ទូឌីយោ កោះស្លាកែត',
+        km: 'ស្ទូឌីយោថតសំឡេង និងផលិតកម្ម ដាវីត្រា មេឌា / កោះស្លាកែតស្ទូឌីយោ',
       },
       valueProp: {
         en: 'Original Cambodian film, music and cultural storytelling — uniting Davitra Media’s production capabilities with Koh Slaket Studios’ heritage filming facilities established in 2020.',
-        km: 'ការផលិតភាពយន្ត តន្ត្រី និងការនិទានរឿងវប្បធម៌ខ្មែរ — រួមបញ្ចូលសមត្ថភាពផលិតកម្មរបស់ដាវីត្រា មេឌា និងទីតាំងថតនៃស្ទូឌីយោ កោះស្លាកែត (បង្កើតឆ្នាំ ២០២០)។',
+        km: 'ការផលិតភាពយន្ត តន្ត្រី និងការនិទានរឿងវប្បធម៌ខ្មែរ — រួមបញ្ចូលសមត្ថភាពផលិតកម្មរបស់ដាវីត្រា មេឌា និងទីតាំងថតនៃកោះស្លាកែតស្ទូឌីយោ (បង្កើតឆ្នាំ ២០២០)។',
       },
     },
     overview: {
@@ -470,7 +605,7 @@ export const businessUnits = [
       },
       groupRole: {
         en: 'Creative storytelling arm of Koh Slaket Group, built upon Koh Slaket Studios (est. 2020) — the destination facility brand providing authentic Cambodian architecture and waterways for shoots.',
-        km: 'ផ្នែកនិទានរឿង និងផលិតកម្មរបស់ក្រុមអាជីវកម្មកោះស្លាកែត ដោយឈរលើមូលដ្ឋានស្ទូឌីយោ កោះស្លាកែត (ឆ្នាំ ២០២០) ដែលជាទីតាំងថតបែបខ្មែរពិតប្រាកដ។',
+        km: 'ផ្នែកនិទានរឿង និងផលិតកម្មរបស់ក្រុមអាជីវកម្មកោះស្លាកែត ដោយឈរលើមូលដ្ឋានកោះស្លាកែតស្ទូឌីយោ (ឆ្នាំ ២០២០) ដែលជាទីតាំងថតបែបខ្មែរពិតប្រាកដ។',
       },
       differentiator: {
         en: 'End-to-end production paired with dedicated Khmer-architecture studio grounds, casting networks, original musical composition and cultural advisory.',
@@ -498,7 +633,7 @@ export const businessUnits = [
       },
       {
         code: '03',
-        title: { en: 'Koh Slaket Studios — Filming Locations', km: 'ស្ទូឌីយោ កោះស្លាកែត — ទីតាំងថតភាពយន្ត' },
+        title: { en: 'Koh Slaket Studios — Filming Locations', km: 'កោះស្លាកែតស្ទូឌីយោ — ទីតាំងថតភាពយន្ត' },
         description: {
           en: 'Established in 2020 as the Group’s destination facility brand offering authentic Khmer pavilions, lotus waterways and staging support.',
           km: 'បង្កើតឡើងក្នុងឆ្នាំ ២០២០ ផ្តល់ជូនទីតាំងស្ថាបត្យកម្មខ្មែរ ស្រះឈូក និងសម្ភារៈគាំទ្រសម្រាប់ការថតភាពយន្ត និងពាណិជ្ជកម្ម។',
@@ -523,19 +658,19 @@ export const businessUnits = [
         to: '/contact/media',
       },
       {
-        title: { en: 'Koh Slaket Studios Heritage Locations', km: 'ទីតាំងថតបែបខ្មែរ ស្ទូឌីយោ កោះស្លាកែត' },
+        title: { en: 'Koh Slaket Studios Heritage Locations', km: 'ទីតាំងថតបែបខ្មែរ កោះស្លាកែតស្ទូឌីយោ' },
         meta: { en: 'Est. 2020 · Filming & Commercial Shoots', km: 'បង្កើតឆ្នាំ ២០២០ · ទីតាំងថតភាពយន្ត' },
         image: davitraMediaAssets.studioVocal,
         to: '/partnerships/production',
       },
     ],
     proof: [
-      { value: '2020', label: { en: 'Koh Slaket Studios creative foundation established', km: 'ឆ្នាំបង្កើតស្ទូឌីយោ កោះស្លាកែត' } },
+      { value: '2020', label: { en: 'Koh Slaket Studios creative foundation established', km: 'ឆ្នាំបង្កើតកោះស្លាកែតស្ទូឌីយោ' } },
       { value: 'MoU 2025', label: { en: 'Cultural promotion cooperation with Ministry of Culture & Fine Arts', km: 'អនុស្សរណៈសហការជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ' } },
       { value: 'Original', label: { en: 'Cambodian film, music & educational storytelling', km: 'ស្នាដៃភាពយន្ត តន្ត្រី និងវីដេអូអប់រំខ្មែរដើម' } },
     ],
     gallery: [
-      { image: davitraMediaAssets.studioConsole, caption: { en: 'Koh Slaket Studios audio production and mixing desk', km: 'តុបញ្ជាសំឡេង និងផលិតកម្មនៅស្ទូឌីយោ កោះស្លាកែត' } },
+      { image: davitraMediaAssets.studioConsole, caption: { en: 'Koh Slaket Studios audio production and mixing desk', km: 'តុបញ្ជាសំឡេង និងផលិតកម្មនៅកោះស្លាកែតស្ទូឌីយោ' } },
       { image: davitraMediaAssets.studioHall, caption: { en: 'Davitra Media acoustic recording and music space', km: 'បន្ទប់ថតសំឡេង និងតន្ត្រី ដាវីត្រា មេឌា' } },
     ],
     relatedUnits: ['lifestyle-resort', 'davitra-institute', 'harmony-development'],

@@ -371,7 +371,7 @@ export const divisions = [
     },
     brandName: {
       en: 'Koh Slaket Studios & Davitra Media',
-      km: 'ស្ទូឌីយោ កោះស្លាកែត និង ដាវីត្រា មេឌា',
+      km: 'កោះស្លាកែតស្ទូឌីយោ និង ដាវីត្រា មេឌា',
     },
     homepageSummary: {
       en: 'Film, music, cultural storytelling and production inspired by Cambodia.',
@@ -401,7 +401,7 @@ export const divisions = [
       },
       roleInGroup: {
         en: 'Unites two specialised creative units — Koh Slaket Studios (feature films and visual production) and Davitra Media (original music and short educational media).',
-        km: 'ប្រមូលផ្តុំអង្គភាពច្នៃប្រឌិត ២ គឺ ស្ទូឌីយោ កោះស្លាកែត (ភាពយន្តខ្នាតធំ) និង ដាវីត្រា មេឌា (តន្ត្រីដើម និងភាពយន្តអប់រំខ្លី)។',
+        km: 'ប្រមូលផ្តុំអង្គភាពច្នៃប្រឌិត ២ គឺ កោះស្លាកែតស្ទូឌីយោ (ភាពយន្តខ្នាតធំ) និង ដាវីត្រា មេឌា (តន្ត្រីដើម និងភាពយន្តអប់រំខ្លី)។',
       },
       differentiator: {
         en: 'Direct access to Koh Slaket’s scenic lakeside locations, five themed architectural residences and dedicated audio-visual studio facilities.',
@@ -410,7 +410,7 @@ export const divisions = [
     },
     services: [
       {
-        title: { en: 'Feature Film Production (Koh Slaket Studios)', km: 'ផលិតកម្មភាពយន្តខ្នាតធំ (ស្ទូឌីយោ កោះស្លាកែត)' },
+        title: { en: 'Feature Film Production (Koh Slaket Studios)', km: 'ផលិតកម្មភាពយន្តខ្នាតធំ (កោះស្លាកែតស្ទូឌីយោ)' },
         benefit: {
           en: 'End-to-end Khmer screenwriting, directing, production management and post-production celebrating Cambodian life.',
           km: 'ការនិពន្ធសាច់រឿង ការដឹកនាំ ការផលិត និងការកាត់តភាពយន្តដែលលើកតម្កើងជីវិត និងវប្បធម៌ខ្មែរ។',
@@ -467,7 +467,7 @@ export const divisions = [
       ],
     },
     gallery: [
-      { src: '/images/pillar-film-media.jpg', caption: { en: 'Koh Slaket Studios film craft', km: 'ផលិតកម្មភាពយន្ត ស្ទូឌីយោ កោះស្លាកែត' } },
+      { src: '/images/pillar-film-media.jpg', caption: { en: 'Koh Slaket Studios film craft', km: 'ផលិតកម្មភាពយន្ត កោះស្លាកែតស្ទូឌីយោ' } },
       { src: '/images/business-davitra-media.jpg', caption: { en: 'Davitra Media recording & music production', km: 'ស្ទូឌីយោថតសំឡេង ដាវីត្រា មេឌា' } },
     ],
     relatedDivisions: ['lifestyle-resort', 'davitra-institute', 'harmony-development'],

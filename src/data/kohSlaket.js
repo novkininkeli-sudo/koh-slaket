@@ -302,7 +302,7 @@ export const businesses = [
     pillarLabel: { en: 'Film, Media & Entertainments', km: 'ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត' },
     featured: false,
     name: 'Koh Slaket Studios',
-    nameKm: 'ស្ទូឌីយោ កោះស្លាកែត',
+    nameKm: 'កោះស្លាកែតស្ទូឌីយោ',
     logo: logoKohSlaketStudios,
     logoSurface: 'light',
     image: '/images/pillar-film-media.jpg',
@@ -622,7 +622,7 @@ export const stories = [
     },
     excerpt: {
       en: 'Koh Slaket Studios leads feature films while Davitra Media crafts original songs and short educational movies — uniting creative craft with cultural pride.',
-      km: 'ស្ទូឌីយោ កោះស្លាកែត ផលិតភាពយន្តខ្នាតធំ ចំណែកដាវីត្រា មេឌា ផលិតបទចម្រៀងដើម និងភាពយន្តអប់រំខ្លីៗប្រកបដោយមោទនភាពវប្បធម៌។',
+      km: 'កោះស្លាកែតស្ទូឌីយោ ផលិតភាពយន្តខ្នាតធំ ចំណែកដាវីត្រា មេឌា ផលិតបទចម្រៀងដើម និងភាពយន្តអប់រំខ្លីៗប្រកបដោយមោទនភាពវប្បធម៌។',
     },
   },
   {
@@ -716,7 +716,7 @@ export const childPortalSites = [
     logoBg: '#ffffff',
     logoSurface: 'light',
     logo: logoKohSlaketStudios,
-    name: { en: 'Koh Slakèt Studios', km: 'ស្ទូឌីយោ កោះស្លាកែត' },
+    name: { en: 'Koh Slakèt Studios', km: 'កោះស្លាកែតស្ទូឌីយោ' },
     shortMeta: { en: 'Khmer Film · Storytelling', km: 'ភាពយន្ត · ការនិទានរឿងខ្មែរ' },
     description: {
       en: 'Original Khmer feature films and cinematic storytelling celebrating local talent.',

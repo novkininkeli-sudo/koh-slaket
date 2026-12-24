@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { businessUnits, getBusinessUnitBySlug } from '@/data/cms/businessUnits'
@@ -27,6 +27,7 @@ const relatedUnits = computed(() =>
 
 const galleryViewerOpen = ref(false)
 const galleryViewerIndex = ref(0)
+const activeVideo = ref(null)
 
 const galleryViewerItems = computed(() =>
   (unit.value.gallery || []).map((photo, idx) => ({
@@ -46,6 +47,41 @@ function openGalleryViewer(idx) {
 function closeGalleryViewer() {
   galleryViewerOpen.value = false
 }
+
+function openVideoModal(video) {
+  activeVideo.value = video
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = 'hidden'
+  }
+}
+
+function closeVideoModal() {
+  activeVideo.value = null
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
+}
+
+function onWindowKeydown(e) {
+  if (e.key === 'Escape' && activeVideo.value) {
+    closeVideoModal()
+  }
+}
+
+onMounted(() => {
+  if (typeof window !== 'undefined') {
+    window.addEventListener('keydown', onWindowKeydown)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', onWindowKeydown)
+  }
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
+})
 
 watchEffect(() => {
   if (typeof document !== 'undefined' && unit.value) {
@@ -160,13 +196,127 @@ watchEffect(() => {
     <section class="section bg-white">
       <div class="container">
         <header class="u-ov-head" data-reveal>
-          <img v-if="unit.logo" :src="unit.logo" :alt="t(unit.name)" class="u-inline-logo" />
+          <img v-if="unit.logo && !unit.brandCards?.length" :src="unit.logo" :alt="t(unit.name)" class="u-inline-logo" />
           <span class="u-center-eyebrow">{{ t(unit.name) }}</span>
           <h2 class="u-sec-title">
             {{ isKhmer ? 'តួនាទី និងគុណតម្លៃក្នុងក្រុមអាជីវកម្ម កោះស្លាកែត' : 'Purpose, audiences and role inside Koh Slaket Group' }}
           </h2>
           <p class="u-ov-subtitle">{{ t(unit.descriptor) }}</p>
         </header>
+
+        <!-- DUAL BRAND CARDS (e.g. Davitra Media & Koh Slaket Studios) -->
+        <div v-if="unit.brandCards?.length" class="brand-cards-grid">
+          <article
+            v-for="(brand, bIdx) in unit.brandCards"
+            :key="brand.id"
+            class="brand-card"
+            data-reveal="media"
+            :style="{ '--reveal-delay': `${bIdx * 100}ms` }"
+          >
+            <div class="brand-card-logo-stage">
+              <img
+                :src="brand.logo"
+                :alt="t(brand.name)"
+                class="brand-card-logo"
+                :class="`is-${brand.logoType || 'wide'}`"
+                loading="lazy"
+              />
+            </div>
+            <div class="brand-card-body">
+              <span v-if="brand.badge" class="brand-card-badge">{{ t(brand.badge) }}</span>
+              <h3>{{ t(brand.name) }}</h3>
+
+              <template v-if="brand.paragraphs?.length">
+                <p v-for="para in brand.paragraphs" :key="para.en" class="brand-card-para">
+                  {{ t(para) }}
+                </p>
+              </template>
+              <p v-else-if="brand.description" class="brand-card-para">{{ t(brand.description) }}</p>
+
+              <div v-if="brand.divisions?.length" class="brand-card-divisions">
+                <div v-for="div in brand.divisions" :key="div.id" class="brand-card-division">
+                  <h4>{{ t(div.title) }}</h4>
+                  <p>{{ t(div.description) }}</p>
+
+                  <div v-if="div.videos?.length" class="brand-video-grid">
+                    <template v-for="vid in div.videos" :key="vid.id">
+                      <a
+                        v-if="vid.openExternal || !vid.embedUrl"
+                        :href="vid.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="brand-video-tile"
+                        :class="`is-${vid.platform}`"
+                      >
+                        <div class="brand-video-thumb">
+                          <img
+                            v-if="vid.thumbnail"
+                            :src="vid.thumbnail"
+                            :alt="t(vid.title)"
+                            loading="lazy"
+                          />
+                          <div v-else class="brand-video-brand-bg" :class="`bg-${vid.platform}`">
+                            <span class="brand-video-platform-word">{{ vid.platformLabel }}</span>
+                          </div>
+                          <span class="brand-video-play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M8.5 6.2v11.6L18 12 8.5 6.2Z" />
+                            </svg>
+                          </span>
+                          <span class="brand-video-pill">{{ vid.platformLabel }}</span>
+                        </div>
+                        <span class="brand-video-title">{{ t(vid.title) }}</span>
+                      </a>
+                      <button
+                        v-else
+                        type="button"
+                        class="brand-video-tile"
+                        :class="`is-${vid.platform}`"
+                        @click="openVideoModal(vid)"
+                      >
+                        <div class="brand-video-thumb">
+                          <img
+                            v-if="vid.thumbnail"
+                            :src="vid.thumbnail"
+                            :alt="t(vid.title)"
+                            loading="lazy"
+                          />
+                          <div v-else class="brand-video-brand-bg" :class="`bg-${vid.platform}`">
+                            <span class="brand-video-platform-word">{{ vid.platformLabel }}</span>
+                          </div>
+                          <span class="brand-video-play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M8.5 6.2v11.6L18 12 8.5 6.2Z" />
+                            </svg>
+                          </span>
+                          <span class="brand-video-pill">{{ vid.platformLabel }}</span>
+                        </div>
+                        <span class="brand-video-title">{{ t(vid.title) }}</span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </div>
+
+              <div v-if="brand.focusSection" class="brand-card-sub">
+                <h4>{{ t(brand.focusSection.title) }}</h4>
+                <ul class="brand-card-list">
+                  <li v-for="item in brand.focusSection.items" :key="item.en">{{ t(item) }}</li>
+                </ul>
+              </div>
+
+              <div v-if="brand.noteSection" class="brand-card-note">
+                <h4>{{ t(brand.noteSection.title) }}</h4>
+                <p>{{ t(brand.noteSection.text) }}</p>
+              </div>
+
+              <RouterLink :to="lp(brand.to)" class="brand-card-cta">
+                <span>{{ t(brand.ctaLabel) }}</span>
+                <em aria-hidden="true">→</em>
+              </RouterLink>
+            </div>
+          </article>
+        </div>
 
         <div class="ov-splits">
           <!-- Row 1: Text Left, Photo Right -->
@@ -443,6 +593,68 @@ watchEffect(() => {
       :title="t(unit.name)"
       @close="closeGalleryViewer"
     />
+
+    <Teleport to="body">
+      <div
+        v-if="activeVideo"
+        class="ks-video-backdrop"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="t(activeVideo.title)"
+        @click.self="closeVideoModal"
+      >
+        <div
+          class="ks-video-dialog"
+          :class="{
+            'is-portrait': activeVideo.aspect === 'portrait',
+            'is-facebook': activeVideo.aspect === 'facebook',
+          }"
+        >
+          <div class="ks-video-head">
+            <div class="ks-video-head-meta">
+              <span class="ks-video-head-pill">{{ activeVideo.platformLabel }}</span>
+              <h3>{{ t(activeVideo.title) }}</h3>
+            </div>
+            <div class="ks-video-head-actions">
+              <a
+                :href="activeVideo.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ks-video-ext-btn"
+              >
+                {{ isKhmer ? `បើកលើ ${activeVideo.platformLabel} ↗` : `Open on ${activeVideo.platformLabel} ↗` }}
+              </a>
+              <button
+                type="button"
+                class="ks-video-close"
+                :aria-label="isKhmer ? 'បិទវីដេអូ' : 'Close video'"
+                @click="closeVideoModal"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="ks-video-frame"
+            :class="{
+              'is-portrait': activeVideo.aspect === 'portrait',
+              'is-facebook': activeVideo.aspect === 'facebook',
+            }"
+          >
+            <iframe
+              :key="activeVideo.id"
+              :src="activeVideo.embedUrl"
+              :title="t(activeVideo.title)"
+              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -671,6 +883,508 @@ html[lang='km'] .u-positioning {
   display: flex;
   flex-direction: column;
   gap: 68px;
+}
+
+.brand-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 34px);
+  margin-bottom: 64px;
+}
+
+.brand-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e4d9c5;
+  border-top: 3px solid #a67c35;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(72, 29, 41, 0.05);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.brand-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(72, 29, 41, 0.11);
+  border-color: #c8a256;
+}
+
+.brand-card-logo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 184px;
+  padding: 24px 32px;
+  background: linear-gradient(180deg, #fcfaf5 0%, #f6efe2 100%);
+  border-bottom: 1px solid #efe6d6;
+}
+
+.brand-card-logo {
+  display: block;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.brand-card:hover .brand-card-logo {
+  transform: scale(1.03);
+}
+
+.brand-card-logo.is-wide {
+  max-height: 92px;
+  max-width: min(270px, 84%);
+  width: auto;
+  height: auto;
+}
+
+.brand-card-logo.is-emblem {
+  max-height: 148px;
+  max-width: min(200px, 76%);
+  width: auto;
+  height: auto;
+}
+
+.brand-card-body {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.brand-card-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8c6623;
+}
+
+html[lang='km'] .brand-card-badge {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.84rem;
+}
+
+.brand-card-body h3 {
+  font-size: clamp(1.32rem, 2vw, 1.62rem);
+  color: #481d29;
+  line-height: 1.28;
+  margin-bottom: 4px;
+}
+
+.brand-card-para {
+  font-size: 0.94rem;
+  color: #4a3a40;
+  line-height: 1.82;
+}
+
+html[lang='km'] .brand-card-para {
+  line-height: 1.94;
+}
+
+.brand-card-sub {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #efe6d6;
+}
+
+.brand-card-divisions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #efe6d6;
+}
+
+.brand-card-division {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background-color: #faf6ee;
+  border: 1px solid #ebe1cf;
+  border-left: 3px solid #a67c35;
+}
+
+.brand-card-division h4 {
+  font-size: 1.05rem;
+  color: #481d29;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.brand-card-division p {
+  font-size: 0.91rem;
+  color: #4a3a40;
+  line-height: 1.76;
+}
+
+html[lang='km'] .brand-card-division p {
+  line-height: 1.9;
+}
+
+.brand-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.brand-video-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  border: 1px solid #e4d9c5;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.brand-video-tile:hover {
+  transform: translateY(-2px);
+  border-color: #a67c35;
+  box-shadow: 0 10px 22px rgba(72, 29, 41, 0.12);
+}
+
+.brand-video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #2c121a;
+}
+
+.brand-video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.brand-video-tile:hover .brand-video-thumb img {
+  transform: scale(1.05);
+}
+
+.brand-video-brand-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 12px;
+}
+
+.brand-video-brand-bg.bg-facebook {
+  background: linear-gradient(135deg, #163a72 0%, #1877f2 55%, #481d29 100%);
+}
+
+.brand-video-brand-bg.bg-tiktok {
+  background: linear-gradient(135deg, #111116 0%, #2b1422 55%, #0f3a40 100%);
+}
+
+.brand-video-platform-word {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.brand-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(72, 29, 41, 0.88);
+  border: 2px solid #e2be76;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.brand-video-play svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}
+
+.brand-video-tile:hover .brand-video-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #a67c35;
+}
+
+.brand-video-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(24, 12, 16, 0.76);
+  color: #f7e6c0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-video-title {
+  padding: 2px 10px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3a1d26;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ks-video-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(18, 8, 12, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ks-video-dialog {
+  width: min(880px, 100%);
+  background: #1f0e14;
+  border: 1px solid rgba(226, 190, 118, 0.32);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+}
+
+.ks-video-dialog.is-portrait {
+  width: min(410px, 100%);
+}
+
+.ks-video-dialog.is-facebook {
+  width: min(560px, 100%);
+}
+
+.ks-video-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(226, 190, 118, 0.18);
+  color: #ffffff;
+}
+
+.ks-video-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ks-video-head-pill {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(226, 190, 118, 0.18);
+  color: #e2be76;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ks-video-head h3 {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ks-video-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ks-video-ext-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(226, 190, 118, 0.16);
+  color: #f3d79b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.ks-video-ext-btn:hover {
+  background: rgba(226, 190, 118, 0.3);
+}
+
+.ks-video-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.ks-video-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ks-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.ks-video-frame.is-portrait {
+  aspect-ratio: 9 / 16;
+  height: min(700px, 78vh);
+  width: 100%;
+}
+
+.ks-video-frame.is-facebook {
+  aspect-ratio: auto;
+  height: min(600px, 76vh);
+  width: 100%;
+  background: #ffffff;
+}
+
+.ks-video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .brand-video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brand-card-sub h4,
+.brand-card-note h4 {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c6623;
+  margin-bottom: 10px;
+}
+
+html[lang='km'] .brand-card-sub h4,
+html[lang='km'] .brand-card-note h4 {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.92rem;
+}
+
+.brand-card-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.brand-card-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.92rem;
+  color: #4a3a40;
+  line-height: 1.68;
+}
+
+.brand-card-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #a67c35;
+}
+
+.brand-card-note {
+  margin-top: 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: #faf6ee;
+  border: 1px solid #ebe1cf;
+}
+
+.brand-card-note h4 {
+  margin-bottom: 6px;
+}
+
+.brand-card-note p {
+  font-size: 0.9rem;
+  color: #4a3a40;
+  line-height: 1.74;
+}
+
+.brand-card-cta {
+  margin-top: auto;
+  padding-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #481d29;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.brand-card-cta em {
+  font-style: normal;
+}
+
+.brand-card-cta:hover {
+  color: #8c6623;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .brand-cards-grid {
+    grid-template-columns: 1fr;
+    margin-bottom: 48px;
+  }
+
+  .brand-card-logo-stage {
+    height: 164px;
+    padding: 20px 24px;
+  }
+
+  .brand-card-body {
+    padding: 22px 20px 24px;
+  }
 }
 
 .ov-split-row {

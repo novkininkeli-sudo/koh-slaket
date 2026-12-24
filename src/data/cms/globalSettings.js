@@ -138,7 +138,7 @@ export const mainNavigation = [
       {
         path: '/business-units/media-entertainment',
         label: { en: 'Media & Entertainment', km: 'ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត' },
-        desc: { en: 'Davitra Media & Koh Slaket Studios', km: 'ដាវីត្រា មេឌា និងស្ទូឌីយោ កោះស្លាកែត' },
+        desc: { en: 'Davitra Media & Koh Slaket Studios', km: 'ដាវីត្រា មេឌា និងកោះស្លាកែតស្ទូឌីយោ' },
       },
       {
         path: '/business-units/harmony-development',

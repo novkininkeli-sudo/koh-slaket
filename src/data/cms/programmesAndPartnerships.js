@@ -158,10 +158,10 @@ export const partnershipSectors = [
     slug: 'production',
     stakeholder: { en: 'Media & Creative Partner', km: 'ដៃគូផលិតកម្ម និងច្នៃប្រឌិត' },
     linkedUnitSlug: 'media-entertainment',
-    linkedUnitName: { en: 'Davitra Media / Koh Slaket Studios', km: 'ដាវីត្រា មេឌា / ស្ទូឌីយោ កោះស្លាកែត' },
+    linkedUnitName: { en: 'Davitra Media / Koh Slaket Studios', km: 'ដាវីត្រា មេឌា / កោះស្លាកែតស្ទូឌីយោ' },
     summary: {
       en: 'Co-produce Cambodian films, original music, cultural campaigns and location shoots with Davitra Media and Koh Slaket Studios.',
-      km: 'សហផលិតភាពយន្ត បទចម្រៀងដើម យុទ្ធនាការវប្បធម៌ និងការថតនៅស្ទូឌីយោ កោះស្លាកែត។',
+      km: 'សហផលិតភាពយន្ត បទចម្រៀងដើម យុទ្ធនាការវប្បធម៌ និងការថតនៅកោះស្លាកែតស្ទូឌីយោ។',
     },
     details: [
       { en: 'Full audio-visual production, songwriting, recording and casting capability', km: 'សមត្ថភាពផលិតភាពយន្ត តន្ត្រី ការថតសំឡេង និងការជ្រើសរើសសិល្បករ' },
@@ -241,7 +241,7 @@ export const impactPillars = [
     },
     detail: {
       en: 'Through Koh Slaket Studios, Davitra Media, resort cultural programming and our February 2025 MoU with the Ministry of Culture and Fine Arts, we celebrate Cambodian artists and traditional crafts with authentic credit and care.',
-      km: 'តាមរយៈស្ទូឌីយោ កោះស្លាកែត ដាវីត្រា មេឌា និងអនុស្សរណៈជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ (កុម្ភៈ ២០២៥) យើងលើកស្ទួយសិល្បករ និងសិប្បកម្មខ្មែរប្រកបដោយការគោរព។',
+      km: 'តាមរយៈកោះស្លាកែតស្ទូឌីយោ ដាវីត្រា មេឌា និងអនុស្សរណៈជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ (កុម្ភៈ ២០២៥) យើងលើកស្ទួយសិល្បករ និងសិប្បកម្មខ្មែរប្រកបដោយការគោរព។',
     },
     image: realKhmerCulture,
   },
@@ -680,7 +680,7 @@ export const aboutContent = {
   milestones: [
     {
       year: '2020',
-      title: { en: 'Koh Slaket Studios Established', km: 'បង្កើតស្ទូឌីយោ កោះស្លាកែត' },
+      title: { en: 'Koh Slaket Studios Established', km: 'បង្កើតកោះស្លាកែតស្ទូឌីយោ' },
       detail: {
         en: 'The creative and 100,000 m² lakeside destination foundation opened in Kien Svay, Kandal.',
         km: 'ចាប់ផ្ដើមអភិវឌ្ឍន៍គោលដៅច្នៃប្រឌិត និងធម្មជាតិលើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅស្រុកកៀនស្វាយ ខេត្តកណ្តាល។',

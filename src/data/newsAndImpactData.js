@@ -218,7 +218,7 @@ export const newsItems = [
     image: '/images/business-davitra-media.jpg',
     title: {
       en: 'Koh Slaket Studios & Davitra Media Expand Original Khmer Storytelling Slate',
-      km: 'ស្ទូឌីយោ កោះស្លាកែត និង ដាវីត្រា មេឌា ពង្រីកស្នាដៃភាពយន្ត និងតន្ត្រីខ្មែរដើម',
+      km: 'កោះស្លាកែតស្ទូឌីយោ និង ដាវីត្រា មេឌា ពង្រីកស្នាដៃភាពយន្ត និងតន្ត្រីខ្មែរដើម',
     },
     excerpt: {
       en: 'New short educational films and original Cambodian acoustic recordings produced with local directors, composers and vocalists.',
@@ -227,7 +227,7 @@ export const newsItems = [
     body: [
       {
         en: 'Working alongside Cambodian creatives, Koh Slaket Studios and Davitra Media are producing a new series of short educational films and original songs rooted in contemporary Khmer family life.',
-        km: 'ដោយសហការជាមួយសិល្បករកម្ពុជា ស្ទូឌីយោ កោះស្លាកែត និង ដាវីត្រា មេឌា កំពុងផលិតភាពយន្តអប់រំខ្លីៗ និងបទចម្រៀងដើមដែលឆ្លុះបញ្ចាំងពីជីវិតគ្រួសារខ្មែរ។',
+        km: 'ដោយសហការជាមួយសិល្បករកម្ពុជា កោះស្លាកែតស្ទូឌីយោ និង ដាវីត្រា មេឌា កំពុងផលិតភាពយន្តអប់រំខ្លីៗ និងបទចម្រៀងដើមដែលឆ្លុះបញ្ចាំងពីជីវិតគ្រួសារខ្មែរ។',
       },
     ],
   },
@@ -331,7 +331,7 @@ export const milestones = [
   },
   {
     year: 'Creative Media',
-    title: { en: 'Koh Slaket Studios & Davitra Media', km: 'ស្ទូឌីយោ កោះស្លាកែត និង ដាវីត្រា មេឌា' },
+    title: { en: 'Koh Slaket Studios & Davitra Media', km: 'កោះស្លាកែតស្ទូឌីយោ និង ដាវីត្រា មេឌា' },
     detail: {
       en: 'Dedicated feature film, music recording and short educational media units elevating contemporary Cambodian storytelling.',
       km: 'អង្គភាពផលិតភាពយន្តខ្នាតធំ តន្ត្រីដើម និងភាពយន្តអប់រំខ្លីៗ ដើម្បីលើកកម្ពស់ការនិទានរឿងខ្មែរ។',

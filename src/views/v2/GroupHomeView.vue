@@ -74,7 +74,7 @@ const signatureExperiences = computed(() => [
     title: { en: 'Film & Music Media', km: 'ផលិតកម្មភាពយន្ត និងតន្ត្រី' },
     shortDesc: {
       en: 'Original Cambodian film, music production and authentic Khmer studio settings.',
-      km: 'សេវាផលិតភាពយន្ត បទចម្រៀងដើម និងទីតាំងថតនៅស្ទូឌីយោ កោះស្លាកែត។',
+      km: 'សេវាផលិតភាពយន្ត បទចម្រៀងដើម និងទីតាំងថតនៅកោះស្លាកែតស្ទូឌីយោ។',
     },
     image: davitraMediaAssets.studioConsole,
     to: '/business-units/media-entertainment',

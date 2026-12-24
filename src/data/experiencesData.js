@@ -713,7 +713,7 @@ export const experiences = [
     answers: {
       whatIsIt: {
         en: 'Creative storytelling and entertainment powered by Koh Slaket Studios and Davitra Media — spanning Khmer feature films, original music releases, screening nights and location filming.',
-        km: 'ការនិទានរឿង និងកម្សាន្តដោយ ស្ទូឌីយោ កោះស្លាកែត និង ដាវីត្រា មេឌា — រួមមានភាពយន្តខ្មែរ ចម្រៀងដើម ការចាក់បញ្ចាំង និងទីតាំងថត។',
+        km: 'ការនិទានរឿង និងកម្សាន្តដោយ កោះស្លាកែតស្ទូឌីយោ និង ដាវីត្រា មេឌា — រួមមានភាពយន្តខ្មែរ ចម្រៀងដើម ការចាក់បញ្ចាំង និងទីតាំងថត។',
       },
       whoIsItFor: {
         en: 'Film and music enthusiasts, families attending seasonal cultural screenings, Cambodian artists, agencies and film production crews.',
@@ -725,7 +725,7 @@ export const experiences = [
       },
       where: {
         en: 'Koh Slaket Studios, Davitra Media Recording Rooms & Scenic Grounds in Kien Svay.',
-        km: 'ស្ទូឌីយោ កោះស្លាកែត បន្ទប់ថត ដាវីត្រា មេឌា និងទីធ្លាធម្មជាតិ កៀនស្វាយ។',
+        km: 'កោះស្លាកែតស្ទូឌីយោ បន្ទប់ថត ដាវីត្រា មេឌា និងទីធ្លាធម្មជាតិ កៀនស្វាយ។',
       },
       duration: {
         en: 'Evening screenings (2 hours); studio recording and location shoots booked in half-day, full-day or multi-day blocks.',
