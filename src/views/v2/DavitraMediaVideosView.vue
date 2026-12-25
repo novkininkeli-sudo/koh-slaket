@@ -637,8 +637,23 @@ html[lang='km'] .dm-cinema-meta h3 {
 }
 
 @media (max-width: 640px) {
+  .dm-back-link {
+    font-size: 0.8rem;
+    color: #f3d697;
+    margin-bottom: 10px;
+  }
+
   .dm-video-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dm-video-body {
+    padding: 16px;
+  }
+
+  .dm-cinema-backdrop {
+    padding: 12px;
   }
 
   .dm-cinema-ext {

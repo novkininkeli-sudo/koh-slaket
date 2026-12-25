@@ -10,7 +10,6 @@ import {
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
-import davitraHeroLogo from '@/assets/images/davitra insitute photo/davitra-hero-logo.webp'
 
 const { isKhmer, t, lp } = useSiteLocale()
 const pageRoot = ref(null)
@@ -30,27 +29,19 @@ function photoAt(index) {
         <div class="di-hero-scrim"></div>
       </div>
 
-      <div class="container di-hero-inner has-hero-logo">
-        <div class="di-hero-logo-wrap">
-          <div class="di-hero-logo-badge">
-            <img :src="davitraHeroLogo" :alt="t(di.name)" class="di-hero-logo" />
-          </div>
-        </div>
+      <div class="container di-hero-inner">
+        <nav class="di-breadcrumb" aria-label="Breadcrumb">
+          <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
+          <span>/</span>
+          <RouterLink :to="lp('/business-units')">
+            {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
+          </RouterLink>
+          <span>/</span>
+          <span>{{ t(di.name) }}</span>
+        </nav>
 
-        <div class="di-hero-copy">
-          <nav class="di-breadcrumb" aria-label="Breadcrumb">
-            <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
-            <span>/</span>
-            <RouterLink :to="lp('/business-units')">
-              {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
-            </RouterLink>
-            <span>/</span>
-            <span>{{ t(di.name) }}</span>
-          </nav>
-
-          <h1>{{ t(di.name) }}</h1>
-          <p class="di-motto">{{ t(di.motto) }}</p>
-        </div>
+        <h1>{{ t(di.name) }}</h1>
+        <p class="di-motto">{{ t(di.motto) }}</p>
       </div>
     </section>
 
@@ -281,51 +272,6 @@ function photoAt(index) {
   z-index: 2;
   max-width: 820px;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
-}
-
-.di-hero-inner.has-hero-logo {
-  max-width: 1120px;
-  display: flex;
-  align-items: center;
-  gap: clamp(22px, 3.6vw, 44px);
-}
-
-.di-hero-logo-wrap {
-  flex: 0 0 auto;
-}
-
-.di-hero-logo-badge {
-  padding: 14px 18px;
-  border-radius: 18px;
-  background: rgba(252, 250, 245, 0.96);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), 0 0 0 2px rgba(226, 190, 118, 0.72);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.di-hero-logo {
-  width: clamp(104px, 11.5vw, 142px);
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-.di-hero-copy {
-  min-width: 0;
-  max-width: 780px;
-}
-
-@media (max-width: 768px) {
-  .di-hero-inner.has-hero-logo {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .di-hero-logo {
-    width: 96px;
-  }
 }
 
 .di-breadcrumb {
@@ -718,29 +664,81 @@ html[lang='km'] .di-dl-row dt {
   }
 }
 
+@media (max-width: 768px) {
+  .di-hero {
+    min-height: clamp(290px, 46svh, 380px);
+    padding: 46px 0 34px;
+  }
+
+  .di-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(32, 12, 18, 0.38) 0%,
+      rgba(30, 11, 17, 0.66) 44%,
+      rgba(22, 8, 13, 0.92) 100%
+    );
+  }
+
+  .di-hero-inner {
+    text-shadow: 0 2px 16px rgba(12, 4, 8, 0.86), 0 1px 3px rgba(0, 0, 0, 0.72);
+  }
+
+  .di-hero-inner .btn {
+    text-shadow: none;
+  }
+
+  .di-hero-inner .btn-gold {
+    color: #ffffff;
+  }
+
+  .di-breadcrumb {
+    font-size: 0.76rem;
+    color: rgba(255, 248, 236, 0.92);
+    margin-bottom: 10px;
+  }
+}
+
 @media (max-width: 640px) {
   .di-hero {
-    min-height: auto;
-    padding: 38px 0 36px;
+    min-height: clamp(270px, 44svh, 350px);
+    padding: 40px 0 30px;
+  }
+
+  .di-hero h1 {
+    font-size: clamp(1.48rem, 6vw, 2.02rem);
+    line-height: 1.24;
+  }
+
+  html[lang='km'] .di-hero h1 {
+    font-size: clamp(1.2rem, 4.9vw, 1.54rem);
+    line-height: 1.62;
+    text-wrap: normal;
   }
 
   .di-profile-head {
-    margin-bottom: 42px;
+    margin-bottom: 36px;
   }
 
   .di-inline-logo {
-    height: 62px;
+    height: 60px;
   }
 
   .di-values-block {
-    margin-top: 52px;
-    padding-top: 40px;
+    margin-top: 44px;
+    padding-top: 34px;
   }
 
   .di-val-row {
     grid-template-columns: 1fr;
     gap: 10px;
     padding: 18px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .di-hero-actions,
+  .di-hero-actions .btn {
+    width: 100%;
   }
 }
 </style>

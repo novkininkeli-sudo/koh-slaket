@@ -3030,10 +3030,57 @@ html[lang='km'] .partner-entry-card h3 {
   }
 }
 
+@media (max-width: 768px) {
+  .h-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(28, 10, 16, 0.44) 0%,
+      rgba(28, 10, 16, 0.66) 46%,
+      rgba(20, 7, 12, 0.92) 100%
+    );
+  }
+
+  .h-hero-content {
+    text-shadow: 0 2px 18px rgba(10, 3, 6, 0.86), 0 1px 3px rgba(0, 0, 0, 0.72);
+  }
+
+  .h-hero-actions .btn {
+    text-shadow: none;
+  }
+
+  .h-hero-actions .btn-gold {
+    color: #ffffff;
+    text-shadow: none;
+  }
+
+  .h-hero-actions .btn-gold:hover {
+    color: #ffffff;
+  }
+
+  .h-hero-actions .btn-outline-ivory {
+    background-color: rgba(34, 12, 19, 0.56);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-color: rgba(232, 202, 137, 0.84);
+    color: #ffffff;
+    text-shadow: none;
+  }
+
+  .impact-stage-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(26, 10, 16, 0.14) 0%,
+      rgba(26, 10, 16, 0.52) 48%,
+      rgba(20, 7, 12, 0.92) 100%
+    );
+  }
+}
+
 @media (max-width: 640px) {
   .h-hero {
-    min-height: min(100svh, 760px);
-    padding: calc(var(--header-offset, 74px) + 34px) 0 68px;
+    min-height: min(88svh, 660px);
+    align-items: flex-end;
+    padding: calc(var(--header-offset, 58px) + 52px) 0 42px;
   }
 
   .h-hero-scroll {
@@ -3042,12 +3089,38 @@ html[lang='km'] .partner-entry-card h3 {
 
   .h-hero-kicker {
     font-size: 0.72rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.09em;
+    color: #f3d697;
     margin-bottom: 10px;
   }
 
+  html[lang='km'] .h-hero-kicker {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+
+  .h-hero h1 {
+    font-size: clamp(1.62rem, 6.8vw, 2.25rem);
+    line-height: 1.22;
+    margin-bottom: 12px;
+  }
+
+  html[lang='km'] .h-hero h1 {
+    font-size: clamp(1.26rem, 5.2vw, 1.66rem);
+    line-height: 1.62;
+    text-wrap: normal;
+  }
+
   .h-hero-desc {
-    margin-bottom: 24px;
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: rgba(255, 250, 242, 0.96);
+    margin-bottom: 22px;
+  }
+
+  html[lang='km'] .h-hero-desc {
+    font-size: 0.88rem;
+    line-height: 1.84;
   }
 
   .sec-head {

@@ -1173,21 +1173,40 @@ html[lang='km'] .leader-bio-para {
 }
 
 @media (max-width: 768px) {
+  .hero-pillars {
+    margin-top: 16px;
+    gap: 7px;
+  }
+
+  .hero-pillars li {
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    background-color: rgba(34, 12, 19, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-color: rgba(232, 202, 137, 0.48);
+    color: #fbf0d8;
+  }
+
+  .subnav-bar {
+    padding: 10px 0 0;
+  }
+
   .leader-grid {
-    gap: 52px;
+    gap: 44px;
   }
 
   .leader-showcase {
-    padding-top: 40px;
+    padding-top: 34px;
   }
 
   .leader-bio-columns {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .leader-bio-col {
-    gap: 18px;
+    gap: 16px;
   }
 
   .subnav-links {
@@ -1216,21 +1235,38 @@ html[lang='km'] .leader-bio-para {
   }
 
   .leader-header {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   .leader-title-row {
-    gap: 10px;
+    gap: 8px;
   }
 
   .leader-ornament {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
   }
 
   .leader-bio {
     padding-left: 0;
     margin-top: 0;
+  }
+
+  .story-play-medallion {
+    width: 62px;
+    height: 62px;
+  }
+
+  .story-play-medallion svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .story-video-pill {
+    left: 12px;
+    bottom: 12px;
+    padding: 6px 12px;
+    font-size: 0.74rem;
   }
 
   .rec-card {
@@ -1240,32 +1276,39 @@ html[lang='km'] .leader-bio-para {
 
 @media (max-width: 540px) {
   .leader-header {
-    align-items: flex-start;
-    gap: 16px;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
   }
 
   .leader-monogram {
-    width: 64px;
-    height: 64px;
-    font-size: 1.4rem;
+    width: 56px;
+    height: 56px;
+    font-size: 1.25rem;
   }
 
   .leader-bio {
     padding-left: 0;
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
   .story-metrics {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 28px;
-    padding-top: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 20px;
   }
 
-  .story-metric + .story-metric {
-    border-left: none;
-    border-top: 1px solid rgba(72, 29, 41, 0.1);
-    padding-top: 16px;
+  .story-metric {
+    padding: 0 6px;
+  }
+
+  .story-metric strong {
+    font-size: 1.22rem;
+  }
+
+  .story-metric span {
+    font-size: 0.72rem;
   }
 }
 </style>

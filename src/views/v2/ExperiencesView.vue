@@ -509,6 +509,26 @@ watchEffect(() => {
 }
 
 @media (max-width: 768px) {
+  .exp-hero {
+    min-height: clamp(265px, 42svh, 350px);
+    display: flex;
+    align-items: flex-end;
+    padding: 46px 0 32px;
+  }
+
+  .exp-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(32, 12, 18, 0.38) 0%,
+      rgba(30, 11, 17, 0.64) 44%,
+      rgba(22, 8, 13, 0.9) 100%
+    );
+  }
+
+  .exp-hero-inner {
+    text-shadow: 0 2px 16px rgba(12, 4, 8, 0.85), 0 1px 3px rgba(0, 0, 0, 0.72);
+  }
+
   .tabs-bar {
     flex-wrap: nowrap;
     overflow-x: auto;

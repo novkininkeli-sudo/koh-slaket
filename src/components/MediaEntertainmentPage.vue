@@ -1499,12 +1499,33 @@ html[lang='km'] .cin-bottom-inner h2 {
 
 @media (max-width: 680px) {
   .cin-hero {
-    min-height: 68svh;
-    padding: 44px 0 36px;
+    min-height: clamp(320px, 56svh, 460px);
+    padding: 42px 0 34px;
+  }
+
+  .cin-hero-scrim {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(36, 12, 20, 0.42) 0%, rgba(16, 5, 9, 0.84) 72%),
+      linear-gradient(
+        180deg,
+        rgba(18, 6, 10, 0.56) 0%,
+        rgba(18, 6, 10, 0.48) 38%,
+        rgba(18, 6, 10, 0.9) 80%,
+        #14060b 100%
+      );
+  }
+
+  .cin-hero-copy {
+    text-shadow: 0 2px 16px rgba(10, 3, 6, 0.86);
+  }
+
+  .cin-spotlight {
+    overflow-x: clip;
   }
 
   .cin-fan-stage {
     height: 290px;
+    overflow: hidden;
   }
 
   .cin-fan-card {

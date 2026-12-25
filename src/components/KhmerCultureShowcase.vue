@@ -12,8 +12,27 @@ const { isKhmer, t, lp } = useSiteLocale()
 
 const viewerOpen = ref(false)
 const viewerIndex = ref(0)
+const galleryExpanded = ref(false)
 
 const leadPhoto = computed(() => khmerCulturePhotos[0] || null)
+
+/* Exclude lead photo (index 0) from immediate grid repetition; full viewer always holds all 22 */
+const allGalleryEntries = computed(() =>
+  khmerCulturePhotos
+    .map((photo, index) => ({ photo, index }))
+    .filter((entry) => entry.index !== 0),
+)
+
+const INITIAL_COUNT = 9
+const visibleEntries = computed(() =>
+  galleryExpanded.value
+    ? allGalleryEntries.value
+    : allGalleryEntries.value.slice(0, INITIAL_COUNT),
+)
+
+const hiddenCount = computed(() =>
+  Math.max(0, allGalleryEntries.value.length - INITIAL_COUNT),
+)
 
 const viewerItems = computed(() =>
   khmerCulturePhotos.map((photo) => ({
@@ -35,53 +54,75 @@ function openPhoto(idx) {
 
 <template>
   <div class="kc-wrap">
-    <!-- 1. EDITORIAL INTRO SPLIT + LEAD CEREMONIAL PHOTO -->
+    <!-- 1. BALANCED OUR-STORY STYLE 50/50 EDITORIAL SPLIT (NO BOXED QUOTE, NO PHOTO CLUTTER) -->
     <section class="kc-intro-split">
-      <div class="kc-intro-copy">
+      <article class="kc-intro-copy">
         <span class="eyebrow">{{ t(khmerCultureContent.eyebrow) }}</span>
-        <h2>{{ t(khmerCultureContent.title) }}</h2>
+        <h2 class="kc-heading">{{ t(khmerCultureContent.title) }}</h2>
         <p class="kc-lead">{{ t(khmerCultureContent.lead) }}</p>
-        <p
-          v-for="para in khmerCultureContent.paragraphs"
-          :key="para.en"
-          class="kc-body"
-        >
-          {{ t(para) }}
-        </p>
 
-        <blockquote class="kc-quote">
-          “{{ t(khmerCultureContent.quote) }}”
-        </blockquote>
+        <div class="kc-body-group">
+          <p v-for="para in khmerCultureContent.paragraphs" :key="para.en">
+            {{ t(para) }}
+          </p>
+        </div>
 
         <div class="kc-actions">
-          <RouterLink :to="lp('/partnerships/government-culture')" class="kc-link">
-            {{ isKhmer ? 'សហការជាដៃគូសង្គម និងវប្បធម៌' : 'Partner on Culture & Impact' }} →
+          <RouterLink :to="lp('/partnerships/government-culture')" class="btn kc-btn-primary">
+            <span>{{ isKhmer ? 'សហការជាដៃគូសង្គម និងវប្បធម៌' : 'Partner on Culture & Impact' }}</span>
+            <span class="kc-btn-arrow" aria-hidden="true">→</span>
           </RouterLink>
-        </div>
-      </div>
 
-      <button
-        v-if="leadPhoto"
-        type="button"
-        class="kc-lead-card"
-        :aria-label="t(leadPhoto.alt)"
-        @click="openPhoto(0)"
-      >
-        <div class="kc-lead-frame">
-          <img :src="leadPhoto.src" :alt="t(leadPhoto.alt)" loading="eager" decoding="async" />
-          <div class="kc-scrim" aria-hidden="true"></div>
-          <span class="kc-zoom-chip" aria-hidden="true">
-            {{ isKhmer ? 'ពង្រីក' : 'View' }}
-          </span>
+          <button type="button" class="kc-link-secondary" @click="openPhoto(0)">
+            <span>
+              {{
+                isKhmer
+                  ? `មើលរូបភាពទាំង ${khmerCulturePhotos.length}`
+                  : `Explore All ${khmerCulturePhotos.length} Photos`
+              }}
+            </span>
+            <span class="kc-link-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
-      </button>
+      </article>
+
+      <div v-if="leadPhoto" class="kc-lead-col">
+        <button
+          type="button"
+          class="kc-lead-card"
+          :aria-label="t(leadPhoto.alt)"
+          @click="openPhoto(0)"
+        >
+          <img :src="leadPhoto.src" :alt="t(leadPhoto.alt)" loading="eager" decoding="async" />
+          <span class="kc-hover-veil" aria-hidden="true"></span>
+          <span class="kc-hover-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M9 21H3v-6" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+            </svg>
+          </span>
+        </button>
+      </div>
     </section>
 
-    <!-- 2. NATURAL-ASPECT MASONRY GALLERY (ALL 22 UNESCO KHMER WEDDING PHOTOS) -->
+    <!-- 2. CENTERED CEREMONIAL PULL-QUOTE BAND -->
+    <figure class="kc-quote-band">
+      <span class="kc-quote-mark" aria-hidden="true">“</span>
+      <blockquote>{{ t(khmerCultureContent.quote) }}</blockquote>
+      <div class="kc-ornament" aria-hidden="true">
+        <span class="kc-orn-line"></span>
+        <span class="kc-orn-diamond"></span>
+        <span class="kc-orn-line"></span>
+      </div>
+    </figure>
+
+    <!-- 3. CURATED BORDERLESS NATURAL-ASPECT MASONRY GALLERY -->
     <section class="kc-gallery-sec">
-      <div class="kc-gallery-head">
+      <header class="kc-gallery-head">
         <div>
-          <span class="kc-kicker">
+          <span class="eyebrow">
             {{ isKhmer ? 'វិចិត្រសាលវប្បធម៌ខ្មែរ' : 'UNESCO Heritage Celebration Gallery' }}
           </span>
           <h3>
@@ -92,31 +133,53 @@ function openPhoto(idx) {
             }}
           </h3>
         </div>
-        <span class="kc-photo-count">
-          {{
-            isKhmer
-              ? `${khmerCulturePhotos.length} រូបភាព`
-              : `${khmerCulturePhotos.length} Photos`
-          }}
-        </span>
-      </div>
+
+        <div class="kc-gallery-stat">
+          <span class="kc-stat-num">{{ khmerCulturePhotos.length }}</span>
+          <span class="kc-stat-label">
+            {{ isKhmer ? 'រូបភាពផ្លូវការ' : 'Official Photos' }}
+          </span>
+        </div>
+      </header>
 
       <div class="kc-masonry">
         <button
-          v-for="(photo, idx) in khmerCulturePhotos"
-          :key="photo.id"
+          v-for="entry in visibleEntries"
+          :key="entry.photo.id"
           type="button"
           class="kc-tile"
-          :aria-label="t(photo.alt)"
-          @click="openPhoto(idx)"
+          :aria-label="t(entry.photo.alt)"
+          @click="openPhoto(entry.index)"
         >
-          <div class="kc-frame">
-            <img :src="photo.src" :alt="t(photo.alt)" loading="lazy" decoding="async" />
-            <div class="kc-scrim" aria-hidden="true"></div>
-            <span class="kc-zoom-chip" aria-hidden="true">
-              {{ isKhmer ? 'ពង្រីក' : 'View' }}
-            </span>
-          </div>
+          <img :src="entry.photo.src" :alt="t(entry.photo.alt)" loading="lazy" decoding="async" />
+          <span class="kc-hover-veil" aria-hidden="true"></span>
+          <span class="kc-hover-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M9 21H3v-6" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div v-if="hiddenCount > 0" class="kc-expand-row">
+        <button
+          type="button"
+          class="kc-expand-btn"
+          @click="galleryExpanded = !galleryExpanded"
+        >
+          <template v-if="!galleryExpanded">
+            {{
+              isKhmer
+                ? `បង្ហាញរូបភាពបន្ថែម (+${hiddenCount})`
+                : `Show ${hiddenCount} More Photos`
+            }}
+          </template>
+          <template v-else>
+            {{ isKhmer ? 'បង្ហាញតិចវិញ' : 'Show Fewer Photos' }}
+          </template>
         </button>
       </div>
     </section>
@@ -140,14 +203,14 @@ function openPhoto(idx) {
 .kc-wrap {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: clamp(48px, 6vw, 76px);
 }
 
-/* 1. INTRO SPLIT */
+/* 1. BALANCED 50/50 EDITORIAL SPLIT */
 .kc-intro-split {
   display: grid;
-  grid-template-columns: 1.1fr 0.95fr;
-  gap: clamp(28px, 4.4vw, 60px);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 68px);
   align-items: center;
 }
 
@@ -155,109 +218,250 @@ function openPhoto(idx) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
 }
 
-.kc-intro-copy h2 {
-  font-size: clamp(1.48rem, 2.7vw, 2.2rem);
+.kc-heading {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.7rem, 2.85vw, 2.38rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.28;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  margin: 0;
 }
 
-html[lang='km'] .kc-intro-copy h2 {
-  font-size: clamp(1.26rem, 2.25vw, 1.8rem);
-  line-height: 1.56;
+html[lang='km'] .kc-heading {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.28rem, 2.2vw, 1.8rem);
+  line-height: 1.58;
+  letter-spacing: 0;
 }
 
 .kc-lead {
-  font-weight: 700;
-  font-size: 0.97rem;
-  color: #7f5a1b;
-  line-height: 1.78;
-}
-
-.kc-body {
-  font-size: 0.95rem;
-  color: #4a3d42;
-  line-height: 1.9;
-}
-
-html[lang='km'] .kc-body {
-  line-height: 2;
-}
-
-.kc-quote {
-  margin: 6px 0 4px;
-  padding: 14px 18px;
-  border-left: 3px solid #a67c35;
-  background-color: #faf6ee;
-  border-radius: 0 12px 12px 0;
-  font-size: 0.94rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  color: #481d29;
-  line-height: 1.78;
+  color: #8a6424;
+  line-height: 1.72;
+  margin: 0;
 }
 
-html[lang='km'] .kc-quote {
-  line-height: 1.94;
+html[lang='km'] .kc-lead {
+  font-size: 0.94rem;
+  line-height: 1.88;
+}
+
+.kc-body-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.kc-body-group p {
+  font-size: 0.96rem;
+  color: #3f2b32;
+  line-height: 1.9;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  margin: 0;
+}
+
+html[lang='km'] .kc-body-group p {
+  font-size: 0.95rem;
+  line-height: 1.98;
+  text-align: left;
 }
 
 .kc-actions {
-  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 8px;
 }
 
-.kc-link {
-  font-size: 0.88rem;
-  font-weight: 700;
+.kc-btn-primary {
+  min-height: 44px;
+  padding: 10px 24px;
+  background-color: #481d29;
+  color: #f3dc9f;
+  border: 1px solid rgba(226, 190, 118, 0.36);
+  box-shadow: 0 10px 24px rgba(72, 29, 41, 0.18);
+  font-size: 0.86rem;
+}
+
+html[lang='km'] .kc-btn-primary {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.kc-btn-primary:hover {
+  background-color: #5e2737;
+  border-color: #c69a4a;
+  color: #fff6e0;
+  box-shadow: 0 14px 30px rgba(72, 29, 41, 0.24);
+}
+
+.kc-btn-arrow {
+  transition: transform 0.22s ease;
+}
+
+.kc-btn-primary:hover .kc-btn-arrow {
+  transform: translateX(3px);
+}
+
+.kc-link-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border: none;
+  background: transparent;
   color: #481d29;
-  transition: color 0.2s ease;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.22s ease;
 }
 
-.kc-link:hover {
-  color: #8c6623;
+html[lang='km'] .kc-link-secondary {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.kc-link-secondary::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1.5px;
+  background: rgba(166, 124, 53, 0.55);
+  transition: background-color 0.22s ease;
+}
+
+.kc-link-secondary:hover {
+  color: #8a6424;
+}
+
+.kc-link-secondary:hover::after {
+  background: #a67c35;
+}
+
+.kc-link-arrow {
+  color: #a67c35;
+  transition: transform 0.22s ease;
+}
+
+.kc-link-secondary:hover .kc-link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Right Lead Ceremonial Photograph */
+.kc-lead-col {
+  width: 100%;
 }
 
 .kc-lead-card {
+  position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: 3 / 2;
   padding: 0;
-  border: 1px solid #e6dcc8;
+  border: none;
   border-radius: 16px;
   overflow: hidden;
-  background-color: #f3ede2;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 20px 48px rgba(38, 11, 20, 0.15);
   cursor: pointer;
-  box-shadow: 0 16px 38px rgba(72, 29, 41, 0.09);
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kc-lead-card:hover {
   transform: translateY(-3px);
-  border-color: #c8a256;
-  box-shadow: 0 22px 46px rgba(72, 29, 41, 0.14);
+  box-shadow: 0 26px 56px rgba(38, 11, 20, 0.21);
 }
 
-.kc-lead-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-}
-
-.kc-lead-frame img {
-  position: absolute;
-  inset: 0;
+.kc-lead-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.kc-lead-card:hover .kc-lead-frame img {
+.kc-lead-card:hover img {
   transform: scale(1.04);
 }
 
-/* 2. GALLERY */
+/* 2. CENTERED CEREMONIAL PULL-QUOTE BAND */
+.kc-quote-band {
+  margin: 0 auto;
+  max-width: 820px;
+  padding: clamp(24px, 3.6vw, 38px) clamp(16px, 3vw, 32px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(166, 124, 53, 0.26);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.26);
+}
+
+.kc-quote-mark {
+  font-family: var(--font-display-en);
+  font-size: 3.1rem;
+  line-height: 0.7;
+  color: #a67c35;
+  user-select: none;
+}
+
+.kc-quote-band blockquote {
+  margin: 0;
+  font-family: var(--font-display-en);
+  font-size: clamp(1.16rem, 2vw, 1.48rem);
+  font-style: italic;
+  font-weight: 500;
+  color: #481d29;
+  line-height: 1.65;
+}
+
+html[lang='km'] .kc-quote-band blockquote {
+  font-family: var(--font-body-km);
+  font-style: normal;
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.92;
+}
+
+.kc-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.kc-orn-line {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(166, 124, 53, 0.7), transparent);
+}
+
+.kc-orn-diamond {
+  width: 6px;
+  height: 6px;
+  background: #a67c35;
+  transform: rotate(45deg);
+}
+
+/* 3. CURATED BORDERLESS MASONRY GALLERY */
 .kc-gallery-sec {
   display: flex;
   flex-direction: column;
@@ -268,162 +472,212 @@ html[lang='km'] .kc-quote {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 18px 28px;
   flex-wrap: wrap;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #ece3d2;
-}
-
-.kc-kicker {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8c6623;
-  margin-bottom: 4px;
-}
-
-html[lang='km'] .kc-kicker {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.88rem;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .kc-gallery-head h3 {
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-family: var(--font-display-en);
+  font-size: clamp(1.32rem, 2.3vw, 1.85rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.32;
+  line-height: 1.3;
+  margin: 8px 0 0;
 }
 
 html[lang='km'] .kc-gallery-head h3 {
-  line-height: 1.54;
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.14rem, 2.1vw, 1.56rem);
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
-.kc-photo-count {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: #faf6ee;
-  border: 1px solid #e4d8c1;
-  font-size: 0.82rem;
+.kc-gallery-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(166, 124, 53, 0.32);
+}
+
+.kc-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 1.75rem;
   font-weight: 700;
-  color: #8c6623;
+  line-height: 1;
+  color: #481d29;
 }
 
-/* NATURAL-ASPECT MASONRY WALL (PRESERVES BOTH PORTRAIT & LANDSCAPE) */
+.kc-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8a6424;
+  white-space: nowrap;
+}
+
 .kc-masonry {
-  column-count: 3;
-  column-gap: 18px;
+  columns: 3 280px;
+  column-gap: 16px;
 }
 
 .kc-tile {
+  position: relative;
   display: block;
   width: 100%;
-  margin: 0 0 18px;
-  padding: 0;
+  margin-bottom: 16px;
   break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  page-break-inside: avoid;
+  padding: 0;
+  border: none;
   border-radius: 14px;
-  border: 1px solid #e8dfd0;
-  background-color: #f3ede2;
   overflow: hidden;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 10px 26px rgba(38, 11, 20, 0.08);
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(72, 29, 41, 0.06);
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kc-tile:hover {
-  transform: translateY(-4px);
-  border-color: #c8a256;
-  box-shadow: 0 16px 34px rgba(72, 29, 41, 0.13);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(38, 11, 20, 0.16);
 }
 
-.kc-frame {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-}
-
-.kc-frame img {
+.kc-tile img {
   width: 100%;
   height: auto;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.kc-tile:hover .kc-frame img {
+.kc-tile:hover img {
   transform: scale(1.04);
 }
 
-.kc-scrim {
+.kc-hover-veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(36, 13, 21, 0.38) 100%);
+  background: linear-gradient(180deg, transparent 58%, rgba(42, 14, 24, 0.36) 100%);
   opacity: 0;
   transition: opacity 0.28s ease;
   pointer-events: none;
 }
 
-.kc-tile:hover .kc-scrim,
-.kc-lead-card:hover .kc-scrim {
+.kc-lead-card:hover .kc-hover-veil,
+.kc-lead-card:focus-visible .kc-hover-veil,
+.kc-tile:hover .kc-hover-veil,
+.kc-tile:focus-visible .kc-hover-veil {
   opacity: 1;
 }
 
-.kc-zoom-chip {
+.kc-hover-icon {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  padding: 5px 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(72, 29, 41, 0.86);
+  color: #e8ca89;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.kc-lead-card:hover .kc-hover-icon,
+.kc-lead-card:focus-visible .kc-hover-icon,
+.kc-tile:hover .kc-hover-icon,
+.kc-tile:focus-visible .kc-hover-icon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.kc-expand-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.kc-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 30px;
   border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #ffffff;
-  font-size: 0.72rem;
+  border: none;
+  background: var(--card-surface);
+  color: #481d29;
+  font-size: 0.88rem;
   font-weight: 700;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease,
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
-.kc-tile:hover .kc-zoom-chip,
-.kc-lead-card:hover .kc-zoom-chip {
-  background: #a67c35;
-  color: #1f0e14;
+.kc-expand-btn:hover {
+  background: #481d29;
+  color: #e8ca89;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(72, 29, 41, 0.22);
 }
 
-@media (max-width: 1024px) {
-  .kc-masonry {
-    column-count: 2;
-    column-gap: 14px;
-  }
-
-  .kc-tile {
-    margin-bottom: 14px;
-  }
-}
-
-@media (max-width: 860px) {
-  .kc-wrap {
-    gap: 42px;
-  }
-
+@media (max-width: 960px) {
   .kc-intro-split {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 26px;
   }
 
-  .kc-lead-card {
+  .kc-lead-col {
     order: -1;
+  }
+
+  .kc-gallery-stat {
+    padding-left: 0;
+    border-left: none;
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 720px) {
   .kc-masonry {
-    column-count: 2;
-    column-gap: 10px;
+    columns: 2 150px;
+    column-gap: 12px;
   }
 
   .kc-tile {
-    margin-bottom: 10px;
-    border-radius: 10px;
+    margin-bottom: 12px;
+    border-radius: 11px;
+  }
+}
+
+@media (max-width: 640px) {
+  .kc-actions {
+    width: 100%;
+  }
+
+  .kc-btn-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-lead-card,
+  .kc-lead-card img,
+  .kc-tile,
+  .kc-tile img {
+    transition: none;
   }
 }
 </style>

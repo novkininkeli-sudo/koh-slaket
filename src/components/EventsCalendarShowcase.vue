@@ -1,13 +1,10 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { pressMainEvents } from '@/data/cms/pressMainEventsData'
 import { useSiteLocale } from '@/composables/useSiteLocale'
-import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
 
-const route = useRoute()
-const router = useRouter()
-const { isKhmer, t } = useSiteLocale()
+const { isKhmer, t, lp } = useSiteLocale()
 
 const MONTH_INDEX = {
   jan: 0,
@@ -24,45 +21,9 @@ const MONTH_INDEX = {
   dec: 11,
 }
 
-const MONTH_NAMES = {
-  en: [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ],
-  km: [
-    'មករា',
-    'កុម្ភៈ',
-    'មីនា',
-    'មេសា',
-    'ឧសភា',
-    'មិថុនា',
-    'កក្កដា',
-    'សីហា',
-    'កញ្ញា',
-    'តុលា',
-    'វិច្ឆិកា',
-    'ធ្នូ',
-  ],
-}
-
 const SHORT_MONTH_NAMES = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   km: ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'],
-}
-
-const WEEKDAYS = {
-  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-  km: ['អា', 'ច', 'អ', 'ព', 'ព្រ', 'សុ', 'ស'],
 }
 
 function parseEventDate(id) {
@@ -73,7 +34,8 @@ function parseEventDate(id) {
   const year = Number(m[3])
   if (Number.isNaN(day) || month === undefined || Number.isNaN(year)) return null
   const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-  return { year, month, day, iso }
+  const monthKey = `${year}-${String(month + 1).padStart(2, '0')}`
+  return { year, month, day, iso, monthKey }
 }
 
 const eventsWithDates = pressMainEvents
@@ -82,483 +44,187 @@ const eventsWithDates = pressMainEvents
     parsedDate: parseEventDate(ev.id),
   }))
   .filter((ev) => ev.parsedDate !== null)
+  .sort((a, b) => b.parsedDate.iso.localeCompare(a.parsedDate.iso))
 
-const eventsByIso = new Map()
-for (const ev of eventsWithDates) {
-  eventsByIso.set(ev.parsedDate.iso, ev)
-}
-
-// Unique months that contain events (sorted chronologically)
 const eventMonths = (() => {
   const map = new Map()
   for (const ev of eventsWithDates) {
-    const { year, month } = ev.parsedDate
-    const key = `${year}-${String(month + 1).padStart(2, '0')}`
-    if (!map.has(key)) {
-      map.set(key, { key, year, month, count: 0 })
+    const { year, month, monthKey } = ev.parsedDate
+    if (!map.has(monthKey)) {
+      map.set(monthKey, { key: monthKey, year, month, count: 0 })
     }
-    map.get(key).count += 1
+    map.get(monthKey).count += 1
   }
-  return Array.from(map.values()).sort((a, b) => a.key.localeCompare(b.key))
+  return Array.from(map.values()).sort((a, b) => b.key.localeCompare(a.key))
 })()
 
-// Resolve initial selected date from ?event= query or latest event
-const initialEvent =
-  (typeof route.query.event === 'string' &&
-    eventsWithDates.find((e) => e.id === route.query.event)) ||
-  eventsWithDates[0]
+const activeMonthKey = ref('all')
+const showAllRows = ref(false)
 
-const viewYear = ref(initialEvent ? initialEvent.parsedDate.year : 2026)
-const viewMonth = ref(initialEvent ? initialEvent.parsedDate.month : 11)
-const selectedIso = ref(initialEvent ? initialEvent.parsedDate.iso : '2026-12-24')
+const INITIAL_VISIBLE = 6
 
-const detailRef = ref(null)
-const viewerOpen = ref(false)
-const viewerIndex = ref(0)
-
-watch(
-  () => route.query.event,
-  (q) => {
-    if (typeof q !== 'string') return
-    const found = eventsWithDates.find((e) => e.id === q)
-    if (found) {
-      viewYear.value = found.parsedDate.year
-      viewMonth.value = found.parsedDate.month
-      selectedIso.value = found.parsedDate.iso
-    }
-  },
+const filteredEvents = computed(() =>
+  activeMonthKey.value === 'all'
+    ? eventsWithDates
+    : eventsWithDates.filter((ev) => ev.parsedDate.monthKey === activeMonthKey.value),
 )
 
-const activeMonthTitle = computed(() => {
-  const names = isKhmer.value ? MONTH_NAMES.km : MONTH_NAMES.en
-  return `${names[viewMonth.value]} ${viewYear.value}`
+const visibleEvents = computed(() => {
+  if (showAllRows.value || activeMonthKey.value !== 'all') {
+    return filteredEvents.value
+  }
+  return filteredEvents.value.slice(0, INITIAL_VISIBLE)
 })
 
-const weekdayHeaders = computed(() => (isKhmer.value ? WEEKDAYS.km : WEEKDAYS.en))
-
-const calendarCells = computed(() => {
-  const y = viewYear.value
-  const m = viewMonth.value
-  const firstDow = new Date(y, m, 1).getDay()
-  const daysInMonth = new Date(y, m + 1, 0).getDate()
-
-  const cells = []
-  for (let i = 0; i < firstDow; i += 1) {
-    cells.push({ type: 'empty', key: `e-${i}` })
-  }
-  for (let d = 1; d <= daysInMonth; d += 1) {
-    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-    const event = eventsByIso.get(iso) || null
-    cells.push({
-      type: 'day',
-      key: iso,
-      day: d,
-      iso,
-      event,
-      isSelected: selectedIso.value === iso,
-    })
-  }
-  return cells
-})
-
-const currentMonthEvents = computed(() =>
-  eventsWithDates
-    .filter(
-      (ev) =>
-        ev.parsedDate.year === viewYear.value && ev.parsedDate.month === viewMonth.value,
-    )
-    .sort((a, b) => b.parsedDate.day - a.parsedDate.day),
+const hiddenCount = computed(() =>
+  activeMonthKey.value === 'all'
+    ? Math.max(0, filteredEvents.value.length - INITIAL_VISIBLE)
+    : 0,
 )
-
-const selectedEvent = computed(() => eventsByIso.get(selectedIso.value) || null)
-
-const selectedDateFormatted = computed(() => {
-  const m = String(selectedIso.value).match(/^(\d{4})-(\d{2})-(\d{2})$/)
-  if (!m) return selectedIso.value
-  const y = Number(m[1])
-  const mo = Number(m[2]) - 1
-  const d = Number(m[3])
-  const names = isKhmer.value ? MONTH_NAMES.km : MONTH_NAMES.en
-  return isKhmer.value ? `ថ្ងៃទី ${d} ${names[mo]} ${y}` : `${d} ${names[mo]} ${y}`
-})
-
-const selectedParagraphs = computed(() => {
-  const ev = selectedEvent.value
-  if (!ev) return []
-  return isKhmer.value ? ev.paragraphs.km : ev.paragraphs.en
-})
-
-const viewerItems = computed(() => {
-  const ev = selectedEvent.value
-  if (!ev) return []
-  const titleText = t(ev.title)
-  const eyebrowText = `${t(ev.dateLabel)}${t(ev.badge) ? ` · ${t(ev.badge)}` : ''}`
-  return ev.photos.map((photo, idx) => ({
-    id: photo.id,
-    src: photo.src,
-    alt: `${titleText} (${idx + 1})`,
-    caption: titleText,
-    eyebrow: eyebrowText,
-  }))
-})
-
-function prevMonth() {
-  if (viewMonth.value === 0) {
-    viewMonth.value = 11
-    viewYear.value -= 1
-  } else {
-    viewMonth.value -= 1
-  }
-}
-
-function nextMonth() {
-  if (viewMonth.value === 11) {
-    viewMonth.value = 0
-    viewYear.value += 1
-  } else {
-    viewMonth.value += 1
-  }
-}
-
-function jumpToMonth(year, month) {
-  viewYear.value = year
-  viewMonth.value = month
-  // Automatically select the latest event in that month if current selection is in another month
-  const inMonth = eventsWithDates
-    .filter((e) => e.parsedDate.year === year && e.parsedDate.month === month)
-    .sort((a, b) => b.parsedDate.day - a.parsedDate.day)
-  if (inMonth.length) {
-    selectDay(inMonth[0].parsedDate.iso, false)
-  }
-}
-
-function selectDay(iso, scrollOnMobile = true) {
-  selectedIso.value = iso
-  viewerOpen.value = false
-  viewerIndex.value = 0
-
-  const ev = eventsByIso.get(iso)
-  if (ev) {
-    viewYear.value = ev.parsedDate.year
-    viewMonth.value = ev.parsedDate.month
-    router.replace({ query: { ...route.query, event: ev.id } })
-  }
-
-  if (scrollOnMobile && typeof window !== 'undefined' && window.innerWidth <= 980 && detailRef.value) {
-    const top = detailRef.value.getBoundingClientRect().top + window.scrollY - 104
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
-  }
-}
-
-function openPhoto(idx) {
-  viewerIndex.value = idx
-  viewerOpen.value = true
-}
 
 function shortMonthLabel(m) {
   return (isKhmer.value ? SHORT_MONTH_NAMES.km : SHORT_MONTH_NAMES.en)[m]
+}
+
+function summaryExcerpt(ev) {
+  const paras = isKhmer.value ? ev.paragraphs.km : ev.paragraphs.en
+  return paras?.[0] || ''
+}
+
+function selectMonth(key) {
+  activeMonthKey.value = key
+  showAllRows.value = false
 }
 </script>
 
 <template>
   <div class="ec-wrap">
-    <!-- HEADER -->
-    <div class="ec-head">
+    <!-- 1. CLEAN EDITORIAL HEADER -->
+    <header class="ec-head">
       <div>
-        <span class="ec-kicker">
-          {{ isKhmer ? 'ប្រតិទិនព្រឹត្តិការណ៍ផ្លូវការ' : 'Interactive Events Calendar' }}
+        <span class="eyebrow">
+          {{ isKhmer ? 'ព្រឹត្តិការណ៍ផ្លូវការ' : 'Official Events Archive' }}
         </span>
         <h2>
           {{
             isKhmer
-              ? 'ជ្រើសរើសថ្ងៃទីក្នុងប្រតិទិន ដើម្បីមើលព្រឹត្តិការណ៍'
-              : 'Select a Date on the Calendar to Explore Events'
+              ? 'ព្រឹត្តិការណ៍ និងសកម្មភាពសំខាន់ៗរបស់កោះស្លាកែត'
+              : 'Events & Key Gatherings at Koh Slaket'
           }}
         </h2>
       </div>
-      <span class="ec-total-pill">
-        {{
-          isKhmer
-            ? `${eventsWithDates.length} ព្រឹត្តិការណ៍`
-            : `${eventsWithDates.length} Events`
-        }}
-      </span>
+
+      <div class="ec-head-stat">
+        <span class="ec-stat-num">{{ filteredEvents.length }}</span>
+        <span class="ec-stat-label">
+          {{ isKhmer ? 'ព្រឹត្តិការណ៍' : 'Events' }}
+        </span>
+      </div>
+    </header>
+
+    <!-- 2. SINGLE-ROW MONTH FILTER TABS -->
+    <div
+      class="ec-month-bar"
+      role="tablist"
+      :aria-label="isKhmer ? 'ជ្រើសរើសខែ' : 'Filter events by month'"
+    >
+      <button
+        type="button"
+        role="tab"
+        class="ec-month-tab"
+        :class="{ 'is-active': activeMonthKey === 'all' }"
+        :aria-selected="activeMonthKey === 'all'"
+        @click="selectMonth('all')"
+      >
+        <span>{{ isKhmer ? 'ទាំងអស់' : 'All Events' }}</span>
+        <span class="ec-tab-count">{{ eventsWithDates.length }}</span>
+      </button>
+
+      <button
+        v-for="m in eventMonths"
+        :key="m.key"
+        type="button"
+        role="tab"
+        class="ec-month-tab"
+        :class="{ 'is-active': activeMonthKey === m.key }"
+        :aria-selected="activeMonthKey === m.key"
+        @click="selectMonth(m.key)"
+      >
+        <span>{{ shortMonthLabel(m.month) }} {{ m.year }}</span>
+        <span class="ec-tab-count">{{ m.count }}</span>
+      </button>
     </div>
 
-    <!-- MAIN 2-COLUMN SPLIT: CALENDAR + LIVE EVENT DETAIL -->
-    <div class="ec-layout">
-      <!-- LEFT: CALENDAR CARD -->
-      <aside class="ec-cal-col">
-        <div class="ec-cal-card">
-          <!-- Month Nav -->
-          <div class="ec-cal-nav">
-            <button
-              type="button"
-              class="ec-nav-btn"
-              :aria-label="isKhmer ? 'ខែមុន' : 'Previous month'"
-              @click="prevMonth"
-            >
-              ‹
-            </button>
-            <h3 class="ec-month-title">{{ activeMonthTitle }}</h3>
-            <button
-              type="button"
-              class="ec-nav-btn"
-              :aria-label="isKhmer ? 'ខែបន្ទាប់' : 'Next month'"
-              @click="nextMonth"
-            >
-              ›
-            </button>
-          </div>
-
-          <!-- Quick Month Jump Pills -->
-          <div class="ec-month-jumps">
-            <button
-              v-for="m in eventMonths"
-              :key="m.key"
-              type="button"
-              class="ec-jump-pill"
-              :class="{ 'is-active': viewYear === m.year && viewMonth === m.month }"
-              @click="jumpToMonth(m.year, m.month)"
-            >
-              <span>{{ shortMonthLabel(m.month) }} {{ m.year }}</span>
-              <span class="ec-jump-count">{{ m.count }}</span>
-            </button>
-          </div>
-
-          <!-- Weekdays -->
-          <div class="ec-weekdays">
-            <span v-for="wd in weekdayHeaders" :key="wd">{{ wd }}</span>
-          </div>
-
-          <!-- Calendar Days Grid -->
-          <div class="ec-days-grid">
-            <template v-for="cell in calendarCells" :key="cell.key">
-              <span v-if="cell.type === 'empty'" class="ec-day-empty" aria-hidden="true"></span>
-              <button
-                v-else
-                type="button"
-                class="ec-day-btn"
-                :class="{
-                  'has-event': Boolean(cell.event),
-                  'is-selected': cell.isSelected,
-                }"
-                :title="cell.event ? t(cell.event.title) : selectedDateFormatted"
-                :aria-pressed="cell.isSelected"
-                @click="selectDay(cell.iso, true)"
-              >
-                <span class="ec-day-num">{{ cell.day }}</span>
-                <span v-if="cell.event" class="ec-event-dot" aria-hidden="true"></span>
-              </button>
-            </template>
-          </div>
-
-          <!-- Legend -->
-          <div class="ec-legend">
-            <span class="ec-legend-item">
-              <span class="ec-legend-swatch is-event"></span>
-              {{ isKhmer ? 'ថ្ងៃមានព្រឹត្តិការណ៍' : 'Has Event' }}
-            </span>
-            <span class="ec-legend-item">
-              <span class="ec-legend-swatch is-selected"></span>
-              {{ isKhmer ? 'ថ្ងៃដែលកំពុងជ្រើស' : 'Selected Date' }}
-            </span>
-          </div>
-
-          <!-- Month Events Quick List -->
-          <div v-if="currentMonthEvents.length" class="ec-month-list">
-            <p class="ec-list-label">
-              {{
-                isKhmer
-                  ? `ព្រឹត្តិការណ៍ក្នុងខែ ${activeMonthTitle}`
-                  : `Events in ${activeMonthTitle}`
-              }}
-            </p>
-            <div class="ec-list-items">
-              <button
-                v-for="ev in currentMonthEvents"
-                :key="ev.id"
-                type="button"
-                class="ec-list-row"
-                :class="{ 'is-active': selectedIso === ev.parsedDate.iso }"
-                @click="selectDay(ev.parsedDate.iso, true)"
-              >
-                <span class="ec-list-day">{{ String(ev.parsedDate.day).padStart(2, '0') }}</span>
-                <span class="ec-list-info">
-                  <span class="ec-list-title">{{ t(ev.title) }}</span>
-                  <span v-if="t(ev.badge)" class="ec-list-badge">{{ t(ev.badge) }}</span>
+    <!-- 3. OCIC-STYLE HORIZONTAL EDITORIAL LIST — CLICKS OPEN FULL DETAIL PAGE -->
+    <Transition name="ec-fade" mode="out-in">
+      <div :key="activeMonthKey" class="ec-list-wrap">
+        <div class="ec-editorial-list">
+          <RouterLink
+            v-for="ev in visibleEvents"
+            :key="ev.id"
+            :to="lp(`/events/${ev.id}`)"
+            class="ec-story-row"
+            :aria-label="t(ev.title)"
+          >
+            <!-- LEFT: TAG + VERTICAL ACCENT LINE TEXT BLOCK -->
+            <div class="ec-row-copy">
+              <div class="ec-row-top">
+                <span class="ec-row-tag">
+                  {{ t(ev.badge) || (isKhmer ? 'ព្រឹត្តិការណ៍' : 'Event') }}
                 </span>
-              </button>
+                <span v-if="ev.photos.length > 1" class="ec-row-photos">
+                  {{
+                    isKhmer
+                      ? `${ev.photos.length} រូបភាព`
+                      : `${ev.photos.length} Photos`
+                  }}
+                </span>
+              </div>
+
+              <div class="ec-row-accent-block">
+                <span class="ec-row-date">{{ t(ev.dateLabel) }}</span>
+                <h3 class="ec-row-title">{{ t(ev.title) }}</h3>
+                <p class="ec-row-excerpt">{{ summaryExcerpt(ev) }}</p>
+                <span class="ec-row-more">
+                  <span>{{ isKhmer ? 'អានលម្អិត និងមើលរូបភាព' : 'Read Story & View Photos' }}</span>
+                  <span class="ec-row-arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
             </div>
-          </div>
+
+            <!-- RIGHT: LARGE CLEAN UNOBSTRUCTED PHOTOGRAPH -->
+            <div class="ec-row-media">
+              <img
+                v-if="ev.cover"
+                :src="ev.cover"
+                :alt="t(ev.title)"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </RouterLink>
         </div>
-      </aside>
 
-      <!-- RIGHT: SELECTED EVENT DETAIL PANEL -->
-      <div ref="detailRef" class="ec-detail-col">
-        <article v-if="selectedEvent" class="ec-detail-card">
-          <div class="ec-meta-row">
-            <span class="ec-date-chip">{{ t(selectedEvent.dateLabel) }}</span>
-            <span v-if="t(selectedEvent.badge)" class="ec-cat-chip">
-              {{ t(selectedEvent.badge) }}
-            </span>
-          </div>
-
-          <h3 class="ec-event-title">{{ t(selectedEvent.title) }}</h3>
-
-          <!-- Lead Cover Photo -->
+        <div v-if="hiddenCount > 0" class="ec-expand-row">
           <button
-            v-if="selectedEvent.cover"
             type="button"
-            class="ec-cover-btn"
-            :aria-label="t(selectedEvent.title)"
-            @click="openPhoto(0)"
+            class="ec-expand-btn"
+            @click="showAllRows = !showAllRows"
           >
-            <img
-              :src="selectedEvent.cover"
-              :alt="t(selectedEvent.title)"
-              loading="eager"
-              decoding="async"
-            />
-            <div class="ec-scrim" aria-hidden="true"></div>
-            <span class="ec-count-badge" aria-hidden="true">
+            <template v-if="!showAllRows">
               {{
                 isKhmer
-                  ? `${selectedEvent.photos.length} រូបភាព`
-                  : `${selectedEvent.photos.length} ${selectedEvent.photos.length === 1 ? 'Photo' : 'Photos'}`
+                  ? `បង្ហាញព្រឹត្តិការណ៍បន្ថែម (+${hiddenCount})`
+                  : `Show ${hiddenCount} More Events`
               }}
-            </span>
-            <span class="ec-zoom-chip" aria-hidden="true">
-              {{ isKhmer ? 'ពង្រីក' : 'View' }}
-            </span>
+            </template>
+            <template v-else>
+              {{ isKhmer ? 'បង្ហាញតិចវិញ' : 'Show Fewer Events' }}
+            </template>
           </button>
-
-          <!-- Full Description -->
-          <div class="ec-paragraphs">
-            <p v-for="(para, pIdx) in selectedParagraphs" :key="pIdx">
-              {{ para }}
-            </p>
-          </div>
-
-          <!-- External Links -->
-          <div
-            v-if="
-              selectedEvent.externalLinkUrl ||
-              selectedEvent.facebookUrl ||
-              selectedEvent.tiktokUrl
-            "
-            class="ec-ext-actions"
-          >
-            <a
-              v-if="selectedEvent.externalLinkUrl"
-              :href="selectedEvent.externalLinkUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="ec-ext-btn is-primary"
-            >
-              {{
-                selectedEvent.externalLinkLabel
-                  ? t(selectedEvent.externalLinkLabel)
-                  : isKhmer
-                    ? 'បើកតំណភ្ជាប់'
-                    : 'Open Link'
-              }}
-              ↗
-            </a>
-            <a
-              v-if="selectedEvent.facebookUrl"
-              :href="selectedEvent.facebookUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="ec-ext-btn"
-            >
-              {{ isKhmer ? 'ទស្សនាវីដេអូលើ Facebook' : 'Watch on Facebook' }} ↗
-            </a>
-            <a
-              v-if="selectedEvent.tiktokUrl"
-              :href="selectedEvent.tiktokUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="ec-ext-btn"
-            >
-              {{ isKhmer ? 'ទស្សនាលើ TikTok' : 'Watch on TikTok' }} ↗
-            </a>
-          </div>
-
-          <!-- Event Photo Gallery -->
-          <div v-if="selectedEvent.photos.length > 1" class="ec-gallery">
-            <div class="ec-gal-head">
-              <h4>{{ isKhmer ? 'រូបភាពព្រឹត្តិការណ៍' : 'Event Gallery' }}</h4>
-              <span>
-                {{
-                  isKhmer
-                    ? `${selectedEvent.photos.length} រូបភាព · ចុចដើម្បីពង្រីក`
-                    : `${selectedEvent.photos.length} Photos · Click to expand`
-                }}
-              </span>
-            </div>
-
-            <div class="ec-gal-grid">
-              <button
-                v-for="(photo, idx) in selectedEvent.photos"
-                :key="photo.id"
-                type="button"
-                class="ec-gal-tile"
-                :aria-label="`${t(selectedEvent.title)} (${idx + 1})`"
-                @click="openPhoto(idx)"
-              >
-                <img :src="photo.src" :alt="t(selectedEvent.title)" loading="lazy" decoding="async" />
-                <div class="ec-scrim" aria-hidden="true"></div>
-                <span class="ec-zoom-chip" aria-hidden="true">
-                  {{ isKhmer ? 'ពង្រីក' : 'View' }}
-                </span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- EMPTY STATE WHEN CLICKING A NON-EVENT DAY -->
-        <div v-else class="ec-empty-card">
-          <span class="ec-empty-date">{{ selectedDateFormatted }}</span>
-          <h3>
-            {{
-              isKhmer
-                ? 'មិនមានព្រឹត្តិការណ៍នៅថ្ងៃនេះទេ'
-                : 'No Event Scheduled on This Date'
-            }}
-          </h3>
-          <p>
-            {{
-              isKhmer
-                ? 'សូមចុចលើថ្ងៃទីដែលមានពណ៌មាសនៅលើប្រតិទិន ឬជ្រើសរើសព្រឹត្តិការណ៍ណាមួយខាងក្រោម៖'
-                : 'Click any gold-highlighted date on the calendar, or pick an event below:'
-            }}
-          </p>
-
-          <div class="ec-empty-chips">
-            <button
-              v-for="ev in (currentMonthEvents.length ? currentMonthEvents : eventsWithDates.slice(0, 6))"
-              :key="ev.id"
-              type="button"
-              class="ec-empty-chip"
-              @click="selectDay(ev.parsedDate.iso, false)"
-            >
-              <strong>{{ t(ev.tabLabel) }}</strong>
-              <span>{{ t(ev.badge) || t(ev.title) }}</span>
-            </button>
-          </div>
         </div>
       </div>
-    </div>
-
-    <BaseVerticalImageViewer
-      :open="viewerOpen"
-      :items="viewerItems"
-      :initial-index="viewerIndex"
-      :title="selectedEvent ? t(selectedEvent.title) : ''"
-      @close="viewerOpen = false"
-      @update:index="viewerIndex = $event"
-    />
+    </Transition>
   </div>
 </template>
 
@@ -569,717 +235,403 @@ function shortMonthLabel(m) {
   gap: 28px;
 }
 
+/* 1. EDITORIAL HEADER */
 .ec-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 18px 28px;
   flex-wrap: wrap;
-}
-
-.ec-kicker {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8c6623;
-  margin-bottom: 5px;
-}
-
-html[lang='km'] .ec-kicker {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.88rem;
 }
 
 .ec-head h2 {
-  font-size: clamp(1.38rem, 2.5vw, 1.98rem);
+  font-family: var(--font-display-en);
+  font-size: clamp(1.48rem, 2.6vw, 2.15rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.3;
-  margin: 0;
+  line-height: 1.26;
+  margin: 8px 0 0;
 }
 
 html[lang='km'] .ec-head h2 {
-  line-height: 1.54;
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.22rem, 2.2vw, 1.72rem);
+  line-height: 1.6;
+  letter-spacing: 0;
 }
 
-.ec-total-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: #faf6ee;
-  border: 1px solid #e4d8c1;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #8c6623;
-}
-
-/* 2-COLUMN SPLIT */
-.ec-layout {
-  display: grid;
-  grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
-  gap: clamp(22px, 3vw, 36px);
-  align-items: start;
-}
-
-.ec-cal-col {
-  position: sticky;
-  top: 98px;
-}
-
-.ec-cal-card {
-  padding: 22px;
-  border-radius: 20px;
-  border: 1px solid #e6dcc8;
-  background: linear-gradient(180deg, #fcfaf5 0%, #ffffff 100%);
-  box-shadow: 0 14px 36px rgba(72, 29, 41, 0.07);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* MONTH NAV */
-.ec-cal-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.ec-month-title {
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: #481d29;
-  margin: 0;
-}
-
-.ec-nav-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #e2d5bc;
-  background-color: #ffffff;
-  color: #481d29;
-  font-size: 1.35rem;
-  line-height: 1;
+.ec-head-stat {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.ec-nav-btn:hover {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
-}
-
-/* QUICK MONTH JUMPS */
-.ec-month-jumps {
-  display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
   gap: 8px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(166, 124, 53, 0.32);
 }
 
-.ec-jump-pill {
+.ec-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #481d29;
+}
+
+.ec-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8a6424;
+  white-space: nowrap;
+}
+
+/* 2. SINGLE-ROW MONTH FILTER TABS */
+.ec-month-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 32px);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ec-month-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ec-month-tab {
+  position: relative;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid #e4d8c1;
-  background-color: #faf6ee;
-  color: #481d29;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.ec-jump-pill:hover {
-  border-color: #c8a256;
-}
-
-.ec-jump-pill.is-active {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
-}
-
-.ec-jump-count {
-  padding: 1px 7px;
-  border-radius: 999px;
-  background-color: rgba(166, 124, 53, 0.16);
-  color: #8c6623;
-  font-size: 0.72rem;
-}
-
-.ec-jump-pill.is-active .ec-jump-count {
-  background-color: rgba(228, 193, 122, 0.24);
-  color: #f3d79b;
-}
-
-/* WEEKDAYS */
-.ec-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  text-align: center;
-  padding-top: 4px;
-  border-top: 1px solid #efe7d8;
-}
-
-.ec-weekdays span {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #8c6623;
-  padding: 6px 0;
-}
-
-/* DAYS GRID */
-.ec-days-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.ec-day-empty {
-  aspect-ratio: 1 / 1;
-}
-
-.ec-day-btn {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: 11px;
-  border: 1px solid transparent;
-  background-color: transparent;
-  color: #7d6f74;
+  padding: 4px 0 14px;
+  border: none;
+  background: transparent;
+  color: #6b5c61;
   font-size: 0.88rem;
   font-weight: 600;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 0;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.18s ease,
-    box-shadow 0.2s ease;
-}
-
-.ec-day-btn:hover {
-  background-color: #f6efe2;
-  color: #481d29;
-}
-
-.ec-day-btn.has-event {
-  background-color: #f8efdc;
-  border-color: #d6b267;
-  color: #481d29;
-  font-weight: 700;
-}
-
-.ec-day-btn.has-event:hover {
-  background-color: #f1e1bd;
-  border-color: #a67c35;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(166, 124, 53, 0.22);
-}
-
-.ec-day-btn.is-selected {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 8px 20px rgba(72, 29, 41, 0.26);
-}
-
-.ec-day-btn.is-selected:hover {
-  background-color: #5b2535;
-  border-color: #5b2535;
-  color: #ffffff;
-}
-
-.ec-event-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: #a67c35;
-}
-
-.ec-day-btn.is-selected .ec-event-dot {
-  background-color: #f0cf88;
-}
-
-/* LEGEND */
-.ec-legend {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-top: 8px;
-  border-top: 1px solid #efe7d8;
-}
-
-.ec-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.76rem;
-  color: #6b5b61;
-  font-weight: 600;
-}
-
-.ec-legend-swatch {
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-}
-
-.ec-legend-swatch.is-event {
-  background-color: #f8efdc;
-  border: 1.5px solid #d6b267;
-}
-
-.ec-legend-swatch.is-selected {
-  background-color: #481d29;
-}
-
-/* MONTH EVENTS LIST INSIDE CALENDAR CARD */
-.ec-month-list {
-  padding-top: 12px;
-  border-top: 1px solid #efe7d8;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ec-list-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #8c6623;
-  margin: 0;
-}
-
-.ec-list-items {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 290px;
-  overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: #d6c5a5 transparent;
-}
-
-.ec-list-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background-color: #faf6ee;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.ec-list-row:hover {
-  border-color: #d6b267;
-  background-color: #f4ead6;
-}
-
-.ec-list-row.is-active {
-  background-color: #481d29;
-  border-color: #481d29;
-}
-
-.ec-list-day {
-  flex: 0 0 30px;
-  height: 30px;
-  border-radius: 8px;
-  background-color: #ffffff;
-  border: 1px solid #e4d8c1;
-  color: #481d29;
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ec-list-row.is-active .ec-list-day {
-  background-color: #a67c35;
-  border-color: #a67c35;
-  color: #ffffff;
-}
-
-.ec-list-info {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.ec-list-title {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #481d29;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.ec-list-row.is-active .ec-list-title {
-  color: #ffffff;
+.ec-month-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: #a67c35;
+  transform: scaleX(0);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ec-list-badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #8c6623;
+.ec-month-tab:hover {
+  color: #481d29;
 }
 
-.ec-list-row.is-active .ec-list-badge {
-  color: #f0cf88;
+.ec-month-tab.is-active {
+  color: #481d29;
+  font-weight: 700;
 }
 
-/* RIGHT: DETAIL CARD */
-.ec-detail-card,
-.ec-empty-card {
-  padding: clamp(22px, 3vw, 34px);
-  border-radius: 20px;
-  border: 1px solid #e6dcc8;
-  background-color: #ffffff;
-  box-shadow: 0 14px 36px rgba(72, 29, 41, 0.06);
+.ec-month-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.ec-tab-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8a6424;
+}
+
+/* 3. OCIC-STYLE HORIZONTAL EDITORIAL LIST */
+.ec-list-wrap {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 32px;
 }
 
-.ec-meta-row {
+.ec-editorial-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+}
+
+.ec-story-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(28px, 4.8vw, 64px);
+  align-items: stretch;
+  padding: clamp(32px, 4.5vw, 52px) 0;
+  border-bottom: 1px solid rgba(166, 124, 53, 0.22);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ec-story-row:first-child {
+  padding-top: 10px;
+}
+
+.ec-story-row:last-child {
+  border-bottom: none;
+  padding-bottom: 12px;
+}
+
+.ec-row-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 2px 0;
+}
+
+.ec-row-top {
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
-.ec-date-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
+.ec-row-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 6px 18px;
+  border-radius: 3px;
   background-color: #481d29;
-  color: #faf6ee;
-  font-size: 0.76rem;
+  color: #f3dc9f;
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.22s ease;
 }
 
-.ec-cat-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background-color: #f4ead6;
-  border: 1px solid #e2cfa9;
-  color: #7f5a1b;
-  font-size: 0.76rem;
-  font-weight: 700;
+html[lang='km'] .ec-row-tag {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
-.ec-event-title {
-  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-  color: #481d29;
-  line-height: 1.35;
+.ec-story-row:hover .ec-row-tag {
+  background-color: #5e2737;
+}
+
+.ec-row-photos {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8a6424;
+}
+
+.ec-row-accent-block {
+  margin: auto 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2.5px solid #a67c35;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.25s ease;
+}
+
+.ec-story-row:hover .ec-row-accent-block {
+  border-left-color: #481d29;
+}
+
+.ec-row-date {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #8a6424;
+}
+
+.ec-row-title {
   margin: 0;
+  font-family: var(--font-display-en);
+  font-size: clamp(1.26rem, 2vw, 1.62rem);
+  font-weight: 600;
+  color: #272024;
+  line-height: 1.32;
+  transition: color 0.22s ease;
 }
 
-html[lang='km'] .ec-event-title {
-  font-size: clamp(1.16rem, 1.9vw, 1.54rem);
+html[lang='km'] .ec-row-title {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.75vw, 1.4rem);
   line-height: 1.62;
+  letter-spacing: 0;
 }
 
-.ec-cover-btn {
+.ec-story-row:hover .ec-row-title {
+  color: #481d29;
+}
+
+.ec-row-excerpt {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: #52464c;
+  line-height: 1.82;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+html[lang='km'] .ec-row-excerpt {
+  font-size: 0.92rem;
+  line-height: 1.94;
+  text-align: left;
+}
+
+.ec-row-more {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #8a6424;
+  transition: color 0.22s ease;
+}
+
+.ec-row-arrow {
+  transition: transform 0.22s ease;
+}
+
+.ec-story-row:hover .ec-row-more {
+  color: #481d29;
+}
+
+.ec-story-row:hover .ec-row-arrow {
+  transform: translateX(4px);
+}
+
+.ec-row-media {
   position: relative;
-  display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  padding: 0;
-  border-radius: 16px;
-  border: 1px solid #e4d9c4;
+  border-radius: 12px;
   overflow: hidden;
-  background-color: #f3ede2;
-  cursor: pointer;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 14px 36px rgba(38, 11, 20, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ec-cover-btn img {
+.ec-story-row:hover .ec-row-media {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(38, 11, 20, 0.16);
+}
+
+.ec-row-media img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 22%;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ec-cover-btn:hover img {
+.ec-story-row:hover .ec-row-media img {
   transform: scale(1.04);
 }
 
-.ec-count-badge {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #f6e7c5;
-  font-size: 0.74rem;
-  font-weight: 700;
-}
-
-.ec-paragraphs {
+.ec-expand-row {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  justify-content: center;
 }
 
-.ec-paragraphs p {
-  font-size: 0.94rem;
-  color: #473b40;
-  line-height: 1.86;
-  margin: 0;
-}
-
-html[lang='km'] .ec-paragraphs p {
-  line-height: 1.98;
-}
-
-.ec-ext-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.ec-ext-btn {
+.ec-expand-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 16px;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 30px;
   border-radius: 999px;
-  border: 1px solid #d9c8a7;
-  background-color: #faf6ee;
+  border: none;
+  background: var(--card-surface);
   color: #481d29;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.ec-ext-btn:hover {
-  border-color: #481d29;
-  background-color: #481d29;
-  color: #ffffff;
-}
-
-.ec-ext-btn.is-primary {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #faf6ee;
-}
-
-.ec-ext-btn.is-primary:hover {
-  background-color: #662a3b;
-}
-
-/* EVENT GALLERY */
-.ec-gallery {
-  padding-top: 20px;
-  border-top: 1px solid #ece3d2;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.ec-gal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.ec-gal-head h4 {
-  font-size: 1.02rem;
-  color: #481d29;
-  margin: 0;
-}
-
-.ec-gal-head span {
-  font-size: 0.78rem;
-  color: #8c6623;
-  font-weight: 600;
-}
-
-.ec-gal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.ec-gal-tile {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  padding: 0;
-  border: 1px solid #e6dcc8;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #f3ede2;
+  box-shadow: var(--shadow-soft);
   cursor: pointer;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease,
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
-.ec-gal-tile:hover {
+.ec-expand-btn:hover {
+  background: #481d29;
+  color: #e8ca89;
   transform: translateY(-2px);
-  border-color: #c8a256;
-  box-shadow: 0 8px 20px rgba(72, 29, 41, 0.12);
+  box-shadow: 0 14px 28px rgba(72, 29, 41, 0.22);
 }
 
-.ec-gal-tile img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+/* Transitions */
+.ec-fade-enter-active {
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ec-gal-tile:hover img {
-  transform: scale(1.05);
+.ec-fade-leave-active {
+  transition: opacity 0.14s ease;
 }
 
-.ec-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(36, 13, 21, 0.38) 100%);
+.ec-fade-enter-from {
   opacity: 0;
-  transition: opacity 0.22s ease;
-  pointer-events: none;
+  transform: translateY(6px);
 }
 
-.ec-cover-btn:hover .ec-scrim,
-.ec-gal-tile:hover .ec-scrim {
-  opacity: 1;
+.ec-fade-leave-to {
+  opacity: 0;
 }
 
-.ec-zoom-chip {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.ec-cover-btn:hover .ec-zoom-chip,
-.ec-gal-tile:hover .ec-zoom-chip {
-  background: #a67c35;
-  color: #1f0e14;
-}
-
-/* EMPTY STATE */
-.ec-empty-card {
-  align-items: flex-start;
-  background: linear-gradient(180deg, #fcfaf5 0%, #ffffff 100%);
-}
-
-.ec-empty-date {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background-color: #f4ead6;
-  color: #8c6623;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.ec-empty-card h3 {
-  font-size: 1.3rem;
-  color: #481d29;
-  margin: 0;
-}
-
-.ec-empty-card p {
-  font-size: 0.94rem;
-  color: #55484d;
-  line-height: 1.8;
-  margin: 0;
-}
-
-.ec-empty-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ec-empty-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  border: 1px solid #e4d8c1;
-  background-color: #faf6ee;
-  color: #481d29;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.ec-empty-chip:hover {
-  border-color: #481d29;
-  background-color: #481d29;
-  color: #ffffff;
-}
-
-.ec-empty-chip strong {
-  color: #8c6623;
-}
-
-.ec-empty-chip:hover strong {
-  color: #f0cf88;
-}
-
-@media (max-width: 980px) {
-  .ec-layout {
+@media (max-width: 900px) {
+  .ec-story-row {
     grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0;
   }
 
-  .ec-cal-col {
-    position: static;
+  .ec-row-media {
+    order: -1;
+  }
+
+  .ec-row-copy {
+    gap: 16px;
+  }
+
+  .ec-head-stat {
+    padding-left: 0;
+    border-left: none;
   }
 }
 
 @media (max-width: 640px) {
-  .ec-cal-card,
-  .ec-detail-card,
-  .ec-empty-card {
-    padding: 18px;
-    border-radius: 16px;
+  .ec-story-row {
+    gap: 16px;
+    padding: 22px 0;
   }
 
-  .ec-gal-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+  .ec-row-copy {
+    gap: 12px;
+  }
+
+  .ec-row-accent-block {
+    padding-left: 13px;
+  }
+
+  .ec-row-media {
+    border-radius: 11px;
+  }
+
+  .ec-expand-btn {
+    width: 100%;
   }
 }
 </style>

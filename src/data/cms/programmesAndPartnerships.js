@@ -248,6 +248,7 @@ export const impactPillars = [
       km: 'តាមរយៈកោះស្លាកែតស្ទូឌីយោ ដាវីត្រា មេឌា និងអនុស្សរណៈជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ (កុម្ភៈ ២០២៥) យើងលើកស្ទួយសិល្បករ និងសិប្បកម្មខ្មែរប្រកបដោយការគោរព។',
     },
     image: realKhmerCulture,
+    heroPosition: 'center 62%',
   },
   {
     slug: 'people-skills',
@@ -261,6 +262,7 @@ export const impactPillars = [
       km: 'វិទ្យាស្ថាន ដាវីត្រា ភ្ជាប់ការបណ្តុះបណ្តាលជាមួយការអនុវត្តផ្ទាល់ ដើម្បីឱ្យយុវជន បុគ្គលិក និងអ្នកផ្គត់ផ្គង់ក្នុងស្រុកមានអាជីពរឹងមាំ។',
     },
     image: peopleSkillsHeroImage || realDavitraCampus,
+    heroPosition: 'center 24%',
   },
   {
     slug: 'family-wellbeing',
@@ -274,6 +276,7 @@ export const impactPillars = [
       km: 'ចាប់ពីសិក្ខាសាលាគាំទ្រជីវិតអាពាហ៍ពិពាហ៍ រហូតដល់ទម្លាប់សុខភាពល្អ និងការចែករំលែករឿងរ៉ាវគ្រួសារពិត សុខដុមរមនាគ្រួសារគឺជាបេះដូងនៃបេសកកម្មយើង។',
     },
     image: familyWellbeingHeroImage || realWellnessBoat,
+    heroPosition: 'center 14%',
   },
   {
     slug: 'community',
@@ -287,6 +290,7 @@ export const impactPillars = [
       km: 'យើងសហការជាមួយកសិករ សិប្បករ សាលារៀន និងសហគមន៍មូលដ្ឋាន ដើម្បីឱ្យការរីកចម្រើនរបស់កោះស្លាកែតផ្តល់ប្រយោជន៍ដល់គ្រួសារក្នុងខេត្តកណ្តាល។',
     },
     image: communityHeroImage || realCommunityGathering,
+    heroPosition: 'center 46%',
   },
   {
     slug: 'environment',
@@ -300,6 +304,7 @@ export const impactPillars = [
       km: 'ការរចនាទីតាំងផ្តោតលើគម្របបៃតង ខ្យល់ធម្មជាតិ សួនទឹកបើកទូលាយ និងការគ្រប់គ្រងបរិស្ថានប្រកបដោយការទទួលខុសត្រូវ។',
     },
     image: environmentHeroImage || realWellnessGarden,
+    heroPosition: 'center 60%',
   },
 ]
 

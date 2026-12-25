@@ -57,10 +57,17 @@ const visibleItems = computed(() => {
   return items.value.slice(0, props.initialVisible)
 })
 
+function resolveItemSrc(item) {
+  if (item?.srcByLang) {
+    return (isKhmer.value ? item.srcByLang.km : item.srcByLang.en) || item.src
+  }
+  return item?.src || ''
+}
+
 const viewerItems = computed(() =>
   items.value.map((item) => ({
     id: item.id,
-    src: item.src,
+    src: resolveItemSrc(item),
     alt: t(item.label),
     caption: t(item.label),
     eyebrow: activeCategory.value ? t(activeCategory.value.label) : '',
@@ -108,7 +115,7 @@ function closeLightbox() {
       @update:model-value="selectCategory"
     />
 
-    <div class="mcg-grid">
+    <div class="mcg-grid" :class="{ 'is-pair': visibleItems.length === 2 }">
       <button
         v-for="(item, idx) in visibleItems"
         :key="item.id"
@@ -118,7 +125,7 @@ function closeLightbox() {
         @click="openLightbox(idx)"
       >
         <div class="mcg-media">
-          <img :src="item.src" :alt="t(item.label)" loading="lazy" decoding="async" />
+          <img :src="resolveItemSrc(item)" :alt="t(item.label)" loading="lazy" decoding="async" />
           <span class="mcg-view-chip" aria-hidden="true">
             {{ isKhmer ? 'ពង្រីក' : 'View' }}
           </span>
@@ -224,6 +231,11 @@ function closeLightbox() {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   align-items: start;
+}
+
+.mcg-grid.is-pair {
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  gap: 24px;
 }
 
 .mcg-card {
@@ -448,7 +460,8 @@ function closeLightbox() {
     white-space: nowrap;
   }
 
-  .mcg-grid {
+  .mcg-grid,
+  .mcg-grid.is-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }

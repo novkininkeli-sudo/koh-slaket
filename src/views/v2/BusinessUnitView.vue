@@ -10,8 +10,6 @@ import WellnessRetreatCollection from '@/components/WellnessRetreatCollection.vu
 import DavitraInstitutePage from '@/components/DavitraInstitutePage.vue'
 import MediaEntertainmentPage from '@/components/MediaEntertainmentPage.vue'
 import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
-import lifestyleResortHeroLogo from '@/assets/images/lifestyle-resort/koh-slaket-studios-circle-logo.webp'
-import wellnessHeroLogo from '@/assets/images/wellness/wellness-hero-logo.webp'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -74,31 +72,19 @@ watchEffect(() => {
         <div class="u-hero-scrim"></div>
       </div>
 
-      <div class="container u-hero-inner has-hero-logo">
-        <div class="u-hero-logo-wrap">
-          <div class="u-hero-logo-badge">
-            <img
-              :src="wellnessHeroLogo"
-              :alt="t(unit.name)"
-              class="u-hero-logo-rect"
-            />
-          </div>
-        </div>
+      <div class="container u-hero-inner">
+        <nav class="u-breadcrumb" aria-label="Breadcrumb">
+          <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
+          <span>/</span>
+          <RouterLink :to="lp('/business-units')">
+            {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
+          </RouterLink>
+          <span>/</span>
+          <span>{{ t(unit.name) }}</span>
+        </nav>
 
-        <div class="u-hero-copy">
-          <nav class="u-breadcrumb" aria-label="Breadcrumb">
-            <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
-            <span>/</span>
-            <RouterLink :to="lp('/business-units')">
-              {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
-            </RouterLink>
-            <span>/</span>
-            <span>{{ t(unit.name) }}</span>
-          </nav>
-
-          <h1>{{ t(wellnessRetreatCollection.title) }}</h1>
-          <p class="u-positioning">{{ t(wellnessRetreatCollection.subtitle) }}</p>
-        </div>
+        <h1>{{ t(wellnessRetreatCollection.title) }}</h1>
+        <p class="u-positioning">{{ t(wellnessRetreatCollection.subtitle) }}</p>
       </div>
     </section>
 
@@ -140,47 +126,34 @@ watchEffect(() => {
         <div class="u-hero-scrim"></div>
       </div>
 
-      <div
-        class="container u-hero-inner"
-        :class="{ 'has-hero-logo': unit.slug === 'lifestyle-resort' }"
-      >
-        <div v-if="unit.slug === 'lifestyle-resort'" class="u-hero-logo-wrap">
-          <img
-            :src="lifestyleResortHeroLogo"
-            :alt="t(unit.name)"
-            class="u-hero-logo"
-          />
-        </div>
+      <div class="container u-hero-inner">
+        <nav class="u-breadcrumb" aria-label="Breadcrumb">
+          <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
+          <span>/</span>
+          <RouterLink :to="lp('/business-units')">
+            {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
+          </RouterLink>
+          <span>/</span>
+          <span>{{ t(unit.shortName) }}</span>
+        </nav>
 
-        <div class="u-hero-copy">
-          <nav class="u-breadcrumb" aria-label="Breadcrumb">
-            <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
-            <span>/</span>
-            <RouterLink :to="lp('/business-units')">
-              {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
-            </RouterLink>
-            <span>/</span>
-            <span>{{ t(unit.shortName) }}</span>
-          </nav>
+        <h1>{{ t(unit.name) }}</h1>
+        <p class="u-positioning">{{ t(unit.descriptor) }}</p>
+        <p class="u-value-prop">{{ t(unit.hero.valueProp) }}</p>
 
-          <h1>{{ t(unit.name) }}</h1>
-          <p class="u-positioning">{{ t(unit.descriptor) }}</p>
-          <p class="u-value-prop">{{ t(unit.hero.valueProp) }}</p>
-
-          <div class="u-hero-actions">
-            <a
-              v-if="unit.externalUrl"
-              :href="unit.externalUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-gold"
-            >
-              {{ t(unit.ctaLabel) }} ↗
-            </a>
-            <RouterLink v-else :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
-              {{ t(unit.ctaLabel) }} →
-            </RouterLink>
-          </div>
+        <div class="u-hero-actions">
+          <a
+            v-if="unit.externalUrl"
+            :href="unit.externalUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold"
+          >
+            {{ t(unit.ctaLabel) }} ↗
+          </a>
+          <RouterLink v-else :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
+            {{ t(unit.ctaLabel) }} →
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -581,61 +554,6 @@ watchEffect(() => {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
-.u-hero-inner.has-hero-logo {
-  max-width: 1120px;
-  display: flex;
-  align-items: center;
-  gap: clamp(22px, 3.6vw, 44px);
-}
-
-.u-hero-logo-wrap {
-  flex: 0 0 auto;
-}
-
-.u-hero-logo {
-  width: clamp(128px, 14vw, 184px);
-  height: clamp(128px, 14vw, 184px);
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(247, 242, 232, 0.85);
-}
-
-.u-hero-logo-badge {
-  padding: 16px 22px;
-  border-radius: 18px;
-  background: rgba(252, 250, 245, 0.96);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), 0 0 0 2px rgba(226, 190, 118, 0.72);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.u-hero-logo-rect {
-  width: clamp(148px, 16vw, 210px);
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-.u-hero-copy {
-  min-width: 0;
-  max-width: 780px;
-}
-
-@media (max-width: 768px) {
-  .u-hero-inner.has-hero-logo {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .u-hero-logo {
-    width: 112px;
-    height: 112px;
-  }
-}
-
 .u-breadcrumb {
   display: flex;
   gap: 8px;
@@ -656,7 +574,7 @@ watchEffect(() => {
 }
 
 .u-inline-logo {
-  height: 76px;
+  height: 84px;
   width: auto;
   object-fit: contain;
   margin: 0 auto 18px;
@@ -1209,8 +1127,43 @@ html[lang='km'] .rel-body p {
 
 @media (max-width: 768px) {
   .u-hero {
-    min-height: 52vh;
-    padding: 36px 0 38px;
+    min-height: clamp(300px, 48svh, 400px);
+    padding: 46px 0 34px;
+  }
+
+  .u-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(32, 12, 18, 0.38) 0%,
+      rgba(30, 11, 17, 0.66) 44%,
+      rgba(22, 8, 13, 0.92) 100%
+    );
+  }
+
+  .u-hero-inner {
+    text-shadow: 0 2px 16px rgba(12, 4, 8, 0.86), 0 1px 3px rgba(0, 0, 0, 0.72);
+  }
+
+  .u-hero-inner .btn {
+    text-shadow: none;
+  }
+
+  .u-hero-inner .btn-gold {
+    color: #ffffff;
+  }
+
+  .u-breadcrumb {
+    font-size: 0.76rem;
+    color: rgba(255, 248, 236, 0.92);
+    margin-bottom: 10px;
+  }
+
+  .u-hero-actions .btn-outline-ivory {
+    background-color: rgba(34, 12, 19, 0.56);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-color: rgba(232, 202, 137, 0.84);
+    color: #faebc6;
   }
 
   .services-list {
@@ -1218,54 +1171,76 @@ html[lang='km'] .rel-body p {
   }
 
   .unit-contact-box {
-    padding: 28px 22px;
+    padding: 28px 20px;
   }
 }
 
 @media (max-width: 640px) {
   .u-hero {
-    min-height: auto;
-    padding: 28px 0 34px;
+    min-height: clamp(280px, 46svh, 370px);
+    padding: 40px 0 30px;
+  }
+
+  .u-hero h1 {
+    font-size: clamp(1.52rem, 6.2vw, 2.08rem);
+    line-height: 1.24;
+    margin-bottom: 8px;
+  }
+
+  html[lang='km'] .u-hero h1 {
+    font-size: clamp(1.22rem, 5vw, 1.56rem);
+    line-height: 1.62;
+    text-wrap: normal;
   }
 
   .u-positioning {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
+    color: #f3d697;
+    margin-bottom: 10px;
   }
 
   .u-ov-head {
-    margin-bottom: 42px;
+    margin-bottom: 36px;
   }
 
   .u-inline-logo {
-    height: 62px;
+    height: 60px;
   }
 
   .u-value-prop {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(255, 250, 242, 0.96);
+    margin-bottom: 20px;
+  }
+
+  .proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
   }
 
   .related-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
   .u-sec-head {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   .srv-row {
     grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 20px 0;
+    gap: 10px;
+    padding: 18px 0;
   }
 
   .proof-item {
-    padding-top: 16px;
+    padding-top: 14px;
   }
 
   .unit-contact-box {
-    padding: 28px 20px;
-    border-radius: 6px;
+    padding: 24px 18px;
+    border-radius: 12px;
   }
 }
 

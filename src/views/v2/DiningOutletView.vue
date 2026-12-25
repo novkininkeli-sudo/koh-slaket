@@ -106,4 +106,31 @@ watchEffect(() => {
   opacity: 0.9;
   transform: translateX(-2px);
 }
+
+@media (max-width: 768px) {
+  .outlet-hero-banner {
+    min-height: clamp(240px, 38svh, 320px);
+    display: flex;
+    align-items: flex-end;
+    padding: 42px 0 30px;
+  }
+
+  .outlet-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(32, 12, 18, 0.38) 0%,
+      rgba(30, 11, 17, 0.64) 44%,
+      rgba(22, 8, 13, 0.9) 100%
+    );
+  }
+
+  .outlet-hero-inner {
+    text-shadow: 0 2px 16px rgba(12, 4, 8, 0.85), 0 1px 3px rgba(0, 0, 0, 0.72);
+  }
+
+  .outlet-back-link {
+    font-size: 0.8rem;
+    color: #f3d697;
+  }
+}
 </style>

@@ -5,6 +5,7 @@ import { davitraInstituteContent, davitraPhotos } from './davitraInstituteConten
 import { davitraMediaAssets } from './davitraMediaContent'
 import lifestyleResortHero from '@/assets/images/lifestyle-resort/pavilion-garden-hero.webp'
 import lifestyleResortCourtyard from '@/assets/images/lifestyle-resort/pavilion-courtyard-hero.webp'
+import logoLifestyleResort from '@/assets/images/lifestyle-resort/koh-slaket-studios-circle-logo.webp'
 import logoDavitraMediaNew from '@/assets/images/media-entertainment/logo-davitra-media.webp'
 import logoKohSlaketStudiosNew from '@/assets/images/media-entertainment/logo-koh-slaket-studios.webp'
 
@@ -19,7 +20,7 @@ export const businessUnits = [
     slug: 'lifestyle-resort',
     unitNumber: '01',
     accentColor: '#481D29',
-    logo: null,
+    logo: logoLifestyleResort,
     name: {
       en: 'Koh Slaket Lifestyle Resort',
       km: 'រមណីយដ្ឋាន កោះស្លាកែត',

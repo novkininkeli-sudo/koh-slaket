@@ -447,6 +447,24 @@ onUnmounted(() => {
               </button>
             </div>
 
+            <!-- Quick Search Bar Trigger (Top of Drawer) -->
+            <div class="ks-drawer-search-wrap">
+              <button
+                type="button"
+                class="ks-drawer-search-bar"
+                @click="mobileOpen = false; searchOpen = true"
+              >
+                <svg class="ks-drawer-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                </svg>
+                <span class="ks-drawer-search-placeholder">
+                  {{ isKhmer ? 'ស្វែងរកទីតាំង ភោជនីយដ្ឋាន ឬកម្មវិធី...' : 'Search units, dining, events...' }}
+                </span>
+                <span class="ks-drawer-search-cue" aria-hidden="true">→</span>
+              </button>
+            </div>
+
             <!-- Scrollable Editorial Menu Items -->
             <nav class="ks-drawer-nav" aria-label="Mobile menu">
               <div
@@ -516,38 +534,27 @@ onUnmounted(() => {
 
             <!-- Pinned Luxury Footer -->
             <div class="ks-drawer-foot">
-              <div class="ks-drawer-utils">
+              <div class="ks-drawer-lang-segment" role="group" :aria-label="isKhmer ? 'ប្ដូរភាសា' : 'Language switcher'">
                 <button
                   type="button"
-                  class="ks-drawer-search-btn"
-                  @click="mobileOpen = false; searchOpen = true"
+                  class="ks-drawer-lang-opt is-kh-label"
+                  :class="{ active: urlLang === 'kh' }"
+                  :aria-pressed="urlLang === 'kh'"
+                  @click="switchLang('kh')"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-                  </svg>
-                  <span>{{ isKhmer ? 'ស្វែងរកក្នុងគេហទំព័រ' : 'Search site' }}</span>
+                  <span class="ks-drawer-lang-dot" aria-hidden="true"></span>
+                  <span>ភាសាខ្មែរ</span>
                 </button>
-
-                <div class="ks-drawer-lang" role="group" aria-label="Language switcher">
-                  <button
-                    type="button"
-                    class="ks-drawer-lang-btn"
-                    :class="{ active: urlLang === 'kh' }"
-                    @click="switchLang('kh')"
-                  >
-                    ខ្មែរ
-                  </button>
-                  <span aria-hidden="true">/</span>
-                  <button
-                    type="button"
-                    class="ks-drawer-lang-btn"
-                    :class="{ active: urlLang === 'en' }"
-                    @click="switchLang('en')"
-                  >
-                    EN
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  class="ks-drawer-lang-opt"
+                  :class="{ active: urlLang === 'en' }"
+                  :aria-pressed="urlLang === 'en'"
+                  @click="switchLang('en')"
+                >
+                  <span class="ks-drawer-lang-dot" aria-hidden="true"></span>
+                  <span>English</span>
+                </button>
               </div>
 
               <RouterLink
@@ -575,36 +582,38 @@ onUnmounted(() => {
         >
           <div class="ks-search-modal" role="dialog" aria-modal="true" aria-label="Search Koh Slaket Group">
             <form class="ks-search-bar" @submit.prevent="handleSearchSubmit">
-              <svg class="ks-search-lead-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-              </svg>
-              <input
-                ref="searchInputRef"
-                v-model="searchQuery"
-                type="search"
-                inputmode="search"
-                enterkeyhint="search"
-                autocomplete="off"
-                autocorrect="off"
-                spellcheck="false"
-                :placeholder="
-                  isKhmer
-                    ? 'ស្វែងរកទីតាំង ភោជនីយដ្ឋាន ឬកម្មវិធី...'
-                    : 'Search units, dining, wellness, events...'
-                "
-              />
-              <button
-                v-if="searchQuery"
-                type="button"
-                class="ks-search-clear"
-                :aria-label="isKhmer ? 'សម្អាត' : 'Clear search'"
-                @click="clearSearchQuery"
-              >
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round" />
+              <div class="ks-search-input-wrap">
+                <svg class="ks-search-lead-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
                 </svg>
-              </button>
+                <input
+                  ref="searchInputRef"
+                  v-model="searchQuery"
+                  type="search"
+                  inputmode="search"
+                  enterkeyhint="search"
+                  autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  :placeholder="
+                    isKhmer
+                      ? 'ស្វែងរកទីតាំង ភោជនីយដ្ឋាន ឬកម្មវិធី...'
+                      : 'Search units, dining, wellness, events...'
+                  "
+                />
+                <button
+                  v-if="searchQuery"
+                  type="button"
+                  class="ks-search-clear"
+                  :aria-label="isKhmer ? 'សម្អាត' : 'Clear search'"
+                  @click="clearSearchQuery"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
               <button
                 type="button"
                 class="ks-search-close"
@@ -1165,6 +1174,62 @@ html[lang='km'] .ks-drawer-brand-text strong {
   transform: rotate(90deg);
 }
 
+.ks-drawer-search-wrap {
+  flex-shrink: 0;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid rgba(212, 172, 94, 0.16);
+}
+
+.ks-drawer-search-bar {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: rgba(20, 6, 10, 0.46);
+  border: 1px solid rgba(226, 190, 118, 0.34);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: rgba(243, 221, 176, 0.86);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.ks-drawer-search-bar:hover,
+.ks-drawer-search-bar:active {
+  border-color: rgba(226, 190, 118, 0.72);
+  background: rgba(20, 6, 10, 0.62);
+  color: #fbf2de;
+}
+
+.ks-drawer-search-ico {
+  width: 18px;
+  height: 18px;
+  color: #e2be76;
+  flex-shrink: 0;
+}
+
+.ks-drawer-search-placeholder {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[lang='km'] .ks-drawer-search-placeholder {
+  font-size: 0.84rem;
+  letter-spacing: 0;
+}
+
+.ks-drawer-search-cue {
+  color: rgba(226, 190, 118, 0.72);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
 .ks-drawer-nav {
   flex: 1;
   overflow-y: auto;
@@ -1320,58 +1385,62 @@ html[lang='km'] .ks-drawer-label {
   gap: 14px;
 }
 
-.ks-drawer-utils {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.ks-drawer-lang-segment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(20, 6, 10, 0.5);
+  border: 1px solid rgba(226, 190, 118, 0.28);
 }
 
-.ks-drawer-search-btn {
+.ks-drawer-lang-opt {
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(226, 190, 118, 0.74);
+  font-size: 0.88rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border: none;
-  background: transparent;
-  padding: 6px 0;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: rgba(226, 190, 118, 0.88);
-  transition: color 0.2s ease;
+  justify-content: center;
+  gap: 7px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.ks-drawer-search-btn svg {
-  width: 16px;
-  height: 16px;
-  color: #d4ac5e;
+.ks-drawer-lang-opt.is-kh-label {
+  font-family: var(--font-body-km), sans-serif;
+  letter-spacing: 0;
+  font-size: 0.88rem;
 }
 
-.ks-drawer-search-btn:hover {
-  color: #f8e4b6;
+.ks-drawer-lang-opt:hover {
+  color: #f6e1b2;
+  background: rgba(226, 190, 118, 0.08);
 }
 
-.ks-drawer-lang {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: rgba(212, 172, 94, 0.35);
-  font-size: 0.82rem;
-}
-
-.ks-drawer-lang-btn {
-  border: none;
-  background: transparent;
-  padding: 4px 2px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: rgba(212, 172, 94, 0.68);
-  transition: color 0.2s ease;
-}
-
-.ks-drawer-lang-btn.active {
-  color: #f8e4b6;
+.ks-drawer-lang-opt.active {
+  background: rgba(226, 190, 118, 0.22);
+  border-color: rgba(226, 190, 118, 0.68);
+  color: #fff4d6;
   font-weight: 700;
-  border-bottom: 1.5px solid #d4ac5e;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+}
+
+.ks-drawer-lang-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(226, 190, 118, 0.32);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ks-drawer-lang-opt.active .ks-drawer-lang-dot {
+  background: #e8ca89;
+  box-shadow: 0 0 8px rgba(232, 202, 137, 0.85);
 }
 
 .ks-drawer-cta {
@@ -1422,6 +1491,12 @@ html[lang='km'] .ks-drawer-label {
   transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.ks-drawer-enter-active .ks-drawer-search-wrap {
+  transition:
+    opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1) 45ms,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 45ms;
+}
+
 .ks-drawer-enter-active .ks-drawer-group {
   transition:
     opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1) var(--item-delay, 80ms),
@@ -1444,6 +1519,11 @@ html[lang='km'] .ks-drawer-label {
   transform: translate3d(100%, 0, 0);
 }
 
+.ks-drawer-enter-from .ks-drawer-search-wrap {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
 .ks-drawer-enter-from .ks-drawer-group {
   opacity: 0;
   transform: translate3d(22px, 0, 0);
@@ -1459,6 +1539,7 @@ html[lang='km'] .ks-drawer-label {
   .ks-drawer-leave-active,
   .ks-drawer-enter-active .ks-mobile-drawer,
   .ks-drawer-leave-active .ks-mobile-drawer,
+  .ks-drawer-enter-active .ks-drawer-search-wrap,
   .ks-drawer-enter-active .ks-drawer-group,
   .ks-drawer-enter-active .ks-drawer-foot {
     transition: none !important;
@@ -1503,6 +1584,10 @@ html[lang='km'] .ks-drawer-label {
   padding: 14px 18px;
   border-bottom: 1px solid rgba(226, 190, 118, 0.22);
   flex-shrink: 0;
+}
+
+.ks-search-input-wrap {
+  display: contents;
 }
 
 .ks-search-lead-ico {
@@ -1869,6 +1954,46 @@ html[lang='km'] .ks-search-item p {
   }
 }
 
+@media (max-width: 768px) {
+  .ks-icon-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(226, 190, 118, 0.34);
+    background-color: rgba(226, 190, 118, 0.09);
+    color: #f0d394;
+  }
+
+  .ks-lang-switch {
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid rgba(226, 190, 118, 0.36);
+    border-radius: 999px;
+    background-color: rgba(22, 7, 12, 0.44);
+  }
+
+  .ks-lang-btn {
+    min-height: 30px;
+    min-width: 36px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border-bottom: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: rgba(232, 202, 137, 0.76);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ks-lang-btn.active {
+    background: linear-gradient(135deg, #d8b062 0%, #b5893c 100%);
+    color: #2a0f17;
+    font-weight: 700;
+    border-bottom: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+}
+
 @media (max-width: 640px) {
   .ks-header {
     padding: 0;
@@ -1910,20 +2035,18 @@ html[lang='km'] .ks-search-item p {
   }
 
   .ks-utilities {
-    gap: 5px;
+    gap: 7px;
   }
 
   .ks-icon-btn {
-    width: 34px;
-    height: 34px;
-  }
-
-  .ks-lang-switch {
-    padding: 0 5px;
+    width: 36px;
+    height: 36px;
   }
 
   .ks-lang-btn {
-    padding: 4px 5px;
+    min-height: 28px;
+    min-width: 34px;
+    padding: 0 8px;
     font-size: 0.72rem;
   }
 
@@ -1939,6 +2062,10 @@ html[lang='km'] .ks-search-item p {
 
   .ks-drawer-head {
     padding: max(16px, env(safe-area-inset-top)) 18px 14px 20px;
+  }
+
+  .ks-drawer-search-wrap {
+    padding: 12px 18px 10px;
   }
 
   .ks-drawer-nav {
@@ -1964,7 +2091,32 @@ html[lang='km'] .ks-search-item p {
   }
 
   .ks-search-bar {
-    padding: max(14px, env(safe-area-inset-top)) 16px 14px;
+    gap: 10px;
+    padding: max(12px, env(safe-area-inset-top)) 14px 12px;
+  }
+
+  .ks-search-input-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: rgba(20, 6, 10, 0.5);
+    border: 1px solid rgba(226, 190, 118, 0.36);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ks-search-input-wrap:focus-within {
+    border-color: #e2be76;
+    box-shadow: 0 0 0 3px rgba(226, 190, 118, 0.14);
+  }
+
+  .ks-search-close {
+    width: 40px;
+    height: 40px;
   }
 
   .ks-search-chips {
@@ -1979,10 +2131,20 @@ html[lang='km'] .ks-search-item p {
     display: none;
   }
 
+  .ks-search-chip {
+    min-height: 36px;
+    padding: 7px 14px;
+    font-size: 0.82rem;
+  }
+
   .ks-search-results {
     max-height: none;
     flex: 1;
     padding: 8px 14px max(18px, env(safe-area-inset-bottom));
+  }
+
+  .ks-search-item:active {
+    background-color: rgba(226, 190, 118, 0.16);
   }
 
   .ks-search-sheet-enter-from .ks-search-modal,
@@ -2032,13 +2194,19 @@ html[lang='km'] .ks-search-item p {
   }
 
   .ks-icon-btn {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .ks-lang-switch {
+    padding: 2px;
   }
 
   .ks-lang-btn {
-    padding: 3px 6px;
-    font-size: 0.68rem;
+    min-height: 26px;
+    min-width: 32px;
+    padding: 0 7px;
+    font-size: 0.69rem;
   }
 
   .ks-mobile-toggle {

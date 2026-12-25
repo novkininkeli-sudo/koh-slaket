@@ -12,12 +12,13 @@ const { isKhmer, t, lp } = useSiteLocale()
 
 const viewerOpen = ref(false)
 const viewerIndex = ref(0)
+const galleryExpanded = ref(false)
 
 // Lead spotlight photo: 06.webp (index 5 — formal delegation portrait with Governor)
 const LEAD_INDEX = 5
 const leadPhoto = computed(() => mondulkiriPhotos[LEAD_INDEX] || mondulkiriPhotos[0] || null)
 
-// 2 big featured highlights: 01.webp (index 0 — warm welcome) + 16.webp (index 15 — Bousra Waterfall)
+// 2 wide highlights: 01.webp (index 0 — warm welcome) + 16.webp (index 15 — Bousra Waterfall)
 const FEATURED_INDICES = [0, 15]
 const featuredPhotos = computed(() =>
   FEATURED_INDICES.map((i) => ({ photo: mondulkiriPhotos[i], index: i })).filter(
@@ -25,11 +26,20 @@ const featuredPhotos = computed(() =>
   ),
 )
 
-// Remaining 15 photos (excluding the 2 big highlights — keeps lead photo in the clean 3x5 gallery too, or show all 15 non-featured)
-const gridPhotos = computed(() =>
+// Remaining photos (excluding the 2 wide highlights and lead photo so none repeat immediately)
+const allGridPhotos = computed(() =>
   mondulkiriPhotos
     .map((photo, index) => ({ photo, index }))
-    .filter((entry) => !FEATURED_INDICES.includes(entry.index)),
+    .filter((entry) => !FEATURED_INDICES.includes(entry.index) && entry.index !== LEAD_INDEX),
+)
+
+const INITIAL_GRID_COUNT = 6
+const visibleGridPhotos = computed(() =>
+  galleryExpanded.value ? allGridPhotos.value : allGridPhotos.value.slice(0, INITIAL_GRID_COUNT),
+)
+
+const hiddenGridCount = computed(() =>
+  Math.max(0, allGridPhotos.value.length - INITIAL_GRID_COUNT),
 )
 
 const viewerItems = computed(() =>
@@ -52,66 +62,72 @@ function openPhoto(idx) {
 
 <template>
   <div class="mk-wrap">
-    <!-- 1. EXECUTIVE DELEGATION SPOTLIGHT SPLIT -->
-    <section class="mk-hero-split">
-      <div class="mk-copy">
-        <span class="mk-eyebrow">{{ t(mondulkiriVisitContent.eyebrow) }}</span>
-        <h2>{{ t(mondulkiriVisitContent.title) }}</h2>
-        <p class="mk-lead">{{ t(mondulkiriVisitContent.lead) }}</p>
-        <p
-          v-for="para in mondulkiriVisitContent.paragraphs"
-          :key="para.en"
-          class="mk-para"
-        >
-          {{ t(para) }}
-        </p>
+    <!-- 1. OUR STORY STYLE 50/50 OPEN EDITORIAL SPLIT (ZERO WHITE CARD, ZERO PHOTO CLUTTER) -->
+    <div class="mk-story-split">
+      <article class="mk-story-text-col">
+        <span class="eyebrow">{{ t(mondulkiriVisitContent.eyebrow) }}</span>
+        <h2 class="mk-story-heading">{{ t(mondulkiriVisitContent.title) }}</h2>
+        <p class="mk-story-lead">{{ t(mondulkiriVisitContent.lead) }}</p>
 
-        <div class="mk-tags">
-          <span
-            v-for="tag in mondulkiriVisitContent.highlights"
-            :key="tag.en"
-            class="mk-tag"
-          >
+        <div class="mk-story-body">
+          <p v-for="para in mondulkiriVisitContent.paragraphs" :key="para.en">
+            {{ t(para) }}
+          </p>
+        </div>
+
+        <ul class="mk-highlights" aria-label="Mission highlights">
+          <li v-for="tag in mondulkiriVisitContent.highlights" :key="tag.en">
             {{ t(tag) }}
-          </span>
-        </div>
+          </li>
+        </ul>
 
-        <div class="mk-actions">
-          <RouterLink :to="lp('/contact/mice')" class="mk-btn-primary">
-            {{ isKhmer ? 'រៀបចំកម្មវិធី MICE ឬគណៈប្រតិភូ' : 'Plan a MICE or Delegation Event' }} →
+        <div class="mk-story-actions">
+          <RouterLink :to="lp('/contact/mice')" class="btn mk-btn-primary">
+            <span>
+              {{ isKhmer ? 'រៀបចំកម្មវិធី MICE ឬគណៈប្រតិភូ' : 'Plan a MICE or Delegation Event' }}
+            </span>
+            <span class="mk-btn-arrow" aria-hidden="true">→</span>
           </RouterLink>
-        </div>
-      </div>
 
-      <button
-        v-if="leadPhoto"
-        type="button"
-        class="mk-lead-card"
-        :aria-label="t(leadPhoto.alt)"
-        @click="openPhoto(LEAD_INDEX)"
-      >
-        <div class="mk-lead-frame">
+          <button type="button" class="mk-link-secondary" @click="openPhoto(0)">
+            <span>
+              {{
+                isKhmer
+                  ? `មើលកម្រងរូបភាពទាំង ${mondulkiriPhotos.length}`
+                  : `Explore All ${mondulkiriPhotos.length} Photos`
+              }}
+            </span>
+            <span class="mk-link-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </article>
+
+      <div v-if="leadPhoto" class="mk-story-media-col">
+        <button
+          type="button"
+          class="mk-story-photo"
+          :aria-label="t(leadPhoto.alt)"
+          @click="openPhoto(LEAD_INDEX)"
+        >
           <img :src="leadPhoto.src" :alt="t(leadPhoto.alt)" loading="eager" decoding="async" />
-          <div class="mk-scrim" aria-hidden="true"></div>
-          <span class="mk-count-badge" aria-hidden="true">
-            {{
-              isKhmer
-                ? `${mondulkiriPhotos.length} រូបភាពផ្លូវការ`
-                : `${mondulkiriPhotos.length} Official Photos`
-            }}
+          <span class="mk-hover-veil" aria-hidden="true"></span>
+          <span class="mk-hover-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M9 21H3v-6" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+            </svg>
           </span>
-          <span class="mk-zoom-chip" aria-hidden="true">
-            {{ isKhmer ? 'ពង្រីក' : 'View' }}
-          </span>
-        </div>
-      </button>
-    </section>
+        </button>
+      </div>
+    </div>
 
-    <!-- 2. CURATED 17-PHOTO GALLERY (2 LARGE HIGHLIGHTS + 15 BALANCED 3x5 GRID) -->
+    <!-- 2. CURATED DELEGATION GALLERY -->
     <section class="mk-gallery-sec">
-      <div class="mk-gallery-head">
+      <header class="mk-gallery-head">
         <div>
-          <span class="mk-kicker">
+          <span class="eyebrow">
             {{ isKhmer ? 'វិចិត្រសាលដំណើរទស្សនកិច្ចផ្លូវការ' : 'Official Delegation Gallery' }}
           </span>
           <h3>
@@ -122,16 +138,16 @@ function openPhoto(idx) {
             }}
           </h3>
         </div>
-        <span class="mk-count-pill">
-          {{
-            isKhmer
-              ? `${mondulkiriPhotos.length} រូបភាព`
-              : `${mondulkiriPhotos.length} Photos`
-          }}
-        </span>
-      </div>
 
-      <!-- Top 2 Featured Wide Frames -->
+        <div class="mk-gallery-stat">
+          <span class="mk-stat-num">{{ mondulkiriPhotos.length }}</span>
+          <span class="mk-stat-label">
+            {{ isKhmer ? 'រូបភាពផ្លូវការ' : 'Official Photos' }}
+          </span>
+        </div>
+      </header>
+
+      <!-- Top 2 Wide Editorial Highlights -->
       <div class="mk-featured-row">
         <button
           v-for="entry in featuredPhotos"
@@ -147,17 +163,22 @@ function openPhoto(idx) {
             loading="lazy"
             decoding="async"
           />
-          <div class="mk-scrim" aria-hidden="true"></div>
-          <span class="mk-zoom-chip" aria-hidden="true">
-            {{ isKhmer ? 'ពង្រីក' : 'View' }}
+          <span class="mk-hover-veil" aria-hidden="true"></span>
+          <span class="mk-hover-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M9 21H3v-6" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+            </svg>
           </span>
         </button>
       </div>
 
-      <!-- Remaining 15 Photos (3x5 Balanced Desktop Grid) -->
+      <!-- Clean 3-Column Photo Grid (6 initial + expand for rest) -->
       <div class="mk-grid">
         <button
-          v-for="entry in gridPhotos"
+          v-for="entry in visibleGridPhotos"
           :key="entry.photo.id"
           type="button"
           class="mk-tile"
@@ -170,10 +191,34 @@ function openPhoto(idx) {
             loading="lazy"
             decoding="async"
           />
-          <div class="mk-scrim" aria-hidden="true"></div>
-          <span class="mk-zoom-chip" aria-hidden="true">
-            {{ isKhmer ? 'ពង្រីក' : 'View' }}
+          <span class="mk-hover-veil" aria-hidden="true"></span>
+          <span class="mk-hover-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M9 21H3v-6" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+            </svg>
           </span>
+        </button>
+      </div>
+
+      <div v-if="hiddenGridCount > 0" class="mk-expand-row">
+        <button
+          type="button"
+          class="mk-expand-btn"
+          @click="galleryExpanded = !galleryExpanded"
+        >
+          <template v-if="!galleryExpanded">
+            {{
+              isKhmer
+                ? `បង្ហាញរូបភាពបន្ថែម (+${hiddenGridCount})`
+                : `Show ${hiddenGridCount} More Photos`
+            }}
+          </template>
+          <template v-else>
+            {{ isKhmer ? 'បង្ហាញតិចវិញ' : 'Show Fewer Photos' }}
+          </template>
         </button>
       </div>
     </section>
@@ -193,219 +238,291 @@ function openPhoto(idx) {
 .mk-wrap {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: clamp(52px, 6.5vw, 84px);
 }
 
-/* 1. HERO SPLIT */
-.mk-hero-split {
+/* 1. OUR STORY STYLE 50/50 OPEN EDITORIAL SPLIT */
+.mk-story-split {
   display: grid;
-  grid-template-columns: 1.08fr 0.96fr;
-  gap: clamp(24px, 4vw, 52px);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 68px);
   align-items: center;
-  padding: clamp(22px, 3vw, 36px);
-  border-radius: 20px;
-  border: 1px solid #e6dcc8;
-  background: linear-gradient(180deg, #fcfaf5 0%, #ffffff 100%);
-  box-shadow: 0 14px 36px rgba(72, 29, 41, 0.06);
 }
 
-.mk-copy {
+.mk-story-text-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  text-align: left;
+  gap: 14px;
 }
 
-.mk-eyebrow {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #8c6623;
-}
-
-html[lang='km'] .mk-eyebrow {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.86rem;
-}
-
-.mk-copy h2 {
-  font-size: clamp(1.42rem, 2.6vw, 2.08rem);
+.mk-story-heading {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.28;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
-html[lang='km'] .mk-copy h2 {
-  font-size: clamp(1.24rem, 2.1vw, 1.72rem);
-  line-height: 1.56;
+html[lang='km'] .mk-story-heading {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.28rem, 2.15vw, 1.76rem);
+  line-height: 1.58;
+  letter-spacing: 0;
 }
 
-.mk-lead {
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: #7f5a1b;
-  line-height: 1.76;
+.mk-story-lead {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #8a6424;
+  line-height: 1.72;
   margin: 0;
 }
 
-.mk-para {
+html[lang='km'] .mk-story-lead {
   font-size: 0.94rem;
-  color: #4a3d42;
   line-height: 1.88;
+}
+
+.mk-story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.mk-story-body p {
+  font-size: 0.96rem;
+  color: #3f2b32;
+  line-height: 1.9;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
   margin: 0;
 }
 
-html[lang='km'] .mk-para {
+html[lang='km'] .mk-story-body p {
+  font-size: 0.95rem;
   line-height: 1.98;
+  text-align: left;
 }
 
-.mk-tags {
+.mk-highlights {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(166, 124, 53, 0.26);
+}
+
+.mk-highlights li {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  margin-top: 4px;
-}
-
-.mk-tag {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background-color: #f4ead6;
-  border: 1px solid #e2cfa9;
+  font-size: 0.83rem;
+  font-weight: 600;
   color: #7f5a1b;
-  font-size: 0.76rem;
-  font-weight: 700;
 }
 
-.mk-actions {
-  margin-top: 8px;
+.mk-highlights li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a67c35;
+  flex-shrink: 0;
+}
+
+.mk-story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 6px;
 }
 
 .mk-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 11px 22px;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 10px 24px;
   background-color: #481d29;
-  color: #faf6ee;
+  color: #f3dc9f;
+  border: 1px solid rgba(226, 190, 118, 0.36);
+  box-shadow: 0 10px 24px rgba(72, 29, 41, 0.18);
   font-size: 0.86rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+html[lang='km'] .mk-btn-primary {
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .mk-btn-primary:hover {
-  background-color: #63293a;
-  transform: translateY(-1px);
+  background-color: #5e2737;
+  border-color: #c69a4a;
+  color: #fff6e0;
+  box-shadow: 0 14px 30px rgba(72, 29, 41, 0.24);
 }
 
-/* LEAD PHOTO */
-.mk-lead-card {
+.mk-btn-arrow {
+  transition: transform 0.22s ease;
+}
+
+.mk-btn-primary:hover .mk-btn-arrow {
+  transform: translateX(3px);
+}
+
+.mk-link-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border: none;
+  background: transparent;
+  color: #481d29;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+
+html[lang='km'] .mk-link-secondary {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.mk-link-secondary::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1.5px;
+  background: rgba(166, 124, 53, 0.55);
+  transition: background-color 0.22s ease;
+}
+
+.mk-link-secondary:hover {
+  color: #8a6424;
+}
+
+.mk-link-secondary:hover::after {
+  background: #a67c35;
+}
+
+.mk-link-arrow {
+  color: #a67c35;
+  transition: transform 0.22s ease;
+}
+
+.mk-link-secondary:hover .mk-link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Right Column: Clean Large Borderless Photo (Matches Our Story Photo Proportions) */
+.mk-story-media-col {
+  width: 100%;
+}
+
+.mk-story-photo {
+  position: relative;
   display: block;
   width: 100%;
-  padding: 0;
-  border: 1px solid #e4d9c4;
-  border-radius: 16px;
-  overflow: hidden;
-  background-color: #f3ede2;
-  cursor: pointer;
-  box-shadow: 0 16px 36px rgba(72, 29, 41, 0.1);
-  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
-}
-
-.mk-lead-card:hover {
-  transform: translateY(-3px);
-  border-color: #c8a256;
-  box-shadow: 0 22px 44px rgba(72, 29, 41, 0.15);
-}
-
-.mk-lead-frame {
-  position: relative;
-  width: 100%;
   aspect-ratio: 3 / 2;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
   overflow: hidden;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 18px 44px rgba(38, 11, 20, 0.14);
+  cursor: pointer;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mk-lead-frame img {
-  position: absolute;
-  inset: 0;
+.mk-story-photo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 52px rgba(38, 11, 20, 0.2);
+}
+
+.mk-story-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mk-lead-card:hover .mk-lead-frame img {
-  transform: scale(1.045);
+.mk-story-photo:hover img {
+  transform: scale(1.04);
 }
 
-.mk-count-badge {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #f6e7c5;
-  font-size: 0.74rem;
-  font-weight: 700;
-}
-
-/* 2. GALLERY */
+/* 2. CURATED DELEGATION GALLERY */
 .mk-gallery-sec {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .mk-gallery-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 18px 28px;
   flex-wrap: wrap;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #ece3d2;
-}
-
-.mk-kicker {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8c6623;
-  margin-bottom: 4px;
-}
-
-html[lang='km'] .mk-kicker {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.88rem;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .mk-gallery-head h3 {
-  font-size: clamp(1.3rem, 2.3vw, 1.82rem);
+  font-family: var(--font-display-en);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.32;
-  margin: 0;
+  line-height: 1.3;
+  margin: 8px 0 0;
 }
 
 html[lang='km'] .mk-gallery-head h3 {
-  line-height: 1.54;
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.12rem, 2vw, 1.54rem);
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
-.mk-count-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: #faf6ee;
-  border: 1px solid #e4d8c1;
-  font-size: 0.82rem;
+.mk-gallery-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(166, 124, 53, 0.32);
+}
+
+.mk-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 1.75rem;
   font-weight: 700;
-  color: #8c6623;
+  line-height: 1;
+  color: #481d29;
+}
+
+.mk-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8a6424;
+  white-space: nowrap;
 }
 
 .mk-featured-row {
@@ -426,18 +543,20 @@ html[lang='km'] .mk-gallery-head h3 {
   width: 100%;
   aspect-ratio: 3 / 2;
   padding: 0;
-  border: 1px solid #e6dcc8;
+  border: none;
   border-radius: 14px;
   overflow: hidden;
-  background-color: #f3ede2;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 10px 26px rgba(38, 11, 20, 0.08);
   cursor: pointer;
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mk-tile:hover {
   transform: translateY(-3px);
-  border-color: #c8a256;
-  box-shadow: 0 12px 28px rgba(72, 29, 41, 0.12);
+  box-shadow: 0 18px 38px rgba(38, 11, 20, 0.16);
 }
 
 .mk-tile img {
@@ -446,69 +565,113 @@ html[lang='km'] .mk-gallery-head h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 22%;
   display: block;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mk-tile:hover img {
-  transform: scale(1.05);
+  transform: scale(1.045);
 }
 
-.mk-scrim {
+.mk-hover-veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(36, 13, 21, 0.38) 100%);
+  background: linear-gradient(180deg, transparent 58%, rgba(42, 14, 24, 0.36) 100%);
   opacity: 0;
-  transition: opacity 0.24s ease;
+  transition: opacity 0.28s ease;
   pointer-events: none;
 }
 
-.mk-lead-card:hover .mk-scrim,
-.mk-tile:hover .mk-scrim {
+.mk-story-photo:hover .mk-hover-veil,
+.mk-story-photo:focus-visible .mk-hover-veil,
+.mk-tile:hover .mk-hover-veil,
+.mk-tile:focus-visible .mk-hover-veil {
   opacity: 1;
 }
 
-.mk-zoom-chip {
+.mk-hover-icon {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 5px 11px;
+  right: 12px;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(72, 29, 41, 0.86);
+  color: #e8ca89;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.mk-story-photo:hover .mk-hover-icon,
+.mk-story-photo:focus-visible .mk-hover-icon,
+.mk-tile:hover .mk-hover-icon,
+.mk-tile:focus-visible .mk-hover-icon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.mk-expand-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.mk-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 30px;
   border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #ffffff;
-  font-size: 0.72rem;
+  border: none;
+  background: var(--card-surface);
+  color: #481d29;
+  font-size: 0.88rem;
   font-weight: 700;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease,
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
-.mk-lead-card:hover .mk-zoom-chip,
-.mk-tile:hover .mk-zoom-chip {
-  background: #a67c35;
-  color: #1f0e14;
+.mk-expand-btn:hover {
+  background: #481d29;
+  color: #e8ca89;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(72, 29, 41, 0.22);
 }
 
-@media (max-width: 980px) {
-  .mk-hero-split {
+@media (max-width: 960px) {
+  .mk-story-split {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 26px;
   }
 
-  .mk-lead-card {
+  .mk-story-media-col {
     order: -1;
   }
 
   .mk-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .mk-gallery-stat {
+    padding-left: 0;
+    border-left: none;
+  }
 }
 
 @media (max-width: 640px) {
-  .mk-hero-split {
-    padding: 18px;
-    border-radius: 16px;
-  }
-
   .mk-featured-row {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -520,7 +683,24 @@ html[lang='km'] .mk-gallery-head h3 {
   }
 
   .mk-tile {
-    border-radius: 10px;
+    border-radius: 11px;
+  }
+
+  .mk-story-actions {
+    width: 100%;
+  }
+
+  .mk-btn-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-story-photo,
+  .mk-story-photo img,
+  .mk-tile,
+  .mk-tile img {
+    transition: none;
   }
 }
 </style>

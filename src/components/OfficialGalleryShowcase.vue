@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   realExperienceCovers,
@@ -536,6 +536,7 @@ const galleryPlaces = [
       {
         id: 'gal-romdoul-1',
         src: romdoulItems[0]?.src || '',
+        srcByLang: romdoulItems[0]?.srcByLang || null,
         caption: {
           en: 'Romdoul Malis Rout — Exquisite Cambodian traditional jewelry and craft',
           km: 'រំដួលម្លិះរួត — ស្នាដៃគ្រឿងអលង្ការ និងសិប្បកម្មប្រពៃណីខ្មែរប្រណីត',
@@ -544,7 +545,8 @@ const galleryPlaces = [
       },
       {
         id: 'gal-romdoul-2',
-        src: romdoulItems[3]?.src || romdoulItems[1]?.src || '',
+        src: romdoulItems[1]?.src || romdoulItems[0]?.src || '',
+        srcByLang: romdoulItems[1]?.srcByLang || romdoulItems[0]?.srcByLang || null,
         caption: {
           en: 'Romdoul Malis Rout — Authentic Khmer silk weaving and royal heritage',
           km: 'រំដួលម្លិះរួត — សូត្រខ្មែរ និងអត្តសញ្ញាណសិប្បកម្មវប្បធម៌ខ្មែរ',
@@ -587,207 +589,364 @@ const galleryPlaces = [
   photos: place.photos.filter((p) => Boolean(p.src)),
 }))
 
+const GALLERY_GROUPS = [
+  {
+    id: 'all',
+    label: { en: 'All Photos', km: 'រូបភាពទាំងអស់' },
+    placeIds: null,
+  },
+  {
+    id: 'resort-dining',
+    label: { en: 'Resort & Dining', km: 'រមណីយដ្ឋាន និងអាហារ' },
+    placeIds: ['six-restaurants', 'wedding', 'stays', 'recreation', 'retreat'],
+  },
+  {
+    id: 'culture-impact',
+    label: { en: 'Culture & Impact', km: 'វប្បធម៌ និងផលជះ' },
+    placeIds: ['culture', 'people-skills', 'harmony', 'community', 'environment'],
+  },
+  {
+    id: 'retail-recognition',
+    label: { en: 'Retail & Recognition', km: 'លក់រាយ និងការទទួលស្គាល់' },
+    placeIds: ['cc-mart', 'romdoul-malis-rout', 'recognition'],
+  },
+]
+
+const activeGroupId = ref('all')
 const activePlaceId = ref('all')
+const dropdownOpen = ref(false)
+const dropdownRef = ref(null)
+const showAllPhotos = ref(false)
 const viewerOpen = ref(false)
 const viewerIndex = ref(0)
 
-const visiblePlaces = computed(() =>
-  activePlaceId.value === 'all'
-    ? galleryPlaces
-    : galleryPlaces.filter((p) => p.id === activePlaceId.value),
-)
+const INITIAL_VISIBLE = 12
 
-const allFlatPhotos = computed(() => {
-  const flat = []
-  for (const place of galleryPlaces) {
-    if (place.restaurants?.length) {
-      for (const rest of place.restaurants) {
-        for (const photo of rest.photos) {
-          flat.push({
-            id: photo.id,
-            src: photo.src,
-            alt: t(photo.caption),
-            caption: t(photo.caption),
-            eyebrow: `${t(place.title)} · ${t(rest.name)}`,
-          })
-        }
+function resolvePhotoSrc(photo) {
+  if (photo?.srcByLang) {
+    return (isKhmer.value ? photo.srcByLang.km : photo.srcByLang.en) || photo.src
+  }
+  return photo?.src || ''
+}
+
+function getPlacePhotos(place) {
+  const list = []
+  if (place.restaurants?.length) {
+    for (const rest of place.restaurants) {
+      for (const photo of rest.photos) {
+        list.push({
+          id: photo.id,
+          src: resolvePhotoSrc(photo),
+          alt: t(photo.caption),
+          caption: t(photo.caption),
+          eyebrow: `${t(place.title)} · ${t(rest.name)}`,
+          tag: t(rest.name),
+          route: rest.slug ? `/dining/${rest.slug}` : place.route,
+          objectPosition: photo.objectPosition || 'center center',
+          isPortrait: Boolean(rest.isPosterPair),
+          placeId: place.id,
+        })
       }
     }
-    for (const photo of place.photos) {
-      flat.push({
-        id: photo.id,
-        src: photo.src,
-        alt: t(photo.caption),
-        caption: t(photo.caption),
-        eyebrow: t(place.title),
-      })
-    }
   }
-  return flat
+  for (const photo of place.photos) {
+    list.push({
+      id: photo.id,
+      src: resolvePhotoSrc(photo),
+      alt: t(photo.caption),
+      caption: t(photo.caption),
+      eyebrow: t(place.title),
+      tag: t(place.title),
+      route: place.route,
+      objectPosition: photo.objectPosition || 'center center',
+      isPortrait: Boolean(place.isPortraitPair),
+      placeId: place.id,
+    })
+  }
+  return list
+}
+
+const allFlatPhotos = computed(() => galleryPlaces.flatMap((place) => getPlacePhotos(place)))
+
+const activePlace = computed(() =>
+  activePlaceId.value === 'all'
+    ? null
+    : galleryPlaces.find((p) => p.id === activePlaceId.value) || null,
+)
+
+const filteredPhotos = computed(() => {
+  if (activePlace.value) {
+    return getPlacePhotos(activePlace.value)
+  }
+  const grp = GALLERY_GROUPS.find((g) => g.id === activeGroupId.value)
+  if (!grp || !grp.placeIds) {
+    return allFlatPhotos.value
+  }
+  return allFlatPhotos.value.filter((p) => grp.placeIds.includes(p.placeId))
 })
 
+const visiblePhotos = computed(() => {
+  if (showAllPhotos.value || activePlace.value || filteredPhotos.value.length <= INITIAL_VISIBLE) {
+    return filteredPhotos.value
+  }
+  return filteredPhotos.value.slice(0, INITIAL_VISIBLE)
+})
+
+const hiddenCount = computed(() =>
+  activePlace.value ? 0 : Math.max(0, filteredPhotos.value.length - INITIAL_VISIBLE),
+)
+
+const dropdownLabel = computed(() => {
+  if (activePlace.value) return t(activePlace.value.title)
+  return isKhmer.value ? `គ្រប់ផ្នែកទាំង ${galleryPlaces.length}` : `All ${galleryPlaces.length} Collections`
+})
+
+function placePhotoCount(place) {
+  let count = place.photos.length
+  if (place.restaurants?.length) {
+    for (const r of place.restaurants) count += r.photos.length
+  }
+  return count
+}
+
+function selectGroup(groupId) {
+  activeGroupId.value = groupId
+  activePlaceId.value = 'all'
+  showAllPhotos.value = false
+  dropdownOpen.value = false
+}
+
+function selectPlace(placeId) {
+  activePlaceId.value = placeId
+  if (placeId !== 'all') {
+    const matchedGrp = GALLERY_GROUPS.find((g) => g.placeIds?.includes(placeId))
+    activeGroupId.value = matchedGrp ? matchedGrp.id : 'all'
+  }
+  showAllPhotos.value = false
+  dropdownOpen.value = false
+}
+
 function openPhotoById(photoId) {
-  const idx = allFlatPhotos.value.findIndex((p) => p.id === photoId)
+  const idx = filteredPhotos.value.findIndex((p) => p.id === photoId)
   viewerIndex.value = idx >= 0 ? idx : 0
   viewerOpen.value = true
 }
+
+function handleDocClick(e) {
+  if (!dropdownOpen.value) return
+  if (dropdownRef.value && !dropdownRef.value.contains(e.target)) {
+    dropdownOpen.value = false
+  }
+}
+
+function handleKeydown(e) {
+  if (e.key === 'Escape' && dropdownOpen.value) {
+    dropdownOpen.value = false
+  }
+}
+
+onMounted(() => {
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', handleDocClick)
+    document.addEventListener('keydown', handleKeydown)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('click', handleDocClick)
+    document.removeEventListener('keydown', handleKeydown)
+  }
+})
 </script>
 
 <template>
   <div class="og-wrap">
-    <!-- HEADER -->
-    <div class="og-head">
+    <!-- 1. CLEAN EDITORIAL HEADER -->
+    <header class="og-head">
       <div>
-        <span class="og-kicker">
+        <span class="eyebrow">
           {{ isKhmer ? 'វិចិត្រសាលរូបភាពផ្លូវការ' : 'Official Visual Showcase' }}
         </span>
         <h2>
           {{
             isKhmer
-              ? 'រូបភាពពិសេសតាមទីតាំង និងផ្នែកសំខាន់ៗទាំង ១៣'
-              : 'Highlights Across All 13 Koh Slaket Destinations & Pillars'
+              ? 'វិចិត្រសាលរូបភាពតាមទីតាំង និងផ្នែកសំខាន់ៗទាំង ១៣'
+              : 'Highlights Across All 13 Koh Slaket Destinations'
           }}
         </h2>
       </div>
-      <span class="og-count-pill">
-        {{
-          isKhmer
-            ? `${galleryPlaces.length} ផ្នែក · ${allFlatPhotos.length} រូបភាព`
-            : `${galleryPlaces.length} Highlights · ${allFlatPhotos.length} Photos`
-        }}
-      </span>
-    </div>
 
-    <!-- QUICK PLACE FILTER PILLS -->
-    <div
-      class="og-filter-bar"
-      role="tablist"
-      :aria-label="isKhmer ? 'ជ្រើសរើសផ្នែក' : 'Filter gallery by highlight'"
-    >
-      <button
-        type="button"
-        role="tab"
-        class="og-pill"
-        :class="{ 'is-active': activePlaceId === 'all' }"
-        :aria-selected="activePlaceId === 'all'"
-        @click="activePlaceId = 'all'"
-      >
-        {{ isKhmer ? 'ទាំងអស់ (១៣)' : 'All (13)' }}
-      </button>
-      <button
-        v-for="place in galleryPlaces"
-        :key="place.id"
-        type="button"
-        role="tab"
-        class="og-pill"
-        :class="{ 'is-active': activePlaceId === place.id }"
-        :aria-selected="activePlaceId === place.id"
-        @click="activePlaceId = place.id"
-      >
-        {{ t(place.title) }}
-      </button>
-    </div>
+      <div class="og-head-stat">
+        <span class="og-stat-num">{{ filteredPhotos.length }}</span>
+        <span class="og-stat-label">
+          {{ isKhmer ? 'រូបភាពផ្លូវការ' : 'Official Photos' }}
+        </span>
+      </div>
+    </header>
 
-    <!-- 13 PLACE SHOWCASE BLOCKS (2 DISTINCT CURATED PHOTOS PER PLACE) -->
-    <div class="og-places-stack">
-      <section
-        v-for="place in visiblePlaces"
-        :key="place.id"
-        class="og-place-block"
+    <!-- 2. SINGLE-ROW CLEAN FILTER BAR (4 GROUP TABS LEFT + LUXURY DROPDOWN RIGHT) -->
+    <div class="og-toolbar">
+      <div
+        class="og-group-tabs"
+        role="tablist"
+        :aria-label="isKhmer ? 'ក្រុមរូបភាព' : 'Gallery groups'"
       >
-        <header class="og-place-head">
-          <div class="og-place-copy">
-            <h3>{{ t(place.title) }}</h3>
-            <p>{{ t(place.subtitle) }}</p>
-          </div>
-          <RouterLink :to="lp(place.route)" class="og-explore-link">
-            {{ isKhmer ? 'ចូលមើលផ្នែកនេះ' : 'Explore' }} →
-          </RouterLink>
-        </header>
+        <button
+          v-for="grp in GALLERY_GROUPS"
+          :key="grp.id"
+          type="button"
+          role="tab"
+          class="og-group-tab"
+          :class="{ 'is-active': activePlaceId === 'all' && activeGroupId === grp.id }"
+          :aria-selected="activePlaceId === 'all' && activeGroupId === grp.id"
+          @click="selectGroup(grp.id)"
+        >
+          {{ t(grp.label) }}
+        </button>
+      </div>
 
-        <!-- SPECIAL 6-RESTAURANT CULINARY GRID (DISHES PER RESTAURANT) -->
-        <div v-if="place.isRestaurantsShowcase && place.restaurants?.length" class="og-rest-grid">
-          <article
-            v-for="rest in place.restaurants"
-            :key="rest.slug"
-            class="og-rest-card"
+      <!-- Luxury Antique Gold Underline Dropdown for all 13 Collections -->
+      <div ref="dropdownRef" class="og-dropdown">
+        <button
+          type="button"
+          class="og-dropdown-trigger"
+          :class="{ 'is-open': dropdownOpen }"
+          :aria-expanded="dropdownOpen"
+          aria-haspopup="listbox"
+          @click="dropdownOpen = !dropdownOpen"
+        >
+          <span class="og-dd-kicker">{{ isKhmer ? 'ទីតាំង / ផ្នែក' : 'Collection' }}</span>
+          <span class="og-dd-value">{{ dropdownLabel }}</span>
+          <svg
+            class="og-dd-chev"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            <div class="og-rest-head">
-              <div>
-                <h4>{{ t(rest.name) }}</h4>
-                <span class="og-rest-cuisine">{{ t(rest.cuisine) }}</span>
-              </div>
-              <RouterLink :to="lp(`/dining/${rest.slug}`)" class="og-rest-link">
-                {{ isKhmer ? 'ម៉ឺនុយ' : 'Menu' }} →
-              </RouterLink>
-            </div>
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
 
-            <div
-              class="og-rest-pair"
-              :class="{ 'is-poster': rest.isPosterPair }"
-            >
+        <Transition name="og-dd-fade">
+          <ul v-if="dropdownOpen" class="og-dropdown-menu" role="listbox">
+            <li>
               <button
-                v-for="photo in rest.photos"
-                :key="photo.id"
                 type="button"
-                class="og-rest-tile"
-                :aria-label="t(photo.caption)"
-                @click="openPhotoById(photo.id)"
+                class="og-dd-option"
+                :class="{ 'is-active': activePlaceId === 'all' }"
+                @click="selectPlace('all')"
               >
-                <img
-                  :src="photo.src"
-                  :alt="t(photo.caption)"
-                  :style="{ objectPosition: photo.objectPosition || 'center center' }"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div class="og-scrim" aria-hidden="true"></div>
-                <span class="og-zoom-chip" aria-hidden="true">
-                  {{ isKhmer ? 'ពង្រីក' : 'View' }}
+                <span class="og-dd-opt-title">
+                  {{ isKhmer ? `គ្រប់ផ្នែកទាំង ${galleryPlaces.length}` : `All ${galleryPlaces.length} Collections` }}
                 </span>
+                <span class="og-dd-opt-meta">{{ allFlatPhotos.length }}</span>
               </button>
-            </div>
-          </article>
-        </div>
+            </li>
+            <li v-for="place in galleryPlaces" :key="place.id">
+              <button
+                type="button"
+                class="og-dd-option"
+                :class="{ 'is-active': activePlaceId === place.id }"
+                @click="selectPlace(place.id)"
+              >
+                <span class="og-dd-opt-title">{{ t(place.title) }}</span>
+                <span class="og-dd-opt-meta">{{ placePhotoCount(place) }}</span>
+              </button>
+            </li>
+          </ul>
+        </Transition>
+      </div>
+    </div>
 
-        <!-- STANDARD 2-PHOTO PAIR GRID -->
+    <!-- 3. OPTIONAL CONTEXT STRIP WHEN VIEWING A SPECIFIC COLLECTION -->
+    <div v-if="activePlace" class="og-collection-bar">
+      <div>
+        <h3>{{ t(activePlace.title) }}</h3>
+        <p>{{ t(activePlace.subtitle) }}</p>
+      </div>
+      <RouterLink :to="lp(activePlace.route)" class="og-explore-link">
+        <span>{{ isKhmer ? 'ចូលមើលទំព័រផ្នែកនេះ' : 'Explore Full Page' }}</span>
+        <span aria-hidden="true">→</span>
+      </RouterLink>
+    </div>
+
+    <!-- 4. UNIFIED CLEAN BORDERLESS 3-COLUMN PHOTOGRAPHY WALL -->
+    <Transition name="og-fade" mode="out-in">
+      <div :key="`${activeGroupId}-${activePlaceId}`" class="og-grid-wrap">
         <div
-          v-else
-          class="og-pair-grid"
-          :class="{ 'is-portrait-pair': place.isPortraitPair }"
+          class="og-grid"
+          :class="{
+            'is-pair': visiblePhotos.length === 2,
+            'is-portrait-pair': Boolean(activePlace?.isPortraitPair),
+          }"
         >
           <button
-            v-for="photo in place.photos"
+            v-for="photo in visiblePhotos"
             :key="photo.id"
             type="button"
-            class="og-photo-card"
-            :aria-label="t(photo.caption)"
+            class="og-card"
+            :aria-label="photo.caption"
             @click="openPhotoById(photo.id)"
           >
-            <div class="og-frame">
+            <div class="og-frame" :class="{ 'is-portrait': Boolean(activePlace?.isPortraitPair) }">
               <img
                 :src="photo.src"
-                :alt="t(photo.caption)"
-                :style="{ objectPosition: photo.objectPosition || 'center center' }"
+                :alt="photo.caption"
+                :style="{ objectPosition: photo.objectPosition }"
                 loading="lazy"
                 decoding="async"
               />
-              <div class="og-scrim" aria-hidden="true"></div>
-              <span class="og-zoom-chip" aria-hidden="true">
-                {{ isKhmer ? 'ពង្រីក' : 'View' }}
+              <span class="og-hover-veil" aria-hidden="true"></span>
+              <span class="og-hover-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6" />
+                  <path d="M9 21H3v-6" />
+                  <path d="M21 3l-7 7" />
+                  <path d="M3 21l7-7" />
+                </svg>
               </span>
             </div>
-            <p class="og-caption">{{ t(photo.caption) }}</p>
+
+            <div class="og-card-body">
+              <span class="og-card-tag">{{ photo.tag }}</span>
+              <p class="og-caption">{{ photo.caption }}</p>
+            </div>
           </button>
         </div>
-      </section>
-    </div>
+
+        <div v-if="hiddenCount > 0" class="og-expand-row">
+          <button
+            type="button"
+            class="og-expand-btn"
+            @click="showAllPhotos = !showAllPhotos"
+          >
+            <template v-if="!showAllPhotos">
+              {{
+                isKhmer
+                  ? `បង្ហាញរូបភាពបន្ថែម (+${hiddenCount})`
+                  : `Show ${hiddenCount} More Photos`
+              }}
+            </template>
+            <template v-else>
+              {{ isKhmer ? 'បង្ហាញតិចវិញ' : 'Show Fewer Photos' }}
+            </template>
+          </button>
+        </div>
+      </div>
+    </Transition>
 
     <BaseVerticalImageViewer
       :open="viewerOpen"
-      :items="allFlatPhotos"
+      :items="filteredPhotos"
       :initial-index="viewerIndex"
-      :title="isKhmer ? 'វិចិត្រសាលរូបភាពផ្លូវការ កោះស្លាកែត' : 'Koh Slaket Official Gallery'"
+      :title="activePlace ? t(activePlace.title) : (isKhmer ? 'វិចិត្រសាលរូបភាពផ្លូវការ កោះស្លាកែត' : 'Koh Slaket Official Gallery')"
       @close="viewerOpen = false"
       @update:index="viewerIndex = $event"
     />
@@ -801,292 +960,345 @@ function openPhotoById(photoId) {
   gap: 28px;
 }
 
+/* 1. EDITORIAL HEADER */
 .og-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 18px 28px;
   flex-wrap: wrap;
-}
-
-.og-kicker {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8c6623;
-  margin-bottom: 4px;
-}
-
-html[lang='km'] .og-kicker {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.88rem;
 }
 
 .og-head h2 {
-  font-size: clamp(1.38rem, 2.5vw, 1.98rem);
+  font-family: var(--font-display-en);
+  font-size: clamp(1.48rem, 2.6vw, 2.15rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.3;
-  margin: 0;
+  line-height: 1.26;
+  margin: 8px 0 0;
 }
 
 html[lang='km'] .og-head h2 {
-  line-height: 1.54;
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.22rem, 2.2vw, 1.72rem);
+  line-height: 1.6;
+  letter-spacing: 0;
 }
 
-.og-count-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: #faf6ee;
-  border: 1px solid #e4d8c1;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #8c6623;
-}
-
-/* FILTER BAR */
-.og-filter-bar {
-  display: flex;
-  flex-wrap: wrap;
+.og-head-stat {
+  display: inline-flex;
+  align-items: baseline;
   gap: 8px;
-  padding-bottom: 6px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(166, 124, 53, 0.32);
 }
 
-.og-pill {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid #e4d8c1;
-  background-color: #faf6ee;
-  color: #481d29;
-  font-size: 0.8rem;
+.og-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 1.75rem;
   font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  line-height: 1;
+  color: #481d29;
 }
 
-.og-pill:hover {
-  border-color: #c8a256;
+.og-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8a6424;
+  white-space: nowrap;
 }
 
-.og-pill.is-active {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #faf6ee;
-}
-
-/* PLACES STACK */
-.og-places-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 44px;
-}
-
-.og-place-block {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-top: 28px;
-  border-top: 1px solid #ece3d2;
-}
-
-.og-place-block:first-child {
-  padding-top: 4px;
-  border-top: none;
-}
-
-.og-place-head {
+/* 2. SINGLE-ROW TOOLBAR (GROUP TABS + LUXURY DROPDOWN) */
+.og-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 18px 32px;
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
+}
+
+.og-group-tabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 30px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.og-group-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.og-group-tab {
+  position: relative;
+  flex-shrink: 0;
+  padding: 6px 0 14px;
+  border: none;
+  background: transparent;
+  color: #6b5c61;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.og-group-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: #a67c35;
+  transform: scaleX(0);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.og-group-tab:hover {
+  color: #481d29;
+}
+
+.og-group-tab.is-active {
+  color: #481d29;
+  font-weight: 700;
+}
+
+.og-group-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Luxury Antique Gold Underline Dropdown */
+.og-dropdown {
+  position: relative;
+  flex-shrink: 0;
+  padding-bottom: 8px;
+}
+
+.og-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 230px;
+  padding: 6px 2px 7px;
+  border: none;
+  border-bottom: 1.5px solid rgba(166, 124, 53, 0.6);
+  background: transparent;
+  color: #481d29;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.og-dropdown-trigger:hover,
+.og-dropdown-trigger.is-open {
+  border-bottom-color: #481d29;
+}
+
+.og-dd-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6424;
+}
+
+html[lang='km'] .og-dd-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.76rem;
+}
+
+.og-dd-value {
+  flex: 1;
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #481d29;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.og-dd-chev {
+  color: #8a6424;
+  transition: transform 0.22s ease;
+}
+
+.og-dropdown-trigger.is-open .og-dd-chev {
+  transform: rotate(180deg);
+}
+
+.og-dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 40;
+  width: 280px;
+  max-height: 360px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  border-radius: 14px;
+  background: #481d29;
+  box-shadow: 0 22px 48px rgba(24, 8, 13, 0.36);
+  border: 1px solid rgba(232, 202, 137, 0.26);
+}
+
+.og-dd-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: rgba(247, 242, 232, 0.9);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.og-dd-option:hover {
+  background: rgba(232, 202, 137, 0.14);
+  color: #fff6e0;
+}
+
+.og-dd-option.is-active {
+  background: rgba(166, 124, 53, 0.28);
+  color: #f3dc9f;
+  font-weight: 700;
+}
+
+.og-dd-opt-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e8ca89;
+  opacity: 0.85;
+}
+
+.og-dd-fade-enter-active,
+.og-dd-fade-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.og-dd-fade-enter-from,
+.og-dd-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* 3. COLLECTION CONTEXT STRIP */
+.og-collection-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 28px;
   flex-wrap: wrap;
 }
 
-.og-place-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.og-place-copy h3 {
-  font-size: clamp(1.22rem, 2vw, 1.55rem);
+.og-collection-bar h3 {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.26rem, 2.1vw, 1.62rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.3;
+  margin: 0 0 4px;
+}
+
+html[lang='km'] .og-collection-bar h3 {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.12rem, 1.9vw, 1.42rem);
+}
+
+.og-collection-bar p {
   margin: 0;
-}
-
-html[lang='km'] .og-place-copy h3 {
-  line-height: 1.52;
-}
-
-.og-place-copy p {
   font-size: 0.9rem;
-  color: #6b5b61;
-  line-height: 1.65;
-  margin: 0;
+  color: #5a4b50;
+  line-height: 1.7;
 }
 
 .og-explore-link {
-  font-size: 0.84rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 3px;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: #8c6623;
+  color: #481d29;
   white-space: nowrap;
-  transition: color 0.2s ease;
+  border-bottom: 1.5px solid rgba(166, 124, 53, 0.55);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .og-explore-link:hover {
-  color: #481d29;
+  color: #8a6424;
+  border-bottom-color: #a67c35;
 }
 
-/* 6-RESTAURANT CULINARY SHOWCASE GRID */
-.og-rest-grid {
+/* 4. UNIFIED BORDERLESS 3-COLUMN CHAMPAGNE-GOLD PHOTOGRAPHY WALL */
+.og-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.og-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: clamp(18px, 2.2vw, 24px);
+  align-items: stretch;
 }
 
-.og-rest-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 15px;
-  border-radius: 16px;
-  border: 1px solid #e6dcc8;
-  background-color: #faf6ee;
-  transition: border-color 0.24s ease, box-shadow 0.24s ease;
-}
-
-.og-rest-card:hover {
-  border-color: #c8a256;
-  box-shadow: 0 12px 28px rgba(72, 29, 41, 0.08);
-}
-
-.og-rest-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.og-rest-head h4 {
-  font-size: 1rem;
-  color: #481d29;
-  line-height: 1.35;
-  margin: 0 0 2px;
-}
-
-.og-rest-cuisine {
-  display: block;
-  font-size: 0.76rem;
-  color: #7c645a;
-  line-height: 1.45;
-}
-
-.og-rest-link {
-  flex-shrink: 0;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #8c6623;
-  white-space: nowrap;
-  padding-top: 2px;
-  transition: color 0.2s ease;
-}
-
-.og-rest-link:hover {
-  color: #481d29;
-}
-
-.og-rest-pair {
-  display: grid;
+.og-grid.is-pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 24px;
 }
 
-.og-rest-tile {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  padding: 0;
-  border: 1px solid #e4d8c1;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #f3ede2;
-  cursor: pointer;
+.og-grid.is-portrait-pair {
+  grid-template-columns: repeat(2, minmax(0, 400px));
 }
 
-.og-rest-pair.is-poster .og-rest-tile {
-  aspect-ratio: 3 / 4;
-}
-
-.og-rest-tile img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.og-rest-tile:hover img {
-  transform: scale(1.05);
-}
-
-.og-rest-tile:hover .og-scrim {
-  opacity: 1;
-}
-
-.og-rest-tile:hover .og-zoom-chip {
-  background: #a67c35;
-  color: #1f0e14;
-}
-
-/* 2-PHOTO PAIR GRID */
-.og-pair-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.og-pair-grid.is-portrait-pair {
-  max-width: 780px;
-}
-
-.og-photo-card {
+.og-card {
   display: flex;
   flex-direction: column;
   width: 100%;
   padding: 0;
+  border: none;
   border-radius: 16px;
-  border: 1px solid #e8dfd0;
-  background-color: #ffffff;
   overflow: hidden;
+  background: var(--card-surface);
+  box-shadow: var(--shadow-soft);
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 6px 22px rgba(72, 29, 41, 0.05);
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.og-photo-card:hover {
+.og-card:hover {
   transform: translateY(-4px);
-  border-color: #c8a256;
-  box-shadow: 0 16px 36px rgba(72, 29, 41, 0.12);
+  box-shadow: var(--shadow-hover);
 }
 
 .og-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background-color: #f3ede2;
+  background: var(--card-surface-solid, #f3e8d2);
 }
 
-.og-pair-grid.is-portrait-pair .og-frame {
+.og-frame.is-portrait {
   aspect-ratio: 3 / 4;
-  background-color: #241016;
+  background: #241016;
 }
 
 .og-frame img {
@@ -1096,100 +1308,220 @@ html[lang='km'] .og-place-copy h3 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.og-photo-card:hover .og-frame img {
+.og-card:hover .og-frame img {
   transform: scale(1.045);
 }
 
-.og-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(36, 13, 21, 0.38) 100%);
-  opacity: 0;
-  transition: opacity 0.26s ease;
-  pointer-events: none;
+.og-card-body {
+  flex: 1;
+  padding: 15px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.og-photo-card:hover .og-scrim {
-  opacity: 1;
-}
-
-.og-zoom-chip {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #ffffff;
+.og-card-tag {
   font-size: 0.72rem;
   font-weight: 700;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6424;
 }
 
-.og-photo-card:hover .og-zoom-chip {
-  background: #a67c35;
-  color: #1f0e14;
+html[lang='km'] .og-card-tag {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .og-caption {
-  padding: 13px 16px 15px;
-  font-size: 0.88rem;
-  color: #4a3d42;
-  line-height: 1.62;
   margin: 0;
-  background-color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #481d29;
+  line-height: 1.56;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 html[lang='km'] .og-caption {
-  line-height: 1.84;
+  font-size: 0.86rem;
+  line-height: 1.76;
+}
+
+/* Hover-only subtle veil & expand icon */
+.og-hover-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(42, 14, 24, 0.36) 100%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.og-card:hover .og-hover-veil,
+.og-card:focus-visible .og-hover-veil {
+  opacity: 1;
+}
+
+.og-hover-icon {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(72, 29, 41, 0.86);
+  color: #e8ca89;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.og-card:hover .og-hover-icon,
+.og-card:focus-visible .og-hover-icon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.og-expand-row {
+  display: flex;
+  justify-content: center;
+}
+
+.og-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 30px;
+  border-radius: 999px;
+  border: none;
+  background: var(--card-surface);
+  color: #481d29;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease,
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.og-expand-btn:hover {
+  background: #481d29;
+  color: #e8ca89;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(72, 29, 41, 0.22);
+}
+
+/* Smooth filter transition */
+.og-fade-enter-active {
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.og-fade-leave-active {
+  transition: opacity 0.14s ease;
+}
+
+.og-fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.og-fade-leave-to {
+  opacity: 0;
 }
 
 @media (max-width: 1024px) {
-  .og-rest-grid {
+  .og-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
-  .og-filter-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
+@media (max-width: 820px) {
+  .og-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    border-bottom: none;
+  }
+
+  .og-group-tabs {
+    border-bottom: 1px solid rgba(166, 124, 53, 0.28);
+  }
+
+  .og-dropdown {
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  .og-dropdown-trigger {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .og-dropdown-menu {
+    left: 0;
+    right: 0;
+    min-width: 0;
+    width: 100%;
+    max-height: 54dvh;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 4px;
   }
 
-  .og-filter-bar::-webkit-scrollbar {
-    display: none;
+  .og-group-tab {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
   }
 
-  .og-pill {
-    flex: 0 0 auto;
-    white-space: nowrap;
+  .og-head-stat {
+    padding-left: 0;
+    border-left: none;
   }
 }
 
-@media (max-width: 680px) {
-  .og-places-stack {
-    gap: 34px;
+@media (max-width: 640px) {
+  .og-section-head {
+    margin-bottom: 16px;
   }
 
-  .og-rest-grid {
+  .og-grid,
+  .og-grid.is-pair {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
-  .og-pair-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .og-pair-grid.is-portrait-pair {
+  .og-grid.is-portrait-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .og-card-body {
+    padding: 13px 14px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .og-fade-enter-active,
+  .og-fade-leave-active,
+  .og-card,
+  .og-frame img {
+    transition: none;
   }
 }
 </style>

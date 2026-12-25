@@ -293,12 +293,21 @@ html[lang='km'] .sector-unit {
 }
 
 @media (max-width: 768px) {
+  .partner-hero {
+    min-height: clamp(275px, 44svh, 360px);
+  }
+
+  .partner-mou-sec {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+
   .sector-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin-bottom: 34px;
+    margin-bottom: 28px;
     padding-bottom: 4px;
   }
 

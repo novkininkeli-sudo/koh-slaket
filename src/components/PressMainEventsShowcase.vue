@@ -1,93 +1,100 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { pressMainEvents } from '@/data/cms/pressMainEventsData'
 import { useSiteLocale } from '@/composables/useSiteLocale'
-import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
 
-const route = useRoute()
-const router = useRouter()
-const { isKhmer, t } = useSiteLocale()
+const { isKhmer, t, lp } = useSiteLocale()
 
-const stageRef = ref(null)
-const viewerOpen = ref(false)
-const viewerIndex = ref(0)
+const MONTH_INDEX = {
+  jan: 0,
+  feb: 1,
+  mar: 2,
+  apr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  aug: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dec: 11,
+}
 
-const initialId =
-  typeof route.query.event === 'string' &&
-  pressMainEvents.some((ev) => ev.id === route.query.event)
-    ? route.query.event
-    : pressMainEvents[0]?.id || ''
+const SHORT_MONTH_NAMES = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  km: ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'],
+}
 
-const activeEventId = ref(initialId)
-
-watch(
-  () => route.query.event,
-  (q) => {
-    if (typeof q === 'string' && pressMainEvents.some((ev) => ev.id === q)) {
-      activeEventId.value = q
-    }
-  },
-)
-
-const activeEvent = computed(
-  () =>
-    pressMainEvents.find((ev) => ev.id === activeEventId.value) ||
-    pressMainEvents[0],
-)
-
-const activeParagraphs = computed(() => {
-  const ev = activeEvent.value
-  if (!ev) return []
-  return isKhmer.value ? ev.paragraphs.km : ev.paragraphs.en
-})
-
-const viewerItems = computed(() => {
-  const ev = activeEvent.value
-  if (!ev) return []
-  const titleText = t(ev.title)
-  const eyebrowText = `${t(ev.dateLabel)}${t(ev.badge) ? ` · ${t(ev.badge)}` : ''}`
-  return ev.photos.map((photo, idx) => ({
-    id: photo.id,
-    src: photo.src,
-    alt: `${titleText} (${idx + 1})`,
-    caption: titleText,
-    eyebrow: eyebrowText,
-  }))
-})
-
-function selectEvent(id, shouldScroll = false) {
-  activeEventId.value = id
-  viewerOpen.value = false
-  viewerIndex.value = 0
-
-  router.replace({
-    query: { ...route.query, event: id },
-  })
-
-  if (shouldScroll && stageRef.value) {
-    const top = stageRef.value.getBoundingClientRect().top + window.scrollY - 110
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+function parseMonthKey(id) {
+  const m = String(id).match(/^(\d{2})-([a-z]{3})-(\d{4})$/i)
+  if (!m) return null
+  const month = MONTH_INDEX[m[2].toLowerCase()]
+  const year = Number(m[3])
+  if (month === undefined || Number.isNaN(year)) return null
+  return {
+    key: `${year}-${String(month + 1).padStart(2, '0')}`,
+    year,
+    month,
   }
 }
 
-function openPhoto(idx) {
-  viewerIndex.value = idx
-  viewerOpen.value = true
+const monthBuckets = (() => {
+  const map = new Map()
+  for (const ev of pressMainEvents) {
+    const parsed = parseMonthKey(ev.id)
+    if (!parsed) continue
+    if (!map.has(parsed.key)) {
+      map.set(parsed.key, { ...parsed, count: 0 })
+    }
+    map.get(parsed.key).count += 1
+  }
+  return Array.from(map.values()).sort((a, b) => b.key.localeCompare(a.key))
+})()
+
+const activeMonthKey = ref('all')
+const showAllStories = ref(false)
+const INITIAL_VISIBLE = 6
+
+const filteredStories = computed(() => {
+  if (activeMonthKey.value === 'all') return pressMainEvents
+  return pressMainEvents.filter((ev) => parseMonthKey(ev.id)?.key === activeMonthKey.value)
+})
+
+const visibleStories = computed(() => {
+  if (showAllStories.value || activeMonthKey.value !== 'all') {
+    return filteredStories.value
+  }
+  return filteredStories.value.slice(0, INITIAL_VISIBLE)
+})
+
+const hiddenCount = computed(() =>
+  activeMonthKey.value === 'all'
+    ? Math.max(0, filteredStories.value.length - INITIAL_VISIBLE)
+    : 0,
+)
+
+function shortMonthLabel(m) {
+  return (isKhmer.value ? SHORT_MONTH_NAMES.km : SHORT_MONTH_NAMES.en)[m]
 }
 
 function summaryExcerpt(ev) {
   const paras = isKhmer.value ? ev.paragraphs.km : ev.paragraphs.en
-  return paras[0] || ''
+  return paras?.[0] || ''
+}
+
+function selectMonth(key) {
+  activeMonthKey.value = key
+  showAllStories.value = false
 }
 </script>
 
 <template>
   <div class="pm-wrap">
-    <!-- 1. TIMELINE RIBBON (QUICK EVENT SWITCHER) -->
-    <div class="pm-ribbon-head">
+    <!-- 1. CLEAN EDITORIAL HEADER (NO BORDERED PILL) -->
+    <header class="pm-head">
       <div>
-        <span class="pm-kicker">
+        <span class="eyebrow">
           {{ isKhmer ? 'សេចក្ដីប្រកាសព័ត៌មាន និងព្រឹត្តិការណ៍សំខាន់ៗ' : 'Press Releases & Main Events' }}
         </span>
         <h2>
@@ -98,225 +105,118 @@ function summaryExcerpt(ev) {
           }}
         </h2>
       </div>
-      <span class="pm-total-pill">
-        {{
-          isKhmer
-            ? `${pressMainEvents.length} ព្រឹត្តិការណ៍`
-            : `${pressMainEvents.length} Stories`
-        }}
-      </span>
-    </div>
 
+      <div class="pm-head-stat">
+        <span class="pm-stat-num">{{ filteredStories.length }}</span>
+        <span class="pm-stat-label">
+          {{ isKhmer ? 'អត្ថបទផ្លូវការ' : 'Press Stories' }}
+        </span>
+      </div>
+    </header>
+
+    <!-- 2. CLEAN SINGLE-ROW UNDERLINE MONTH TABS -->
     <div
-      class="pm-timeline-strip"
+      class="pm-month-bar"
       role="tablist"
-      :aria-label="isKhmer ? 'ជ្រើសរើសព្រឹត្តិការណ៍' : 'Select press story'"
+      :aria-label="isKhmer ? 'ជ្រើសរើសខែ' : 'Filter press releases by month'"
     >
       <button
-        v-for="ev in pressMainEvents"
-        :key="ev.id"
         type="button"
         role="tab"
-        class="pm-pill"
-        :class="{ 'is-active': ev.id === activeEvent?.id }"
-        :aria-selected="ev.id === activeEvent?.id"
-        @click="selectEvent(ev.id, false)"
+        class="pm-month-tab"
+        :class="{ 'is-active': activeMonthKey === 'all' }"
+        :aria-selected="activeMonthKey === 'all'"
+        @click="selectMonth('all')"
       >
-        <span class="pm-pill-date">{{ t(ev.tabLabel) }}</span>
-        <span v-if="t(ev.badge)" class="pm-pill-badge">{{ t(ev.badge) }}</span>
+        <span>{{ isKhmer ? 'ទាំងអស់' : 'All Releases' }}</span>
+        <span class="pm-tab-count">{{ pressMainEvents.length }}</span>
+      </button>
+
+      <button
+        v-for="m in monthBuckets"
+        :key="m.key"
+        type="button"
+        role="tab"
+        class="pm-month-tab"
+        :class="{ 'is-active': activeMonthKey === m.key }"
+        :aria-selected="activeMonthKey === m.key"
+        @click="selectMonth(m.key)"
+      >
+        <span>{{ shortMonthLabel(m.month) }} {{ m.year }}</span>
+        <span class="pm-tab-count">{{ m.count }}</span>
       </button>
     </div>
 
-    <!-- 2. FEATURED PRESS RELEASE STAGE -->
-    <article v-if="activeEvent" ref="stageRef" class="pm-stage" role="tabpanel">
-      <div class="pm-stage-split">
-        <div class="pm-stage-copy">
-          <div class="pm-meta-row">
-            <span class="pm-date-chip">{{ t(activeEvent.dateLabel) }}</span>
-            <span v-if="t(activeEvent.badge)" class="pm-cat-chip">
-              {{ t(activeEvent.badge) }}
-            </span>
-          </div>
-
-          <h3>{{ t(activeEvent.title) }}</h3>
-
-          <div class="pm-paragraphs">
-            <p v-for="(para, pIdx) in activeParagraphs" :key="pIdx">
-              {{ para }}
-            </p>
-          </div>
-
-          <div
-            v-if="activeEvent.externalLinkUrl || activeEvent.facebookUrl || activeEvent.tiktokUrl"
-            class="pm-ext-actions"
+    <!-- 3. OCIC-STYLE HORIZONTAL EDITORIAL PRESS LIST — CLICKS OPEN FULL PAGE -->
+    <Transition name="pm-fade" mode="out-in">
+      <div :key="activeMonthKey" class="pm-list-wrap">
+        <div class="pm-editorial-list">
+          <RouterLink
+            v-for="ev in visibleStories"
+            :key="ev.id"
+            :to="lp(`/events/${ev.id}`)"
+            class="pm-story-row"
+            :aria-label="t(ev.title)"
           >
-            <a
-              v-if="activeEvent.externalLinkUrl"
-              :href="activeEvent.externalLinkUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="pm-ext-btn is-primary"
-            >
-              {{
-                activeEvent.externalLinkLabel
-                  ? t(activeEvent.externalLinkLabel)
-                  : isKhmer
-                    ? 'បើកតំណភ្ជាប់'
-                    : 'Open Link'
-              }}
-              ↗
-            </a>
-            <a
-              v-if="activeEvent.facebookUrl"
-              :href="activeEvent.facebookUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="pm-ext-btn"
-            >
-              {{ isKhmer ? 'ទស្សនាវីដេអូលើ Facebook' : 'Watch on Facebook' }} ↗
-            </a>
-            <a
-              v-if="activeEvent.tiktokUrl"
-              :href="activeEvent.tiktokUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="pm-ext-btn"
-            >
-              {{ isKhmer ? 'ទស្សនាលើ TikTok' : 'Watch on TikTok' }} ↗
-            </a>
-          </div>
+            <!-- LEFT: BRAND TAG + VERTICAL ACCENT LINE TEXT BLOCK -->
+            <div class="pm-row-copy">
+              <div class="pm-row-top">
+                <span class="pm-row-tag">
+                  {{ t(ev.badge) || (isKhmer ? 'ព័ត៌មាន' : 'Press') }}
+                </span>
+                <span v-if="ev.photos.length > 1" class="pm-row-photos">
+                  {{
+                    isKhmer
+                      ? `${ev.photos.length} រូបភាព`
+                      : `${ev.photos.length} Photos`
+                  }}
+                </span>
+              </div>
+
+              <div class="pm-row-accent-block">
+                <span class="pm-row-date">{{ t(ev.dateLabel) }}</span>
+                <h3 class="pm-row-title">{{ t(ev.title) }}</h3>
+                <p class="pm-row-excerpt">{{ summaryExcerpt(ev) }}</p>
+                <span class="pm-row-more">
+                  <span>{{ isKhmer ? 'អានសេចក្ដីប្រកាសពេញ' : 'Read Full Press Release' }}</span>
+                  <span class="pm-row-arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- RIGHT: LARGE CLEAN UNOBSTRUCTED PHOTOGRAPH -->
+            <div class="pm-row-media">
+              <img
+                v-if="ev.cover"
+                :src="ev.cover"
+                :alt="t(ev.title)"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </RouterLink>
         </div>
 
-        <button
-          v-if="activeEvent.cover"
-          type="button"
-          class="pm-hero-photo"
-          :aria-label="t(activeEvent.title)"
-          @click="openPhoto(0)"
-        >
-          <img
-            :src="activeEvent.cover"
-            :alt="t(activeEvent.title)"
-            loading="eager"
-            decoding="async"
-          />
-          <div class="pm-scrim" aria-hidden="true"></div>
-          <span class="pm-count-badge" aria-hidden="true">
-            {{
-              isKhmer
-                ? `${activeEvent.photos.length} រូបភាព`
-                : `${activeEvent.photos.length} ${activeEvent.photos.length === 1 ? 'Photo' : 'Photos'}`
-            }}
-          </span>
-          <span class="pm-zoom-chip" aria-hidden="true">
-            {{ isKhmer ? 'ពង្រីក' : 'View' }}
-          </span>
-        </button>
-      </div>
-
-      <!-- SELECTED STORY PHOTO GALLERY -->
-      <div v-if="activeEvent.photos.length > 1" class="pm-story-gallery">
-        <div class="pm-sub-head">
-          <h4>
-            {{ isKhmer ? 'វិចិត្រសាលរូបភាពព្រឹត្តិការណ៍' : 'Event Photo Gallery' }}
-          </h4>
-          <span>
-            {{
-              isKhmer
-                ? `${activeEvent.photos.length} រូបភាព · ចុចដើម្បីពង្រីក`
-                : `${activeEvent.photos.length} Photos · Click any photo to expand`
-            }}
-          </span>
-        </div>
-
-        <div class="pm-photo-grid">
+        <div v-if="hiddenCount > 0" class="pm-expand-row">
           <button
-            v-for="(photo, idx) in activeEvent.photos"
-            :key="photo.id"
             type="button"
-            class="pm-photo-tile"
-            :aria-label="`${t(activeEvent.title)} (${idx + 1})`"
-            @click="openPhoto(idx)"
+            class="pm-expand-btn"
+            @click="showAllStories = !showAllStories"
           >
-            <img :src="photo.src" :alt="t(activeEvent.title)" loading="lazy" decoding="async" />
-            <div class="pm-scrim" aria-hidden="true"></div>
-            <span class="pm-zoom-chip" aria-hidden="true">
-              {{ isKhmer ? 'ពង្រីក' : 'View' }}
-            </span>
+            <template v-if="!showAllStories">
+              {{
+                isKhmer
+                  ? `បង្ហាញព័ត៌មានបន្ថែម (+${hiddenCount})`
+                  : `Show ${hiddenCount} More Press Stories`
+              }}
+            </template>
+            <template v-else>
+              {{ isKhmer ? 'បង្ហាញតិចវិញ' : 'Show Fewer Stories' }}
+            </template>
           </button>
         </div>
       </div>
-    </article>
-
-    <!-- 3. ALL 18 PRESS STORIES MAGAZINE ARCHIVE -->
-    <section class="pm-archive">
-      <div class="pm-archive-head">
-        <div>
-          <span class="pm-kicker">
-            {{ isKhmer ? 'បណ្ណសារព័ត៌មានទាំងអស់' : 'Complete Press Archive' }}
-          </span>
-          <h3>
-            {{
-              isKhmer
-                ? 'ស្វែងយល់ព្រឹត្តិការណ៍ និងសេចក្ដីប្រកាសព័ត៌មានទាំង ១៨'
-                : 'Explore All 18 Press Releases & Events'
-            }}
-          </h3>
-        </div>
-      </div>
-
-      <div class="pm-archive-grid">
-        <button
-          v-for="ev in pressMainEvents"
-          :key="ev.id"
-          type="button"
-          class="pm-card"
-          :class="{ 'is-current': ev.id === activeEvent?.id }"
-          @click="selectEvent(ev.id, true)"
-        >
-          <div class="pm-card-media">
-            <img :src="ev.cover" :alt="t(ev.title)" loading="lazy" decoding="async" />
-            <span class="pm-card-photos">
-              {{
-                isKhmer
-                  ? `${ev.photos.length} រូប`
-                  : `${ev.photos.length} ${ev.photos.length === 1 ? 'Photo' : 'Photos'}`
-              }}
-            </span>
-          </div>
-
-          <div class="pm-card-body">
-            <div class="pm-card-meta">
-              <span>{{ t(ev.tabLabel) }}</span>
-              <span v-if="t(ev.badge)" class="pm-card-dot">·</span>
-              <span v-if="t(ev.badge)" class="pm-card-tag">{{ t(ev.badge) }}</span>
-            </div>
-            <h4>{{ t(ev.title) }}</h4>
-            <p>{{ summaryExcerpt(ev) }}</p>
-            <span class="pm-card-cta">
-              {{
-                ev.id === activeEvent?.id
-                  ? isKhmer
-                    ? 'កំពុងបង្ហាញខាងលើ'
-                    : 'Currently Viewing'
-                  : isKhmer
-                    ? 'អានព័ត៌មាន និងមើលរូបភាព →'
-                    : 'Read Story & Gallery →'
-              }}
-            </span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <BaseVerticalImageViewer
-      :open="viewerOpen"
-      :items="viewerItems"
-      :initial-index="viewerIndex"
-      :title="activeEvent ? t(activeEvent.title) : ''"
-      @close="viewerOpen = false"
-      @update:index="viewerIndex = $event"
-    />
+    </Transition>
   </div>
 </template>
 
@@ -327,548 +227,403 @@ function summaryExcerpt(ev) {
   gap: 28px;
 }
 
-/* HEADER */
-.pm-ribbon-head {
+/* 1. EDITORIAL HEADER */
+.pm-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 18px 28px;
   flex-wrap: wrap;
 }
 
-.pm-kicker {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8c6623;
-  margin-bottom: 5px;
-}
-
-html[lang='km'] .pm-kicker {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.88rem;
-}
-
-.pm-ribbon-head h2,
-.pm-archive-head h3 {
-  font-size: clamp(1.38rem, 2.5vw, 1.98rem);
-  color: #481d29;
-  line-height: 1.3;
-}
-
-html[lang='km'] .pm-ribbon-head h2,
-html[lang='km'] .pm-archive-head h3 {
-  line-height: 1.54;
-}
-
-.pm-total-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: #faf6ee;
-  border: 1px solid #e4d8c1;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #8c6623;
-}
-
-/* HORIZONTAL TIMELINE RIBBON */
-.pm-timeline-strip {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 4px 2px 10px;
-  scrollbar-width: thin;
-  scrollbar-color: #d6c5a5 transparent;
-  -webkit-overflow-scrolling: touch;
-}
-
-.pm-pill {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 10px 15px;
-  border-radius: 12px;
-  border: 1px solid #e6dcc8;
-  background-color: #faf6ee;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.pm-pill:hover {
-  border-color: #c8a256;
-  transform: translateY(-1px);
-}
-
-.pm-pill.is-active {
-  background-color: #481d29;
-  border-color: #481d29;
-  box-shadow: 0 10px 24px rgba(72, 29, 41, 0.16);
-}
-
-.pm-pill-date {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #481d29;
-  white-space: nowrap;
-}
-
-.pm-pill.is-active .pm-pill-date {
-  color: #ffffff;
-}
-
-.pm-pill-badge {
-  font-size: 0.72rem;
+.pm-head h2 {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.48rem, 2.6vw, 2.15rem);
   font-weight: 600;
-  color: #8c6623;
+  color: #481d29;
+  line-height: 1.26;
+  margin: 8px 0 0;
+}
+
+html[lang='km'] .pm-head h2 {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.22rem, 2.2vw, 1.72rem);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.pm-head-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(166, 124, 53, 0.32);
+}
+
+.pm-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #481d29;
+}
+
+.pm-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8a6424;
   white-space: nowrap;
 }
 
-.pm-pill.is-active .pm-pill-badge {
-  color: #e4c17a;
+/* 2. SINGLE-ROW MONTH FILTER TABS */
+.pm-month-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 32px);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* FEATURED STAGE */
-.pm-stage {
+.pm-month-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.pm-month-tab {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0 14px;
+  border: none;
+  background: transparent;
+  color: #6b5c61;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.pm-month-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: #a67c35;
+  transform: scaleX(0);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-month-tab:hover {
+  color: #481d29;
+}
+
+.pm-month-tab.is-active {
+  color: #481d29;
+  font-weight: 700;
+}
+
+.pm-month-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.pm-tab-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8a6424;
+}
+
+/* 3. OCIC-STYLE HORIZONTAL EDITORIAL PRESS LIST */
+.pm-list-wrap {
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: clamp(22px, 3.2vw, 36px);
-  border-radius: 20px;
-  border: 1px solid #e6dcc8;
-  background: linear-gradient(180deg, #fcfaf5 0%, #ffffff 100%);
-  box-shadow: 0 16px 40px rgba(72, 29, 41, 0.06);
 }
 
-.pm-stage-split {
+.pm-editorial-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pm-story-row {
   display: grid;
-  grid-template-columns: 1.08fr 0.95fr;
-  gap: clamp(24px, 3.8vw, 48px);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(28px, 4.8vw, 64px);
+  align-items: stretch;
+  padding: clamp(32px, 4.5vw, 52px) 0;
+  border-bottom: 1px solid rgba(166, 124, 53, 0.22);
+  color: inherit;
+  text-decoration: none;
 }
 
-.pm-stage-copy {
+.pm-story-row:first-child {
+  padding-top: 10px;
+}
+
+.pm-story-row:last-child {
+  border-bottom: none;
+  padding-bottom: 12px;
+}
+
+.pm-row-copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 2px 0;
 }
 
-.pm-meta-row {
+.pm-row-top {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-}
-
-.pm-date-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background-color: #481d29;
-  color: #faf6ee;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.pm-cat-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background-color: #f4ead6;
-  border: 1px solid #e2cfa9;
-  color: #7f5a1b;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.pm-stage-copy h3 {
-  font-size: clamp(1.32rem, 2.3vw, 1.85rem);
-  color: #481d29;
-  line-height: 1.34;
-}
-
-html[lang='km'] .pm-stage-copy h3 {
-  font-size: clamp(1.18rem, 2vw, 1.58rem);
-  line-height: 1.62;
-}
-
-.pm-paragraphs {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pm-paragraphs p {
-  font-size: 0.94rem;
-  color: #473b40;
-  line-height: 1.86;
-}
-
-html[lang='km'] .pm-paragraphs p {
-  line-height: 1.98;
-}
-
-.pm-ext-actions {
-  margin-top: 6px;
-  display: flex;
+  gap: 14px;
   flex-wrap: wrap;
-  gap: 10px;
 }
 
-.pm-ext-btn {
+.pm-row-tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid #d9c8a7;
-  background-color: #faf6ee;
-  color: #481d29;
-  font-size: 0.82rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.pm-ext-btn:hover {
-  border-color: #481d29;
+  justify-content: center;
+  min-width: 96px;
+  padding: 6px 18px;
+  border-radius: 3px;
   background-color: #481d29;
-  color: #ffffff;
-}
-
-.pm-ext-btn.is-primary {
-  background-color: #481d29;
-  border-color: #481d29;
-  color: #faf6ee;
-}
-
-.pm-ext-btn.is-primary:hover {
-  background-color: #662a3b;
-}
-
-/* HERO PHOTO IN STAGE */
-.pm-hero-photo {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  padding: 0;
-  border-radius: 16px;
-  border: 1px solid #e4d9c4;
-  overflow: hidden;
-  background-color: #f3ede2;
-  cursor: pointer;
-  box-shadow: 0 14px 34px rgba(72, 29, 41, 0.1);
-}
-
-.pm-hero-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pm-hero-photo:hover img {
-  transform: scale(1.04);
-}
-
-.pm-count-badge {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #f6e7c5;
-  font-size: 0.74rem;
+  color: #f3dc9f;
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.22s ease;
 }
 
-/* SELECTED STORY GALLERY */
-.pm-story-gallery {
-  padding-top: 24px;
-  border-top: 1px solid #ece3d2;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.pm-sub-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.pm-sub-head h4 {
-  font-size: 1.08rem;
-  color: #481d29;
-}
-
-.pm-sub-head span {
+html[lang='km'] .pm-row-tag {
+  letter-spacing: 0;
+  text-transform: none;
   font-size: 0.8rem;
-  color: #8c6623;
   font-weight: 600;
 }
 
-.pm-photo-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+.pm-story-row:hover .pm-row-tag {
+  background-color: #5e2737;
 }
 
-.pm-photo-tile {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  padding: 0;
-  border: 1px solid #e6dcc8;
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: #f3ede2;
-  cursor: pointer;
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+.pm-row-photos {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8a6424;
 }
 
-.pm-photo-tile:hover {
-  transform: translateY(-3px);
-  border-color: #c8a256;
-  box-shadow: 0 10px 24px rgba(72, 29, 41, 0.12);
-}
-
-.pm-photo-tile img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pm-photo-tile:hover img {
-  transform: scale(1.05);
-}
-
-.pm-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(36, 13, 21, 0.38) 100%);
-  opacity: 0;
-  transition: opacity 0.24s ease;
-  pointer-events: none;
-}
-
-.pm-hero-photo:hover .pm-scrim,
-.pm-photo-tile:hover .pm-scrim {
-  opacity: 1;
-}
-
-.pm-zoom-chip {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.pm-hero-photo:hover .pm-zoom-chip,
-.pm-photo-tile:hover .pm-zoom-chip {
-  background: #a67c35;
-  color: #1f0e14;
-}
-
-/* ARCHIVE GRID (ALL 18 STORIES) */
-.pm-archive {
-  margin-top: 24px;
+.pm-row-accent-block {
+  margin: auto 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2.5px solid #a67c35;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 10px;
+  transition: border-color 0.25s ease;
 }
 
-.pm-archive-head {
-  padding-bottom: 14px;
-  border-bottom: 1px solid #ece3d2;
+.pm-story-row:hover .pm-row-accent-block {
+  border-left-color: #481d29;
 }
 
-.pm-archive-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+.pm-row-date {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #8a6424;
 }
 
-.pm-card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: 0;
-  border-radius: 16px;
-  border: 1px solid #e8dfd0;
-  background-color: #ffffff;
-  overflow: hidden;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(72, 29, 41, 0.05);
-  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+.pm-row-title {
+  margin: 0;
+  font-family: var(--font-display-en);
+  font-size: clamp(1.26rem, 2vw, 1.62rem);
+  font-weight: 600;
+  color: #272024;
+  line-height: 1.32;
+  transition: color 0.22s ease;
 }
 
-.pm-card:hover {
-  transform: translateY(-4px);
-  border-color: #c8a256;
-  box-shadow: 0 16px 34px rgba(72, 29, 41, 0.12);
+html[lang='km'] .pm-row-title {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.75vw, 1.4rem);
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
-.pm-card.is-current {
-  border-color: #481d29;
-  box-shadow: 0 0 0 2px rgba(72, 29, 41, 0.15), 0 14px 30px rgba(72, 29, 41, 0.11);
-}
-
-.pm-card-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background-color: #f3ede2;
-}
-
-.pm-card-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pm-card:hover .pm-card-media img {
-  transform: scale(1.05);
-}
-
-.pm-card-photos {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #f6e7c5;
-  font-size: 0.71rem;
-  font-weight: 700;
-}
-
-.pm-card-body {
-  padding: 16px 18px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-
-.pm-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #8c6623;
-}
-
-.pm-card-dot {
-  opacity: 0.55;
-}
-
-.pm-card-body h4 {
-  font-size: 1rem;
+.pm-story-row:hover .pm-row-title {
   color: #481d29;
-  line-height: 1.44;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-html[lang='km'] .pm-card-body h4 {
-  line-height: 1.66;
-}
-
-.pm-card-body p {
-  font-size: 0.86rem;
-  color: #55484d;
-  line-height: 1.68;
+.pm-row-excerpt {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: #52464c;
+  line-height: 1.82;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-html[lang='km'] .pm-card-body p {
-  line-height: 1.84;
+html[lang='km'] .pm-row-excerpt {
+  font-size: 0.92rem;
+  line-height: 1.94;
+  text-align: left;
 }
 
-.pm-card-cta {
-  margin-top: auto;
-  padding-top: 6px;
-  font-size: 0.8rem;
+.pm-row-more {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
   font-weight: 700;
+  color: #8a6424;
+  transition: color 0.22s ease;
+}
+
+.pm-row-arrow {
+  transition: transform 0.22s ease;
+}
+
+.pm-story-row:hover .pm-row-more {
   color: #481d29;
 }
 
-.pm-card.is-current .pm-card-cta {
-  color: #8c6623;
+.pm-story-row:hover .pm-row-arrow {
+  transform: translateX(4px);
 }
 
-@media (max-width: 1024px) {
-  .pm-photo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .pm-archive-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.pm-row-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 14px 36px rgba(38, 11, 20, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (max-width: 860px) {
-  .pm-stage-split {
+.pm-story-row:hover .pm-row-media {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(38, 11, 20, 0.16);
+}
+
+.pm-row-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-story-row:hover .pm-row-media img {
+  transform: scale(1.04);
+}
+
+.pm-expand-row {
+  display: flex;
+  justify-content: center;
+}
+
+.pm-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 30px;
+  border-radius: 999px;
+  border: none;
+  background: var(--card-surface);
+  color: #481d29;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease,
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.pm-expand-btn:hover {
+  background: #481d29;
+  color: #e8ca89;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(72, 29, 41, 0.22);
+}
+
+/* Transitions */
+.pm-fade-enter-active {
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-fade-leave-active {
+  transition: opacity 0.14s ease;
+}
+
+.pm-fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.pm-fade-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .pm-story-row {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
+    padding: 28px 0;
   }
 
-  .pm-hero-photo {
+  .pm-row-media {
     order: -1;
+  }
+
+  .pm-row-copy {
+    gap: 16px;
+  }
+
+  .pm-head-stat {
+    padding-left: 0;
+    border-left: none;
   }
 }
 
 @media (max-width: 640px) {
-  .pm-stage {
-    padding: 18px;
-    border-radius: 16px;
-  }
-
-  .pm-photo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .pm-archive-grid {
-    grid-template-columns: 1fr;
+  .pm-story-row {
     gap: 16px;
+    padding: 22px 0;
+  }
+
+  .pm-row-copy {
+    gap: 12px;
+  }
+
+  .pm-row-accent-block {
+    padding-left: 13px;
+  }
+
+  .pm-row-media {
+    border-radius: 11px;
+  }
+
+  .pm-expand-btn {
+    width: 100%;
   }
 }
 </style>

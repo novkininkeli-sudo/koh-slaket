@@ -479,32 +479,32 @@ html[lang='km'] .bvv-eyebrow {
 
 @media (max-width: 768px) {
   .bvv-topbar {
-    padding: 12px 14px;
+    padding: max(12px, env(safe-area-inset-top)) 14px 12px;
   }
 
   .bvv-slide {
-    padding: 68px 14px 64px;
+    padding: calc(64px + env(safe-area-inset-top)) 12px calc(68px + env(safe-area-inset-bottom));
   }
 
   .bvv-img {
     max-width: 96vw;
-    max-height: calc(100dvh - 138px);
+    max-height: calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     border-radius: 8px;
   }
 
   .bvv-vertical-nav {
     right: 12px;
     top: auto;
-    bottom: 18px;
+    bottom: max(18px, env(safe-area-inset-bottom));
     transform: none;
     flex-direction: row;
-    padding: 5px 8px;
-    gap: 8px;
+    padding: 6px 10px;
+    gap: 10px;
   }
 
   .bvv-vbtn {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
   }
 
   .bvv-scroll-hint {

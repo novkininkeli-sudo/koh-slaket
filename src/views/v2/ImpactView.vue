@@ -43,6 +43,7 @@ watchEffect(() => {
         <img
           :src="activePillar?.image || impactPillars[impactPillars.length - 1].image"
           :alt="activePillar ? t(activePillar.title) : 'Koh Slaket Impact'"
+          :style="{ objectPosition: activePillar?.heroPosition || 'center 60%' }"
         />
         <div class="page-hero-scrim"></div>
       </div>
@@ -121,7 +122,12 @@ watchEffect(() => {
             </div>
 
             <div class="impact-split-media" data-reveal="media">
-              <img :src="item.image" :alt="t(item.title)" loading="lazy" />
+              <img
+                :src="item.image"
+                :alt="t(item.title)"
+                :style="{ objectPosition: item.heroPosition || 'center center' }"
+                loading="lazy"
+              />
             </div>
           </article>
         </div>
@@ -133,6 +139,10 @@ watchEffect(() => {
 <style scoped>
 .impact-page {
   overflow-x: clip;
+}
+
+.impact-page .page-hero.has-photo {
+  min-height: clamp(360px, 42vw, 540px);
 }
 
 .bg-white {
@@ -238,12 +248,16 @@ watchEffect(() => {
 }
 
 @media (max-width: 768px) {
+  .impact-page .page-hero.has-photo {
+    min-height: clamp(270px, 44svh, 355px);
+  }
+
   .filter-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin-bottom: 34px;
+    margin-bottom: 28px;
     padding-bottom: 4px;
   }
 
@@ -254,6 +268,16 @@ watchEffect(() => {
   .f-pill {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .impact-splits {
+    gap: 36px;
+  }
+
+  .impact-split-row + .impact-split-row {
+    padding-top: 36px;
   }
 }
 </style>

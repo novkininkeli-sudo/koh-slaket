@@ -10,8 +10,14 @@ const { isKhmer, t, lp } = useSiteLocale()
 const viewerOpen = ref(false)
 const viewerIndex = ref(0)
 
-const featuredPhotos = computed(() => communityPhotos.slice(0, 2))
-const gridPhotos = computed(() => communityPhotos.slice(2))
+const leadPhoto = computed(() => communityPhotos[0] || null)
+/* 7 remaining photos laid out as 3 featured (span 4) + 4 companion (span 3) = zero orphans */
+const topGalleryEntries = computed(() =>
+  communityPhotos.slice(1, 4).map((photo, i) => ({ photo, index: i + 1 })),
+)
+const bottomGalleryEntries = computed(() =>
+  communityPhotos.slice(4).map((photo, i) => ({ photo, index: i + 4 })),
+)
 
 const viewerItems = computed(() =>
   communityPhotos.map((photo) => ({
@@ -31,13 +37,13 @@ function openPhoto(idx) {
 
 <template>
   <div class="cm-wrap">
-    <!-- 1. CLEAN EDITORIAL INTRO -->
-    <section class="cm-intro">
-      <div class="cm-intro-copy">
+    <!-- 1. BALANCED 50/50 OUR-STORY EDITORIAL SPLIT -->
+    <section class="cm-intro-split">
+      <article class="cm-intro-copy">
         <span class="eyebrow">
           {{ isKhmer ? 'សហគមន៍ និងសហគ្រិនភាពក្នុងស្រុក' : 'Community & Local Enterprise' }}
         </span>
-        <h2>
+        <h2 class="cm-heading">
           {{
             isKhmer
               ? 'ការជួបជុំសហគមន៍ ផលិតផលខ្មែរ និងការរីកចម្រើនរួមគ្នា'
@@ -60,18 +66,50 @@ function openPhoto(idx) {
         </p>
 
         <div class="cm-actions">
-          <RouterLink :to="lp('/partnerships/government-culture')" class="cm-link">
-            {{ isKhmer ? 'សហការជាដៃគូសហគមន៍ និងវប្បធម៌' : 'Partner on Community & Culture' }} →
+          <RouterLink :to="lp('/partnerships/government-culture')" class="btn cm-btn-primary">
+            <span>{{ isKhmer ? 'សហការជាដៃគូសហគមន៍ និងវប្បធម៌' : 'Partner on Community & Culture' }}</span>
+            <span class="cm-btn-arrow" aria-hidden="true">→</span>
           </RouterLink>
+
+          <button type="button" class="cm-link-secondary" @click="openPhoto(0)">
+            <span>
+              {{
+                isKhmer
+                  ? `មើលរូបភាពទាំង ${communityPhotos.length}`
+                  : `Explore All ${communityPhotos.length} Photos`
+              }}
+            </span>
+            <span class="cm-link-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
+      </article>
+
+      <div v-if="leadPhoto" class="cm-lead-col">
+        <button
+          type="button"
+          class="cm-lead-card"
+          :aria-label="t(leadPhoto.caption)"
+          @click="openPhoto(0)"
+        >
+          <img :src="leadPhoto.src" :alt="t(leadPhoto.caption)" loading="eager" decoding="async" />
+          <span class="cm-hover-veil" aria-hidden="true"></span>
+          <span class="cm-hover-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M9 21H3v-6" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+            </svg>
+          </span>
+        </button>
       </div>
     </section>
 
-    <!-- 2. CURATED 3:2 GALLERY (2 FEATURED + 6 GRID = ZERO CROPPING, ZERO ORPHANS) -->
+    <!-- 2. BORDERLESS CHAMPAGNE-GOLD COMMUNITY GALLERY -->
     <section class="cm-gallery-sec">
-      <div class="cm-gallery-head">
+      <header class="cm-gallery-head">
         <div>
-          <span class="cm-kicker">
+          <span class="eyebrow">
             {{ isKhmer ? 'វិចិត្រសាលសហគមន៍' : 'Community Moments' }}
           </span>
           <h3>
@@ -82,54 +120,64 @@ function openPhoto(idx) {
             }}
           </h3>
         </div>
-        <span class="cm-photo-count">
-          {{
-            isKhmer
-              ? `${communityPhotos.length} រូបភាព`
-              : `${communityPhotos.length} Photos`
-          }}
-        </span>
-      </div>
 
-      <!-- Top 2 Featured Highlight Frames -->
-      <div class="cm-featured-row">
+        <div class="cm-gallery-stat">
+          <span class="cm-stat-num">{{ communityPhotos.length }}</span>
+          <span class="cm-stat-label">
+            {{ isKhmer ? 'រូបភាពផ្លូវការ' : 'Official Photos' }}
+          </span>
+        </div>
+      </header>
+
+      <!-- Top 3 Larger Champagne-Gold Cards -->
+      <div class="cm-grid-3">
         <button
-          v-for="(photo, idx) in featuredPhotos"
-          :key="photo.id"
+          v-for="entry in topGalleryEntries"
+          :key="entry.photo.id"
           type="button"
-          class="cm-tile cm-tile-featured"
-          :aria-label="t(photo.caption)"
-          @click="openPhoto(idx)"
+          class="cm-card"
+          :aria-label="t(entry.photo.caption)"
+          @click="openPhoto(entry.index)"
         >
           <div class="cm-frame">
-            <img :src="photo.src" :alt="t(photo.caption)" loading="eager" decoding="async" />
-            <div class="cm-scrim" aria-hidden="true"></div>
-            <span class="cm-zoom-chip" aria-hidden="true">
-              {{ isKhmer ? 'ពង្រីក' : 'View' }}
+            <img :src="entry.photo.src" :alt="t(entry.photo.caption)" loading="lazy" decoding="async" />
+            <span class="cm-hover-veil" aria-hidden="true"></span>
+            <span class="cm-hover-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6" />
+                <path d="M9 21H3v-6" />
+                <path d="M21 3l-7 7" />
+                <path d="M3 21l7-7" />
+              </svg>
             </span>
           </div>
-          <p class="cm-caption">{{ t(photo.caption) }}</p>
+          <p class="cm-caption">{{ t(entry.photo.caption) }}</p>
         </button>
       </div>
 
-      <!-- 6-Photo Balanced Grid (3x2 desktop, 2x3 tablet/mobile) -->
-      <div class="cm-grid">
+      <!-- Bottom 4 Companion Cards (Full Row, Zero Orphans) -->
+      <div v-if="bottomGalleryEntries.length" class="cm-grid-4">
         <button
-          v-for="(photo, idx) in gridPhotos"
-          :key="photo.id"
+          v-for="entry in bottomGalleryEntries"
+          :key="entry.photo.id"
           type="button"
-          class="cm-tile"
-          :aria-label="t(photo.caption)"
-          @click="openPhoto(idx + 2)"
+          class="cm-card"
+          :aria-label="t(entry.photo.caption)"
+          @click="openPhoto(entry.index)"
         >
           <div class="cm-frame">
-            <img :src="photo.src" :alt="t(photo.caption)" loading="lazy" decoding="async" />
-            <div class="cm-scrim" aria-hidden="true"></div>
-            <span class="cm-zoom-chip" aria-hidden="true">
-              {{ isKhmer ? 'ពង្រីក' : 'View' }}
+            <img :src="entry.photo.src" :alt="t(entry.photo.caption)" loading="lazy" decoding="async" />
+            <span class="cm-hover-veil" aria-hidden="true"></span>
+            <span class="cm-hover-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6" />
+                <path d="M9 21H3v-6" />
+                <path d="M21 3l-7 7" />
+                <path d="M3 21l7-7" />
+              </svg>
             </span>
           </div>
-          <p class="cm-caption">{{ t(photo.caption) }}</p>
+          <p class="cm-caption">{{ t(entry.photo.caption) }}</p>
         </button>
       </div>
     </section>
@@ -149,147 +197,286 @@ function openPhoto(idx) {
 .cm-wrap {
   display: flex;
   flex-direction: column;
-  gap: 52px;
+  gap: clamp(52px, 6.5vw, 80px);
 }
 
-.cm-intro {
-  max-width: 820px;
+/* 1. BALANCED 50/50 EDITORIAL SPLIT */
+.cm-intro-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.06fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
 }
 
 .cm-intro-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
 }
 
-.cm-intro-copy h2 {
-  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+.cm-heading {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.7rem, 2.85vw, 2.38rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.28;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  margin: 0;
 }
 
-html[lang='km'] .cm-intro-copy h2 {
-  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
-  line-height: 1.54;
+html[lang='km'] .cm-heading {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.28rem, 2.2vw, 1.82rem);
+  line-height: 1.58;
+  letter-spacing: 0;
 }
 
 .cm-lead {
-  font-weight: 700;
   font-size: 0.98rem;
-  color: #7f5a1b;
-  line-height: 1.78;
+  font-weight: 600;
+  color: #8a6424;
+  line-height: 1.74;
+  margin: 0;
+}
+
+html[lang='km'] .cm-lead {
+  font-size: 0.94rem;
+  line-height: 1.88;
 }
 
 .cm-body {
   font-size: 0.96rem;
-  color: #4a3d42;
+  color: #3f2b32;
   line-height: 1.9;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  margin: 0;
 }
 
 html[lang='km'] .cm-body {
-  line-height: 2;
+  font-size: 0.95rem;
+  line-height: 1.98;
+  text-align: left;
 }
 
 .cm-actions {
-  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 8px;
 }
 
-.cm-link {
-  font-size: 0.88rem;
-  font-weight: 700;
+.cm-btn-primary {
+  min-height: 44px;
+  padding: 10px 24px;
+  background-color: #481d29;
+  color: #f3dc9f;
+  border: 1px solid rgba(226, 190, 118, 0.36);
+  box-shadow: 0 10px 24px rgba(72, 29, 41, 0.18);
+  font-size: 0.86rem;
+}
+
+html[lang='km'] .cm-btn-primary {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cm-btn-primary:hover {
+  background-color: #5e2737;
+  border-color: #c69a4a;
+  color: #fff6e0;
+  box-shadow: 0 14px 30px rgba(72, 29, 41, 0.24);
+}
+
+.cm-btn-arrow {
+  transition: transform 0.22s ease;
+}
+
+.cm-btn-primary:hover .cm-btn-arrow {
+  transform: translateX(3px);
+}
+
+.cm-link-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border: none;
+  background: transparent;
   color: #481d29;
-  transition: color 0.2s ease;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.22s ease;
 }
 
-.cm-link:hover {
-  color: #8c6623;
+html[lang='km'] .cm-link-secondary {
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-/* GALLERY */
+.cm-link-secondary::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1.5px;
+  background: rgba(166, 124, 53, 0.55);
+  transition: background-color 0.22s ease;
+}
+
+.cm-link-secondary:hover {
+  color: #8a6424;
+}
+
+.cm-link-secondary:hover::after {
+  background: #a67c35;
+}
+
+.cm-link-arrow {
+  color: #a67c35;
+  transition: transform 0.22s ease;
+}
+
+.cm-link-secondary:hover .cm-link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Lead Photo */
+.cm-lead-col {
+  width: 100%;
+}
+
+.cm-lead-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 20px 48px rgba(38, 11, 20, 0.15);
+  cursor: pointer;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-lead-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 56px rgba(38, 11, 20, 0.21);
+}
+
+.cm-lead-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-lead-card:hover img {
+  transform: scale(1.04);
+}
+
+/* 2. GALLERY */
 .cm-gallery-sec {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
 }
 
 .cm-gallery-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 18px 28px;
   flex-wrap: wrap;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #ece3d2;
-}
-
-.cm-kicker {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8c6623;
-  margin-bottom: 4px;
-}
-
-html[lang='km'] .cm-kicker {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.88rem;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .cm-gallery-head h3 {
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-family: var(--font-display-en);
+  font-size: clamp(1.32rem, 2.3vw, 1.85rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.32;
+  line-height: 1.3;
+  margin: 8px 0 0;
 }
 
 html[lang='km'] .cm-gallery-head h3 {
-  line-height: 1.54;
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.14rem, 2.1vw, 1.56rem);
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
-.cm-photo-count {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: #faf6ee;
-  border: 1px solid #e4d8c1;
-  font-size: 0.82rem;
+.cm-gallery-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(166, 124, 53, 0.32);
+}
+
+.cm-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 1.75rem;
   font-weight: 700;
-  color: #8c6623;
+  line-height: 1;
+  color: #481d29;
 }
 
-.cm-featured-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+.cm-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8a6424;
+  white-space: nowrap;
 }
 
-.cm-grid {
+.cm-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
-.cm-tile {
+.cm-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cm-card {
   display: flex;
   flex-direction: column;
   width: 100%;
   padding: 0;
-  border-radius: 16px;
-  border: 1px solid #e8dfd0;
-  background-color: #ffffff;
+  border: none;
+  border-radius: 14px;
   overflow: hidden;
+  background: var(--card-surface);
+  box-shadow: var(--shadow-soft);
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(72, 29, 41, 0.05);
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cm-tile:hover {
+.cm-card:hover {
   transform: translateY(-4px);
-  border-color: #c8a256;
-  box-shadow: 0 16px 34px rgba(72, 29, 41, 0.12);
+  box-shadow: var(--shadow-hover);
 }
 
 .cm-frame {
@@ -297,7 +484,7 @@ html[lang='km'] .cm-gallery-head h3 {
   width: 100%;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background-color: #f3ede2;
+  background: var(--card-surface-solid, #f3e8d2);
 }
 
 .cm-frame img {
@@ -306,74 +493,115 @@ html[lang='km'] .cm-gallery-head h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 22%;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cm-tile:hover .cm-frame img {
+.cm-card:hover .cm-frame img {
   transform: scale(1.045);
 }
 
-.cm-scrim {
+.cm-caption {
+  margin: 0;
+  padding: 13px 16px 15px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #481d29;
+  line-height: 1.56;
+}
+
+html[lang='km'] .cm-caption {
+  font-size: 0.84rem;
+  line-height: 1.74;
+}
+
+.cm-hover-veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(36, 13, 21, 0.4) 100%);
+  background: linear-gradient(180deg, transparent 58%, rgba(42, 14, 24, 0.36) 100%);
   opacity: 0;
   transition: opacity 0.28s ease;
   pointer-events: none;
 }
 
-.cm-tile:hover .cm-scrim {
+.cm-lead-card:hover .cm-hover-veil,
+.cm-lead-card:focus-visible .cm-hover-veil,
+.cm-card:hover .cm-hover-veil,
+.cm-card:focus-visible .cm-hover-veil {
   opacity: 1;
 }
 
-.cm-zoom-chip {
+.cm-hover-icon {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(72, 29, 41, 0.86);
+  color: #e8ca89;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
-.cm-tile:hover .cm-zoom-chip {
-  background: #a67c35;
-  color: #1f0e14;
+.cm-lead-card:hover .cm-hover-icon,
+.cm-lead-card:focus-visible .cm-hover-icon,
+.cm-card:hover .cm-hover-icon,
+.cm-card:focus-visible .cm-hover-icon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
-.cm-caption {
-  padding: 13px 16px 15px;
-  font-size: 0.87rem;
-  color: #4a3d42;
-  line-height: 1.62;
-  background-color: #ffffff;
-}
+@media (max-width: 960px) {
+  .cm-intro-split {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
 
-html[lang='km'] .cm-caption {
-  line-height: 1.82;
-}
+  .cm-lead-col {
+    order: -1;
+  }
 
-@media (max-width: 980px) {
-  .cm-grid {
+  .cm-grid-3,
+  .cm-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+  }
+
+  .cm-gallery-stat {
+    padding-left: 0;
+    border-left: none;
   }
 }
 
-@media (max-width: 680px) {
-  .cm-wrap {
-    gap: 38px;
-  }
-
-  .cm-featured-row,
-  .cm-grid {
+@media (max-width: 640px) {
+  .cm-grid-3,
+  .cm-grid-4 {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .cm-actions {
+    width: 100%;
+  }
+
+  .cm-btn-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-lead-card,
+  .cm-lead-card img,
+  .cm-card,
+  .cm-frame img {
+    transition: none;
   }
 }
 </style>

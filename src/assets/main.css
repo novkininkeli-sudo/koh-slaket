@@ -582,29 +582,95 @@ html[lang='km'] :is(
 
 @media (max-width: 768px) {
   .container {
-    padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
   }
 
   .section {
-    padding: 58px 0;
+    padding: 48px 0;
   }
 
   .page-hero {
-    padding: 34px 0 38px;
+    padding: 36px 0 34px;
+  }
+
+  .page-hero.has-photo {
+    min-height: clamp(275px, 44svh, 360px);
+    padding: 48px 0 32px;
+  }
+
+  .page-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(32, 12, 18, 0.38) 0%,
+      rgba(30, 11, 17, 0.64) 44%,
+      rgba(22, 8, 13, 0.9) 100%
+    );
+  }
+
+  .page-hero-inner {
+    text-shadow: 0 2px 16px rgba(12, 4, 8, 0.85), 0 1px 3px rgba(0, 0, 0, 0.72);
+  }
+
+  .page-hero-inner .btn {
+    text-shadow: none;
+  }
+
+  .page-hero-inner .btn-gold {
+    color: #ffffff;
+    text-shadow: none;
+  }
+
+  .page-hero .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: #f3d697;
+  }
+
+  html[lang='km'] .page-hero .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.52rem, 6.2vw, 2.08rem);
+    line-height: 1.24;
+    margin: 10px 0 12px;
+  }
+
+  html[lang='km'] .page-hero h1 {
+    font-size: clamp(1.22rem, 4.9vw, 1.58rem);
+    line-height: 1.62;
+    text-wrap: normal;
+  }
+
+  .page-hero .lead {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: rgba(255, 250, 242, 0.96);
+  }
+
+  html[lang='km'] .page-hero .lead {
+    font-size: 0.88rem;
+    line-height: 1.84;
   }
 }
 
 @media (max-width: 480px) {
   .container {
-    padding-inline: max(22px, env(safe-area-inset-left)) max(22px, env(safe-area-inset-right));
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
   }
 
   .section {
-    padding: 44px 0;
+    padding: 38px 0;
   }
 
   .page-hero {
-    padding: 28px 0 32px;
+    padding: 30px 0 28px;
+  }
+
+  .page-hero.has-photo {
+    min-height: clamp(255px, 42svh, 330px);
+    padding: 40px 0 28px;
   }
 
   .btn {
@@ -686,13 +752,17 @@ html[lang='km'] .ks-editorial-tab {
 
 @media (max-width: 768px) {
   .ks-editorial-tabs {
-    margin-bottom: 34px;
-    gap: 20px;
+    margin-bottom: 26px;
+    gap: 18px;
+    padding-right: 12px;
   }
 
   .ks-editorial-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
     font-size: 0.86rem;
-    padding-bottom: 12px;
+    padding: 4px 0 10px;
   }
 }
 

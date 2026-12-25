@@ -272,9 +272,32 @@ html[lang='km'] .unit-kicker {
   }
 }
 
+@media (max-width: 768px) {
+  .bu-index-page :deep(.page-hero.has-photo),
+  .bu-index-page .page-hero.has-photo {
+    min-height: clamp(275px, 44svh, 360px);
+    padding: 46px 0 32px;
+  }
+}
+
 @media (max-width: 480px) {
+  .bu-index-page :deep(.page-hero.has-photo),
+  .bu-index-page .page-hero.has-photo {
+    min-height: clamp(255px, 42svh, 330px);
+    padding: 40px 0 28px;
+  }
+
+  .unit-splits {
+    gap: 36px;
+  }
+
+  .unit-split-row + .unit-split-row {
+    padding-top: 36px;
+  }
+
   .unit-actions {
     width: 100%;
+    gap: 12px;
   }
 
   .unit-actions .btn {

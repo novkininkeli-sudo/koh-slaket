@@ -31,13 +31,13 @@ function openPhoto(idx) {
 
 <template>
   <div class="env-wrap">
-    <!-- 1. EDITORIAL INTRO SPLIT + LEAD NATURE FEATURE -->
+    <!-- 1. BALANCED 50/50 EDITORIAL SPLIT + LEAD NATURE FEATURE -->
     <section class="env-intro-split">
-      <div class="env-intro-copy">
+      <article class="env-intro-copy">
         <span class="eyebrow">
           {{ isKhmer ? 'បរិស្ថាន និងការថែរក្សាធម្មជាតិ' : 'Environment & Natural Stewardship' }}
         </span>
-        <h2>
+        <h2 class="env-heading">
           {{
             isKhmer
               ? 'ធម្មជាតិបៃតង ផ្ទៃទឹក និងស្ថាបត្យកម្មជិតស្និទ្ធធម្មជាតិ'
@@ -60,34 +60,50 @@ function openPhoto(idx) {
         </p>
 
         <div class="env-actions">
-          <RouterLink :to="lp('/partnerships/government-culture')" class="env-link">
-            {{ isKhmer ? 'សហការជាដៃគូបរិស្ថាន និងវប្បធម៌' : 'Partner on Culture & Impact' }} →
+          <RouterLink :to="lp('/partnerships/government-culture')" class="btn env-btn-primary">
+            <span>{{ isKhmer ? 'សហការជាដៃគូបរិស្ថាន និងវប្បធម៌' : 'Partner on Culture & Impact' }}</span>
+            <span class="env-btn-arrow" aria-hidden="true">→</span>
           </RouterLink>
-        </div>
-      </div>
 
-      <button
-        v-if="leadPhoto"
-        type="button"
-        class="env-lead-card"
-        :aria-label="t(leadPhoto.caption)"
-        @click="openPhoto(0)"
-      >
-        <div class="env-lead-frame">
-          <img :src="leadPhoto.src" :alt="t(leadPhoto.caption)" loading="eager" decoding="async" />
-          <div class="env-scrim" aria-hidden="true"></div>
-          <span class="env-zoom-chip" aria-hidden="true">
-            {{ isKhmer ? 'ពង្រីក' : 'View' }}
-          </span>
+          <button type="button" class="env-link-secondary" @click="openPhoto(0)">
+            <span>
+              {{
+                isKhmer
+                  ? `មើលរូបភាពទាំង ${environmentPhotos.length}`
+                  : `Explore All ${environmentPhotos.length} Photos`
+              }}
+            </span>
+            <span class="env-link-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
-      </button>
+      </article>
+
+      <div v-if="leadPhoto" class="env-lead-col">
+        <button
+          type="button"
+          class="env-lead-card"
+          :aria-label="t(leadPhoto.caption)"
+          @click="openPhoto(0)"
+        >
+          <img :src="leadPhoto.src" :alt="t(leadPhoto.caption)" loading="eager" decoding="async" />
+          <span class="env-hover-veil" aria-hidden="true"></span>
+          <span class="env-hover-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M9 21H3v-6" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+            </svg>
+          </span>
+        </button>
+      </div>
     </section>
 
-    <!-- 2. BALANCED 6-PHOTO GALLERY (3x2 DESKTOP, 2x3 TABLET, ZERO CROPPING) -->
+    <!-- 2. BORDERLESS CHAMPAGNE-GOLD 6-PHOTO GALLERY (3x2 DESKTOP) -->
     <section class="env-gallery-sec">
-      <div class="env-gallery-head">
+      <header class="env-gallery-head">
         <div>
-          <span class="env-kicker">
+          <span class="eyebrow">
             {{ isKhmer ? 'វិចិត្រសាលធម្មជាតិ' : 'Natural Sanctuary Gallery' }}
           </span>
           <h3>
@@ -98,29 +114,34 @@ function openPhoto(idx) {
             }}
           </h3>
         </div>
-        <span class="env-photo-count">
-          {{
-            isKhmer
-              ? `${environmentPhotos.length} រូបភាព`
-              : `${environmentPhotos.length} Photos`
-          }}
-        </span>
-      </div>
+
+        <div class="env-gallery-stat">
+          <span class="env-stat-num">{{ environmentPhotos.length }}</span>
+          <span class="env-stat-label">
+            {{ isKhmer ? 'រូបភាពផ្លូវការ' : 'Official Photos' }}
+          </span>
+        </div>
+      </header>
 
       <div class="env-grid">
         <button
           v-for="(photo, idx) in galleryPhotos"
           :key="photo.id"
           type="button"
-          class="env-tile"
+          class="env-card"
           :aria-label="t(photo.caption)"
           @click="openPhoto(idx + 1)"
         >
           <div class="env-frame">
             <img :src="photo.src" :alt="t(photo.caption)" loading="lazy" decoding="async" />
-            <div class="env-scrim" aria-hidden="true"></div>
-            <span class="env-zoom-chip" aria-hidden="true">
-              {{ isKhmer ? 'ពង្រីក' : 'View' }}
+            <span class="env-hover-veil" aria-hidden="true"></span>
+            <span class="env-hover-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6" />
+                <path d="M9 21H3v-6" />
+                <path d="M21 3l-7 7" />
+                <path d="M3 21l7-7" />
+              </svg>
             </span>
           </div>
           <p class="env-caption">{{ t(photo.caption) }}</p>
@@ -143,14 +164,14 @@ function openPhoto(idx) {
 .env-wrap {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: clamp(52px, 6.5vw, 80px);
 }
 
-/* 1. INTRO SPLIT */
+/* 1. BALANCED 50/50 EDITORIAL SPLIT */
 .env-intro-split {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: clamp(28px, 4.4vw, 60px);
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.06fr);
+  gap: clamp(32px, 5vw, 68px);
   align-items: center;
 }
 
@@ -158,89 +179,179 @@ function openPhoto(idx) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
 }
 
-.env-intro-copy h2 {
-  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+.env-heading {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.7rem, 2.85vw, 2.38rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.28;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  margin: 0;
 }
 
-html[lang='km'] .env-intro-copy h2 {
-  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
-  line-height: 1.54;
+html[lang='km'] .env-heading {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.28rem, 2.2vw, 1.82rem);
+  line-height: 1.58;
+  letter-spacing: 0;
 }
 
 .env-lead {
-  font-weight: 700;
   font-size: 0.98rem;
-  color: #7f5a1b;
-  line-height: 1.78;
+  font-weight: 600;
+  color: #8a6424;
+  line-height: 1.74;
+  margin: 0;
+}
+
+html[lang='km'] .env-lead {
+  font-size: 0.94rem;
+  line-height: 1.88;
 }
 
 .env-body {
   font-size: 0.96rem;
-  color: #4a3d42;
+  color: #3f2b32;
   line-height: 1.9;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  margin: 0;
 }
 
 html[lang='km'] .env-body {
-  line-height: 2;
+  font-size: 0.95rem;
+  line-height: 1.98;
+  text-align: left;
 }
 
 .env-actions {
-  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 8px;
 }
 
-.env-link {
-  font-size: 0.88rem;
-  font-weight: 700;
+.env-btn-primary {
+  min-height: 44px;
+  padding: 10px 24px;
+  background-color: #481d29;
+  color: #f3dc9f;
+  border: 1px solid rgba(226, 190, 118, 0.36);
+  box-shadow: 0 10px 24px rgba(72, 29, 41, 0.18);
+  font-size: 0.86rem;
+}
+
+html[lang='km'] .env-btn-primary {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.env-btn-primary:hover {
+  background-color: #5e2737;
+  border-color: #c69a4a;
+  color: #fff6e0;
+  box-shadow: 0 14px 30px rgba(72, 29, 41, 0.24);
+}
+
+.env-btn-arrow {
+  transition: transform 0.22s ease;
+}
+
+.env-btn-primary:hover .env-btn-arrow {
+  transform: translateX(3px);
+}
+
+.env-link-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border: none;
+  background: transparent;
   color: #481d29;
-  transition: color 0.2s ease;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.22s ease;
 }
 
-.env-link:hover {
-  color: #8c6623;
+html[lang='km'] .env-link-secondary {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.env-link-secondary::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1.5px;
+  background: rgba(166, 124, 53, 0.55);
+  transition: background-color 0.22s ease;
+}
+
+.env-link-secondary:hover {
+  color: #8a6424;
+}
+
+.env-link-secondary:hover::after {
+  background: #a67c35;
+}
+
+.env-link-arrow {
+  color: #a67c35;
+  transition: transform 0.22s ease;
+}
+
+.env-link-secondary:hover .env-link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Lead Photo */
+.env-lead-col {
+  width: 100%;
 }
 
 .env-lead-card {
+  position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: 4 / 3;
   padding: 0;
-  border: 1px solid #e6dcc8;
+  border: none;
   border-radius: 16px;
   overflow: hidden;
-  background-color: #f3ede2;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 20px 48px rgba(38, 11, 20, 0.15);
   cursor: pointer;
-  box-shadow: 0 16px 38px rgba(72, 29, 41, 0.09);
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .env-lead-card:hover {
   transform: translateY(-3px);
-  border-color: #c8a256;
-  box-shadow: 0 22px 46px rgba(72, 29, 41, 0.14);
+  box-shadow: 0 26px 56px rgba(38, 11, 20, 0.21);
 }
 
-.env-lead-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-
-.env-lead-frame img {
-  position: absolute;
-  inset: 0;
+.env-lead-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.env-lead-card:hover .env-lead-frame img {
+.env-lead-card:hover img {
   transform: scale(1.04);
 }
 
@@ -248,80 +359,85 @@ html[lang='km'] .env-body {
 .env-gallery-sec {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
 }
 
 .env-gallery-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: 18px 28px;
   flex-wrap: wrap;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #ece3d2;
-}
-
-.env-kicker {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8c6623;
-  margin-bottom: 4px;
-}
-
-html[lang='km'] .env-kicker {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-size: 0.88rem;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
 }
 
 .env-gallery-head h3 {
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-family: var(--font-display-en);
+  font-size: clamp(1.32rem, 2.3vw, 1.85rem);
+  font-weight: 600;
   color: #481d29;
-  line-height: 1.32;
+  line-height: 1.3;
+  margin: 8px 0 0;
 }
 
 html[lang='km'] .env-gallery-head h3 {
-  line-height: 1.54;
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(1.14rem, 2.1vw, 1.56rem);
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
-.env-photo-count {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: #faf6ee;
-  border: 1px solid #e4d8c1;
-  font-size: 0.82rem;
+.env-gallery-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(166, 124, 53, 0.32);
+}
+
+.env-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 1.75rem;
   font-weight: 700;
-  color: #8c6623;
+  line-height: 1;
+  color: #481d29;
+}
+
+.env-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8a6424;
+  white-space: nowrap;
 }
 
 .env-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
-.env-tile {
+.env-card {
   display: flex;
   flex-direction: column;
   width: 100%;
   padding: 0;
-  border-radius: 16px;
-  border: 1px solid #e8dfd0;
-  background-color: #ffffff;
+  border: none;
+  border-radius: 14px;
   overflow: hidden;
+  background: var(--card-surface);
+  box-shadow: var(--shadow-soft);
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(72, 29, 41, 0.05);
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.env-tile:hover {
+.env-card:hover {
   transform: translateY(-4px);
-  border-color: #c8a256;
-  box-shadow: 0 16px 34px rgba(72, 29, 41, 0.12);
+  box-shadow: var(--shadow-hover);
 }
 
 .env-frame {
@@ -329,7 +445,7 @@ html[lang='km'] .env-gallery-head h3 {
   width: 100%;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background-color: #f3ede2;
+  background: var(--card-surface-solid, #f3e8d2);
 }
 
 .env-frame img {
@@ -339,77 +455,87 @@ html[lang='km'] .env-gallery-head h3 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.env-tile:hover .env-frame img {
+.env-card:hover .env-frame img {
   transform: scale(1.045);
 }
 
-.env-scrim {
+.env-caption {
+  margin: 0;
+  padding: 14px 18px 16px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #481d29;
+  line-height: 1.56;
+}
+
+html[lang='km'] .env-caption {
+  font-size: 0.85rem;
+  line-height: 1.74;
+}
+
+.env-hover-veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(36, 13, 21, 0.38) 100%);
+  background: linear-gradient(180deg, transparent 58%, rgba(42, 14, 24, 0.36) 100%);
   opacity: 0;
   transition: opacity 0.28s ease;
   pointer-events: none;
 }
 
-.env-tile:hover .env-scrim,
-.env-lead-card:hover .env-scrim {
+.env-lead-card:hover .env-hover-veil,
+.env-lead-card:focus-visible .env-hover-veil,
+.env-card:hover .env-hover-veil,
+.env-card:focus-visible .env-hover-veil {
   opacity: 1;
 }
 
-.env-zoom-chip {
+.env-hover-icon {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(34, 14, 21, 0.78);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(72, 29, 41, 0.86);
+  color: #e8ca89;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
-.env-tile:hover .env-zoom-chip,
-.env-lead-card:hover .env-zoom-chip {
-  background: #a67c35;
-  color: #1f0e14;
+.env-lead-card:hover .env-hover-icon,
+.env-lead-card:focus-visible .env-hover-icon,
+.env-card:hover .env-hover-icon,
+.env-card:focus-visible .env-hover-icon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
-.env-caption {
-  padding: 13px 16px 15px;
-  font-size: 0.87rem;
-  color: #4a3d42;
-  line-height: 1.62;
-  background-color: #ffffff;
-}
-
-html[lang='km'] .env-caption {
-  line-height: 1.82;
-}
-
-@media (max-width: 980px) {
-  .env-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-
-@media (max-width: 860px) {
-  .env-wrap {
-    gap: 42px;
-  }
-
+@media (max-width: 960px) {
   .env-intro-split {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 26px;
   }
 
-  .env-lead-card {
+  .env-lead-col {
     order: -1;
+  }
+
+  .env-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .env-gallery-stat {
+    padding-left: 0;
+    border-left: none;
   }
 }
 
@@ -417,6 +543,23 @@ html[lang='km'] .env-caption {
   .env-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .env-actions {
+    width: 100%;
+  }
+
+  .env-btn-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .env-lead-card,
+  .env-lead-card img,
+  .env-card,
+  .env-frame img {
+    transition: none;
   }
 }
 </style>

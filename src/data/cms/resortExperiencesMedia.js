@@ -126,13 +126,48 @@ const ccMartPhotos = collectFromGlob(
   'ហាង C & C Mart',
   'photo',
 )
-const romdoulPhotos = collectFromGlob(
-  retailsModules,
-  '/2. Romdoul Malis Rout (done)/ម្លិះរួត/',
-  'Romdoul Malis Rout — Cambodian Craft',
-  'រំដួលម្លិះរួត — ស្នាដៃសិប្បកម្មខ្មែរ',
-  'poster-34',
+const romdoulRawEntries = Object.entries(retailsModules).filter(([path]) =>
+  path.normalize('NFC').includes('/2. Romdoul Malis Rout (done)/ម្លិះរួត/'.normalize('NFC')),
 )
+
+function findRomdoulAsset(filename) {
+  const match = romdoulRawEntries.find(([path]) => path.endsWith(`/${filename}`))
+  return match ? match[1] : ''
+}
+
+const romdoulPoster1En = findRomdoulAsset('rj0001-rodouljasmine-poster-06.webp')
+const romdoulPoster1Km = findRomdoulAsset('rj0001-rodouljasmine-poster-05.webp')
+const romdoulPoster2En = findRomdoulAsset('rj0001-rodouljasmine-poster2-a-06.webp')
+const romdoulPoster2Km = findRomdoulAsset('rj0001-rodouljasmine-poster2-a-05.webp')
+
+const romdoulPhotos = [
+  {
+    id: 'romdoul-malis-rout-poster-1',
+    src: romdoulPoster1En || romdoulPoster1Km,
+    srcByLang: {
+      en: romdoulPoster1En,
+      km: romdoulPoster1Km,
+    },
+    frame: 'poster-34',
+    label: {
+      en: 'Romdoul Malis Rout — Cambodian Craft #1',
+      km: 'រំដួលម្លិះរួត — ស្នាដៃសិប្បកម្មខ្មែរ #1',
+    },
+  },
+  {
+    id: 'romdoul-malis-rout-poster-2',
+    src: romdoulPoster2En || romdoulPoster2Km,
+    srcByLang: {
+      en: romdoulPoster2En,
+      km: romdoulPoster2Km,
+    },
+    frame: 'poster-34',
+    label: {
+      en: 'Romdoul Malis Rout — Cambodian Craft #2',
+      km: 'រំដួលម្លិះរួត — ស្នាដៃសិប្បកម្មខ្មែរ #2',
+    },
+  },
+].filter((item) => Boolean(item.src))
 
 export const retailsCategories = [
   {

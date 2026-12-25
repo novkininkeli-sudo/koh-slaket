@@ -226,17 +226,34 @@ html[lang='km'] .ks-footer-col h4 {
 
 @media (max-width: 620px) {
   .ks-footer {
-    padding-top: 46px;
+    padding-top: 40px;
   }
 
   .ks-footer-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding-bottom: 36px;
+    gap: 24px;
+    padding-bottom: 32px;
+  }
+
+  .ks-footer-col {
+    padding-top: 20px;
+    border-top: 1px solid rgba(212, 172, 94, 0.16);
+  }
+
+  .ks-footer-col ul {
+    gap: 6px;
+  }
+
+  .ks-footer-col a {
+    padding: 5px 0;
   }
 
   .ks-footer-logo h3 {
     font-size: 1.2rem;
+  }
+
+  .ks-footer-bottom {
+    padding: 16px 0 max(18px, env(safe-area-inset-bottom));
   }
 
   .ks-footer-bottom-inner {
