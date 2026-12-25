@@ -3,8 +3,6 @@ import { computed, ref, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { realDiningMedia } from '@/data/cms/diningAndVenues'
-import { realExperienceCovers } from '@/data/cms/resortExperiencesMedia'
-import { davitraInstituteContent } from '@/data/cms/davitraInstituteContent'
 import {
   newsArticles,
   getUpcomingEvents,
@@ -12,7 +10,10 @@ import {
 } from '@/data/cms/newsEventsAndEnquiries'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
+import PressMainEventsShowcase from '@/components/PressMainEventsShowcase.vue'
+import EventsCalendarShowcase from '@/components/EventsCalendarShowcase.vue'
+import OfficialGalleryShowcase from '@/components/OfficialGalleryShowcase.vue'
+import NewsHighlightShowcase from '@/components/NewsHighlightShowcase.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -37,57 +38,6 @@ const { revealReady } = useScrollReveal(pageRoot, {
 
 const upcomingEvents = computed(() => getUpcomingEvents())
 const archivedEvents = computed(() => getArchivedEvents())
-
-const galleryPhotos = [
-  {
-    id: 'nm-gal-1',
-    image: realDiningMedia.kampingKromAerial,
-    caption: { en: 'Koh Slaket Lifestyle Resort — Kien Svay', km: 'រមណីយដ្ឋាន កោះស្លាកែត — កៀនស្វាយ' },
-  },
-  {
-    id: 'nm-gal-2',
-    image: realExperienceCovers.wellnessDayTripper,
-    caption: { en: 'Koh Slaket Wellness Sanctuary', km: 'ទីជម្រកសុខុមាលភាព កោះស្លាកែត' },
-  },
-  {
-    id: 'nm-gal-3',
-    image: davitraInstituteContent.heroImage,
-    caption: { en: 'Davitra Institute Campus', km: 'វិទ្យាស្ថាន ដាវីត្រា' },
-  },
-  {
-    id: 'nm-gal-4',
-    image: realDiningMedia.kampingKrom,
-    caption: { en: 'Kamping Pouy Krom Floating Huts', km: 'ខ្ចូសលើផ្ទៃទឹក កំពីងពួយក្រោម' },
-  },
-  {
-    id: 'nm-gal-5',
-    image: realDiningMedia.shoreCafe,
-    caption: { en: 'The Shore Café Lakeside', km: 'ហាងកាហ្វេ The Shore Café' },
-  },
-  {
-    id: 'nm-gal-6',
-    image: realDiningMedia.lotusPondAerial,
-    caption: { en: 'Lotus Pond & Water Gardens', km: 'ស្រះឈូក និងសួនទឹកកោះស្លាកែត' },
-  },
-]
-
-const viewerOpen = ref(false)
-const viewerIndex = ref(0)
-
-const viewerItems = computed(() =>
-  galleryPhotos.map((g) => ({
-    id: g.id,
-    src: g.image,
-    alt: t(g.caption),
-    caption: t(g.caption),
-    eyebrow: isKhmer.value ? 'វិចិត្រសាលរូបភាពផ្លូវការ' : 'Official Gallery',
-  })),
-)
-
-function openGalleryAt(idx) {
-  viewerIndex.value = idx
-  viewerOpen.value = true
-}
 
 watchEffect(() => {
   if (typeof document !== 'undefined') {
@@ -130,22 +80,24 @@ watchEffect(() => {
           </RouterLink>
         </nav>
 
-        <!-- NEWS & PRESS -->
-        <div v-if="['all', 'news', 'press'].includes(activeTab)" class="nm-block">
+        <!-- PRESS TAB: FULL MAIN EVENTS & PRESS RELEASES SHOWCASE -->
+        <div v-if="activeTab === 'press'" class="nm-block">
+          <PressMainEventsShowcase />
+        </div>
+
+        <!-- NEWS TAB: FEATURED 21 DEC 2026 NEWS STORY & GALLERY -->
+        <div v-if="activeTab === 'news'" class="nm-block">
+          <NewsHighlightShowcase />
+        </div>
+
+        <!-- NEWS (ALL OVERVIEW TAB ONLY) -->
+        <div v-if="activeTab === 'all'" class="nm-block">
           <h2 data-reveal>
-            {{
-              activeTab === 'press'
-                ? isKhmer
-                  ? 'សេចក្តីប្រកាសព័ត៌មាន'
-                  : 'Press Releases'
-                : isKhmer
-                  ? 'ព័ត៌មាន និងអត្ថបទ'
-                  : 'News & Press'
-            }}
+            {{ isKhmer ? 'ព័ត៌មាន និងអត្ថបទ' : 'News & Press' }}
           </h2>
           <div class="nm-grid">
             <RouterLink
-              v-for="(art, aIdx) in newsArticles.filter((a) => activeTab !== 'press' || a.type === 'press')"
+              v-for="(art, aIdx) in newsArticles"
               :key="art.slug"
               :to="lp(`/news/${art.slug}`)"
               class="nm-item"
@@ -164,8 +116,13 @@ watchEffect(() => {
           </div>
         </div>
 
-        <!-- EVENTS (UPCOMING + AUTO-ARCHIVED) -->
-        <div v-if="['all', 'events'].includes(activeTab)" class="nm-block">
+        <!-- EVENTS TAB: INTERACTIVE EVENTS CALENDAR -->
+        <div v-if="activeTab === 'events'" class="nm-block">
+          <EventsCalendarShowcase />
+        </div>
+
+        <!-- EVENTS OVERVIEW (ALL TAB) -->
+        <div v-if="activeTab === 'all'" class="nm-block">
           <h2 data-reveal>{{ isKhmer ? 'ព្រឹត្តិការណ៍ខាងមុខ (Upcoming)' : 'Upcoming Events' }}</h2>
           <div class="nm-grid">
             <RouterLink
@@ -203,25 +160,9 @@ watchEffect(() => {
           </div>
         </div>
 
-        <!-- GALLERY (REAL PHOTOS + VERTICAL SCROLL VIEWER) -->
+        <!-- GALLERY (13 PLACES × 2 CURATED PHOTOS EACH) -->
         <div v-if="['all', 'gallery'].includes(activeTab)" class="nm-block">
-          <h2 data-reveal>{{ isKhmer ? 'វិចិត្រសាលរូបភាពផ្លូវការ' : 'Official Gallery' }}</h2>
-          <div class="gal-grid">
-            <button
-              v-for="(g, gIdx) in galleryPhotos"
-              :key="g.id"
-              type="button"
-              class="gal-item"
-              data-reveal="media"
-              :style="{ '--reveal-delay': `${(gIdx % 3) * 85}ms` }"
-              @click="openGalleryAt(gIdx)"
-            >
-              <div class="gal-media">
-                <img :src="g.image" :alt="t(g.caption)" loading="lazy" />
-              </div>
-              <span class="gal-caption">{{ t(g.caption) }}</span>
-            </button>
-          </div>
+          <OfficialGalleryShowcase />
         </div>
 
         <!-- MEDIA KIT (CLEAN EDITORIAL CALLOUT) -->
@@ -245,15 +186,6 @@ watchEffect(() => {
         </div>
       </div>
     </section>
-
-    <BaseVerticalImageViewer
-      :open="viewerOpen"
-      :items="viewerItems"
-      :initial-index="viewerIndex"
-      :title="isKhmer ? 'វិចិត្រសាលរូបភាពផ្លូវការ' : 'Official Gallery'"
-      @close="viewerOpen = false"
-      @update:index="viewerIndex = $event"
-    />
   </div>
 </template>
 
@@ -374,46 +306,181 @@ watchEffect(() => {
   font-weight: 700;
 }
 
-.gal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+.gal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ece3d2;
 }
 
-.gal-item {
-  border: none;
-  background: transparent;
-  padding: 0;
-  text-align: left;
+.gal-head h2 {
+  margin-bottom: 0;
+}
+
+.gal-kicker {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8c6623;
+  margin-bottom: 4px;
+}
+
+html[lang='km'] .gal-kicker {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.88rem;
+}
+
+.gal-count-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #faf6ee;
+  border: 1px solid #e4d8c1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8c6623;
+}
+
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.gal-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  border-radius: 16px;
+  border: 1px solid #e8dfd0;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(72, 29, 41, 0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.gal-card:hover {
+  transform: translateY(-4px);
+  border-color: #c8a256;
+  box-shadow: 0 18px 38px rgba(72, 29, 41, 0.12);
 }
 
 .gal-media {
+  position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
+  padding: 0;
+  border: none;
   overflow: hidden;
-  border-radius: 4px;
   background-color: #f3eee5;
+  cursor: pointer;
 }
 
 .gal-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gal-item:hover .gal-media img {
-  transform: scale(1.04);
+.gal-card:hover .gal-media img {
+  transform: scale(1.045);
+}
+
+.gal-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(34, 14, 21, 0.26) 0%, transparent 40%, rgba(34, 14, 21, 0.42) 100%);
+  pointer-events: none;
+}
+
+.gal-nav-badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(72, 29, 41, 0.9);
+  border: 1px solid rgba(226, 190, 118, 0.55);
+  color: #f6e7c5;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+html[lang='km'] .gal-nav-badge {
+  letter-spacing: 0;
+}
+
+.gal-zoom-chip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(34, 14, 21, 0.78);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gal-media:hover .gal-zoom-chip {
+  background: #a67c35;
+  color: #1f0e14;
+}
+
+.gal-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gal-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.gal-card-top h3 {
+  font-size: 1.12rem;
+  color: #481d29;
+  margin: 0;
+}
+
+.gal-visit-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8c6623;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.gal-visit-link:hover {
+  color: #481d29;
 }
 
 .gal-caption {
   font-size: 0.88rem;
-  font-weight: 600;
-  color: #481d29;
+  font-weight: 500;
+  color: #54464b;
+  line-height: 1.66;
+  margin: 0;
+}
+
+html[lang='km'] .gal-caption {
+  line-height: 1.85;
 }
 
 .mediakit-row {

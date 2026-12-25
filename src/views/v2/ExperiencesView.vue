@@ -20,6 +20,9 @@ import { useScrollReveal } from '@/composables/useScrollReveal'
 import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
 import WellnessRetreatCollection from '@/components/WellnessRetreatCollection.vue'
 import FoodBeverageShowcase from '@/components/FoodBeverageShowcase.vue'
+import AccommodationShowcase from '@/components/AccommodationShowcase.vue'
+import RecreationShowcase from '@/components/RecreationShowcase.vue'
+import MiceMondulkiriShowcase from '@/components/MiceMondulkiriShowcase.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -31,6 +34,9 @@ const { revealReady } = useScrollReveal(expRoot, {
 const photoCountByOutlet = Object.fromEntries(
   foodBeverageCategories.map((c) => [c.slug, c.items.length]),
 )
+
+const ccMartCategories = retailsCategories.filter((c) => c.id === 'cc-mart')
+const romdoulCategories = retailsCategories.filter((c) => c.id === 'romdoul-malis-rout')
 
 const activeCategory = computed(() =>
   route.params.category ? getExperienceBySlug(route.params.category) : null,
@@ -164,21 +170,25 @@ watchEffect(() => {
           </div>
         </div>
 
-        <!-- MICE VENUES -->
+        <!-- C & C MART (Dining Tab) -->
+        <div v-if="activeCategory?.slug === 'dining'" class="exp-block">
+          <MediaCategoryGallery
+            :title="{ en: 'C & C Mart', km: 'ហាង C & C Mart' }"
+            :categories="ccMartCategories"
+          />
+        </div>
+
+        <!-- MICE VENUES (ALL EXPERIENCES OVERVIEW ONLY) -->
         <div
-          v-if="!activeCategory || activeCategory.slug === 'mice-events'"
+          v-if="!activeCategory"
           class="exp-block"
         >
           <div class="block-head">
             <h2>
               {{
-                activeCategory?.slug === 'mice-events'
-                  ? isKhmer
-                    ? 'ទីតាំងកិច្ចប្រជុំ សន្និសីទ និងកម្មវិធី (MICE)'
-                    : 'MICE & Event Venues'
-                  : isKhmer
-                    ? 'ទីតាំង MICE និងការស្នាក់នៅ'
-                    : 'Venues for MICE & Stays'
+                isKhmer
+                  ? 'ទីតាំង MICE និងការស្នាក់នៅ'
+                  : 'Venues for MICE & Stays'
               }}
             </h2>
             <RouterLink :to="lp('/contact/mice')" class="btn btn-burgundy">
@@ -187,9 +197,7 @@ watchEffect(() => {
           </div>
           <div class="card-grid-3">
             <RouterLink
-              v-for="(v, vIdx) in activeCategory?.slug === 'mice-events'
-                ? venues.filter((item) => item.slug === 'harmony-hall')
-                : venues"
+              v-for="(v, vIdx) in venues"
               :key="v.slug"
               :to="lp(`/venues/${v.slug}`)"
               class="e-card"
@@ -207,18 +215,14 @@ watchEffect(() => {
           </div>
         </div>
 
-        <!-- STAYS / FLOATING HUTS (6. Kompingpouy Krom (done) — Photos Only) -->
+        <!-- MICE & EVENTS: MONDULKIRI GOVERNOR COURTESY VISIT & DELEGATION SHOWCASE -->
+        <div v-if="activeCategory?.slug === 'mice-events'" class="exp-block">
+          <MiceMondulkiriShowcase />
+        </div>
+
+        <!-- STAYS / ACCOMMODATION & RETREAT VILLAS (7 Architectural Residences) -->
         <div v-if="activeCategory?.slug === 'stays'" class="exp-block">
-          <div class="block-head">
-            <h2>
-              {{
-                isKhmer
-                  ? 'កំពីងពួយក្រោម — ខ្ចូសលើទឹក និងការស្នាក់នៅ'
-                  : 'Kamping Pouy Krom — Floating Huts & Stays'
-              }}
-            </h2>
-          </div>
-          <FoodBeverageShowcase outlet-slug="kamping-pouy-krom" embedded show-all-by-default />
+          <AccommodationShowcase />
         </div>
 
         <!-- PRE-WEDDING & COMMERCIAL PHOTOGRAPHY (Weddings Tab — Photos Only) -->
@@ -234,46 +238,40 @@ watchEffect(() => {
           <WellnessRetreatCollection embedded />
         </div>
 
-        <!-- RECREATION & RETAILS (Sports Activities + C&C Mart + Romdoul Malis Rout — Photos Only) -->
-        <template v-if="activeCategory?.slug === 'recreation'">
+        <!-- RECREATION (Sports Activities) -->
+        <div v-if="activeCategory?.slug === 'recreation'" class="exp-block">
+          <RecreationShowcase :categories="recreationCategories" />
+        </div>
+
+        <!-- CULTURAL EXPERIENCES & RETAILS (C & C Mart + Romdoul Malis Rout) -->
+        <template v-if="activeCategory?.slug === 'cultural-experiences'">
           <div class="exp-block">
-            <MediaCategoryGallery
-              :title="{ en: 'Sports Activities', km: 'សកម្មភាពកីឡា និងការកម្សាន្ត' }"
-              :categories="recreationCategories"
-            />
+            <div class="spotlight-box">
+              <img :src="activeCategory.image" :alt="t(activeCategory.title)" />
+              <div class="spotlight-text">
+                <h2>{{ t(activeCategory.title) }}</h2>
+                <p>{{ t(activeCategory.shortDesc) }}</p>
+                <p>
+                  {{
+                    isKhmer
+                      ? 'ស្វែងយល់ពីការថតរូបឈុតប្រពៃណីខ្មែរ វគ្គចម្អិនម្ហូប តន្ត្រីបុរាណ និងស្ថាបត្យកម្មខ្មែរពិតប្រាកដនៅកោះស្លាកែត។'
+                      : 'Experience traditional Khmer costume sessions, Cambodian cooking classes, heritage architecture, live acoustic music and seasonal cultural showcases.'
+                  }}
+                </p>
+                <RouterLink :to="lp(`/contact/${activeCategory.enquiryType}`)" class="btn btn-burgundy">
+                  {{ t(activeCategory.ctaLabel) }} →
+                </RouterLink>
+              </div>
+            </div>
           </div>
 
           <div class="exp-block">
             <MediaCategoryGallery
-              :title="{ en: 'Retails', km: 'ហាងទំនិញ (Retails)' }"
-              :categories="retailsCategories"
+              :title="{ en: 'Romdoul Malis Rout', km: 'រំដួលម្លិះរួត' }"
+              :categories="romdoulCategories"
             />
           </div>
         </template>
-
-        <!-- CULTURAL EXPERIENCES -->
-        <div
-          v-if="activeCategory?.slug === 'cultural-experiences'"
-          class="exp-block"
-        >
-          <div class="spotlight-box">
-            <img :src="activeCategory.image" :alt="t(activeCategory.title)" />
-            <div class="spotlight-text">
-              <h2>{{ t(activeCategory.title) }}</h2>
-              <p>{{ t(activeCategory.shortDesc) }}</p>
-              <p>
-                {{
-                  isKhmer
-                    ? 'ស្វែងយល់ពីការថតរូបឈុតប្រពៃណីខ្មែរ វគ្គចម្អិនម្ហូប តន្ត្រីបុរាណ និងស្ថាបត្យកម្មខ្មែរពិតប្រាកដនៅកោះស្លាកែត។'
-                    : 'Experience traditional Khmer costume sessions, Cambodian cooking classes, heritage architecture, live acoustic music and seasonal cultural showcases.'
-                }}
-              </p>
-              <RouterLink :to="lp(`/contact/${activeCategory.enquiryType}`)" class="btn btn-burgundy">
-                {{ t(activeCategory.ctaLabel) }} →
-              </RouterLink>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   </div>

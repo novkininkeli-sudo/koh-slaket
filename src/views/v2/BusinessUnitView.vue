@@ -10,6 +10,8 @@ import WellnessRetreatCollection from '@/components/WellnessRetreatCollection.vu
 import DavitraInstitutePage from '@/components/DavitraInstitutePage.vue'
 import MediaEntertainmentPage from '@/components/MediaEntertainmentPage.vue'
 import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
+import lifestyleResortHeroLogo from '@/assets/images/lifestyle-resort/koh-slaket-studios-circle-logo.webp'
+import wellnessHeroLogo from '@/assets/images/wellness/wellness-hero-logo.webp'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -72,19 +74,31 @@ watchEffect(() => {
         <div class="u-hero-scrim"></div>
       </div>
 
-      <div class="container u-hero-inner">
-        <nav class="u-breadcrumb" aria-label="Breadcrumb">
-          <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
-          <span>/</span>
-          <RouterLink :to="lp('/business-units')">
-            {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
-          </RouterLink>
-          <span>/</span>
-          <span>{{ t(unit.name) }}</span>
-        </nav>
+      <div class="container u-hero-inner has-hero-logo">
+        <div class="u-hero-logo-wrap">
+          <div class="u-hero-logo-badge">
+            <img
+              :src="wellnessHeroLogo"
+              :alt="t(unit.name)"
+              class="u-hero-logo-rect"
+            />
+          </div>
+        </div>
 
-        <h1>{{ t(wellnessRetreatCollection.title) }}</h1>
-        <p class="u-positioning">{{ t(wellnessRetreatCollection.subtitle) }}</p>
+        <div class="u-hero-copy">
+          <nav class="u-breadcrumb" aria-label="Breadcrumb">
+            <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
+            <span>/</span>
+            <RouterLink :to="lp('/business-units')">
+              {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
+            </RouterLink>
+            <span>/</span>
+            <span>{{ t(unit.name) }}</span>
+          </nav>
+
+          <h1>{{ t(wellnessRetreatCollection.title) }}</h1>
+          <p class="u-positioning">{{ t(wellnessRetreatCollection.subtitle) }}</p>
+        </div>
       </div>
     </section>
 
@@ -126,34 +140,47 @@ watchEffect(() => {
         <div class="u-hero-scrim"></div>
       </div>
 
-      <div class="container u-hero-inner">
-        <nav class="u-breadcrumb" aria-label="Breadcrumb">
-          <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
-          <span>/</span>
-          <RouterLink :to="lp('/business-units')">
-            {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
-          </RouterLink>
-          <span>/</span>
-          <span>{{ t(unit.shortName) }}</span>
-        </nav>
+      <div
+        class="container u-hero-inner"
+        :class="{ 'has-hero-logo': unit.slug === 'lifestyle-resort' }"
+      >
+        <div v-if="unit.slug === 'lifestyle-resort'" class="u-hero-logo-wrap">
+          <img
+            :src="lifestyleResortHeroLogo"
+            :alt="t(unit.name)"
+            class="u-hero-logo"
+          />
+        </div>
 
-        <h1>{{ t(unit.name) }}</h1>
-        <p class="u-positioning">{{ t(unit.descriptor) }}</p>
-        <p class="u-value-prop">{{ t(unit.hero.valueProp) }}</p>
+        <div class="u-hero-copy">
+          <nav class="u-breadcrumb" aria-label="Breadcrumb">
+            <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
+            <span>/</span>
+            <RouterLink :to="lp('/business-units')">
+              {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
+            </RouterLink>
+            <span>/</span>
+            <span>{{ t(unit.shortName) }}</span>
+          </nav>
 
-        <div class="u-hero-actions">
-          <a
-            v-if="unit.externalUrl"
-            :href="unit.externalUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-gold"
-          >
-            {{ t(unit.ctaLabel) }} ↗
-          </a>
-          <RouterLink v-else :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
-            {{ t(unit.ctaLabel) }} →
-          </RouterLink>
+          <h1>{{ t(unit.name) }}</h1>
+          <p class="u-positioning">{{ t(unit.descriptor) }}</p>
+          <p class="u-value-prop">{{ t(unit.hero.valueProp) }}</p>
+
+          <div class="u-hero-actions">
+            <a
+              v-if="unit.externalUrl"
+              :href="unit.externalUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold"
+            >
+              {{ t(unit.ctaLabel) }} ↗
+            </a>
+            <RouterLink v-else :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
+              {{ t(unit.ctaLabel) }} →
+            </RouterLink>
+          </div>
         </div>
       </div>
     </section>
@@ -552,6 +579,61 @@ watchEffect(() => {
   z-index: 2;
   max-width: 820px;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.u-hero-inner.has-hero-logo {
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.6vw, 44px);
+}
+
+.u-hero-logo-wrap {
+  flex: 0 0 auto;
+}
+
+.u-hero-logo {
+  width: clamp(128px, 14vw, 184px);
+  height: clamp(128px, 14vw, 184px);
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(247, 242, 232, 0.85);
+}
+
+.u-hero-logo-badge {
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: rgba(252, 250, 245, 0.96);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), 0 0 0 2px rgba(226, 190, 118, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.u-hero-logo-rect {
+  width: clamp(148px, 16vw, 210px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.u-hero-copy {
+  min-width: 0;
+  max-width: 780px;
+}
+
+@media (max-width: 768px) {
+  .u-hero-inner.has-hero-logo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .u-hero-logo {
+    width: 112px;
+    height: 112px;
+  }
 }
 
 .u-breadcrumb {

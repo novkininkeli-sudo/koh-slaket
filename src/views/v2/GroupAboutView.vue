@@ -6,6 +6,7 @@ import { aboutContent } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import GroupCorporateDirection from '@/components/GroupCorporateDirection.vue'
+import RecognitionGalleryShowcase from '@/components/RecognitionGalleryShowcase.vue'
 import storyVideoPoster from '@/assets/images/lifestyle-resort/pavilion-garden-hero.webp'
 import aboutHeroImage from '@/assets/images/lifestyle-resort/pavilion-courtyard-hero.webp'
 
@@ -360,7 +361,10 @@ watchEffect(() => {
           <span class="eyebrow">{{ isKhmer ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
           <h2 class="ab-title">{{ isKhmer ? 'កិច្ចសហប្រតិបត្តិការ និងការទទួលស្គាល់សាធារណៈ' : 'Public Cooperation & Recognition' }}</h2>
         </div>
-        <div class="rec-editorial-grid">
+
+        <RecognitionGalleryShowcase />
+
+        <div class="rec-editorial-grid" style="margin-top: 52px">
           <article
             v-for="(r, rIdx) in aboutContent.recognition"
             :key="r.title.en"

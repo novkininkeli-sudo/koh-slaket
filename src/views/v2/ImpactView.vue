@@ -5,6 +5,11 @@ import { globalSettings } from '@/data/cms/globalSettings'
 import { impactPillars } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+import PeopleSkillsShowcase from '@/components/PeopleSkillsShowcase.vue'
+import KhmerCultureShowcase from '@/components/KhmerCultureShowcase.vue'
+import FamilyWellbeingShowcase from '@/components/FamilyWellbeingShowcase.vue'
+import CommunityShowcase from '@/components/CommunityShowcase.vue'
+import EnvironmentShowcase from '@/components/EnvironmentShowcase.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -79,8 +84,23 @@ watchEffect(() => {
           </RouterLink>
         </nav>
 
+        <!-- KHMER CULTURE: UNESCO KHMER WEDDING HERITAGE GALLERY -->
+        <KhmerCultureShowcase v-if="activePillar?.slug === 'culture'" />
+
+        <!-- PEOPLE & SKILLS: HOSPITALITY TRAINING FEATURE & GALLERY -->
+        <PeopleSkillsShowcase v-else-if="activePillar?.slug === 'people-skills'" />
+
+        <!-- FAMILY WELLBEING: KOUPRENGPRET ROLE MODEL COUPLES GALLERY -->
+        <FamilyWellbeingShowcase v-else-if="activePillar?.slug === 'family-wellbeing'" />
+
+        <!-- COMMUNITY: LOCAL MARKETS, ARTISANS & GATHERINGS GALLERY -->
+        <CommunityShowcase v-else-if="activePillar?.slug === 'community'" />
+
+        <!-- ENVIRONMENT: GREEN CANOPY, WATERWAYS & NATURAL ARCHITECTURE -->
+        <EnvironmentShowcase v-else-if="activePillar?.slug === 'environment'" />
+
         <!-- ALTERNATING 50/50 OCIC EDITORIAL SPLITS — ZERO BOXED CARDS -->
-        <div class="impact-splits">
+        <div v-else class="impact-splits">
           <article
             v-for="(item, idx) in visiblePillars"
             :key="item.slug"

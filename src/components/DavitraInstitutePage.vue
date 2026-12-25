@@ -10,6 +10,7 @@ import {
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
+import davitraHeroLogo from '@/assets/images/davitra insitute photo/davitra-hero-logo.webp'
 
 const { isKhmer, t, lp } = useSiteLocale()
 const pageRoot = ref(null)
@@ -29,19 +30,27 @@ function photoAt(index) {
         <div class="di-hero-scrim"></div>
       </div>
 
-      <div class="container di-hero-inner">
-        <nav class="di-breadcrumb" aria-label="Breadcrumb">
-          <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
-          <span>/</span>
-          <RouterLink :to="lp('/business-units')">
-            {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
-          </RouterLink>
-          <span>/</span>
-          <span>{{ t(di.name) }}</span>
-        </nav>
+      <div class="container di-hero-inner has-hero-logo">
+        <div class="di-hero-logo-wrap">
+          <div class="di-hero-logo-badge">
+            <img :src="davitraHeroLogo" :alt="t(di.name)" class="di-hero-logo" />
+          </div>
+        </div>
 
-        <h1>{{ t(di.name) }}</h1>
-        <p class="di-motto">{{ t(di.motto) }}</p>
+        <div class="di-hero-copy">
+          <nav class="di-breadcrumb" aria-label="Breadcrumb">
+            <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
+            <span>/</span>
+            <RouterLink :to="lp('/business-units')">
+              {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
+            </RouterLink>
+            <span>/</span>
+            <span>{{ t(di.name) }}</span>
+          </nav>
+
+          <h1>{{ t(di.name) }}</h1>
+          <p class="di-motto">{{ t(di.motto) }}</p>
+        </div>
       </div>
     </section>
 
@@ -272,6 +281,51 @@ function photoAt(index) {
   z-index: 2;
   max-width: 820px;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.di-hero-inner.has-hero-logo {
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.6vw, 44px);
+}
+
+.di-hero-logo-wrap {
+  flex: 0 0 auto;
+}
+
+.di-hero-logo-badge {
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(252, 250, 245, 0.96);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), 0 0 0 2px rgba(226, 190, 118, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.di-hero-logo {
+  width: clamp(104px, 11.5vw, 142px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.di-hero-copy {
+  min-width: 0;
+  max-width: 780px;
+}
+
+@media (max-width: 768px) {
+  .di-hero-inner.has-hero-logo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .di-hero-logo {
+    width: 96px;
+  }
 }
 
 .di-breadcrumb {

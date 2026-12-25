@@ -6,6 +6,7 @@ import partnershipsHeroImg from '@/assets/images/partnerships/partnerships-hero.
 import { partnershipSectors } from '@/data/cms/programmesAndPartnerships'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+import RecognitionGalleryShowcase from '@/components/RecognitionGalleryShowcase.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -88,7 +89,7 @@ watchEffect(() => {
         </nav>
 
         <!-- OPEN AIRY EDITORIAL DIRECTORY — ZERO HEAVY CARDS -->
-        <div class="sector-list">
+        <div class="sector-list" :class="{ 'is-single': visibleSectors.length === 1 }">
           <article
             v-for="(sec, sIdx) in visibleSectors"
             :key="sec.slug"
@@ -130,6 +131,23 @@ watchEffect(() => {
             </div>
           </article>
         </div>
+
+        <!-- OFFICIAL MOU GALLERIES (MINISTRY OF CULTURE & FINE ARTS + MINISTRY OF INFORMATION) -->
+        <div v-if="activeSectorSlug === 'government-culture'" class="partner-mou-sec">
+          <div class="partner-mou-head">
+            <span class="eyebrow">
+              {{ isKhmer ? 'កិច្ចសហប្រតិបត្តិការផ្លូវការជាមួយក្រសួង' : 'Official Ministerial Cooperation' }}
+            </span>
+            <h2>
+              {{
+                isKhmer
+                  ? 'រូបភាពពិធីចុះអនុស្សរណៈ (MoU) ជាមួយក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ និងក្រសួងព័ត៌មាន'
+                  : 'MoU Signing Ceremonies — Ministry of Culture & Fine Arts & Ministry of Information'
+              }}
+            </h2>
+          </div>
+          <RecognitionGalleryShowcase />
+        </div>
       </div>
     </section>
   </div>
@@ -153,6 +171,37 @@ watchEffect(() => {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 56px;
   row-gap: 52px;
+}
+
+.sector-list.is-single {
+  grid-template-columns: 1fr;
+  max-width: 860px;
+}
+
+.partner-mou-sec {
+  margin-top: 56px;
+  padding-top: 44px;
+  border-top: 1px solid #ece3d2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.partner-mou-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.partner-mou-head h2 {
+  font-size: clamp(1.38rem, 2.5vw, 1.95rem);
+  color: #481d29;
+  line-height: 1.32;
+  margin: 0;
+}
+
+html[lang='km'] .partner-mou-head h2 {
+  line-height: 1.56;
 }
 
 .sector-item {

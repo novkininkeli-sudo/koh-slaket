@@ -81,21 +81,37 @@ export const recreationCategories = [
   {
     id: 'quad-bike',
     label: { en: 'Quad Bike (ATV)', km: 'ជិះម៉ូតូកង់ ៤' },
+    subtitle: {
+      en: 'Open-air ATV rides along scenic resort trails',
+      km: 'ជិះម៉ូតូកង់ ៤ កម្សាន្តតាមផ្លូវធម្មជាតិដ៏ស្រស់ស្អាត',
+    },
     items: quadBikePhotos,
   },
   {
     id: 'pedal-boat',
     label: { en: 'Water Pedal Boats', km: 'ជិះទាទឹក' },
+    subtitle: {
+      en: 'Relaxed swan pedal boating across calm lotus waters',
+      km: 'ជិះទាទឹកកម្សាន្តលើផ្ទៃបឹងដ៏ស្ងប់ស្ងាត់',
+    },
     items: pedalBoatPhotos,
   },
   {
     id: 'tug-of-war',
     label: { en: 'Team Games & Tug of War', km: 'ទាញព្រាត់ និងល្បែងក្រុម' },
+    subtitle: {
+      en: 'Joyful outdoor team building and group challenges',
+      km: 'ល្បែងប្រជាប្រិយ និងសកម្មភាពសាមគ្គីភាពជាក្រុម',
+    },
     items: tugOfWarPhotos,
   },
   {
     id: 'outdoor-leisure',
     label: { en: 'Sports & Resort Grounds', km: 'កីឡា និងសកម្មភាពផ្សេងៗ' },
+    subtitle: {
+      en: 'Traditional boat rowing, cycling and open green lawns',
+      km: 'អុំទូកប្រពៃណី ជិះកង់ និងទីធ្លាបៃតងធំទូលាយ',
+    },
     items: otherRecreationPhotos,
   },
 ]

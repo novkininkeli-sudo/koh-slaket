@@ -19,6 +19,7 @@ import realMiceHero from '@/assets/images/mice/mice-hero.webp'
 import realHarmonyHall from '@/assets/images/mice/harmony-hall.webp'
 import { realExperienceCovers } from './resortExperiencesMedia'
 import { davitraMediaAssets } from './davitraMediaContent'
+import { accommodationHeroImage } from './accommodationData'
 
 export const realDiningMedia = {
   shoreCafe: realShoreCafeCover,
@@ -384,10 +385,11 @@ export const experienceCategories = [
     slug: 'stays',
     title: { en: 'Stays', km: 'ការស្នាក់នៅ' },
     shortDesc: {
-      en: 'Floating huts, lakeside accommodation and serene garden suites for weekend escapes.',
-      km: 'ខ្ចូសលើទឹក និងកន្លែងស្នាក់នៅមាត់ទឹកសម្រាប់ការសម្រាកចុងសប្តាហ៍។',
+      en: 'Seven architectural residences — The Khmer House, Longvek, Chic, Japanese, French, Groom’s House and waterside luxury glamping.',
+      km: 'កន្លែងស្នាក់នៅ និងវីឡាប្រណីតទាំង ៧ រចនាបថ៖ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន ផ្ទះបារាំង ផ្ទះកូនកំលោះ និងតង់មាត់ទឹក។',
     },
-    image: realKampingKromCover,
+    image: accommodationHeroImage,
+    heroPosition: 'center 52%',
     enquiryType: 'visit',
     ctaLabel: { en: 'Enquire About Stays', km: 'សាកសួរអំពីការស្នាក់នៅ' },
   },

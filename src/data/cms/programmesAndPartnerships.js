@@ -3,6 +3,10 @@ import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
 import realWellnessBoat from '@/assets/images/wellness/wellness-boat-cruise.webp'
 import realCommunityGathering from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/IMG_2511.webp'
 import realKhmerCulture from '@/assets/images/impact/khmer-culture.webp'
+import { peopleSkillsHeroImage } from './peopleSkillsData'
+import { familyWellbeingHeroImage } from './familyWellbeingData'
+import { communityHeroImage } from './communityData'
+import { environmentHeroImage } from './environmentData'
 
 /**
  * Reusable CMS Content Types: Programmes/Retreats, Partnerships Gateway,
@@ -256,7 +260,7 @@ export const impactPillars = [
       en: 'Davitra Institute pairs structured training with hands-on mentoring across our operating venues so local staff, young creators and suppliers build lasting careers.',
       km: 'វិទ្យាស្ថាន ដាវីត្រា ភ្ជាប់ការបណ្តុះបណ្តាលជាមួយការអនុវត្តផ្ទាល់ ដើម្បីឱ្យយុវជន បុគ្គលិក និងអ្នកផ្គត់ផ្គង់ក្នុងស្រុកមានអាជីពរឹងមាំ។',
     },
-    image: realDavitraCampus,
+    image: peopleSkillsHeroImage || realDavitraCampus,
   },
   {
     slug: 'family-wellbeing',
@@ -269,7 +273,7 @@ export const impactPillars = [
       en: 'From marriage-support workshops paired with weddings to healthspan habits and real family stories shared since January 2023, family harmony lies at the centre of our purpose.',
       km: 'ចាប់ពីសិក្ខាសាលាគាំទ្រជីវិតអាពាហ៍ពិពាហ៍ រហូតដល់ទម្លាប់សុខភាពល្អ និងការចែករំលែករឿងរ៉ាវគ្រួសារពិត សុខដុមរមនាគ្រួសារគឺជាបេះដូងនៃបេសកកម្មយើង។',
     },
-    image: realWellnessBoat,
+    image: familyWellbeingHeroImage || realWellnessBoat,
   },
   {
     slug: 'community',
@@ -282,7 +286,7 @@ export const impactPillars = [
       en: 'We partner with local farmers, artisans, schools and community organisations so the growth of Koh Slaket directly benefits surrounding families in Kandal province.',
       km: 'យើងសហការជាមួយកសិករ សិប្បករ សាលារៀន និងសហគមន៍មូលដ្ឋាន ដើម្បីឱ្យការរីកចម្រើនរបស់កោះស្លាកែតផ្តល់ប្រយោជន៍ដល់គ្រួសារក្នុងខេត្តកណ្តាល។',
     },
-    image: realCommunityGathering,
+    image: communityHeroImage || realCommunityGathering,
   },
   {
     slug: 'environment',
@@ -295,7 +299,7 @@ export const impactPillars = [
       en: 'Our site design prioritises green canopy, natural ventilation, open water gardens and responsible waste and water stewardship across every venue.',
       km: 'ការរចនាទីតាំងផ្តោតលើគម្របបៃតង ខ្យល់ធម្មជាតិ សួនទឹកបើកទូលាយ និងការគ្រប់គ្រងបរិស្ថានប្រកបដោយការទទួលខុសត្រូវ។',
     },
-    image: realWellnessGarden,
+    image: environmentHeroImage || realWellnessGarden,
   },
 ]
 

@@ -6,6 +6,8 @@ import { davitraMediaAssets, recordingStudioPhotos } from '@/data/cms/davitraMed
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
+import davitraMediaHeroLogo from '@/assets/images/media-entertainment/davitra-media-hero-logo.webp'
+import kohSlaketStudiosHeroLogo from '@/assets/images/media-entertainment/koh-slaket-studios-hero-logo.webp'
 
 const props = defineProps({
   unit: {
@@ -153,47 +155,66 @@ function openStudioPhoto(idx) {
         <div class="cin-hero-scrim" />
       </div>
 
-      <div class="container cin-hero-inner">
-        <nav class="cin-breadcrumb" aria-label="Breadcrumb">
-          <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
-          <span>/</span>
-          <RouterLink :to="lp('/business-units')">
-            {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
-          </RouterLink>
-          <span>/</span>
-          <span>{{ t(unit.shortName) }}</span>
-        </nav>
-
-        <span class="cin-hero-kicker">
-          {{ isKhmer ? 'ដាវីត្រា មេឌា · កោះស្លាកែតស្ទូឌីយោ' : 'DAVITRA MEDIA · KOH SLAKET STUDIOS' }}
-        </span>
-
-        <h1 class="cin-hero-title">{{ t(unit.name) }}</h1>
-        <p class="cin-hero-sub">{{ t(unit.descriptor) }}</p>
-
-        <div class="cin-hero-cta">
-          <RouterLink :to="lp(`/business-units/${unit.slug}/all`)" class="cin-gold-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8.5 6.8v10.4c0 .7.78 1.12 1.38.74l8.15-5.2a.88.88 0 0 0 0-1.48l-8.15-5.2a.88.88 0 0 0-1.38.74Z" />
-            </svg>
-            <span>{{ isKhmer ? 'ទស្សនាស្នាដៃវីដេអូ' : 'Watch Productions' }}</span>
-          </RouterLink>
+      <div class="container cin-hero-inner has-hero-logos">
+        <div class="cin-hero-logos" aria-label="Davitra Media and Koh Slaket Studios">
+          <div class="cin-logo-badge">
+            <img
+              :src="davitraMediaHeroLogo"
+              alt="Davitra Media"
+              class="cin-logo-img is-davitra"
+            />
+          </div>
+          <div class="cin-logo-badge">
+            <img
+              :src="kohSlaketStudiosHeroLogo"
+              alt="Koh Slaket Studios"
+              class="cin-logo-img is-studios"
+            />
+          </div>
         </div>
 
-        <nav class="cin-hero-cats" :aria-label="isKhmer ? 'ប្រភេទផលិតកម្ម' : 'Production categories'">
-          <RouterLink :to="lp(`/business-units/${unit.slug}/song-mv`)">
-            {{ isKhmer ? 'បទចម្រៀង និង MV' : 'Song & MV' }}
-          </RouterLink>
-          <RouterLink :to="lp(`/business-units/${unit.slug}/educational-funny-clip`)">
-            {{ isKhmer ? 'វីដេអូអប់រំ និងកំប្លែងខ្លី' : 'Educational & Funny Clip' }}
-          </RouterLink>
-          <a href="#koh-slaket-studios">
-            {{ isKhmer ? 'កោះស្លាកែតស្ទូឌីយោ' : 'Koh Slaket Studios' }}
-          </a>
-          <a href="#recording-studio">
-            {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេង' : 'Recording Studio' }}
-          </a>
-        </nav>
+        <div class="cin-hero-copy">
+          <nav class="cin-breadcrumb" aria-label="Breadcrumb">
+            <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
+            <span>/</span>
+            <RouterLink :to="lp('/business-units')">
+              {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
+            </RouterLink>
+            <span>/</span>
+            <span>{{ t(unit.shortName) }}</span>
+          </nav>
+
+          <span class="cin-hero-kicker">
+            {{ isKhmer ? 'ដាវីត្រា មេឌា · កោះស្លាកែតស្ទូឌីយោ' : 'DAVITRA MEDIA · KOH SLAKET STUDIOS' }}
+          </span>
+
+          <h1 class="cin-hero-title">{{ t(unit.name) }}</h1>
+          <p class="cin-hero-sub">{{ t(unit.descriptor) }}</p>
+
+          <div class="cin-hero-cta">
+            <RouterLink :to="lp(`/business-units/${unit.slug}/all`)" class="cin-gold-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8.5 6.8v10.4c0 .7.78 1.12 1.38.74l8.15-5.2a.88.88 0 0 0 0-1.48l-8.15-5.2a.88.88 0 0 0-1.38.74Z" />
+              </svg>
+              <span>{{ isKhmer ? 'ទស្សនាស្នាដៃវីដេអូ' : 'Watch Productions' }}</span>
+            </RouterLink>
+          </div>
+
+          <nav class="cin-hero-cats" :aria-label="isKhmer ? 'ប្រភេទផលិតកម្ម' : 'Production categories'">
+            <RouterLink :to="lp(`/business-units/${unit.slug}/song-mv`)">
+              {{ isKhmer ? 'បទចម្រៀង និង MV' : 'Song & MV' }}
+            </RouterLink>
+            <RouterLink :to="lp(`/business-units/${unit.slug}/educational-funny-clip`)">
+              {{ isKhmer ? 'វីដេអូអប់រំ និងកំប្លែងខ្លី' : 'Educational & Funny Clip' }}
+            </RouterLink>
+            <a href="#koh-slaket-studios">
+              {{ isKhmer ? 'កោះស្លាកែតស្ទូឌីយោ' : 'Koh Slaket Studios' }}
+            </a>
+            <a href="#recording-studio">
+              {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេង' : 'Recording Studio' }}
+            </a>
+          </nav>
+        </div>
       </div>
     </section>
 
@@ -581,6 +602,96 @@ html[lang='km'] .cin-eyebrow {
   align-items: center;
   text-align: center;
   max-width: 920px;
+}
+
+.cin-hero-inner.has-hero-logos {
+  max-width: 1160px;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: clamp(24px, 3.8vw, 52px);
+}
+
+.cin-hero-logos {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cin-logo-badge {
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: rgba(252, 250, 245, 0.96);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(226, 190, 118, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cin-logo-img {
+  display: block;
+  object-fit: contain;
+  height: auto;
+}
+
+.cin-logo-img.is-davitra {
+  width: clamp(140px, 14vw, 184px);
+}
+
+.cin-logo-img.is-studios {
+  width: clamp(104px, 10.5vw, 136px);
+}
+
+.cin-hero-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cin-hero-inner.has-hero-logos .cin-breadcrumb,
+.cin-hero-inner.has-hero-logos .cin-hero-cats {
+  justify-content: flex-start;
+}
+
+@media (max-width: 860px) {
+  .cin-hero-inner.has-hero-logos {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .cin-hero-logos {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .cin-logo-badge {
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+
+  .cin-logo-img.is-davitra {
+    width: 118px;
+  }
+
+  .cin-logo-img.is-studios {
+    width: 78px;
+  }
+
+  .cin-hero-copy {
+    align-items: center;
+  }
+
+  .cin-hero-inner.has-hero-logos .cin-breadcrumb,
+  .cin-hero-inner.has-hero-logos .cin-hero-cats {
+    justify-content: center;
+  }
 }
 
 .cin-breadcrumb {
