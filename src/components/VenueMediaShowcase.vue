@@ -669,8 +669,14 @@ html[lang='km'] .vms-eyebrow {
   }
 }
 
+@media (max-width: 768px) {
+  .vms-menu-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
 @media (max-width: 680px) {
-  .vms-menu-grid,
   .vms-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;

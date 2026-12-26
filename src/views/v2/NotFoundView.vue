@@ -547,10 +547,6 @@ html[lang='km'] .nf-link-title {
     padding: 28px 0 52px;
   }
 
-  .nf-page .container {
-    padding: 0 16px;
-  }
-
   .nf-actions {
     width: 100%;
   }

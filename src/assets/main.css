@@ -582,7 +582,7 @@ html[lang='km'] :is(
 
 @media (max-width: 768px) {
   .container {
-    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+    padding-inline: max(28px, env(safe-area-inset-left)) max(28px, env(safe-area-inset-right));
   }
 
   .section {
@@ -657,7 +657,7 @@ html[lang='km'] :is(
 
 @media (max-width: 480px) {
   .container {
-    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+    padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
   }
 
   .section {
@@ -676,6 +676,12 @@ html[lang='km'] :is(
   .btn {
     padding: 11px 18px;
     font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
   }
 }
 

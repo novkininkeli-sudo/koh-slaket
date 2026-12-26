@@ -685,14 +685,24 @@ watch(filteredItems, () => {
 
   .fb-grid,
   .fb-grid.fb-grid-compact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .fb-card.frame-contain-wide .fb-media,
+  .fb-card.frame-contain-tall .fb-media {
+    aspect-ratio: auto;
+  }
+
+  .fb-card.frame-contain-wide .fb-media img,
+  .fb-card.frame-contain-tall .fb-media img {
+    height: auto;
   }
 }
 
 @media (max-width: 600px) {
   .fb-panel {
-    padding: 18px 14px;
+    padding: 20px 18px;
     border-radius: 16px;
   }
 

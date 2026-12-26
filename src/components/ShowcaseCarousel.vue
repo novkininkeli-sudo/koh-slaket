@@ -488,7 +488,7 @@ html[lang='km'] .showcase-title {
   }
 
   .showcase-stage {
-    padding: 0 20px;
+    padding: 0 28px;
   }
 
   .showcase-media {
@@ -496,8 +496,8 @@ html[lang='km'] .showcase-title {
   }
 
   .showcase-controls {
-    top: calc((100vw - 40px) * 9 / 32);
-    padding: 0 28px;
+    top: calc((100vw - 56px) * 9 / 32);
+    padding: 0 36px;
   }
 
   .showcase-arrow {
@@ -533,12 +533,12 @@ html[lang='km'] .showcase-title {
   }
 
   .showcase-stage {
-    padding: 0 16px;
+    padding: 0 24px;
   }
 
   .showcase-controls {
-    top: calc((100vw - 32px) * 9 / 32);
-    padding: 0 22px;
+    top: calc((100vw - 48px) * 9 / 32);
+    padding: 0 30px;
   }
 
   .showcase-arrow {
