@@ -1,21 +1,16 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import LandingView from '../views/v2/LandingView.vue'
 import GroupHomeView from '../views/v2/GroupHomeView.vue'
-
-function getPreferredLang() {
-  if (typeof window !== 'undefined') {
-    const saved = window.localStorage.getItem('ks_url_lang')
-    if (saved === 'kh' || saved === 'en') return saved
-  }
-  return 'en'
-}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    /* Root redirects to language-specific URL (/en or /kh) — Brief V2, Section 5 */
+    /* Root Landing Page: Quick first-glance 6-business ecosystem hub */
     {
       path: '/',
-      redirect: () => `/${getPreferredLang()}`,
+      name: 'landing',
+      component: LandingView,
+      meta: { hideChrome: true },
     },
     /* Exact Language-Specific Sitemap (/en/... and /kh/...) */
     {

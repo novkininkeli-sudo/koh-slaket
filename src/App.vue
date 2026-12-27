@@ -1,22 +1,26 @@
 <script setup>
-import { RouterView } from 'vue-router'
+import { computed } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
 import GroupHeader from './components/GroupHeader.vue'
 import GroupFooter from './components/GroupFooter.vue'
 import PremiumBackground from './components/PremiumBackground.vue'
+
+const route = useRoute()
+const hideChrome = computed(() => Boolean(route.meta?.hideChrome))
 </script>
 
 <template>
-  <div class="group-app-shell">
-    <PremiumBackground />
-    <GroupHeader />
-    <main class="group-app-main">
-      <RouterView v-slot="{ Component, route }">
+  <div class="group-app-shell" :class="{ 'is-landing': hideChrome }">
+    <PremiumBackground v-if="!hideChrome" />
+    <GroupHeader v-if="!hideChrome" />
+    <main class="group-app-main" :class="{ 'no-header-offset': hideChrome }">
+      <RouterView v-slot="{ Component, route: currentRoute }">
         <Transition name="ks-page-fade" mode="out-in">
-          <component :is="Component" :key="route.fullPath" />
+          <component :is="Component" :key="currentRoute.fullPath" />
         </Transition>
       </RouterView>
     </main>
-    <GroupFooter />
+    <GroupFooter v-if="!hideChrome" />
   </div>
 </template>
 
@@ -33,6 +37,10 @@ import PremiumBackground from './components/PremiumBackground.vue'
   z-index: 1;
   flex: 1;
   padding-top: var(--header-offset, 94px);
+}
+
+.group-app-main.no-header-offset {
+  padding-top: 0;
 }
 
 .ks-page-fade-enter-active {

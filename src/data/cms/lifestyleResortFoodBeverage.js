@@ -5,6 +5,16 @@ const fbAssetModules = import.meta.glob('../../assets/images/Food & Beverage/**/
   import: 'default',
 })
 
+const bokleakMenuModules = import.meta.glob('../../assets/images/Tilean Bokleak-Menu/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+const kampingPouyMenuModules = import.meta.glob('../../assets/images/kamping-pouy-menu/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
 function naturalCompare(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
 }
@@ -135,21 +145,28 @@ const lertekMenusAndSpecials = getAssetsInFolder(
 })
 
 /* 4. Bok Leak Food Court (Tilean Bokleak) */
-const bokleakPosters = getAssetsInFolder('4. Bokleak (done)/Tilean Bokleak/').map((item, idx) => ({
-  ...item,
-  group: 'all',
-  frame: 'poster',
-  label: {
-    en: `Bok Leak Food Court — Signature Dish #${idx + 1}`,
-    km: `ទីលានបុកល័ក្ខ — មុខម្ហូបពិសេស #${idx + 1}`,
-  },
-}))
+const bokleakPosters = Object.entries(bokleakMenuModules)
+  .sort(([a], [b]) => naturalCompare(a, b))
+  .map(([path, src], idx) => {
+    const filename = path.split('/').pop()?.replace(/\.webp$/i, '') || `${idx + 1}`
+    return {
+      id: `bokleak-${filename}-${idx}`,
+      filename,
+      src,
+      group: 'all',
+      frame: 'poster',
+      label: {
+        en: `Bok Leak Food Court — Signature Dish #${idx + 1}`,
+        km: `ទីលានបុកល័ក្ខ — មុខម្ហូបពិសេស #${idx + 1}`,
+      },
+    }
+  })
 
 /* 5. Kamping Pouy Ler */
 const kampingPouyLerPhotos = getAssetsInFolder('5. Kompingpouy Ler (done)/Kamping Pouy/').map(
   (item, idx) => ({
     ...item,
-    group: 'all',
+    group: 'space',
     frame: 'photo',
     label: {
       en: `Kamping Pouy Ler — Lakeside Pavilion #${idx + 1}`,
@@ -158,11 +175,28 @@ const kampingPouyLerPhotos = getAssetsInFolder('5. Kompingpouy Ler (done)/Kampin
   }),
 )
 
+const kampingPouySharedMenu = Object.entries(kampingPouyMenuModules)
+  .sort(([a], [b]) => naturalCompare(a, b))
+  .map(([path, src], idx) => {
+    const filename = path.split('/').pop()?.replace(/\.webp$/i, '') || `${idx + 1}`
+    return {
+      id: `kamping-pouy-menu-${filename}-${idx}`,
+      filename,
+      src,
+      group: 'menu',
+      frame: 'poster',
+      label: {
+        en: `Kamping Pouy — Traditional Khmer Dish #${idx + 1}`,
+        km: `កំពីងពួយ — មុខម្ហូបប្រពៃណីខ្មែរ #${idx + 1}`,
+      },
+    }
+  })
+
 /* 6. Kamping Pouy Krom */
 const kampingPouyKromPhotos = getAssetsInFolder('6. Kompingpouy Krom (done)/Kamping Pouy/').map(
   (item, idx) => ({
     ...item,
-    group: 'all',
+    group: 'space',
     frame: 'photo',
     label: {
       en: `Kamping Pouy Krom — Water-Edge Dining #${idx + 1}`,
@@ -208,12 +242,20 @@ export const foodBeverageCategories = [
     slug: 'kamping-pouy-ler',
     order: '05',
     folderName: '5. Kompingpouy Ler',
-    items: kampingPouyLerPhotos,
+    items: [...kampingPouyLerPhotos, ...kampingPouySharedMenu],
+    subgroups: [
+      { id: 'space', label: { en: 'Lakeside Ambience', km: 'បរិយាកាសកំពីងពួយលើ' }, count: kampingPouyLerPhotos.length },
+      { id: 'menu', label: { en: 'Food Menu', km: 'ម៉ឺនុយមុខម្ហូប' }, count: kampingPouySharedMenu.length },
+    ],
   }),
   buildCategory({
     slug: 'kamping-pouy-krom',
     order: '06',
     folderName: '6. Kompingpouy Krom',
-    items: kampingPouyKromPhotos,
+    items: [...kampingPouyKromPhotos, ...kampingPouySharedMenu],
+    subgroups: [
+      { id: 'space', label: { en: 'Water-Edge Ambience', km: 'បរិយាកាសមាត់ទឹក' }, count: kampingPouyKromPhotos.length },
+      { id: 'menu', label: { en: 'Food Menu', km: 'ម៉ឺនុយមុខម្ហូប' }, count: kampingPouySharedMenu.length },
+    ],
   }),
 ]

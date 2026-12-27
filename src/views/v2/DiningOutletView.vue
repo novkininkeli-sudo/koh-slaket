@@ -1,15 +1,28 @@
 <script setup>
-import { computed, watchEffect } from 'vue'
+import { computed, ref, watch, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { diningOutlets, getDiningOutletBySlug } from '@/data/cms/diningAndVenues'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import FoodBeverageShowcase from '@/components/FoodBeverageShowcase.vue'
+import LotusPondMenuShowcase from '@/components/LotusPondMenuShowcase.vue'
+import TheShoreCafeMenuShowcase from '@/components/TheShoreCafeMenuShowcase.vue'
+import LertekMenuShowcase from '@/components/LertekMenuShowcase.vue'
+import BokLeakMenuShowcase from '@/components/BokLeakMenuShowcase.vue'
+import KampingPouyMenuShowcase from '@/components/KampingPouyMenuShowcase.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
 
 const outlet = computed(() => getDiningOutletBySlug(route.params.slug) || diningOutlets[0])
+const activeOutletTab = ref('menu')
+
+watch(
+  () => outlet.value?.slug,
+  () => {
+    activeOutletTab.value = 'menu'
+  },
+)
 
 watchEffect(() => {
   if (typeof document !== 'undefined' && outlet.value) {
@@ -39,7 +52,105 @@ watchEffect(() => {
 
     <section class="section outlet-gallery-section">
       <div class="container">
-        <FoodBeverageShowcase :outlet-slug="outlet.slug" embedded show-all-by-default />
+        <template v-if="outlet.slug === 'lotus-pond'">
+          <nav class="ks-editorial-tabs" :aria-label="isKhmer ? 'ផ្នែករបស់ Lotus Pond' : 'Lotus Pond sections'">
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: activeOutletTab === 'menu' }"
+              @click="activeOutletTab = 'menu'"
+            >
+              {{ isKhmer ? 'ម៉ឺនុយមុខម្ហូប (៤៧)' : 'Food Menu (47)' }}
+            </button>
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: activeOutletTab === 'space' }"
+              @click="activeOutletTab = 'space'"
+            >
+              {{ isKhmer ? 'បរិយាកាសភោជនីយដ្ឋាន' : 'Restaurant Ambience' }}
+            </button>
+          </nav>
+
+          <LotusPondMenuShowcase v-if="activeOutletTab === 'menu'" />
+          <FoodBeverageShowcase v-else :outlet-slug="outlet.slug" embedded show-all-by-default />
+        </template>
+
+        <template v-else-if="outlet.slug === 'the-shore-cafe'">
+          <nav class="ks-editorial-tabs" :aria-label="isKhmer ? 'ផ្នែករបស់ The Shore Café' : 'The Shore Café sections'">
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: activeOutletTab === 'menu' }"
+              @click="activeOutletTab = 'menu'"
+            >
+              {{ isKhmer ? 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (៣១)' : 'Food & Drinks Menu (31)' }}
+            </button>
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: activeOutletTab === 'space' }"
+              @click="activeOutletTab = 'space'"
+            >
+              {{ isKhmer ? 'បរិយាកាសហាងកាហ្វេ' : 'Café Ambience' }}
+            </button>
+          </nav>
+
+          <TheShoreCafeMenuShowcase v-if="activeOutletTab === 'menu'" />
+          <FoodBeverageShowcase v-else :outlet-slug="outlet.slug" embedded show-all-by-default />
+        </template>
+
+        <LertekMenuShowcase v-else-if="outlet.slug === 'lertek'" />
+
+        <BokLeakMenuShowcase v-else-if="outlet.slug === 'bok-leak'" />
+
+        <template v-else-if="outlet.slug === 'kamping-pouy-ler' || outlet.slug === 'kamping-pouy-krom'">
+          <nav
+            class="ks-editorial-tabs"
+            :aria-label="
+              outlet.slug === 'kamping-pouy-krom'
+                ? isKhmer
+                  ? 'ផ្នែករបស់ កំពីងពួយក្រោម'
+                  : 'Kamping Pouy Krom sections'
+                : isKhmer
+                  ? 'ផ្នែករបស់ កំពីងពួយលើ'
+                  : 'Kamping Pouy Ler sections'
+            "
+          >
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: activeOutletTab === 'menu' }"
+              @click="activeOutletTab = 'menu'"
+            >
+              {{ isKhmer ? 'ម៉ឺនុយមុខម្ហូប (៤២)' : 'Food Menu (42)' }}
+            </button>
+            <button
+              type="button"
+              class="ks-editorial-tab"
+              :class="{ active: activeOutletTab === 'space' }"
+              @click="activeOutletTab = 'space'"
+            >
+              {{
+                outlet.slug === 'kamping-pouy-krom'
+                  ? isKhmer
+                    ? 'បរិយាកាសមាត់ទឹក'
+                    : 'Water-Edge Ambience'
+                  : isKhmer
+                    ? 'បរិយាកាសភោជនីយដ្ឋាន'
+                    : 'Lakeside Ambience'
+              }}
+            </button>
+          </nav>
+
+          <KampingPouyMenuShowcase
+            v-if="activeOutletTab === 'menu'"
+            :variant="outlet.slug === 'kamping-pouy-krom' ? 'krom' : 'ler'"
+          />
+          <FoodBeverageShowcase v-else :outlet-slug="outlet.slug" embedded show-all-by-default />
+        </template>
+
+        <FoodBeverageShowcase v-else :outlet-slug="outlet.slug" embedded show-all-by-default />
       </div>
     </section>
   </div>

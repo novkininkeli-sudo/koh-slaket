@@ -208,8 +208,8 @@ onUnmounted(() => {
 <template>
   <header class="ks-header" :class="{ scrolled: isScrolled }">
     <div class="ks-header-inner">
-      <!-- GROUP LOGO -->
-      <RouterLink :to="lp('')" class="ks-brand" :aria-label="t(globalSettings.brand.name)">
+      <!-- GROUP LOGO (returns to 6-business Landing Page) -->
+      <RouterLink to="/" class="ks-brand" :aria-label="t(globalSettings.brand.name)">
         <span class="ks-monogram" aria-hidden="true">KS</span>
         <span class="ks-brand-text">
           <strong class="ks-brand-full">{{ t(globalSettings.brand.name) }}</strong>
