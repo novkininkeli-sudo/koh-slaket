@@ -267,19 +267,19 @@ export const businessUnits = [
     ],
     featuredExperiences: [
       {
-        title: { en: 'Day Tripper Retreat', km: 'កម្មវិធីសម្រាកមួយថ្ងៃ (Day Tripper)' },
-        meta: { en: '7 Hours (10 AM – 5 PM)', km: 'រយៈពេល ៧ ម៉ោង (១០:០០ – ១៧:០០)' },
+        title: { en: 'Serene Escape', km: 'លំហែស្ងប់ចិត្ត' },
+        meta: { en: '7AM - 5PM', km: '៧:០០ ព្រឹក – ៥:០០ ល្ងាច' },
         image: realExperienceCovers.wellnessDayTripper,
         to: '/experiences/retreats',
       },
       {
-        title: { en: 'Overnight Reset', km: 'កម្មវិធីស្ដារថាមពលមួយយប់ (Overnight Reset)' },
+        title: { en: 'Love & Harmony', km: 'ស្នេហា សុខដុមរមនា' },
         meta: { en: '2 Days / 1 Night · For Two Guests', km: '២ ថ្ងៃ / ១ យប់ · សម្រាប់ភ្ញៀវ ២ នាក់' },
         image: realExperienceCovers.wellnessOvernight,
         to: '/experiences/retreats',
       },
       {
-        title: { en: 'Relax & Reconnect — Couple Retreat', km: 'សម្រាក និងភ្ជាប់ទំនាក់ទំនង (Couple Retreat)' },
+        title: { en: 'Timeless Love', km: 'ក្តីស្នេហ៍អមតៈ' },
         meta: { en: '3 Days / 2 Nights (Wed–Thu–Fri)', km: '៣ ថ្ងៃ / ២ យប់ (ពុធ–ព្រហស្បតិ៍–សុក្រ)' },
         image: realExperienceCovers.wellnessRelax,
         to: '/experiences/retreats',
@@ -287,7 +287,7 @@ export const businessUnits = [
     ],
     proof: [
       { value: '100%', label: { en: 'Nature-centred sanctuary environment', km: 'បរិយាកាសធម្មជាតិស្ងប់ស្ងាត់សុទ្ធសាធ' } },
-      { value: '3 Retreats', label: { en: 'Day Tripper, Overnight Reset & Couple Retreat', km: 'Day Tripper, Overnight Reset និង Couple Retreat' } },
+      { value: '3 Retreats', label: { en: 'Serene Escape, Love & Harmony & Timeless Love', km: 'លំហែស្ងប់ចិត្ត, ស្នេហា សុខដុមរមនា និង ក្តីស្នេហ៍អមតៈ' } },
       { value: '8+', label: { en: 'Complimentary sanctuary facilities included', km: 'គ្រឿងបរិក្ខារ និងសកម្មភាពឥតគិតថ្លៃ' } },
     ],
     gallery: [

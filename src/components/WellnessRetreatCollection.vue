@@ -162,10 +162,11 @@ function closePhoto() {
 }
 
 .wrc-inline-logo {
-  height: 70px;
+  height: clamp(82px, 11vw, 118px);
   width: auto;
+  max-width: min(86vw, 260px);
   object-fit: contain;
-  margin: 0 auto 18px;
+  margin: 0 auto 20px;
   display: block;
 }
 

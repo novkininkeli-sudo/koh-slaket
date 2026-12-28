@@ -284,9 +284,9 @@ export const wellnessRetreatCollection = {
     {
       id: 'day-tripper',
       number: '01',
-      title: { en: 'Day Tripper', km: 'កម្មវិធីសម្រាកមួយថ្ងៃ (Day Tripper)' },
+      title: { en: 'Serene Escape', km: 'លំហែស្ងប់ចិត្ត' },
       tag: null,
-      duration: { en: '7 hours (10 AM – 5 PM)', km: 'រយៈពេល ៧ ម៉ោង (១០:០០ ព្រឹក – ៥:០០ ល្ងាច)' },
+      duration: { en: '7AM - 5PM', km: '៧:០០ ព្រឹក – ៥:០០ ល្ងាច' },
       image: wellnessDayTripperImg,
       imageAlt: {
         en: 'Guests walking along the shaded botanical garden pathway at Koh Slaket Wellness',
@@ -318,7 +318,7 @@ export const wellnessRetreatCollection = {
     {
       id: 'overnight-reset',
       number: '02',
-      title: { en: 'Overnight Reset', km: 'កម្មវិធីស្ដារថាមពលមួយយប់ (Overnight Reset)' },
+      title: { en: 'Love & Harmony', km: 'ស្នេហា សុខដុមរមនា' },
       tag: null,
       duration: { en: '2 days / 1 night · For two guests', km: '២ ថ្ងៃ / ១ យប់ · សម្រាប់ភ្ញៀវ ២ នាក់' },
       image: wellnessOvernightImg,
@@ -356,7 +356,7 @@ export const wellnessRetreatCollection = {
     {
       id: 'relax-reconnect',
       number: '03',
-      title: { en: 'Relax & Reconnect', km: 'សម្រាក និងភ្ជាប់ទំនាក់ទំនងឡើងវិញ (Relax & Reconnect)' },
+      title: { en: 'Timeless Love', km: 'ក្តីស្នេហ៍អមតៈ' },
       tag: { en: 'Couple Retreat (Wed–Thu–Fri)', km: 'កម្មវិធីសម្រាប់គូស្វាមីភរិយា (ពុធ–ព្រហស្បតិ៍–សុក្រ)' },
       duration: { en: '3 days / 2 nights · For two guests', km: '៣ ថ្ងៃ / ២ យប់ · សម្រាប់ភ្ញៀវ ២ នាក់' },
       image: wellnessRelaxImg,

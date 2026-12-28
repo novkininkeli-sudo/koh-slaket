@@ -127,11 +127,16 @@ function isNavActive(item) {
   }
   if (item.key === 'about') return route.path.startsWith(`/${urlLang.value}/about`)
   if (item.key === 'business-units') return route.path.startsWith(`/${urlLang.value}/business-units`)
+  if (item.key === 'weddings-events') {
+    return (
+      route.path.startsWith(`/${urlLang.value}/weddings-events`) ||
+      route.path.startsWith(`/${urlLang.value}/venues`)
+    )
+  }
   if (item.key === 'experiences') {
     return (
       route.path.startsWith(`/${urlLang.value}/experiences`) ||
       route.path.startsWith(`/${urlLang.value}/dining`) ||
-      route.path.startsWith(`/${urlLang.value}/venues`) ||
       route.path.startsWith(`/${urlLang.value}/programmes`)
     )
   }
@@ -814,10 +819,10 @@ html[lang='km'] .ks-brand-text small {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 8px 10px;
+  padding: 8px 8px;
   border-radius: 6px;
   border: none;
-  font-size: 0.83rem;
+  font-size: 0.81rem;
   font-weight: 500;
   color: rgba(232, 202, 137, 0.86);
   white-space: nowrap;

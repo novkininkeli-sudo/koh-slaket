@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue'
+import { computed, nextTick, onMounted, ref, watch, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { businessUnits, getBusinessUnitBySlug } from '@/data/cms/businessUnits'
@@ -26,6 +26,36 @@ const relatedUnits = computed(() =>
 
 const galleryViewerOpen = ref(false)
 const galleryViewerIndex = ref(0)
+
+const wellnessVideoRef = ref(null)
+const isVideoReady = ref(false)
+
+function ensureWellnessVideoPlays() {
+  if (unit.value?.slug !== 'wellness') return
+  nextTick(() => {
+    const el = wellnessVideoRef.value
+    if (!el) return
+    el.muted = true
+    const p = el.play()
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {})
+    }
+  })
+}
+
+onMounted(() => {
+  ensureWellnessVideoPlays()
+})
+
+watch(
+  () => unit.value?.slug,
+  (slug) => {
+    if (slug === 'wellness') {
+      isVideoReady.value = false
+      ensureWellnessVideoPlays()
+    }
+  },
+)
 
 const galleryViewerItems = computed(() =>
   (unit.value.gallery || []).map((photo, idx) => ({
@@ -66,9 +96,23 @@ watchEffect(() => {
     class="unit-template"
     :style="{ '--unit-accent': unit.accentColor }"
   >
-    <section class="u-hero">
+    <section class="u-hero u-hero-video-section">
       <div class="u-hero-bg" aria-hidden="true">
-        <img :src="unit.hero.image" :alt="t(unit.name)" />
+        <img :src="unit.hero.image" :alt="t(unit.name)" class="u-hero-poster-fallback" />
+        <video
+          ref="wellnessVideoRef"
+          class="u-hero-video"
+          :class="{ 'is-ready': isVideoReady }"
+          src="/videos/wellness-hero.mp4"
+          :poster="unit.hero.image"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          @canplay="isVideoReady = true"
+          @playing="isVideoReady = true"
+        />
         <div class="u-hero-scrim"></div>
       </div>
 
@@ -534,6 +578,30 @@ watchEffect(() => {
   height: 100%;
   object-fit: cover;
   object-position: center 46%;
+}
+
+.u-hero-poster-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.u-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.u-hero-video.is-ready {
+  opacity: 1;
 }
 
 .u-hero-scrim {

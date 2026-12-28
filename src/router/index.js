@@ -44,6 +44,11 @@ const router = createRouter({
       component: () => import('../views/v2/ExperiencesView.vue'),
     },
     {
+      path: '/:lang(en|kh)/weddings-events',
+      name: 'weddings-events',
+      component: () => import('../views/v2/WeddingsEventsView.vue'),
+    },
+    {
       path: '/:lang(en|kh)/dining/:slug',
       name: 'dining-outlet',
       component: () => import('../views/v2/DiningOutletView.vue'),
