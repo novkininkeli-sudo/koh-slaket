@@ -23,6 +23,7 @@ import FoodBeverageShowcase from '@/components/FoodBeverageShowcase.vue'
 import AccommodationShowcase from '@/components/AccommodationShowcase.vue'
 import RecreationShowcase from '@/components/RecreationShowcase.vue'
 import MiceMondulkiriShowcase from '@/components/MiceMondulkiriShowcase.vue'
+import MasterVenueDirectory from '@/components/MasterVenueDirectory.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -170,10 +171,15 @@ watchEffect(() => {
           </div>
         </div>
 
-        <!-- C & C MART (Dining Tab) -->
+        <!-- MASTER VENUE DIRECTORY — LIFESTYLE RESORT (12 MEMORABLE VENUE IDENTITIES) -->
         <div v-if="activeCategory?.slug === 'dining'" class="exp-block">
+          <MasterVenueDirectory />
+        </div>
+
+        <!-- C&C MART (Dining Tab) -->
+        <div v-if="activeCategory?.slug === 'dining'" id="cc-mart-gallery" class="exp-block">
           <MediaCategoryGallery
-            :title="{ en: 'C & C Mart', km: 'ហាង C & C Mart' }"
+            :title="{ en: 'C&C Mart — Convenience Store', km: 'C&C Mart — ហាងលក់ទំនិញប្រចាំថ្ងៃ' }"
             :categories="ccMartCategories"
           />
         </div>
@@ -267,7 +273,7 @@ watchEffect(() => {
 
           <div class="exp-block">
             <MediaCategoryGallery
-              :title="{ en: 'Romdoul Malis Rout', km: 'រំដួលម្លិះរួត' }"
+              :title="{ en: 'Romduol Mlis Ruot Souvenir Shop', km: 'រំដួលម្លិះរួត — វត្ថុអនុស្សាវរីយ៍' }"
               :categories="romdoulCategories"
             />
           </div>

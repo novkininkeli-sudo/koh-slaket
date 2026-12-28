@@ -172,12 +172,12 @@ const romdoulPhotos = [
 export const retailsCategories = [
   {
     id: 'cc-mart',
-    label: { en: 'C & C Mart', km: 'C & C Mart' },
+    label: { en: 'C&C Mart — Convenience Store', km: 'C&C Mart — ហាងលក់ទំនិញប្រចាំថ្ងៃ' },
     items: ccMartPhotos,
   },
   {
     id: 'romdoul-malis-rout',
-    label: { en: 'Romdoul Malis Rout', km: 'រំដួលម្លិះរួត' },
+    label: { en: 'Romduol Mlis Ruot Souvenir Shop', km: 'រំដួលម្លិះរួត — វត្ថុអនុស្សាវរីយ៍' },
     items: romdoulPhotos,
   },
 ]
