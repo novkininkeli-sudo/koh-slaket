@@ -199,8 +199,6 @@ const businesses = [
             />
           </RouterLink>
 
-          <div class="ks-mobile-stem" aria-hidden="true"></div>
-
           <div class="ks-mobile-grid">
             <RouterLink
               v-for="biz in businesses"
@@ -617,6 +615,7 @@ html[lang='km'] .ks-node-line2 {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 20px;
     width: 100%;
   }
 
@@ -637,12 +636,6 @@ html[lang='km'] .ks-node-line2 {
     align-items: center;
     justify-content: center;
     text-decoration: none;
-  }
-
-  .ks-mobile-stem {
-    width: 3px;
-    height: 22px;
-    background: linear-gradient(180deg, #f7f2e8 0%, rgba(247, 242, 232, 0.45) 100%);
   }
 
   .ks-mobile-grid {

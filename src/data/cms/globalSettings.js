@@ -20,8 +20,8 @@ export const mediaAssets = {
 export const globalSettings = {
   brand: {
     name: {
-      en: 'Koh Slaket Group',
-      km: 'ក្រុមអាជីវកម្ម កោះស្លាកែត',
+      en: 'Koh Slaket',
+      km: 'កោះស្លាកែត',
     },
     wordmark: {
       en: 'Koh Slakèt',

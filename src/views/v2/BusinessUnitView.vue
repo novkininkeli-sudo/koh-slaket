@@ -1203,6 +1203,23 @@ html[lang='km'] .rel-body p {
     margin-bottom: 36px;
   }
 
+  .u-center-eyebrow {
+    gap: 0;
+    font-size: clamp(0.64rem, 2.9vw, 0.74rem);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .u-center-eyebrow::before,
+  .u-center-eyebrow::after {
+    display: none;
+  }
+
+  html[lang='km'] .u-center-eyebrow {
+    font-size: clamp(0.74rem, 3.2vw, 0.84rem);
+    letter-spacing: 0;
+  }
+
   .u-inline-logo {
     height: 60px;
   }
