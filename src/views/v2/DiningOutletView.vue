@@ -84,7 +84,7 @@ watchEffect(() => {
               :class="{ active: activeOutletTab === 'menu' }"
               @click="activeOutletTab = 'menu'"
             >
-              {{ isKhmer ? 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (៣១)' : 'Food & Drinks Menu (31)' }}
+              {{ isKhmer ? 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (២៤)' : 'Food & Drinks Menu (24)' }}
             </button>
             <button
               type="button"

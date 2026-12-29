@@ -12,6 +12,7 @@ import { useSiteLocale } from '@/composables/useSiteLocale'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import PressMainEventsShowcase from '@/components/PressMainEventsShowcase.vue'
 import EventsCalendarShowcase from '@/components/EventsCalendarShowcase.vue'
+import UpcomingEvents2027Calendar from '@/components/UpcomingEvents2027Calendar.vue'
 import OfficialGalleryShowcase from '@/components/OfficialGalleryShowcase.vue'
 import NewsHighlightShowcase from '@/components/NewsHighlightShowcase.vue'
 
@@ -116,8 +117,9 @@ watchEffect(() => {
           </div>
         </div>
 
-        <!-- EVENTS TAB: INTERACTIVE EVENTS CALENDAR -->
+        <!-- EVENTS TAB: 2027 12-MONTH UPCOMING CALENDAR + OFFICIAL EVENTS ARCHIVE -->
         <div v-if="activeTab === 'events'" class="nm-block">
+          <UpcomingEvents2027Calendar />
           <EventsCalendarShowcase />
         </div>
 
