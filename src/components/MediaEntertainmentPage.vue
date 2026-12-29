@@ -136,7 +136,9 @@ const studioViewerItems = computed(() =>
     src: item.src,
     alt: t(item.label),
     caption: t(item.label),
-    eyebrow: isKhmer.value ? 'ស្ទូឌីយោថតសំឡេង កោះស្លាកែត' : 'Koh Slaket Recording Studio',
+    eyebrow: isKhmer.value
+      ? 'ស្ទូឌីយោថតសំឡេងដាវីត្រា — ថតសំឡេង និងផលិតតន្ត្រី'
+      : 'Davitra Sound Recording Studios — Sound Recording & Music Production',
   })),
 )
 
@@ -211,7 +213,7 @@ function openStudioPhoto(idx) {
             {{ isKhmer ? 'កោះស្លាកែតស្ទូឌីយោ' : 'Koh Slaket Studios' }}
           </a>
           <a href="#recording-studio">
-            {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេង' : 'Recording Studio' }}
+            {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេងដាវីត្រា' : 'Davitra Sound Recording Studios' }}
           </a>
         </nav>
       </div>
@@ -401,10 +403,10 @@ function openStudioPhoto(idx) {
         <div class="cin-row-head" data-reveal>
           <div>
             <span class="cin-eyebrow">
-              {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេង' : 'Production Facilities' }}
+              {{ isKhmer ? 'ថតសំឡេង និងផលិតតន្ត្រី' : 'Sound Recording & Music Production' }}
             </span>
             <h2>
-              {{ isKhmer ? 'វិចិត្រសាលរូបភាពស្ទូឌីយោថតសំឡេង' : 'Recording Studio Gallery' }}
+              {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេងដាវីត្រា' : 'Davitra Sound Recording Studios' }}
             </h2>
           </div>
           <span class="cin-count-meta">
@@ -471,7 +473,7 @@ function openStudioPhoto(idx) {
       :open="viewerOpen"
       :items="studioViewerItems"
       :initial-index="viewerIndex"
-      :title="isKhmer ? 'ស្ទូឌីយោថតសំឡេង កោះស្លាកែត' : 'Koh Slaket Recording Studio'"
+      :title="isKhmer ? 'ស្ទូឌីយោថតសំឡេងដាវីត្រា — ថតសំឡេង និងផលិតតន្ត្រី' : 'Davitra Sound Recording Studios — Sound Recording & Music Production'"
       @close="viewerOpen = false"
       @update:index="viewerIndex = $event"
     />

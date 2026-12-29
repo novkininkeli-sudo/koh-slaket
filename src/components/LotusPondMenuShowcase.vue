@@ -17,12 +17,12 @@ const menuItems = Object.entries(menuModules)
     file: pathKey.split('/').pop(),
     src,
     alt: {
-      en: 'Lotus Pond — Official Menu',
-      km: 'ភោជនីយដ្ឋាន Lotus Pond — ម៉ឺនុយផ្លូវការ',
+      en: 'Lotus Pond Wellness Restaurant — Official Menu',
+      km: 'ភោជនីយដ្ឋានស្រះឈូក — ម៉ឺនុយផ្លូវការ',
     },
     badge: {
-      en: 'Lotus Pond Menu',
-      km: 'ម៉ឺនុយ Lotus Pond',
+      en: 'Wellness Dining Menu',
+      km: 'ម៉ឺនុយអាហារសុខុមាលភាព',
     },
   }))
 
@@ -36,8 +36,8 @@ const viewerItems = computed(() =>
     alt: isKhmer.value ? item.alt.km : item.alt.en,
     caption: isKhmer.value ? item.badge.km : item.badge.en,
     eyebrow: isKhmer.value
-      ? 'ភោជនីយដ្ឋាន Lotus Pond — ម៉ឺនុយផ្លូវការ'
-      : 'Lotus Pond — Official Menu',
+      ? 'ភោជនីយដ្ឋានស្រះឈូក — អាហារសុខុមាលភាព'
+      : 'Lotus Pond Wellness Restaurant — Wellness Dining',
   })),
 )
 
@@ -53,13 +53,13 @@ function openFullscreen(idx) {
     <div class="lpm-head">
       <div class="lpm-head-copy">
         <span class="lpm-kicker">
-          {{ isKhmer ? 'ម៉ឺនុយម្ហូបផ្លូវការ · Lotus Pond' : 'Official Culinary Menu · Lotus Pond' }}
+          {{ isKhmer ? 'អាហារសុខុមាលភាព · ភោជនីយដ្ឋានស្រះឈូក' : 'Wellness Dining · Lotus Pond Wellness Restaurant' }}
         </span>
         <h2>
           {{
             isKhmer
-              ? 'ម៉ឺនុយមុខម្ហូបខ្មែរប្រណីត Lotus Pond'
-              : 'Lotus Pond — Refined Khmer Flavors Menu'
+              ? 'ម៉ឺនុយអាហារសុខុមាលភាព ភោជនីយដ្ឋានស្រះឈូក'
+              : 'Lotus Pond Wellness Restaurant — Wellness Dining Menu'
           }}
         </h2>
       </div>
@@ -111,7 +111,7 @@ function openFullscreen(idx) {
       :open="viewerOpen"
       :items="viewerItems"
       :initial-index="viewerIndex"
-      :title="isKhmer ? 'ម៉ឺនុយភោជនីយដ្ឋាន Lotus Pond' : 'Lotus Pond Official Menu'"
+      :title="isKhmer ? 'ភោជនីយដ្ឋានស្រះឈូក — ម៉ឺនុយអាហារសុខុមាលភាព' : 'Lotus Pond Wellness Restaurant — Wellness Dining'"
       @close="viewerOpen = false"
       @update:index="viewerIndex = $event"
     />

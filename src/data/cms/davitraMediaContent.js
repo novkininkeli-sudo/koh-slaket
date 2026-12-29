@@ -19,15 +19,18 @@ export const recordingStudioPhotos = Object.entries(studioPhotoModules)
     src,
     frame: 'photo',
     label: {
-      en: `Koh Slaket Recording Studio #${idx + 1}`,
-      km: `ស្ទូឌីយោថតសំឡេង កោះស្លាកែត #${idx + 1}`,
+      en: `Davitra Sound Recording Studios — Sound Recording & Music Production #${idx + 1}`,
+      km: `ស្ទូឌីយោថតសំឡេងដាវីត្រា — ថតសំឡេង និងផលិតតន្ត្រី #${idx + 1}`,
     },
   }))
 
 export const recordingStudioCategories = [
   {
     id: 'recording-studio',
-    label: { en: 'Recording Studio', km: 'ស្ទូឌីយោថតសំឡេង' },
+    label: {
+      en: 'Davitra Sound Recording Studios — Sound Recording & Music Production',
+      km: 'ស្ទូឌីយោថតសំឡេងដាវីត្រា — ថតសំឡេង និងផលិតតន្ត្រី',
+    },
     items: recordingStudioPhotos,
   },
 ]

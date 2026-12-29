@@ -155,15 +155,15 @@ const galleryPlaces = [
       {
         slug: 'lotus-pond',
         isPosterPair: false,
-        name: { en: 'Lotus Pond', km: 'ភោជនីយដ្ឋាន Lotus Pond' },
-        cuisine: { en: 'Khmer Heritage & Fine Dining', km: 'ម្ហូបខ្មែរប្រពៃណី និងឈុតអាហារពិសេស' },
+        name: { en: 'Lotus Pond Wellness Restaurant', km: 'ភោជនីយដ្ឋានស្រះឈូក' },
+        cuisine: { en: 'Wellness Dining', km: 'អាហារសុខុមាលភាព' },
         photos: [
           {
             id: 'gal-lotus-1',
             src: lotusDish1,
             caption: {
-              en: 'Lotus Pond — Steamed Fish Amok & Traditional Khmer Feast Set',
-              km: 'Lotus Pond — អាម៉ុកត្រីចំហុយស្លឹកចេក និងឈុតម្ហូបខ្មែរប្រពៃណី',
+              en: 'Lotus Pond Wellness Restaurant — Steamed Fish Amok & Wellness Khmer Set',
+              km: 'ភោជនីយដ្ឋានស្រះឈូក — អាម៉ុកត្រីចំហុយស្លឹកចេក និងឈុតអាហារសុខុមាលភាព',
             },
             objectPosition: 'center 55%',
           },
@@ -171,8 +171,8 @@ const galleryPlaces = [
             id: 'gal-lotus-2',
             src: lotusDish2,
             caption: {
-              en: 'Lotus Pond — Clay-Pot Khmer Specialties & Fresh Garden Herbs',
-              km: 'Lotus Pond — ម្ហូបខ្មែរឆ្នាំងដី និងបន្លែធម្មជាតិស្រស់ៗ',
+              en: 'Lotus Pond Wellness Restaurant — Clay-Pot Khmer Specialties & Fresh Garden Herbs',
+              km: 'ភោជនីយដ្ឋានស្រះឈូក — ម្ហូបខ្មែរឆ្នាំងដី និងបន្លែធម្មជាតិស្រស់ៗ',
             },
             objectPosition: 'center 60%',
           },
@@ -284,8 +284,8 @@ const galleryPlaces = [
         id: 'gal-stays-2',
         src: staysPhoto2,
         caption: {
-          en: 'The French House — Refined contemporary villa suite at Koh Slaket',
-          km: 'ផ្ទះបារាំង — បន្ទប់ស្នាក់នៅបែបប្រណីត និងផាសុកភាព',
+          en: 'Khmer French Bungalow — Western Interior Design at Koh Slaket',
+          km: 'ផ្ទះខ្មែរបារាំង — ការរចនាខាងក្នុងបែបបស្ចិមប្រទេស (Western Interior Design)',
         },
         objectPosition: 'center 50%',
       },

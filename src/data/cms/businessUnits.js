@@ -80,8 +80,8 @@ export const businessUnits = [
         code: '01',
         title: { en: 'Six Dining Brands', km: 'ភោជនីយដ្ឋាន និងកាហ្វេទាំង ៦' },
         description: {
-          en: 'LERTEK, Lotus Pond, The Shore Café, Bok Leak Food Court, Kamping Pouy Ler and Kamping Pouy Krom serving breakfast, lunch and dinner.',
-          km: 'LERTEK, Lotus Pond, The Shore Café, Bok Leak Food Court, កំពីងពួយលើ និងកំពីងពួយក្រោម បម្រើអាហារពេលព្រឹក ថ្ងៃត្រង់ និងល្ងាច។',
+          en: 'LERTEK, Lotus Pond Wellness Restaurant, The Shore Café, Bok Leak, Kamping Pouy LER and Kamping Pouy KROM serving breakfast, lunch and dinner.',
+          km: 'LERTEK, ភោជនីយដ្ឋានស្រះឈូក, The Shore Café, បុកល័ក្ត, កំពីងពួយលើ និងកំពីងពួយក្រោម បម្រើអាហារពេលព្រឹក ថ្ងៃត្រង់ និងល្ងាច។',
         },
         to: '/experiences/dining',
       },
@@ -133,20 +133,23 @@ export const businessUnits = [
     ],
     featuredExperiences: [
       {
-        title: { en: 'Lotus Pond Restaurant', km: 'ភោជនីយដ្ឋាន Lotus Pond' },
-        meta: { en: 'Signature Khmer Dining', km: 'ម្ហូបខ្មែរប្រចាំត្រកូល' },
+        title: { en: 'Lotus Pond Wellness Restaurant', km: 'ភោជនីយដ្ឋានស្រះឈូក' },
+        meta: { en: 'Wellness Dining', km: 'អាហារសុខុមាលភាព' },
         image: realDiningMedia.lotusPond,
         to: '/dining/lotus-pond',
       },
       {
-        title: { en: 'Harmony Hall — Weddings & MICE', km: 'សាលសុខដុមរមនា — មង្គលការ និង MICE' },
-        meta: { en: 'Up to 400 Guests', km: 'ទទួលភ្ញៀវរហូតដល់ ៤០០ នាក់' },
+        title: { en: 'Sala Sokdom', km: 'សាលសុខុដុម (Sala Sokdom)' },
+        meta: {
+          en: 'Indoor Multipurpose Event Hall · Up to 200 Guests',
+          km: 'សាលកម្មវិធីក្នុងអគារ · ដល់ ២០០ នាក់',
+        },
         image: realDiningMedia.harmonyHall,
         to: '/venues/harmony-hall',
       },
       {
         title: { en: 'The Shore Café', km: 'The Shore Café' },
-        meta: { en: 'Lakeside Coffee & Pastries', km: 'កាហ្វេ និងនំដុតមាត់ទឹក' },
+        meta: { en: 'Waterfront Café & Fast-Casual Dining', km: 'កាហ្វេមាត់ទឹក និងអាហាររហ័ស' },
         image: realDiningMedia.shoreCafe,
         to: '/dining/the-shore-cafe',
       },
@@ -673,8 +676,8 @@ export const businessUnits = [
     ],
     featuredExperiences: [
       {
-        title: { en: 'Davitra Media Studio Production', km: 'ស្ទូឌីយោផលិតតន្ត្រី និងវីដេអូ ដាវីត្រា មេឌា' },
-        meta: { en: 'Original Songs · Short Educational Films', km: 'បទចម្រៀងដើម · ភាពយន្តអប់រំខ្លីៗ' },
+        title: { en: 'Davitra Sound Recording Studios', km: 'ស្ទូឌីយោថតសំឡេងដាវីត្រា' },
+        meta: { en: 'Sound Recording & Music Production', km: 'ថតសំឡេង និងផលិតតន្ត្រី' },
         image: davitraMediaAssets.studioConsole,
         to: '/contact/media',
       },
@@ -691,8 +694,8 @@ export const businessUnits = [
       { value: 'Original', label: { en: 'Cambodian film, music & educational storytelling', km: 'ស្នាដៃភាពយន្ត តន្ត្រី និងវីដេអូអប់រំខ្មែរដើម' } },
     ],
     gallery: [
-      { image: davitraMediaAssets.studioConsole, caption: { en: 'Koh Slaket Studios audio production and mixing desk', km: 'តុបញ្ជាសំឡេង និងផលិតកម្មនៅកោះស្លាកែតស្ទូឌីយោ' } },
-      { image: davitraMediaAssets.studioHall, caption: { en: 'Davitra Media acoustic recording and music space', km: 'បន្ទប់ថតសំឡេង និងតន្ត្រី ដាវីត្រា មេឌា' } },
+      { image: davitraMediaAssets.studioConsole, caption: { en: 'Davitra Sound Recording Studios — Sound Recording & Music Production', km: 'ស្ទូឌីយោថតសំឡេងដាវីត្រា — ថតសំឡេង និងផលិតតន្ត្រី' } },
+      { image: davitraMediaAssets.studioHall, caption: { en: 'Davitra Sound Recording Studios acoustic recording space', km: 'បន្ទប់ថតសំឡេង និងផលិតតន្ត្រី ស្ទូឌីយោថតសំឡេងដាវីត្រា' } },
     ],
     relatedUnits: ['lifestyle-resort', 'davitra-institute', 'harmony-development'],
   },

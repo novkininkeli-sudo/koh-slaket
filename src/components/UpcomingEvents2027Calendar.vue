@@ -38,7 +38,7 @@ const upcomingEvents2027 = [
       en: 'New Year brand leadership gathering aligning Koh Slaket’s six businesses, partners and community around Harmony in Life for 2027.',
       km: 'ការជួបជុំដើមឆ្នាំស្តីពីភាពជាអ្នកដឹកនាំម៉ាកយីហោ ដើម្បីរួមចក្ខុវិស័យនៃអាជីវកម្មទាំង ៦ និងដៃគូសម្រាប់ឆ្នាំ ២០២៧។',
     },
-    location: { en: 'Harmony Hall · Koh Slaket Lifestyle Resort', km: 'សាលសុខដុមរមនា · រមណីយដ្ឋាន កោះស្លាកែត' },
+    location: { en: 'Sala Sokdom · Indoor Multipurpose Event Hall', km: 'សាលសុខុដុម · សាលកម្មវិធីក្នុងអគារ' },
     enquiryPath: '/contact/event',
   },
   {
@@ -66,7 +66,7 @@ const upcomingEvents2027 = [
       en: 'Honouring International Women’s Day with inspiring conversations on women’s executive leadership, entrepreneurship and harmonious family life.',
       km: 'អបអរទិវាអន្តរជាតិនារី ៨ មីនា ជាមួយវេទិកាចែករំលែកអំពីភាពជាអ្នកដឹកនាំស្ត្រី សហគ្រិនភាព និងសុខដុមរមនាគ្រួសារ។',
     },
-    location: { en: 'Harmony Hall · Koh Slaket', km: 'សាលសុខដុមរមនា · កោះស្លាកែត' },
+    location: { en: 'Sala Sokdom · Koh Slaket', km: 'សាលសុខុដុម · កោះស្លាកែត' },
     enquiryPath: '/contact/event',
   },
   {
@@ -119,8 +119,8 @@ const upcomingEvents2027 = [
     title: { en: 'Wellness & Mindfulness Retreat', km: 'កម្មវិធីសុខុមាលភាព និងការអនុវត្តសតិ' },
     category: { en: 'Wellness & Healthspan', km: 'សុខុមាលភាព និងសុខភាព' },
     summary: {
-      en: 'Guided botanical walks, nature sound immersion, Rong Pka Sla meditation and restorative wellness cuisine in lush green-season serenity.',
-      km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ ការស្តាប់សំឡេងធម្មជាតិ សមាធិនៅរោងផ្កាស្លា និងអាហារសុខភាពក្នុងរដូវវស្សាដ៏ស្រស់បំព្រង។',
+      en: 'Guided botanical walks, nature sound immersion, Rong Phka Sla (Open-Air Mindfulness Pavilion) meditation and restorative wellness cuisine in lush green-season serenity.',
+      km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ ការស្តាប់សំឡេងធម្មជាតិ សមាធិនៅរោងផ្កាស្លា (សមាធិ ធម្មជាតិ និងថតរូបមុនរៀបការ) និងអាហារសុខភាពក្នុងរដូវវស្សាដ៏ស្រស់បំព្រង។',
     },
     location: { en: 'Koh Slaket Natural Wellness Sanctuary', km: 'ទីជម្រកសុខុមាលភាពធម្មជាតិ កោះស្លាកែត' },
     enquiryPath: '/contact/event',
@@ -136,7 +136,7 @@ const upcomingEvents2027 = [
       en: 'Bringing entrepreneurs, institutional leaders and industry partners together for dialogue, partnership building and lakeside dining.',
       km: 'វេទិកាជួបជុំសហគ្រិន ថ្នាក់ដឹកនាំស្ថាប័ន និងដៃគូធុរកិច្ច ដើម្បីផ្លាស់ប្តូរគំនិត និងពង្រីកបណ្តាញសហការ។',
     },
-    location: { en: 'Harmony Hall & Lotus Pond Restaurant', km: 'សាលសុខដុមរមនា និងភោជនីយដ្ឋាន Lotus Pond' },
+    location: { en: 'Sala Sokdom & Lotus Pond Wellness Restaurant', km: 'សាលសុខុដុម និងភោជនីយដ្ឋានស្រះឈូក' },
     enquiryPath: '/contact/partnership',
   },
   {
@@ -164,7 +164,7 @@ const upcomingEvents2027 = [
       en: 'Celebrating proudly Cambodian products, local creators, hospitality innovations and homegrown brands in an open resort showcase.',
       km: 'ការតាំងពិព័រណ៍ផលិតផលខ្មែរ ស្នាដៃអ្នកច្នៃប្រឌិតក្នុងស្រុក និងម៉ាកយីហោកម្ពុជាដ៏លេចធ្លោ។',
     },
-    location: { en: 'Koh Slaket Exhibition Grounds & Harmony Hall', km: 'ទីធ្លាពិព័រណ៍កោះស្លាកែត និងសាលសុខដុមរមនា' },
+    location: { en: 'Sala Sokdom & Koh Slaket Resort Grounds', km: 'សាលសុខុដុម និងទីធ្លារមណីយដ្ឋាន កោះស្លាកែត' },
     enquiryPath: '/contact/partnership',
   },
   {
@@ -178,7 +178,7 @@ const upcomingEvents2027 = [
       en: 'Flagship annual summit convening business founders, educators, media creators and brand leaders to shape Cambodia’s next chapter.',
       km: 'កិច្ចប្រជុំកំពូលប្រចាំឆ្នាំដែលប្រមូលផ្តុំស្ថាបនិកអាជីវកម្ម អ្នកអប់រំ ផលិតករ និងអ្នកដឹកនាំម៉ាកយីហោ។',
     },
-    location: { en: 'Harmony Hall · Koh Slaket', km: 'សាលសុខដុមរមនា · កោះស្លាកែត' },
+    location: { en: 'Sala Sokdom · Koh Slaket', km: 'សាលសុខុដុម · កោះស្លាកែត' },
     enquiryPath: '/contact/event',
   },
   {

@@ -920,7 +920,7 @@ watchEffect(() => {
             </RouterLink>
             <RouterLink :to="lp('/contact/mice')" class="final-action-card">
               <strong>{{ isKhmer ? 'សាកសួរអំពីកម្មវិធី / មង្គលការ' : 'Event & Wedding Enquiry' }} →</strong>
-              <span>{{ isKhmer ? 'សាលសុខដុមរមនា សន្និសីទ និងពិធីមង្គលការ' : 'Harmony Hall, MICE retreats & Khmer weddings' }}</span>
+              <span>{{ isKhmer ? 'សាលសុខុដុម សន្និសីទ និងពិធីមង្គលការ' : 'Sala Sokdom, MICE retreats & Khmer weddings' }}</span>
             </RouterLink>
             <RouterLink :to="lp('/contact/partnership')" class="final-action-card">
               <strong>{{ isKhmer ? 'ដៃគូសហការ និងវិនិយោគ' : 'Partnership Enquiry' }} →</strong>

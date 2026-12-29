@@ -47,6 +47,7 @@ watchEffect(() => {
           ← {{ isKhmer ? 'ត្រឡប់ទៅភោជនីយដ្ឋានទាំង ៦' : 'Back to All Dining Outlets' }}
         </RouterLink>
         <h1>{{ t(outlet.name) }}</h1>
+        <p v-if="outlet.cuisine" class="outlet-hero-sub">{{ t(outlet.cuisine) }}</p>
       </div>
     </section>
 
@@ -216,6 +217,14 @@ watchEffect(() => {
 .outlet-back-link:hover {
   opacity: 0.9;
   transform: translateX(-2px);
+}
+
+.outlet-hero-sub {
+  margin: 8px 0 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+  font-weight: 600;
+  color: #f3d697;
+  letter-spacing: 0.02em;
 }
 
 @media (max-width: 768px) {

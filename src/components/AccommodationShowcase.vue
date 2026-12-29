@@ -90,8 +90,8 @@ function formatIndex(idx) {
       <p class="acc-intro">
         {{
           isKhmer
-            ? 'ជ្រើសរើសបទពិសោធន៍ស្នាក់នៅដ៏ប្រណីតតាមរចនាបថដែលអ្នកពេញចិត្ត — ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន ផ្ទះបារាំង ផ្ទះកូនកំលោះ និងតង់មាត់ទឹក Glamping។'
-            : 'Choose your sanctuary across seven distinctive architectural styles — from carved Khmer hardwood and historic Longvek suites to contemporary Chic, Japanese Zen, French Colonial, Groom’s House and waterside glamping.'
+            ? 'ជ្រើសរើសបទពិសោធន៍ស្នាក់នៅដ៏ប្រណីតតាមរចនាបថដែលអ្នកពេញចិត្ត — ផ្ទះខ្មែរ ផ្ទះខ្មែរលង្វែក ផ្ទះខ្មែរឈីក ផ្ទះខ្មែរជប៉ុន ផ្ទះខ្មែរបារាំង ផ្ទះកូនកំលោះ និងតង់មាត់ទឹក Glamping។'
+            : 'Choose your sanctuary across seven distinctive styles — The Khmer House, Khmer Longvek, Khmer Chic, Khmer Japanese, Khmer French Bungalows, Groom’s House and waterside glamping.'
         }}
       </p>
     </header>

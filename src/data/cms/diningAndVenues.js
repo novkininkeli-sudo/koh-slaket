@@ -79,14 +79,14 @@ export const diningOutlets = [
   {
     slug: 'lotus-pond',
     order: '02',
-    name: { en: 'Lotus Pond Restaurant', km: 'ភោជនីយដ្ឋាន Lotus Pond' },
+    name: { en: 'Lotus Pond Wellness Restaurant', km: 'ភោជនីយដ្ឋានស្រះឈូក (Lotus Pond Wellness Restaurant)' },
     concept: {
-      en: 'Flagship Khmer and European lakeside pavilion restaurant',
-      km: 'ភោជនីយដ្ឋានម្ហូបខ្មែរ និងអឺរ៉ុបនៅមាត់ស្រះឈូក',
+      en: 'Wellness Dining — nourishing Khmer wellness cuisine overlooking the tranquil lotus pond.',
+      km: 'អាហារសុខុមាលភាព — ភោជនីយដ្ឋានអាហារសុខុមាលភាពមាត់ស្រះឈូកដ៏ស្ងប់ស្ងាត់។',
     },
     cuisine: {
-      en: 'Khmer Heritage & European Dining',
-      km: 'ម្ហូបខ្មែរប្រពៃណី និងម្ហូបអឺរ៉ុប',
+      en: 'Wellness Dining',
+      km: 'អាហារសុខុមាលភាព',
     },
     hours: { en: 'Daily · 07:00 – 21:00 (Breakfast, Lunch & Dinner)', km: 'រៀងរាល់ថ្ងៃ · ០៧:០០ – ២១:០០ (ព្រឹក ថ្ងៃត្រង់ ល្ងាច)' },
     phone: '+855 23 000 002',
@@ -320,9 +320,9 @@ export const lifestyleResortVenueDirectory = [
     id: 'pc-restaurant',
     group: 'dining',
     name: { en: 'PC Restaurant', km: 'ភោជនីយដ្ឋាន PC' },
-    subtitle: { en: 'Between Cooking Demo & Lotus Pond Restaurant', km: 'នៅចន្លោះ Cooking Demo និង Lotus Pond Restaurant' },
+    subtitle: { en: 'Between Cooking Demo & Lotus Pond Wellness Restaurant', km: 'នៅចន្លោះ Cooking Demo និងភោជនីយដ្ឋានស្រះឈូក' },
     identity: { en: 'Exclusive Private Dining', km: 'អាហារឯកជនពិសេស' },
-    note: { en: 'Intimate, exclusive private dining nestled between Cooking Demo Kitchen and Lotus Pond Restaurant.', km: 'ភោជនីយដ្ឋានអាហារឯកជនពិសេស នៅចន្លោះផ្ទះបាយបង្ហាញការចម្អិន និងភោជនីយដ្ឋាន Lotus Pond។' },
+    note: { en: 'Intimate, exclusive private dining nestled between Cooking Demo Kitchen and Lotus Pond Wellness Restaurant.', km: 'ភោជនីយដ្ឋានអាហារឯកជនពិសេស នៅចន្លោះផ្ទះបាយបង្ហាញការចម្អិន និងភោជនីយដ្ឋានស្រះឈូក។' },
     to: '/contact/restaurant',
   },
   {
@@ -375,21 +375,24 @@ export const lifestyleResortVenueDirectory = [
 export const venues = [
   {
     slug: 'harmony-hall',
-    name: { en: 'Harmony Hall', km: 'សាលសុខដុមរមនា (Harmony Hall)' },
-    category: { en: 'Weddings · Conferences · Banquets', km: 'ពិធីមង្គលការ · សន្និសីទ · ពិធីជប់លៀង' },
-    dimensions: { en: 'Approx. 620 m² (confirm exact architectural drawings before launch)', km: 'ទំហំប្រមាណ ៦២០ ម៉ែត្រការ៉េ' },
+    name: { en: 'Sala Sokdom', km: 'សាលសុខុដុម (Sala Sokdom)' },
+    category: {
+      en: 'Indoor Multipurpose Event Hall · Up to 200 Guests (Workshops, Parties & Birthdays)',
+      km: 'សាលកម្មវិធីពហុបំណងក្នុងអគារ · ដល់ ២០០ នាក់ (សិក្ខាសាលា ជប់លៀង ខួបកំណើត)',
+    },
+    dimensions: { en: 'Indoor multipurpose hall accommodating up to 200 guests', km: 'សាលក្នុងអគារទទួលភ្ញៀវបានរហូតដល់ ២០០ នាក់' },
     capacities: [
-      { layout: { en: 'Banquet / Wedding', km: 'ពិធីជប់លៀង / មង្គលការ' }, count: '300 – 400' },
-      { layout: { en: 'Theatre / Conference', km: 'សន្និសីទ (Theatre)' }, count: '450' },
-      { layout: { en: 'Classroom / Training', km: 'ថ្នាក់បណ្តុះបណ្តាល' }, count: '220' },
+      { layout: { en: 'Banquet / Party / Birthday', km: 'ពិធីជប់លៀង / ខួបកំណើត' }, count: 'Up to 200' },
+      { layout: { en: 'Workshop / Seminar', km: 'សិក្ខាសាលា / កិច្ចប្រជុំ' }, count: 'Up to 200' },
+      { layout: { en: 'Classroom / Training', km: 'ថ្នាក់បណ្តុះបណ្តាល' }, count: '120 – 160' },
     ],
     equipment: {
       en: 'Stage lighting, PA audio system, LED/projection screen, high-speed Wi-Fi and private preparation suites.',
       km: 'ភ្លើងឆាក ប្រព័ន្ធសំឡេង អេក្រង់បញ្ចាំង Wi-Fi ល្បឿនលឿន និងបន្ទប់ត្រៀមខ្លួនឯកជន។',
     },
     catering: {
-      en: 'Full in-house Khmer and European banquet catering curated by Lotus Pond culinary team.',
-      km: 'សេវាអាហារពិធីជប់លៀងខ្មែរ និងអឺរ៉ុបរៀបចំដោយក្រុមចុងភៅ Lotus Pond។',
+      en: 'Full in-house Khmer and European banquet catering curated by our resort culinary team.',
+      km: 'សេវាអាហារពិធីជប់លៀងខ្មែរ និងអឺរ៉ុបរៀបចំដោយក្រុមចុងភៅរមណីយដ្ឋាន។',
     },
     accessibility: {
       en: 'Ground-level step-free entry, dedicated guest parking and shuttle support from main entrance.',
@@ -397,8 +400,8 @@ export const venues = [
     },
     image: realHarmonyHall,
     description: {
-      en: 'Koh Slaket’s flagship ceremonial and conference pavilion — uniting contemporary Cambodian timber craft with flexible staging for Khmer weddings, summits and institutional gatherings.',
-      km: 'សាលប្រារព្ធពិធី និងសន្និសីទធំរបស់កោះស្លាកែត រួមបញ្ចូលសិល្បៈឈើខ្មែរជាមួយបរិក្ខារទំនើបសម្រាប់ពិធីមង្គលការ និងកិច្ចប្រជុំធំៗ។',
+      en: 'Sala Sokdom is Koh Slaket’s indoor multipurpose event hall for up to 200 guests — ideal for workshops, corporate seminars, private parties, birthdays and celebrations.',
+      km: 'សាលសុខុដុម គឺជាសាលកម្មវិធីពហុបំណងក្នុងអគារដែលទទួលភ្ញៀវបានរហូតដល់ ២០០ នាក់ ស័ក្តិសមសម្រាប់សិក្ខាសាលា ពិធីជប់លៀង និងខួបកំណើត។',
     },
   },
   {
@@ -496,8 +499,8 @@ export const experienceCategories = [
     slug: 'stays',
     title: { en: 'Stays', km: 'ការស្នាក់នៅ' },
     shortDesc: {
-      en: 'Seven architectural residences — The Khmer House, Longvek, Chic, Japanese, French, Groom’s House and waterside luxury glamping.',
-      km: 'កន្លែងស្នាក់នៅ និងវីឡាប្រណីតទាំង ៧ រចនាបថ៖ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន ផ្ទះបារាំង ផ្ទះកូនកំលោះ និងតង់មាត់ទឹក។',
+      en: 'Seven architectural residences — The Khmer House, Khmer Longvek, Khmer Chic, Khmer Japanese, Khmer French Bungalows, Groom’s House and waterside glamping.',
+      km: 'កន្លែងស្នាក់នៅ និងវីឡាប្រណីតទាំង ៧ រចនាបថ៖ ផ្ទះខ្មែរ ផ្ទះខ្មែរលង្វែក ផ្ទះខ្មែរឈីក ផ្ទះខ្មែរជប៉ុន ផ្ទះខ្មែរបារាំង ផ្ទះកូនកំលោះ និងតង់មាត់ទឹក។',
     },
     image: accommodationHeroImage,
     heroPosition: 'center 52%',

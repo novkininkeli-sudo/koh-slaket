@@ -227,20 +227,23 @@ export const preWeddingCategories = [
 ]
 
 /* ============================================================================
- * HARMONY HALL (MICE & Ceremonial Hall Gallery)
+ * SALA SOKDOM (Indoor Multipurpose Event Hall — Up to 200 Guests)
  * ============================================================================ */
 const harmonyHallPhotos = collectFromGlob(
   harmonyHallModules,
   '/harmony-hall/',
-  'Harmony Hall',
-  'សាលសុខដុមរមនា (Harmony Hall)',
+  'Sala Sokdom',
+  'សាលសុខុដុម (Sala Sokdom)',
   'photo',
 )
 
 export const harmonyHallCategories = [
   {
     id: 'harmony-hall',
-    label: { en: 'Harmony Hall Gallery', km: 'រូបភាពសាលសុខដុមរមនា (Harmony Hall)' },
+    label: {
+      en: 'Sala Sokdom — Indoor Multipurpose Event Hall',
+      km: 'សាលសុខុដុម — សាលកម្មវិធីក្នុងអគារ (ដល់ ២០០ នាក់)',
+    },
     items: harmonyHallPhotos,
   },
 ]
@@ -298,8 +301,8 @@ export const wellnessRetreatCollection = {
           km: 'ការស្វាគមន៍ ការណែនាំកម្មវិធី និងប្រវត្តិកោះស្លាកែត',
         },
         {
-          en: 'Botanical garden walk, Rong Pka Sla meditation and foot massage',
-          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា និងម៉ាស្សាបាតជើង',
+          en: 'Botanical garden walk, Rong Phka Sla (Open-Air Mindfulness Pavilion) meditation and foot massage',
+          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា (សមាធិ ធម្មជាតិ និងថតរូបមុនរៀបការ) និងម៉ាស្សាបាតជើង',
         },
         {
           en: 'Mindfulness session, kayaking, cycling or billiards',
@@ -332,8 +335,8 @@ export const wellnessRetreatCollection = {
           km: 'ស្នាក់នៅវីឡាឯកជន ឬផ្ទះឈើខ្មែរ រួមជាមួយការស្វាគមន៍ និងណែនាំកម្មវិធី',
         },
         {
-          en: 'Botanical garden walk, Rong Pka Sla meditation and foot massage',
-          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា និងម៉ាស្សាបាតជើង',
+          en: 'Botanical garden walk, Rong Phka Sla (Open-Air Mindfulness Pavilion) meditation and foot massage',
+          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា (សមាធិ ធម្មជាតិ និងថតរូបមុនរៀបការ) និងម៉ាស្សាបាតជើង',
         },
         {
           en: 'Mindfulness session, kayaking, cycling or billiards',
@@ -370,8 +373,8 @@ export const wellnessRetreatCollection = {
           km: 'ស្នាក់នៅវីឡាឯកជន ឬផ្ទះឈើខ្មែរ រួមជាមួយការស្វាគមន៍ និងណែនាំកម្មវិធី',
         },
         {
-          en: 'Botanical garden walk, Rong Pka Sla meditation and foot massage',
-          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា និងម៉ាស្សាបាតជើង',
+          en: 'Botanical garden walk, Rong Phka Sla (Open-Air Mindfulness Pavilion) meditation and foot massage',
+          km: 'ការដើរកម្សាន្តក្នុងសួនរុក្ខជាតិ សមាធិនៅរោងផ្កាស្លា (សមាធិ ធម្មជាតិ និងថតរូបមុនរៀបការ) និងម៉ាស្សាបាតជើង',
         },
         {
           en: 'Mindfulness session, kayaking, cycling or billiards & Traditional Khmer Dance Class',
