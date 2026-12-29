@@ -39,59 +39,75 @@ watchEffect(() => {
 const businesses = [
   {
     id: 'studios',
+    num: '01',
     slot: 'top',
     line1: { en: 'Koh Slaket', km: 'កោះស្លាកែត' },
     line2: { en: 'Studios', km: 'ស្ទូឌីយោ' },
     to: '/business-units/media-entertainment',
     x2: 500,
-    y2: 100,
+    y2: 77,
+    delay: '80ms',
   },
   {
     id: 'resort',
+    num: '02',
     slot: 'top-right',
     line1: { en: 'Koh Slaket', km: 'កោះស្លាកែត' },
     line2: { en: 'Lifestyle Resort', km: 'រមណីយដ្ឋាន' },
     to: '/business-units/lifestyle-resort',
-    x2: 810,
-    y2: 229,
+    x2: 820,
+    y2: 192,
+    delay: '140ms',
   },
   {
     id: 'wellness',
+    num: '03',
     slot: 'bottom-right',
     line1: { en: 'Koh Slaket', km: 'កោះស្លាកែត' },
     line2: { en: 'Wellness', km: 'វែលណេស' },
     to: '/business-units/wellness',
-    x2: 810,
-    y2: 511,
+    x2: 820,
+    y2: 448,
+    delay: '200ms',
   },
   {
     id: 'institute',
+    num: '04',
     slot: 'bottom',
     line1: { en: 'Davitra', km: 'វិទ្យាស្ថាន' },
     line2: { en: 'Institute', km: 'ដាវីត្រា' },
     to: '/business-units/davitra-institute',
     x2: 500,
-    y2: 640,
+    y2: 563,
+    delay: '260ms',
   },
   {
     id: 'media',
+    num: '05',
     slot: 'bottom-left',
     line1: { en: 'Davitra', km: 'ដាវីត្រា' },
     line2: { en: 'Media', km: 'មីឌា' },
     to: '/business-units/media-entertainment',
-    x2: 190,
-    y2: 511,
+    x2: 180,
+    y2: 448,
+    delay: '320ms',
   },
   {
     id: 'harmony',
+    num: '06',
     slot: 'top-left',
     line1: { en: 'KouPrenGPret', km: 'គូព្រេងព្រឹទ្ធ' },
     line2: { en: 'Harmony Center', km: 'មជ្ឈមណ្ឌលសុខដុមរមនា' },
     to: '/business-units/harmony-development',
-    x2: 190,
-    y2: 229,
+    x2: 180,
+    y2: 192,
+    delay: '380ms',
   },
 ]
+
+const isBusinessHovered = computed(
+  () => Boolean(hoveredId.value) && hoveredId.value !== 'hub',
+)
 </script>
 
 <template>
@@ -100,14 +116,19 @@ const businesses = [
     <header class="ks-landing-topbar">
       <RouterLink :to="lp('/')" class="ks-landing-mark" aria-label="Koh Slaket">
         <span class="ks-mark-badge">KS</span>
+        <span class="ks-mark-text">
+          <strong>{{ isKhmer ? 'កោះស្លាកែត' : 'Koh Slaket' }}</strong>
+          <small>{{ isKhmer ? 'សុខដុមរមនាក្នុងជីវិត' : 'HARMONY IN LIFE' }}</small>
+        </span>
       </RouterLink>
 
       <div class="ks-landing-actions">
         <div class="ks-lang-pill" role="group" :aria-label="isKhmer ? 'ជ្រើសរើសភាសា' : 'Language'">
           <button
             type="button"
-            class="ks-lang-btn"
+            class="ks-lang-btn is-kh-label"
             :class="{ active: isKhmer }"
+            :aria-pressed="isKhmer"
             @click="setLang('kh')"
           >
             ខ្មែរ
@@ -116,6 +137,7 @@ const businesses = [
             type="button"
             class="ks-lang-btn"
             :class="{ active: !isKhmer }"
+            :aria-pressed="!isKhmer"
             @click="setLang('en')"
           >
             EN
@@ -124,96 +146,140 @@ const businesses = [
 
         <RouterLink :to="lp('/')" class="ks-enter-btn">
           <span>{{ isKhmer ? 'ចូលគេហទំព័រ' : 'Explore Website' }}</span>
-          <span aria-hidden="true">→</span>
+          <span class="ks-enter-arrow" aria-hidden="true">→</span>
         </RouterLink>
       </div>
     </header>
 
-    <!-- MAIN ECOSYSTEM DIAGRAM FRAME -->
-    <section class="ks-landing-stage" :aria-label="isKhmer ? 'អាជីវកម្មទាំង ៦ របស់កោះស្លាកែត' : 'Koh Slaket Six Businesses Overview'">
-      <div class="ks-diagram-frame">
-        <!-- DESKTOP & TABLET RADIAL HUB-AND-SPOKE DIAGRAM (EXACT PICTURE LAYOUT) -->
-        <div class="ks-radial-canvas">
-          <!-- Gold connecting spokes -->
-          <svg
-            class="ks-spokes-svg"
-            viewBox="0 0 1000 740"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <line
-              v-for="biz in businesses"
-              :key="`spoke-${biz.id}`"
-              x1="500"
-              y1="370"
-              :x2="biz.x2"
-              :y2="biz.y2"
-              class="ks-spoke-line"
-              :class="{ 'is-highlighted': hoveredId === biz.id }"
-            />
-          </svg>
+    <!-- OPEN CELESTIAL RADIAL ECOSYSTEM -->
+    <section
+      class="ks-landing-stage"
+      :aria-label="isKhmer ? 'អាជីវកម្មទាំង ៦ របស់កោះស្លាកែត' : 'Koh Slaket Six Businesses Overview'"
+    >
+      <!-- DESKTOP & TABLET CONSTELLATION -->
+      <div class="ks-radial-canvas" :class="{ 'has-focus': isBusinessHovered }">
+        <svg
+          class="ks-spokes-svg"
+          viewBox="0 0 1000 640"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <!-- Delicate concentric orbital hairlines -->
+          <circle cx="500" cy="320" r="142" class="ks-orbit-inner" />
+          <circle cx="500" cy="320" r="252" class="ks-orbit-outer" />
 
-          <!-- Center Hub Circle (Koh Slakèt Harmony in Life Emblem) -->
-          <RouterLink
-            :to="lp('/')"
-            class="ks-hub-circle"
-            :aria-label="isKhmer ? 'ចូលទៅកាន់ទំព័រដើម កោះស្លាកែត' : 'Enter Koh Slaket main website'"
-            @mouseenter="hoveredId = 'hub'"
-            @mouseleave="hoveredId = null"
-          >
-            <img
-              :src="kohSlaketHubLogo"
-              :alt="isKhmer ? 'កោះស្លាកែត — Harmony in Life' : 'Koh Slakèt — Harmony in Life'"
-              class="ks-hub-logo-img"
-              decoding="async"
-            />
-          </RouterLink>
+          <!-- Architectural connecting spokes -->
+          <line
+            v-for="biz in businesses"
+            :key="`spoke-${biz.id}`"
+            x1="500"
+            y1="320"
+            :x2="biz.x2"
+            :y2="biz.y2"
+            class="ks-spoke-line"
+            :class="{
+              'is-highlighted': hoveredId === biz.id,
+              'is-dimmed': isBusinessHovered && hoveredId !== biz.id,
+            }"
+          />
 
-          <!-- 6 Surrounding Business Nodes -->
+          <!-- Small terminal pin dots -->
+          <circle
+            v-for="biz in businesses"
+            :key="`pin-${biz.id}`"
+            :cx="biz.x2"
+            :cy="biz.y2"
+            r="3.5"
+            class="ks-spoke-pin"
+            :class="{ 'is-highlighted': hoveredId === biz.id }"
+          />
+        </svg>
+
+        <!-- Center Hub Medallion (Koh Slakèt Harmony in Life Emblem) -->
+        <RouterLink
+          :to="lp('/')"
+          class="ks-hub-circle"
+          :class="{ 'is-active': hoveredId === 'hub' }"
+          :aria-label="isKhmer ? 'ចូលទៅកាន់ទំព័រដើម កោះស្លាកែត' : 'Enter Koh Slaket main website'"
+          @mouseenter="hoveredId = 'hub'"
+          @mouseleave="hoveredId = null"
+          @focus="hoveredId = 'hub'"
+          @blur="hoveredId = null"
+        >
+          <img
+            :src="kohSlaketHubLogo"
+            :alt="isKhmer ? 'កោះស្លាកែត — Harmony in Life' : 'Koh Slakèt — Harmony in Life'"
+            class="ks-hub-logo-img"
+            decoding="async"
+          />
+          <span class="ks-hub-hover-pill" aria-hidden="true">
+            {{ isKhmer ? 'ចូលគេហទំព័រ' : 'Enter Website' }} →
+          </span>
+        </RouterLink>
+
+        <!-- 6 Surrounding Warm Ivory & Champagne-Gold Editorial Plaques -->
+        <RouterLink
+          v-for="biz in businesses"
+          :key="biz.id"
+          :to="lp(biz.to)"
+          class="ks-node-card"
+          :class="[
+            `slot-${biz.slot}`,
+            {
+              'is-highlighted': hoveredId === biz.id,
+              'is-dimmed': isBusinessHovered && hoveredId !== biz.id,
+            },
+          ]"
+          :style="{ '--node-delay': biz.delay }"
+          @mouseenter="hoveredId = biz.id"
+          @mouseleave="hoveredId = null"
+          @focus="hoveredId = biz.id"
+          @blur="hoveredId = null"
+        >
+          <span class="ks-node-kicker">
+            <span class="ks-node-diamond" aria-hidden="true"></span>
+            <span class="ks-node-num">{{ biz.num }}</span>
+          </span>
+          <strong class="ks-node-line1">{{ isKhmer ? biz.line1.km : biz.line1.en }}</strong>
+          <span class="ks-node-line2">{{ isKhmer ? biz.line2.km : biz.line2.en }}</span>
+          <span class="ks-node-arrow" aria-hidden="true">→</span>
+        </RouterLink>
+      </div>
+
+      <!-- MOBILE PHONE COMPACT FIRST-GLANCE VIEW -->
+      <div class="ks-mobile-ecosystem">
+        <RouterLink
+          :to="lp('/')"
+          class="ks-mobile-hub"
+          :aria-label="isKhmer ? 'ចូលទៅកាន់ទំព័រដើម កោះស្លាកែត' : 'Enter Koh Slaket main website'"
+        >
+          <img
+            :src="kohSlaketHubLogo"
+            :alt="isKhmer ? 'កោះស្លាកែត — Harmony in Life' : 'Koh Slakèt — Harmony in Life'"
+            class="ks-hub-logo-img"
+            decoding="async"
+          />
+        </RouterLink>
+
+        <div class="ks-mobile-grid">
           <RouterLink
             v-for="biz in businesses"
-            :key="biz.id"
+            :key="`m-${biz.id}`"
             :to="lp(biz.to)"
-            class="ks-node-card"
-            :class="`slot-${biz.slot}`"
-            @mouseenter="hoveredId = biz.id"
-            @mouseleave="hoveredId = null"
+            class="ks-mobile-node"
+            :style="{ '--node-delay': biz.delay }"
           >
+            <span class="ks-node-kicker">
+              <span class="ks-node-diamond" aria-hidden="true"></span>
+              <span class="ks-node-num">{{ biz.num }}</span>
+            </span>
             <strong class="ks-node-line1">{{ isKhmer ? biz.line1.km : biz.line1.en }}</strong>
             <span class="ks-node-line2">{{ isKhmer ? biz.line2.km : biz.line2.en }}</span>
           </RouterLink>
         </div>
-
-        <!-- MOBILE PHONE COMPACT FIRST-GLANCE VIEW -->
-        <div class="ks-mobile-ecosystem">
-          <RouterLink
-            :to="lp('/')"
-            class="ks-mobile-hub"
-            :aria-label="isKhmer ? 'ចូលទៅកាន់ទំព័រដើម កោះស្លាកែត' : 'Enter Koh Slaket main website'"
-          >
-            <img
-              :src="kohSlaketHubLogo"
-              :alt="isKhmer ? 'កោះស្លាកែត — Harmony in Life' : 'Koh Slakèt — Harmony in Life'"
-              class="ks-hub-logo-img"
-              decoding="async"
-            />
-          </RouterLink>
-
-          <div class="ks-mobile-grid">
-            <RouterLink
-              v-for="biz in businesses"
-              :key="`m-${biz.id}`"
-              :to="lp(biz.to)"
-              class="ks-mobile-node"
-            >
-              <strong class="ks-node-line1">{{ isKhmer ? biz.line1.km : biz.line1.en }}</strong>
-              <span class="ks-node-line2">{{ isKhmer ? biz.line2.km : biz.line2.en }}</span>
-            </RouterLink>
-          </div>
-        </div>
       </div>
 
-      <!-- SUBTLE BOTTOM HINT & FULL WEBSITE LINK -->
+      <!-- REFINED BOTTOM HINT -->
       <div class="ks-landing-footer">
         <p class="ks-landing-hint">
           {{
@@ -228,7 +294,7 @@ const businesses = [
 </template>
 
 <style scoped>
-/* Official Koh Slakèt Brand Guidelines Palette (Page 6) — Exact 80 / 10 / 5 / 5 Balance:
+/* Official Koh Slakèt Brand Guidelines Palette — Exact 80 / 10 / 5 / 5 Balance:
  * 80% Antique Gold (#A67C35) | 10% Warm Ivory (#F7F2E8)
  * 5% Charcoal (#272024) | 5% Deep Burgundy (#481D29)
  */
@@ -239,24 +305,25 @@ const businesses = [
   color: #f7f2e8;
   display: flex;
   flex-direction: column;
-  padding: clamp(14px, 2.2vw, 24px) clamp(14px, 3vw, 36px);
+  padding: clamp(16px, 2.2vw, 26px) clamp(18px, 3.2vw, 42px) clamp(18px, 2.2vw, 26px);
   overflow-x: hidden;
 }
 
 /* TOP BAR */
 .ks-landing-topbar {
   width: 100%;
-  max-width: 1120px;
-  margin: 0 auto 14px;
+  max-width: 1180px;
+  margin: 0 auto 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
 .ks-landing-mark {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
@@ -266,25 +333,60 @@ const businesses = [
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 42px;
-  height: 38px;
-  padding: 0 11px;
+  width: 40px;
+  height: 40px;
   border-radius: 11px;
   background-color: #481d29;
-  border: 1.5px solid rgba(247, 242, 232, 0.58);
-  color: #f7f2e8;
+  border: 1.5px solid rgba(247, 242, 232, 0.56);
+  color: #f3d99d;
   font-family: var(--font-display-en);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  box-shadow: 0 6px 18px rgba(39, 32, 36, 0.28);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 20px rgba(42, 22, 12, 0.24);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .ks-landing-mark:hover .ks-mark-badge {
   transform: translateY(-1px);
   border-color: #f7f2e8;
-  box-shadow: 0 10px 22px rgba(39, 32, 36, 0.36);
+  box-shadow: 0 12px 24px rgba(42, 22, 12, 0.32);
+}
+
+.ks-mark-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.ks-mark-text strong {
+  font-family: var(--font-display-en);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #2c141c;
+  letter-spacing: 0.01em;
+}
+
+html[lang='km'] .ks-mark-text strong {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.ks-mark-text small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(44, 20, 28, 0.78);
+  margin-top: 2px;
+}
+
+html[lang='km'] .ks-mark-text small {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.7rem;
 }
 
 .ks-landing-actions {
@@ -295,26 +397,39 @@ const businesses = [
 }
 
 .ks-lang-pill {
+  height: 40px;
   display: inline-flex;
+  align-items: center;
   padding: 3px;
   border-radius: 999px;
-  background: rgba(247, 242, 232, 0.26);
-  border: 1px solid rgba(39, 32, 36, 0.34);
+  background: rgba(247, 242, 232, 0.32);
+  border: 1px solid rgba(72, 29, 41, 0.28);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   flex-shrink: 0;
 }
 
 .ks-lang-btn {
-  padding: 5px 11px;
+  height: 100%;
+  min-width: 40px;
+  padding: 0 12px;
   border-radius: 999px;
   border: none;
   background: transparent;
-  color: #272024;
+  color: #2c141c;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ks-lang-btn.is-kh-label {
+  font-family: var(--font-body-km), sans-serif;
+  letter-spacing: 0;
 }
 
 .ks-lang-btn.active {
@@ -323,12 +438,13 @@ const businesses = [
 }
 
 .ks-enter-btn {
+  height: 40px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
+  gap: 8px;
+  padding: 0 18px;
   border-radius: 999px;
-  border: 1.5px solid rgba(247, 242, 232, 0.5);
+  border: 1px solid rgba(247, 242, 232, 0.44);
   background: #481d29;
   color: #f7f2e8;
   font-size: 0.82rem;
@@ -336,57 +452,45 @@ const businesses = [
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 8px 22px rgba(39, 32, 36, 0.28);
+  box-shadow: 0 10px 24px rgba(42, 22, 12, 0.24);
   transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ks-enter-arrow {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ks-enter-btn:hover {
   background: #5b2434;
-  border-color: #f7f2e8;
-  color: #ffffff;
+  border-color: rgba(247, 242, 232, 0.78);
+  color: #fff8eb;
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(39, 32, 36, 0.36);
+  box-shadow: 0 14px 28px rgba(42, 22, 12, 0.32);
 }
 
-/* MAIN STAGE */
+.ks-enter-btn:hover .ks-enter-arrow {
+  transform: translateX(3px);
+}
+
+/* MAIN OPEN STAGE */
 .ks-landing-stage {
   flex: 1;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: clamp(12px, 2vw, 22px);
 }
 
-/* 80% ANTIQUE GOLD CEREMONIAL DOUBLE-FRAMED STAGE */
-.ks-diagram-frame {
-  position: relative;
-  width: 100%;
-  border-radius: 32px;
-  border: 1.5px solid rgba(247, 242, 232, 0.52);
-  background:
-    radial-gradient(
-      circle at 50% 48%,
-      rgba(210, 170, 96, 0.48) 0%,
-      rgba(166, 124, 53, 0.72) 56%,
-      rgba(140, 102, 38, 0.8) 100%
-    );
-  box-shadow:
-    0 24px 64px rgba(39, 32, 36, 0.24),
-    inset 0 0 0 9px rgba(166, 124, 53, 0.36),
-    inset 0 0 0 10.5px rgba(247, 242, 232, 0.38);
-  padding: clamp(24px, 3vw, 40px);
-}
-
-/* RADIAL DESKTOP / TABLET CANVAS */
+/* OPEN CELESTIAL RADIAL CONSTELLATION */
 .ks-radial-canvas {
   position: relative;
   width: 100%;
-  max-width: 920px;
-  aspect-ratio: 1000 / 740;
+  max-width: 980px;
+  aspect-ratio: 1000 / 640;
   margin: 0 auto;
 }
 
@@ -398,56 +502,82 @@ const businesses = [
   pointer-events: none;
 }
 
+.ks-orbit-inner {
+  fill: none;
+  stroke: rgba(247, 242, 232, 0.36);
+  stroke-width: 1;
+}
+
+.ks-orbit-outer {
+  fill: none;
+  stroke: rgba(247, 242, 232, 0.3);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 7;
+}
+
 .ks-spoke-line {
-  stroke: #f7f2e8;
-  stroke-width: 4.2;
+  stroke: rgba(247, 242, 232, 0.72);
+  stroke-width: 1.75;
   stroke-linecap: round;
-  filter: drop-shadow(0 2px 4px rgba(39, 32, 36, 0.24));
-  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+}
+
+.ks-spoke-line.is-dimmed {
+  opacity: 0.38;
 }
 
 .ks-spoke-line.is-highlighted {
   stroke: #481d29;
-  stroke-width: 6.2;
+  stroke-width: 2.6;
+  opacity: 1;
 }
 
-/* CENTER HUB CIRCLE (KOH SLAKET SUNSET EMBLEM WITH DEEP BURGUNDY + WARM IVORY + CHARCOAL DEPTH) */
+.ks-spoke-pin {
+  fill: #f7f2e8;
+  transition: fill 0.25s ease, r 0.25s ease;
+}
+
+.ks-spoke-pin.is-highlighted {
+  fill: #481d29;
+}
+
+/* CENTER HUB MEDALLION */
 .ks-hub-circle {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(202px, 30%, 286px);
+  width: clamp(206px, 26%, 268px);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
   padding: 0;
   background: #272024;
-  border: 3.5px solid #481d29;
+  border: 3px solid #481d29;
   box-shadow:
-    0 20px 52px rgba(39, 32, 36, 0.36),
-    0 0 0 5.5px rgba(247, 242, 232, 0.78),
-    0 0 0 8px rgba(39, 32, 36, 0.22),
-    0 0 42px rgba(247, 242, 232, 0.3);
+    0 22px 50px rgba(42, 22, 12, 0.34),
+    0 0 0 5px rgba(247, 242, 232, 0.85),
+    0 0 0 6.5px rgba(72, 29, 41, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
   z-index: 3;
+  animation: ksHubIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-.ks-hub-circle:hover {
+.ks-hub-circle:hover,
+.ks-hub-circle.is-active {
   transform: translate(-50%, -50%) scale(1.045);
   border-color: #5b2434;
   box-shadow:
-    0 24px 60px rgba(39, 32, 36, 0.46),
-    0 0 0 6.5px #f7f2e8,
-    0 0 0 10px rgba(72, 29, 41, 0.3),
-    0 0 54px rgba(247, 242, 232, 0.45);
+    0 28px 60px rgba(42, 22, 12, 0.42),
+    0 0 0 6px #f7f2e8,
+    0 0 0 8px rgba(72, 29, 41, 0.45);
 }
 
 .ks-hub-logo-img {
@@ -455,99 +585,205 @@ const businesses = [
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: scale(1.025);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.02);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ks-hub-circle:hover .ks-hub-logo-img {
-  transform: scale(1.055);
+.ks-hub-circle:hover .ks-hub-logo-img,
+.ks-hub-circle.is-active .ks-hub-logo-img {
+  transform: scale(1.06);
 }
 
-/* 6 BUSINESS NODES (10% WARM IVORY #F7F2E8 CARDS + 5% DEEP BURGUNDY & 5% CHARCOAL TYPOGRAPHY) */
+.ks-hub-hover-pill {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translate(-50%, 8px);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(72, 29, 41, 0.92);
+  border: 1px solid rgba(232, 202, 137, 0.72);
+  color: #f8e9c6;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(18, 6, 10, 0.38);
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ks-hub-circle:hover .ks-hub-hover-pill,
+.ks-hub-circle.is-active .ks-hub-hover-pill {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 6 BUSINESS EDITORIAL PLAQUES (WARM IVORY / CHAMPAGNE-GOLD — ZERO STARK #FFFFFF) */
 .ks-node-card {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: clamp(172px, 25%, 238px);
-  min-height: clamp(80px, 13%, 102px);
-  padding: 13px 16px;
-  border-radius: 17px;
-  background: #f7f2e8;
-  border: 1.8px solid rgba(39, 32, 36, 0.24);
+  width: clamp(188px, 23.8%, 242px);
+  min-height: clamp(88px, 14%, 104px);
+  padding: 13px 18px 14px;
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(251, 247, 239, 0.96) 0%, rgba(241, 229, 206, 0.93) 100%);
+  border: 1px solid rgba(72, 29, 41, 0.18);
   box-shadow:
-    0 12px 28px rgba(39, 32, 36, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    0 14px 32px rgba(42, 22, 12, 0.18),
+    inset 0 1px 0 rgba(255, 250, 240, 0.85);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   text-decoration: none;
+  overflow: hidden;
   z-index: 2;
+  animation: ksNodeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--node-delay, 120ms) both;
   transition:
-    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.26s ease,
-    box-shadow 0.26s ease,
-    background-color 0.26s ease;
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease,
+    background 0.24s ease,
+    opacity 0.24s ease;
 }
 
-.ks-node-card:hover {
+.ks-node-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent 0%, #c69a4a 50%, transparent 100%);
+  opacity: 0.72;
+  transition: opacity 0.24s ease, left 0.24s ease, right 0.24s ease;
+}
+
+.ks-node-card.is-dimmed {
+  opacity: 0.8;
+}
+
+.ks-node-card:hover,
+.ks-node-card.is-highlighted {
   transform: translate(-50%, -50%) translateY(-4px) scale(1.03);
   border-color: #481d29;
-  background: #ffffff;
+  background: linear-gradient(165deg, #fdfaf3 0%, #f6ead2 100%);
   box-shadow:
-    0 18px 40px rgba(39, 32, 36, 0.3),
-    0 0 0 3.5px rgba(247, 242, 232, 0.62);
+    0 20px 44px rgba(42, 22, 12, 0.28),
+    0 0 0 3px rgba(247, 242, 232, 0.56);
+  opacity: 1;
+}
+
+.ks-node-card:hover::before,
+.ks-node-card.is-highlighted::before {
+  opacity: 1;
+  left: 10%;
+  right: 10%;
+}
+
+.ks-node-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.ks-node-diamond {
+  width: 5px;
+  height: 5px;
+  background-color: #a67c35;
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.ks-node-num {
+  font-family: var(--font-display-en);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8a6424;
+  line-height: 1;
 }
 
 .ks-node-line1 {
+  font-family: var(--font-display-en);
   color: #481d29;
-  font-size: clamp(0.95rem, 1.52vw, 1.22rem);
-  font-weight: 800;
-  line-height: 1.25;
+  font-size: clamp(0.98rem, 1.45vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+html[lang='km'] .ks-node-line1 {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-size: clamp(0.84rem, 1.22vw, 0.96rem);
+  line-height: 1.5;
 }
 
 .ks-node-line2 {
-  color: #272024;
-  font-size: clamp(0.86rem, 1.36vw, 1.08rem);
+  color: #3a2e33;
+  font-size: clamp(0.8rem, 1.1vw, 0.9rem);
   font-weight: 600;
   line-height: 1.32;
   margin-top: 2px;
 }
 
-html[lang='km'] .ks-node-line1,
 html[lang='km'] .ks-node-line2 {
-  line-height: 1.48;
+  font-family: var(--font-body-km);
+  font-size: clamp(0.76rem, 1vw, 0.86rem);
+  line-height: 1.5;
 }
 
-/* EXACT 6-SPOKE POSITIONS MATCHING THE PICTURE */
+.ks-node-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8a6424;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ks-node-card:hover .ks-node-arrow,
+.ks-node-card.is-highlighted .ks-node-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* EXACT 6-SPOKE SYMMETRIC POSITIONS MATCHING viewBox="0 0 1000 640" */
 .slot-top {
   left: 50%;
-  top: 13.5%;
+  top: 12%;
 }
 
 .slot-top-right {
-  left: 81%;
-  top: 31%;
+  left: 82%;
+  top: 30%;
 }
 
 .slot-bottom-right {
-  left: 81%;
-  top: 69%;
+  left: 82%;
+  top: 70%;
 }
 
 .slot-bottom {
   left: 50%;
-  top: 86.5%;
+  top: 88%;
 }
 
 .slot-bottom-left {
-  left: 19%;
-  top: 69%;
+  left: 18%;
+  top: 70%;
 }
 
 .slot-top-left {
-  left: 19%;
-  top: 31%;
+  left: 18%;
+  top: 30%;
 }
 
 /* MOBILE VIEW (HIDDEN ON DESKTOP) */
@@ -555,56 +791,95 @@ html[lang='km'] .ks-node-line2 {
   display: none;
 }
 
-/* FOOTER HINT (CHARCOAL ON ANTIQUE GOLD FOR HIGH-CONTRAST 5% CHARCOAL BALANCE) */
+/* REFINED BOTTOM HINT */
 .ks-landing-footer {
   text-align: center;
+  padding-top: 2px;
 }
 
 .ks-landing-hint {
+  display: inline-block;
   margin: 0;
-  color: #272024;
-  font-size: 0.84rem;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(247, 242, 232, 0.24);
+  border: 1px solid rgba(72, 29, 41, 0.16);
+  color: #2c141c;
+  font-size: 0.82rem;
   font-weight: 600;
-  line-height: 1.55;
-  opacity: 0.88;
+  line-height: 1.5;
+}
+
+html[lang='km'] .ks-landing-hint {
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+/* STAGGERED ENTRANCE MOTION */
+@keyframes ksHubIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes ksNodeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes ksMobileIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* RESPONSIVE TABLET ADJUSTMENT */
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .ks-radial-canvas {
-    aspect-ratio: 1000 / 820;
+    aspect-ratio: 1000 / 720;
   }
 
   .ks-node-card {
-    width: clamp(146px, 27%, 206px);
-    padding: 10px 12px;
-    border-radius: 15px;
+    width: clamp(160px, 26%, 212px);
+    padding: 11px 14px 12px;
+    border-radius: 14px;
   }
 
   .slot-top-left,
   .slot-bottom-left {
-    left: 17%;
+    left: 16.5%;
   }
 
   .slot-top-right,
   .slot-bottom-right {
-    left: 83%;
+    left: 83.5%;
   }
 }
 
-/* MOBILE PHONES: ULTRA-CLEAN FIRST-GLANCE HUB + 6-BUSINESS GRID */
-@media (max-width: 680px) {
+/* MOBILE PHONES: AIRY HUB + 2-COLUMN CHAMPAGNE PLAQUES */
+@media (max-width: 720px) {
   .ks-landing-page {
-    padding: 14px 12px 22px;
+    padding: 16px 20px 26px;
   }
 
-  .ks-diagram-frame {
-    border-radius: 24px;
-    padding: 24px 16px 20px;
-    box-shadow:
-      0 18px 46px rgba(39, 32, 36, 0.24),
-      inset 0 0 0 6px rgba(166, 124, 53, 0.36),
-      inset 0 0 0 7.5px rgba(247, 242, 232, 0.36);
+  .ks-mark-text small {
+    display: none;
   }
 
   .ks-radial-canvas {
@@ -615,82 +890,143 @@ html[lang='km'] .ks-node-line2 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
     width: 100%;
+    padding: 8px 0 4px;
   }
 
   .ks-mobile-hub {
-    width: 196px;
-    height: 196px;
+    width: 176px;
+    height: 176px;
     border-radius: 50%;
     overflow: hidden;
     padding: 0;
     background: #272024;
-    border: 3.5px solid #481d29;
+    border: 3px solid #481d29;
     box-shadow:
-      0 16px 40px rgba(39, 32, 36, 0.36),
-      0 0 0 5px rgba(247, 242, 232, 0.78),
-      0 0 0 7px rgba(39, 32, 36, 0.2),
-      0 0 32px rgba(247, 242, 232, 0.3);
+      0 18px 42px rgba(42, 22, 12, 0.34),
+      0 0 0 5px rgba(247, 242, 232, 0.85),
+      0 0 0 6.5px rgba(72, 29, 41, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
+    animation: ksMobileIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .ks-mobile-grid {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    gap: 12px;
   }
 
   .ks-mobile-node {
-    min-height: 80px;
-    padding: 12px 10px;
+    position: relative;
+    min-height: 92px;
+    padding: 13px 11px 14px;
     border-radius: 15px;
-    background: #f7f2e8;
-    border: 1.5px solid rgba(39, 32, 36, 0.24);
-    box-shadow: 0 10px 24px rgba(39, 32, 36, 0.2);
+    background: linear-gradient(165deg, rgba(251, 247, 239, 0.96) 0%, rgba(241, 229, 206, 0.93) 100%);
+    border: 1px solid rgba(72, 29, 41, 0.18);
+    box-shadow:
+      0 10px 24px rgba(42, 22, 12, 0.18),
+      inset 0 1px 0 rgba(255, 250, 240, 0.85);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
     text-decoration: none;
+    overflow: hidden;
+    animation: ksMobileIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--node-delay, 100ms) both;
+  }
+
+  .ks-mobile-node::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #c69a4a 50%, transparent 100%);
+    opacity: 0.78;
+  }
+
+  .ks-mobile-node:active {
+    transform: scale(0.98);
   }
 
   .ks-mobile-node .ks-node-line1 {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
+  }
+
+  html[lang='km'] .ks-mobile-node .ks-node-line1 {
+    font-size: 0.8rem;
   }
 
   .ks-mobile-node .ks-node-line2 {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .ks-landing-topbar {
     gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .ks-landing-mark {
+    gap: 8px;
   }
 
   .ks-mark-badge {
-    min-width: 38px;
-    height: 34px;
-    font-size: 0.9rem;
+    width: 36px;
+    height: 36px;
+    font-size: 0.88rem;
+  }
+
+  .ks-mark-text strong {
+    font-size: 0.92rem;
   }
 
   .ks-landing-actions {
     gap: 7px;
   }
 
+  .ks-lang-pill {
+    height: 36px;
+  }
+
   .ks-lang-btn {
-    padding: 5px 9px;
-    font-size: 0.74rem;
+    min-width: 34px;
+    padding: 0 9px;
+    font-size: 0.72rem;
   }
 
   .ks-enter-btn {
-    padding: 7px 12px;
-    font-size: 0.74rem;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 0.72rem;
     gap: 5px;
+  }
+
+  .ks-landing-hint {
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .ks-mark-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-hub-circle,
+  .ks-node-card,
+  .ks-mobile-hub,
+  .ks-mobile-node {
+    animation: none !important;
   }
 }
 </style>

@@ -508,19 +508,20 @@ watchEffect(() => {
   justify-content: space-between;
   gap: 20px 32px;
   flex-wrap: wrap;
-  padding-bottom: 16px;
+  padding-bottom: 0;
   margin-bottom: 34px;
-  border-bottom: 1px solid rgba(166, 124, 53, 0.26);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.34);
 }
 
 .contact-mode-tabs {
-  margin-bottom: -17px;
+  margin-bottom: 0;
   border-bottom: none;
 }
 
 .topic-dropdown {
   position: relative;
   min-width: min(100%, 310px);
+  padding-bottom: 10px;
 }
 
 .topic-trigger {
@@ -880,6 +881,7 @@ html[lang='km'] .topic-trigger-label small {
   .topic-dropdown {
     width: 100%;
     min-width: 0;
+    padding-bottom: 0;
   }
 
   .topic-menu {

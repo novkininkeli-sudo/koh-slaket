@@ -155,71 +155,70 @@ function openStudioPhoto(idx) {
         <div class="cin-hero-scrim" />
       </div>
 
-      <div class="container cin-hero-inner has-hero-logos">
-        <div class="cin-hero-logos" aria-label="Davitra Media and Koh Slaket Studios">
-          <div class="cin-logo-badge">
+      <div class="container cin-hero-inner">
+        <nav class="cin-breadcrumb" aria-label="Breadcrumb">
+          <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
+          <span>/</span>
+          <RouterLink :to="lp('/business-units')">
+            {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
+          </RouterLink>
+          <span>/</span>
+          <span>{{ t(unit.shortName) }}</span>
+        </nav>
+
+        <div class="cin-hero-lockup" aria-label="Davitra Media and Koh Slaket Studios">
+          <a href="#davitra-media" class="cin-lockup-item" aria-label="Davitra Media">
             <img
               :src="davitraMediaHeroLogo"
               alt="Davitra Media"
               class="cin-logo-img is-davitra"
             />
-          </div>
-          <div class="cin-logo-badge">
+          </a>
+          <span class="cin-lockup-divider" aria-hidden="true" />
+          <a href="#koh-slaket-studios" class="cin-lockup-item" aria-label="Koh Slaket Studios">
             <img
               :src="kohSlaketStudiosHeroLogo"
               alt="Koh Slaket Studios"
               class="cin-logo-img is-studios"
             />
-          </div>
+          </a>
         </div>
 
-        <div class="cin-hero-copy">
-          <nav class="cin-breadcrumb" aria-label="Breadcrumb">
-            <RouterLink :to="lp('')">{{ t(globalSettings.brand.name) }}</RouterLink>
-            <span>/</span>
-            <RouterLink :to="lp('/business-units')">
-              {{ isKhmer ? 'អង្គភាពអាជីវកម្ម' : 'Our Business Units' }}
-            </RouterLink>
-            <span>/</span>
-            <span>{{ t(unit.shortName) }}</span>
-          </nav>
+        <span class="cin-hero-kicker">
+          {{ isKhmer ? 'ដាវីត្រា មេឌា · កោះស្លាកែតស្ទូឌីយោ' : 'DAVITRA MEDIA · KOH SLAKET STUDIOS' }}
+        </span>
 
-          <span class="cin-hero-kicker">
-            {{ isKhmer ? 'ដាវីត្រា មេឌា · កោះស្លាកែតស្ទូឌីយោ' : 'DAVITRA MEDIA · KOH SLAKET STUDIOS' }}
-          </span>
+        <h1 class="cin-hero-title">{{ t(unit.name) }}</h1>
+        <p class="cin-hero-sub">{{ t(unit.descriptor) }}</p>
 
-          <h1 class="cin-hero-title">{{ t(unit.name) }}</h1>
-          <p class="cin-hero-sub">{{ t(unit.descriptor) }}</p>
-
-          <div class="cin-hero-cta">
-            <RouterLink :to="lp(`/business-units/${unit.slug}/all`)" class="cin-gold-btn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8.5 6.8v10.4c0 .7.78 1.12 1.38.74l8.15-5.2a.88.88 0 0 0 0-1.48l-8.15-5.2a.88.88 0 0 0-1.38.74Z" />
-              </svg>
-              <span>{{ isKhmer ? 'ទស្សនាស្នាដៃវីដេអូ' : 'Watch Productions' }}</span>
-            </RouterLink>
-          </div>
-
-          <nav class="cin-hero-cats" :aria-label="isKhmer ? 'ប្រភេទផលិតកម្ម' : 'Production categories'">
-            <RouterLink :to="lp(`/business-units/${unit.slug}/song-mv`)">
-              {{ isKhmer ? 'បទចម្រៀង និង MV' : 'Song & MV' }}
-            </RouterLink>
-            <RouterLink :to="lp(`/business-units/${unit.slug}/educational-funny-clip`)">
-              {{ isKhmer ? 'វីដេអូអប់រំ និងកំប្លែងខ្លី' : 'Educational & Funny Clip' }}
-            </RouterLink>
-            <a href="#koh-slaket-studios">
-              {{ isKhmer ? 'កោះស្លាកែតស្ទូឌីយោ' : 'Koh Slaket Studios' }}
-            </a>
-            <a href="#recording-studio">
-              {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេង' : 'Recording Studio' }}
-            </a>
-          </nav>
+        <div class="cin-hero-cta">
+          <RouterLink :to="lp(`/business-units/${unit.slug}/all`)" class="cin-gold-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8.5 6.8v10.4c0 .7.78 1.12 1.38.74l8.15-5.2a.88.88 0 0 0 0-1.48l-8.15-5.2a.88.88 0 0 0-1.38.74Z" />
+            </svg>
+            <span>{{ isKhmer ? 'ទស្សនាស្នាដៃវីដេអូ' : 'Watch Productions' }}</span>
+          </RouterLink>
         </div>
+
+        <nav class="cin-hero-cats" :aria-label="isKhmer ? 'ប្រភេទផលិតកម្ម' : 'Production categories'">
+          <RouterLink :to="lp(`/business-units/${unit.slug}/song-mv`)">
+            {{ isKhmer ? 'បទចម្រៀង និង MV' : 'Song & MV' }}
+          </RouterLink>
+          <RouterLink :to="lp(`/business-units/${unit.slug}/educational-funny-clip`)">
+            {{ isKhmer ? 'វីដេអូអប់រំ និងកំប្លែងខ្លី' : 'Educational & Funny Clip' }}
+          </RouterLink>
+          <a href="#koh-slaket-studios">
+            {{ isKhmer ? 'កោះស្លាកែតស្ទូឌីយោ' : 'Koh Slaket Studios' }}
+          </a>
+          <a href="#recording-studio">
+            {{ isKhmer ? 'ស្ទូឌីយោថតសំឡេង' : 'Recording Studio' }}
+          </a>
+        </nav>
       </div>
     </section>
 
     <!-- 2. TILTED 3-POSTER FAN SPOTLIGHT (DAVITRA MEDIA) -->
-    <section v-if="davitraBrand" class="cin-section cin-spotlight">
+    <section v-if="davitraBrand" id="davitra-media" class="cin-section cin-spotlight bg-white">
       <div class="cin-ambient-glow" aria-hidden="true" />
       <div class="container cin-spotlight-grid">
         <div class="cin-fan-stage" data-reveal="left">
@@ -239,6 +238,13 @@ function openStudioPhoto(idx) {
         </div>
 
         <div class="cin-spotlight-copy" data-reveal="right" style="--reveal-delay: 80ms">
+          <img
+            v-if="davitraBrand.logo"
+            :src="davitraBrand.logo"
+            :alt="t(davitraBrand.name)"
+            class="cin-davitra-inline-logo"
+            loading="lazy"
+          />
           <span class="cin-eyebrow">{{ t(davitraBrand.badge) }}</span>
           <h2>{{ t(davitraBrand.name) }}</h2>
           <p v-for="para in davitraBrand.paragraphs" :key="para.en" class="cin-copy-para">
@@ -264,14 +270,12 @@ function openStudioPhoto(idx) {
     <section class="cin-brand-strip">
       <div class="container cin-brand-strip-inner" data-reveal>
         <RouterLink :to="lp(`/business-units/${unit.slug}/all`)" class="cin-strip-brand">
-          <span class="cin-strip-logo-pill">
-            <img
-              v-if="davitraBrand?.logo"
-              :src="davitraBrand.logo"
-              :alt="t(davitraBrand.name)"
-              class="cin-strip-logo-wide"
-            />
-          </span>
+          <img
+            v-if="davitraBrand?.logo"
+            :src="davitraBrand.logo"
+            :alt="t(davitraBrand.name)"
+            class="cin-strip-logo-wide"
+          />
         </RouterLink>
 
         <a href="#koh-slaket-studios" class="cin-strip-brand">
@@ -297,7 +301,7 @@ function openStudioPhoto(idx) {
     </section>
 
     <!-- 4. FEATURED PRODUCTIONS POSTER ROW (CLICK IN TO WATCH VIDEOS) -->
-    <section class="cin-section cin-posters-sec">
+    <section class="cin-section cin-posters-sec bg-white">
       <div class="container">
         <div class="cin-row-head" data-reveal>
           <div>
@@ -336,7 +340,7 @@ function openStudioPhoto(idx) {
     </section>
 
     <!-- 5. KOH SLAKET STUDIOS — FILM & MEDIA PRODUCTION IN DEVELOPMENT -->
-    <section v-if="studiosBrand" id="koh-slaket-studios" class="cin-section cin-studios-sec">
+    <section v-if="studiosBrand" id="koh-slaket-studios" class="cin-section cin-studios-sec bg-ivory">
       <div class="container cin-studios-grid">
         <div class="cin-studios-story" data-reveal="left">
           <div class="cin-studios-head">
@@ -391,8 +395,8 @@ function openStudioPhoto(idx) {
       </div>
     </section>
 
-    <!-- 6. RECORDING STUDIO GALLERY (DARK CINEMA SHOWCASE) -->
-    <section id="recording-studio" class="cin-section cin-studio-gallery">
+    <!-- 6. RECORDING STUDIO GALLERY -->
+    <section id="recording-studio" class="cin-section cin-studio-gallery bg-white">
       <div class="container">
         <div class="cin-row-head" data-reveal>
           <div>
@@ -438,26 +442,27 @@ function openStudioPhoto(idx) {
       </div>
     </section>
 
-    <!-- 7. CENTERED CINEMA BOTTOM CTA -->
-    <section class="cin-bottom-cta">
-      <div class="cin-bottom-glow" aria-hidden="true" />
-      <div class="container cin-bottom-inner" data-reveal>
-        <span class="cin-eyebrow">{{ t(unit.enquiryOwner) }}</span>
-        <h2>
-          {{
-            isKhmer
-              ? 'សហការផលិតកម្មជាមួយពួកយើង'
-              : 'COLLABORATE WITH OUR STUDIO'
-          }}
-        </h2>
-        <p>{{ t(globalSettings.contact.responseSla) }}</p>
-        <div class="cin-bottom-actions">
-          <RouterLink :to="lp(`/contact/${unit.enquiryType}`)" class="cin-gold-btn">
-            <span>{{ isKhmer ? 'ពិភាក្សាអំពីគម្រោង' : 'Discuss a Project' }} →</span>
-          </RouterLink>
-          <RouterLink :to="lp('/partnerships/production')" class="cin-ghost-btn">
-            {{ isKhmer ? 'សហការផ្នែកផលិតកម្ម' : 'Production Partnerships' }} →
-          </RouterLink>
+    <!-- 7. EXECUTIVE BOTTOM CTA -->
+    <section class="cin-section cin-bottom-sec bg-ivory">
+      <div class="container">
+        <div class="cin-bottom-box" data-reveal>
+          <span class="cin-eyebrow">{{ t(unit.enquiryOwner) }}</span>
+          <h2>
+            {{
+              isKhmer
+                ? 'សហការផលិតកម្មជាមួយពួកយើង'
+                : 'COLLABORATE WITH OUR STUDIO'
+            }}
+          </h2>
+          <p>{{ t(globalSettings.contact.responseSla) }}</p>
+          <div class="cin-bottom-actions">
+            <RouterLink :to="lp(`/contact/${unit.enquiryType}`)" class="cin-gold-btn">
+              <span>{{ isKhmer ? 'ពិភាក្សាអំពីគម្រោង' : 'Discuss a Project' }} →</span>
+            </RouterLink>
+            <RouterLink :to="lp('/partnerships/production')" class="cin-ghost-btn">
+              {{ isKhmer ? 'សហការផ្នែកផលិតកម្ម' : 'Production Partnerships' }} →
+            </RouterLink>
+          </div>
         </div>
       </div>
     </section>
@@ -474,11 +479,18 @@ function openStudioPhoto(idx) {
 </template>
 
 <style scoped>
-/* DARK VELVET BURGUNDY & LUMINOUS ANTIQUE GOLD CINEMA THEME */
+/* WARM IVORY, CHAMPAGNE-GOLD & DEEP BURGUNDY BRAND THEME */
 .cin-page {
-  background-color: #14060b;
-  color: #f7f2e8;
+  color: var(--brand-charcoal);
   overflow-x: clip;
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+.bg-ivory {
+  background-color: #f7f2e8;
 }
 
 .cin-section {
@@ -492,8 +504,12 @@ function openStudioPhoto(idx) {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #e2be76;
+  color: #8a6424;
   margin-bottom: 10px;
+}
+
+.cin-bottom-box .cin-eyebrow {
+  color: #e8ca89;
 }
 
 html[lang='km'] .cin-eyebrow {
@@ -502,7 +518,7 @@ html[lang='km'] .cin-eyebrow {
   font-size: 0.86rem;
 }
 
-/* Signature Glowing Brushed Antique Gold Button */
+/* Signature Brushed Antique Gold Button */
 .cin-gold-btn {
   display: inline-flex;
   align-items: center;
@@ -511,13 +527,13 @@ html[lang='km'] .cin-eyebrow {
   min-height: 46px;
   padding: 11px 28px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #d8ae5d 0%, #a67c35 100%);
-  color: #210c13;
+  background: linear-gradient(135deg, #c69a4a 0%, #a67c35 100%);
+  color: #272024;
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none;
-  box-shadow: 0 0 28px rgba(198, 154, 74, 0.42), 0 8px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 24px rgba(166, 124, 53, 0.28);
   transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
 }
 
@@ -528,8 +544,8 @@ html[lang='km'] .cin-eyebrow {
 
 .cin-gold-btn:hover {
   transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 0 38px rgba(226, 190, 118, 0.58), 0 12px 26px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 28px rgba(166, 124, 53, 0.36);
 }
 
 .cin-ghost-btn {
@@ -540,23 +556,37 @@ html[lang='km'] .cin-eyebrow {
   min-height: 46px;
   padding: 11px 24px;
   border-radius: 999px;
-  border: 1px solid rgba(226, 190, 118, 0.42);
-  background: rgba(72, 29, 41, 0.32);
-  color: #f3ddb0;
+  border: 1.5px solid #a67c35;
+  background: rgba(251, 247, 239, 0.85);
+  color: #481d29;
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .cin-ghost-btn:hover {
-  background: rgba(166, 124, 53, 0.22);
-  border-color: #e2be76;
-  color: #fff3d6;
+  background: linear-gradient(135deg, #c69a4a 0%, #a67c35 100%);
+  border-color: #a67c35;
+  color: #272024;
+  box-shadow: 0 10px 22px rgba(166, 124, 53, 0.24);
 }
 
-/* 1. CENTERED CINEMA HERO */
+.cin-bottom-box .cin-ghost-btn {
+  background: transparent;
+  border-color: rgba(212, 172, 94, 0.78);
+  color: #f3d99d;
+}
+
+.cin-bottom-box .cin-ghost-btn:hover {
+  background: rgba(166, 124, 53, 0.24);
+  border-color: #e8ca89;
+  color: #fae8be;
+  box-shadow: none;
+}
+
+/* 1. CENTERED HERO */
 .cin-hero {
   position: relative;
   min-height: min(82svh, 680px);
@@ -564,6 +594,9 @@ html[lang='km'] .cin-eyebrow {
   align-items: flex-end;
   justify-content: center;
   padding: 64px 0 44px;
+  background-color: var(--brand-burgundy-deep);
+  color: #ffffff;
+  border-bottom: 3px solid #a67c35;
   overflow: hidden;
 }
 
@@ -583,15 +616,12 @@ html[lang='km'] .cin-eyebrow {
 .cin-hero-scrim {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(72, 29, 41, 0.28) 0%, rgba(20, 6, 11, 0.72) 72%),
-    linear-gradient(
-      180deg,
-      rgba(20, 6, 11, 0.45) 0%,
-      rgba(20, 6, 11, 0.25) 38%,
-      rgba(20, 6, 11, 0.82) 78%,
-      #14060b 100%
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(32, 12, 18, 0.28) 0%,
+    rgba(32, 12, 18, 0.24) 40%,
+    rgba(38, 14, 22, 0.82) 100%
+  );
 }
 
 .cin-hero-inner {
@@ -604,94 +634,65 @@ html[lang='km'] .cin-eyebrow {
   max-width: 920px;
 }
 
-.cin-hero-inner.has-hero-logos {
-  max-width: 1160px;
-  flex-direction: row;
-  align-items: center;
-  text-align: left;
-  gap: clamp(24px, 3.8vw, 52px);
-}
-
-.cin-hero-logos {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.cin-logo-badge {
-  padding: 14px 20px;
-  border-radius: 18px;
-  background: rgba(252, 250, 245, 0.96);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(226, 190, 118, 0.72);
+.cin-hero-lockup {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: clamp(18px, 2.6vw, 28px);
+  padding: 12px clamp(20px, 2.8vw, 30px);
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(72, 29, 41, 0.88) 0%,
+    rgba(52, 19, 29, 0.8) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 190, 118, 0.48);
+  box-shadow:
+    0 16px 38px rgba(24, 8, 13, 0.38),
+    inset 0 1px 0 rgba(255, 245, 220, 0.08);
+}
+
+.cin-lockup-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+}
+
+.cin-lockup-item:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+}
+
+.cin-lockup-divider {
+  width: 1px;
+  height: 52px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(226, 190, 118, 0) 0%,
+    rgba(226, 190, 118, 0.68) 50%,
+    rgba(226, 190, 118, 0) 100%
+  );
 }
 
 .cin-logo-img {
   display: block;
+  width: auto;
   object-fit: contain;
-  height: auto;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55));
 }
 
 .cin-logo-img.is-davitra {
-  width: clamp(140px, 14vw, 184px);
+  height: clamp(38px, 4.4vw, 52px);
 }
 
 .cin-logo-img.is-studios {
-  width: clamp(104px, 10.5vw, 136px);
-}
-
-.cin-hero-copy {
-  min-width: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.cin-hero-inner.has-hero-logos .cin-breadcrumb,
-.cin-hero-inner.has-hero-logos .cin-hero-cats {
-  justify-content: flex-start;
-}
-
-@media (max-width: 860px) {
-  .cin-hero-inner.has-hero-logos {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 22px;
-  }
-
-  .cin-hero-logos {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .cin-logo-badge {
-    padding: 10px 14px;
-    border-radius: 14px;
-  }
-
-  .cin-logo-img.is-davitra {
-    width: 118px;
-  }
-
-  .cin-logo-img.is-studios {
-    width: 78px;
-  }
-
-  .cin-hero-copy {
-    align-items: center;
-  }
-
-  .cin-hero-inner.has-hero-logos .cin-breadcrumb,
-  .cin-hero-inner.has-hero-logos .cin-hero-cats {
-    justify-content: center;
-  }
+  height: clamp(62px, 6.8vw, 84px);
 }
 
 .cin-breadcrumb {
@@ -701,8 +702,8 @@ html[lang='km'] .cin-eyebrow {
   flex-wrap: wrap;
   gap: 8px;
   font-size: 0.78rem;
-  color: rgba(247, 242, 232, 0.7);
-  margin-bottom: 18px;
+  color: rgba(247, 242, 232, 0.84);
+  margin-bottom: 14px;
 }
 
 .cin-breadcrumb a:hover {
@@ -727,12 +728,9 @@ html[lang='km'] .cin-hero-kicker {
 .cin-hero-title {
   font-size: clamp(2.1rem, 5.2vw, 4.1rem);
   line-height: 1.12;
-  letter-spacing: 0.03em;
-  background: linear-gradient(180deg, #fff5dc 0%, #e8c780 56%, #b88a3c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.65));
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.48);
   margin: 0 0 14px;
 }
 
@@ -746,7 +744,7 @@ html[lang='km'] .cin-hero-title {
 .cin-hero-sub {
   max-width: 620px;
   font-size: clamp(0.94rem, 1.3vw, 1.06rem);
-  color: rgba(247, 242, 232, 0.86);
+  color: rgba(255, 250, 242, 0.92);
   line-height: 1.7;
   margin: 0 0 28px;
 }
@@ -767,7 +765,7 @@ html[lang='km'] .cin-hero-title {
 .cin-hero-cats a {
   font-size: 0.88rem;
   font-weight: 600;
-  color: rgba(247, 242, 232, 0.86);
+  color: rgba(247, 242, 232, 0.9);
   text-decoration: none;
   position: relative;
   padding: 4px 2px;
@@ -795,10 +793,6 @@ html[lang='km'] .cin-hero-title {
 }
 
 /* 2. TILTED 3-POSTER FAN SPOTLIGHT */
-.cin-spotlight {
-  background: linear-gradient(180deg, #14060b 0%, #1d0911 55%, #14060b 100%);
-}
-
 .cin-ambient-glow {
   position: absolute;
   top: 50%;
@@ -808,8 +802,8 @@ html[lang='km'] .cin-hero-title {
   transform: translate(-50%, -50%);
   background: radial-gradient(
     circle,
-    rgba(166, 124, 53, 0.22) 0%,
-    rgba(72, 29, 41, 0.34) 44%,
+    rgba(198, 154, 74, 0.2) 0%,
+    rgba(235, 219, 187, 0.28) 46%,
     transparent 74%
   );
   pointer-events: none;
@@ -838,9 +832,9 @@ html[lang='km'] .cin-hero-title {
   aspect-ratio: 3 / 4;
   border-radius: 14px;
   overflow: hidden;
-  background: #240c14;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
-  border: 1px solid rgba(226, 190, 118, 0.26);
+  background: #36141e;
+  box-shadow: 0 18px 40px rgba(72, 29, 41, 0.18);
+  border: 1px solid rgba(166, 124, 53, 0.35);
   text-decoration: none;
   transition:
     transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -863,7 +857,7 @@ html[lang='km'] .cin-hero-title {
   justify-content: flex-end;
   gap: 4px;
   padding: 14px;
-  background: linear-gradient(180deg, transparent 42%, rgba(18, 5, 10, 0.88) 100%);
+  background: linear-gradient(180deg, transparent 38%, rgba(28, 10, 16, 0.88) 100%);
 }
 
 .cin-fan-tag {
@@ -915,13 +909,22 @@ html[lang='km'] .cin-hero-title {
 
 .cin-fan-card.is-center:hover {
   transform: translate(0, 16px) scale(1.06);
-  border-color: #f6e1b2;
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.78), 0 0 28px rgba(198, 154, 74, 0.25);
+  border-color: #a67c35;
+  box-shadow: 0 24px 50px rgba(72, 29, 41, 0.26);
+}
+
+.cin-davitra-inline-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 4px 12px rgba(72, 29, 41, 0.12));
 }
 
 .cin-spotlight-copy h2 {
   font-size: clamp(1.75rem, 3.2vw, 2.55rem);
-  color: #f7f2e8;
+  color: #481d29;
   margin: 0 0 16px;
   line-height: 1.2;
 }
@@ -934,7 +937,7 @@ html[lang='km'] .cin-spotlight-copy h2 {
 
 .cin-copy-para {
   font-size: 0.96rem;
-  color: rgba(247, 242, 232, 0.78);
+  color: #4a3d42;
   line-height: 1.86;
   margin: 0 0 14px;
 }
@@ -954,9 +957,9 @@ html[lang='km'] .cin-copy-para {
 /* 3. BRAND EMBLEM STRIP */
 .cin-brand-strip {
   padding: 28px 0;
-  border-top: 1px solid rgba(226, 190, 118, 0.14);
-  border-bottom: 1px solid rgba(226, 190, 118, 0.14);
-  background: rgba(72, 29, 41, 0.2);
+  border-top: 1px solid rgba(166, 124, 53, 0.28);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.28);
+  background: rgba(235, 219, 187, 0.56);
 }
 
 .cin-brand-strip-inner {
@@ -980,30 +983,23 @@ html[lang='km'] .cin-copy-para {
 
 .cin-strip-brand:hover,
 .cin-strip-text-mark:hover {
-  background: rgba(226, 190, 118, 0.08);
+  background: rgba(166, 124, 53, 0.12);
   transform: translateY(-2px);
 }
 
-.cin-strip-logo-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: rgba(251, 247, 239, 0.94);
-}
-
 .cin-strip-logo-wide {
-  height: 30px;
+  height: 36px;
   width: auto;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 3px 8px rgba(72, 29, 41, 0.12));
 }
 
 .cin-strip-logo-emblem {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(72, 29, 41, 0.12));
 }
 
 .cin-strip-wordmark {
@@ -1011,7 +1007,7 @@ html[lang='km'] .cin-copy-para {
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #f3ddb0;
+  color: #481d29;
 }
 
 .cin-strip-text-mark {
@@ -1024,13 +1020,14 @@ html[lang='km'] .cin-copy-para {
   font-family: var(--font-display-en);
   font-size: 1.02rem;
   letter-spacing: 0.18em;
-  color: #f3ddb0;
+  color: #481d29;
 }
 
 .cin-strip-text-mark small {
   font-size: 0.64rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
-  color: rgba(226, 190, 118, 0.72);
+  color: #8a6424;
 }
 
 html[lang='km'] .cin-strip-text-mark small {
@@ -1039,10 +1036,6 @@ html[lang='km'] .cin-strip-text-mark small {
 }
 
 /* 4. FEATURED PRODUCTIONS POSTER ROW */
-.cin-posters-sec {
-  background: linear-gradient(180deg, #14060b 0%, #1a0810 100%);
-}
-
 .cin-row-head {
   display: flex;
   justify-content: space-between;
@@ -1054,7 +1047,7 @@ html[lang='km'] .cin-strip-text-mark small {
 
 .cin-row-head h2 {
   font-size: clamp(1.5rem, 2.6vw, 2.15rem);
-  color: #f7f2e8;
+  color: #481d29;
   margin: 0;
 }
 
@@ -1067,13 +1060,13 @@ html[lang='km'] .cin-row-head h2 {
 .cin-row-link {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #e2be76;
+  color: #8a6424;
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .cin-row-link:hover {
-  color: #fff0cc;
+  color: #481d29;
   transform: translateX(3px);
 }
 
@@ -1089,15 +1082,15 @@ html[lang='km'] .cin-row-head h2 {
   aspect-ratio: 3 / 4;
   border-radius: 12px;
   overflow: hidden;
-  background: #240c14;
+  background: #36141e;
   text-decoration: none;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 32px rgba(72, 29, 41, 0.14);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
 .cin-poster-card:hover {
   transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.62), 0 0 0 1.5px rgba(226, 190, 118, 0.6);
+  box-shadow: 0 20px 42px rgba(72, 29, 41, 0.22), 0 0 0 1.5px #a67c35;
 }
 
 .cin-poster-card img {
@@ -1117,9 +1110,9 @@ html[lang='km'] .cin-row-head h2 {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(20, 6, 11, 0.12) 0%,
-    rgba(20, 6, 11, 0.1) 42%,
-    rgba(20, 6, 11, 0.92) 100%
+    rgba(28, 10, 16, 0.08) 0%,
+    rgba(28, 10, 16, 0.08) 44%,
+    rgba(36, 13, 20, 0.9) 100%
   );
 }
 
@@ -1129,10 +1122,10 @@ html[lang='km'] .cin-row-head h2 {
   right: 10px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(20, 6, 11, 0.78);
+  background: rgba(72, 29, 41, 0.84);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(226, 190, 118, 0.42);
-  color: #f3ddb0;
+  border: 1px solid rgba(226, 190, 118, 0.48);
+  color: #f6e4bc;
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -1206,12 +1199,7 @@ html[lang='km'] .cin-poster-info h3 {
   line-height: 1.62;
 }
 
-/* 5. KOH SLAKET STUDIOS DARK FEATURE */
-.cin-studios-sec {
-  background: linear-gradient(180deg, #1a0810 0%, #240c16 55%, #18070d 100%);
-  border-top: 1px solid rgba(226, 190, 118, 0.14);
-}
-
+/* 5. KOH SLAKET STUDIOS FEATURE */
 .cin-studios-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -1235,7 +1223,7 @@ html[lang='km'] .cin-poster-info h3 {
 
 .cin-studios-head h2 {
   font-size: clamp(1.65rem, 2.8vw, 2.3rem);
-  color: #f7f2e8;
+  color: #481d29;
   margin: 0;
   line-height: 1.22;
 }
@@ -1249,7 +1237,7 @@ html[lang='km'] .cin-studios-head h2 {
 .cin-note-bar {
   margin-top: 18px;
   padding: 14px 0 14px 18px;
-  border-left: 2.5px solid #e2be76;
+  border-left: 2.5px solid #a67c35;
 }
 
 .cin-note-title {
@@ -1258,7 +1246,7 @@ html[lang='km'] .cin-studios-head h2 {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #e2be76;
+  color: #8a6424;
   margin-bottom: 6px;
 }
 
@@ -1270,7 +1258,7 @@ html[lang='km'] .cin-note-title {
 
 .cin-note-bar p {
   font-size: 0.92rem;
-  color: rgba(247, 242, 232, 0.86);
+  color: #4a3d42;
   line-height: 1.75;
   margin: 0;
 }
@@ -1284,15 +1272,16 @@ html[lang='km'] .cin-note-title {
 .cin-focus-panel {
   padding: 28px;
   border-radius: 16px;
-  background: rgba(72, 29, 41, 0.34);
-  border: 1px solid rgba(226, 190, 118, 0.22);
+  background: var(--card-surface);
+  border: none;
+  box-shadow: var(--shadow-soft);
 }
 
 .cin-focus-list {
   list-style: none;
   margin: 8px 0 0;
   padding: 0;
-  border-top: 1px solid rgba(226, 190, 118, 0.18);
+  border-top: 1px solid rgba(166, 124, 53, 0.24);
 }
 
 .cin-focus-list li {
@@ -1300,9 +1289,9 @@ html[lang='km'] .cin-note-title {
   align-items: baseline;
   gap: 14px;
   padding: 13px 0;
-  border-bottom: 1px solid rgba(226, 190, 118, 0.14);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.18);
   font-size: 0.94rem;
-  color: rgba(247, 242, 232, 0.9);
+  color: #3f3137;
   line-height: 1.55;
 }
 
@@ -1315,7 +1304,7 @@ html[lang='km'] .cin-note-title {
   font-family: var(--font-display-en);
   font-size: 0.84rem;
   font-weight: 700;
-  color: #e2be76;
+  color: #8a6424;
   flex-shrink: 0;
 }
 
@@ -1328,8 +1317,9 @@ html[lang='km'] .cin-note-title {
 .cin-proof-cell {
   padding: 16px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border-top: 2px solid rgba(226, 190, 118, 0.45);
+  background: var(--card-surface);
+  box-shadow: var(--shadow-soft);
+  border-top: 2px solid #a67c35;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1338,26 +1328,21 @@ html[lang='km'] .cin-note-title {
 .cin-proof-cell strong {
   font-family: var(--font-display-en);
   font-size: 1.28rem;
-  color: #e8ca89;
+  color: #481d29;
   line-height: 1.2;
 }
 
 .cin-proof-cell span {
   font-size: 0.78rem;
-  color: rgba(247, 242, 232, 0.74);
+  color: #52464c;
   line-height: 1.5;
 }
 
 /* 6. RECORDING STUDIO GALLERY */
-.cin-studio-gallery {
-  background: #14060b;
-  border-top: 1px solid rgba(226, 190, 118, 0.14);
-}
-
 .cin-count-meta {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #e2be76;
+  color: #8a6424;
 }
 
 .cin-studio-grid {
@@ -1373,14 +1358,15 @@ html[lang='km'] .cin-note-title {
   border: none;
   border-radius: 10px;
   overflow: hidden;
-  background: #240c14;
+  background: var(--card-surface-solid, #f3e8d2);
+  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.08);
   cursor: pointer;
   transition: transform 0.24s ease, box-shadow 0.24s ease;
 }
 
 .cin-studio-tile:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(226, 190, 118, 0.5);
+  box-shadow: 0 16px 34px rgba(72, 29, 41, 0.16);
 }
 
 .cin-studio-tile img {
@@ -1401,57 +1387,39 @@ html[lang='km'] .cin-note-title {
   justify-content: center;
 }
 
-/* 7. CENTERED BOTTOM CTA */
-.cin-bottom-cta {
-  position: relative;
-  padding: clamp(64px, 8vw, 96px) 0;
-  background: linear-gradient(180deg, #14060b 0%, #2b0f19 100%);
+/* 7. EXECUTIVE BOTTOM CTA BOX */
+.cin-bottom-box {
+  background:
+    radial-gradient(circle at 88% 15%, rgba(198, 154, 74, 0.22) 0%, transparent 50%),
+    linear-gradient(135deg, #481d29 0%, #34131c 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(212, 172, 94, 0.42);
+  border-top: 3px solid #a67c35;
+  padding: clamp(32px, 5vw, 52px);
   text-align: center;
-  overflow: hidden;
-}
-
-.cin-bottom-glow {
-  position: absolute;
-  left: 50%;
-  bottom: -140px;
-  width: min(760px, 100vw);
-  height: 360px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse at center,
-    rgba(198, 154, 74, 0.22) 0%,
-    rgba(72, 29, 41, 0.35) 50%,
-    transparent 74%
-  );
-  pointer-events: none;
-}
-
-.cin-bottom-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 680px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.cin-bottom-inner h2 {
+.cin-bottom-box h2 {
   font-size: clamp(1.55rem, 3vw, 2.3rem);
-  letter-spacing: 0.08em;
-  color: #f7f2e8;
+  letter-spacing: 0.04em;
+  color: #e8ca89;
   margin: 0 0 12px;
 }
 
-html[lang='km'] .cin-bottom-inner h2 {
+html[lang='km'] .cin-bottom-box h2 {
   letter-spacing: 0;
   font-size: clamp(1.3rem, 2.2vw, 1.85rem);
   line-height: 1.58;
   font-weight: 400;
 }
 
-.cin-bottom-inner p {
+.cin-bottom-box p {
+  max-width: 640px;
   font-size: 0.94rem;
-  color: rgba(247, 242, 232, 0.76);
+  color: rgba(232, 202, 137, 0.88);
   margin: 0 0 28px;
   line-height: 1.75;
 }
@@ -1497,6 +1465,13 @@ html[lang='km'] .cin-bottom-inner h2 {
   }
 }
 
+@media (max-width: 768px) {
+  .cin-hero .cin-gold-btn {
+    color: #ffffff;
+    text-shadow: none;
+  }
+}
+
 @media (max-width: 680px) {
   .cin-hero {
     min-height: clamp(320px, 56svh, 460px);
@@ -1504,19 +1479,34 @@ html[lang='km'] .cin-bottom-inner h2 {
   }
 
   .cin-hero-scrim {
-    background:
-      radial-gradient(circle at 50% 42%, rgba(36, 12, 20, 0.42) 0%, rgba(16, 5, 9, 0.84) 72%),
-      linear-gradient(
-        180deg,
-        rgba(18, 6, 10, 0.56) 0%,
-        rgba(18, 6, 10, 0.48) 38%,
-        rgba(18, 6, 10, 0.9) 80%,
-        #14060b 100%
-      );
+    background: linear-gradient(
+      180deg,
+      rgba(32, 12, 18, 0.4) 0%,
+      rgba(30, 11, 17, 0.66) 44%,
+      rgba(24, 9, 14, 0.9) 100%
+    );
   }
 
-  .cin-hero-copy {
+  .cin-hero-inner {
     text-shadow: 0 2px 16px rgba(10, 3, 6, 0.86);
+  }
+
+  .cin-hero-lockup {
+    gap: 16px;
+    padding: 10px 18px;
+    border-radius: 16px;
+  }
+
+  .cin-lockup-divider {
+    height: 42px;
+  }
+
+  .cin-logo-img.is-davitra {
+    height: 34px;
+  }
+
+  .cin-logo-img.is-studios {
+    height: 56px;
   }
 
   .cin-spotlight {
