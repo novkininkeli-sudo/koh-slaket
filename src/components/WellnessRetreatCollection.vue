@@ -186,6 +186,7 @@ function closePhoto() {
   content: '';
   width: 26px;
   height: 1.5px;
+  flex-shrink: 0;
   background-color: #a67c35;
 }
 
@@ -470,6 +471,27 @@ html[lang='km'] .wrc-facilities h3 {
     gap: 24px;
     padding-top: 36px;
     margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrc-eyebrow {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+
+  .wrc-eyebrow::before,
+  .wrc-eyebrow::after {
+    display: none;
+  }
+
+  html[lang='km'] .wrc-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0;
+    line-height: 1.72;
   }
 }
 </style>

@@ -268,8 +268,8 @@ export const realExperienceCovers = {
  * ============================================================================ */
 export const wellnessRetreatCollection = {
   eyebrow: {
-    en: 'Koh Slaket · A Natural Wellness Sanctuary',
-    km: 'សុខុមាលភាព កោះស្លាកែត · ទីសម្រាកក្នុងធម្មជាតិ',
+    en: 'Koh Slaket Wellness - A Natural Wellness Sanctuary and Healthspan',
+    km: 'សុខុមាលភាព កោះស្លាកែត — ទីសម្រាកក្នុងធម្មជាតិ និងការរស់នៅប្រកបដោយសុខភាពល្អបានយូរ',
   },
   title: {
     en: 'Wellness Retreat Collection',
