@@ -119,7 +119,7 @@ watchEffect(() => {
                 rel="noopener noreferrer"
                 class="sector-link"
               >
-                {{ isKhmer ? 'ចូលមើល KouPrengPret.com ↗' : 'Visit KouPrengPret.com ↗' }}
+                {{ isKhmer ? 'ចូលមើល KouPrenGPret.com ↗' : 'Visit KouPrenGPret.com ↗' }}
               </a>
               <RouterLink
                 v-else

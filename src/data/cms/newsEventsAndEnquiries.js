@@ -96,7 +96,7 @@ export const eventsList = [
     startDate: '2027-01-16',
     endDate: '2027-01-17',
     archiveDate: '2027-01-18',
-    organiser: { en: 'Kou Preng Pret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
+    organiser: { en: 'KouPrenGPret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
     venue: { en: 'Harmony Hall & Lakeside Gardens, Koh Slaket', km: 'សាលសុខដុមរមនា និងសួនមាត់ទឹក កោះស្លាកែត' },
     image: realHarmonyRetreat2027,
     title: {
@@ -219,7 +219,7 @@ export const enquiryTypes = [
   },
   {
     slug: 'harmony',
-    label: { en: 'Harmony Programme (Kou Preng Pret)', km: 'កម្មវិធីសុខដុមរមនា (គូព្រេងព្រឹទ្ធ)' },
+    label: { en: 'Harmony Programme (KouPrenGPret)', km: 'កម្មវិធីសុខដុមរមនា (គូព្រេងព្រឹទ្ធ)' },
     routeTo: { en: 'Harmony Development Center', km: 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
     fields: ['programme', 'participantType', 'date', 'name', 'contact', 'message'],
   },

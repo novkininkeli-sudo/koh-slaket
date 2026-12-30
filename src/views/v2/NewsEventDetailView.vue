@@ -336,7 +336,7 @@ watchEffect(() => {
               rel="noopener noreferrer"
               class="btn btn-burgundy"
             >
-              {{ isKhmer ? 'ចូលមើល KouPrengPret.com' : 'Visit KouPrengPret.com' }} ↗
+              {{ isKhmer ? 'ចូលមើល KouPrenGPret.com' : 'Visit KouPrenGPret.com' }} ↗
             </a>
             <RouterLink
               v-else-if="entry.relatedUnit"

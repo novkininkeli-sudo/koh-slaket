@@ -476,7 +476,7 @@ export const experienceCategories = [
     slug: 'weddings',
     title: { en: 'Weddings', km: 'ពិធីមង្គលការ' },
     shortDesc: {
-      en: 'Khmer weddings, micro weddings, pre-wedding shoots and marriage-support value with Kou Preng Pret.',
+      en: 'Khmer weddings, micro weddings, pre-wedding shoots and marriage-support value with KouPrenGPret.',
       km: 'ពិធីមង្គលការខ្មែរ ពិធីខ្នាតតូច ថតរូប Pre-wedding និងកម្មវិធីគាំទ្រជីវិតអាពាហ៍ពិពាហ៍។',
     },
     image: realExperienceCovers.preWedding,

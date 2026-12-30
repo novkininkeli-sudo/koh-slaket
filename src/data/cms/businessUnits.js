@@ -91,7 +91,7 @@ export const businessUnits = [
         code: '02',
         title: { en: 'Weddings & Celebrations', km: 'ពិធីមង្គលការ និងការប្រារព្ធពិធី' },
         description: {
-          en: 'Traditional Khmer weddings, micro weddings, pre-wedding shoots and marriage-support value paired with Kou Preng Pret.',
+          en: 'Traditional Khmer weddings, micro weddings, pre-wedding shoots and marriage-support value paired with KouPrenGPret.',
           km: 'ពិធីមង្គលការប្រពៃណីខ្មែរ ពិធីខ្នាតតូច ការថតរូប Pre-wedding និងការគាំទ្រជីវិតអាពាហ៍ពិពាហ៍។',
         },
         to: '/experiences/weddings',
@@ -710,7 +710,7 @@ export const businessUnits = [
     logo: mediaAssets.logoKouprengpret,
     externalUrl: 'https://www.kouprengpret.com/',
     name: {
-      en: 'Kou Preng Pret — Harmony Development Center',
+      en: 'KouPrenGPret — Harmony Development Center',
       km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
     },
     shortName: {
@@ -726,19 +726,19 @@ export const businessUnits = [
       km: 'បង្កើតឡើងក្នុងខែមករា ឆ្នាំ ២០២៣ នៅកោះស្លាកែត ដោយលោក ពេជ្រ ចិត្រា និងលោកស្រី ចាន់ ដាវី ដើម្បីគាំទ្រជីវិតគូ អាជីព និងសុខដុមរមនាគ្រួសារ។',
     },
     ctaLabel: {
-      en: 'Visit KouPrengPret',
-      km: 'ចូលមើល KouPrengPret.com',
+      en: 'Visit KouPrenGPret',
+      km: 'ចូលមើល KouPrenGPret.com',
     },
     enquiryType: 'harmony',
     enquiryOwner: {
-      en: 'Kou Preng Pret — Harmony Development Center Team',
+      en: 'KouPrenGPret — Harmony Development Center Team',
       km: 'ក្រុមការងារ គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
     },
     hero: {
       image: mediaAssets.logoKouprengpret,
       isLogo: true,
       alt: {
-        en: 'Kou Preng Pret — Harmony Development Center official logo',
+        en: 'KouPrenGPret — Harmony Development Center official logo',
         km: 'និមិត្តសញ្ញាផ្លូវការ គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
       },
       valueProp: {
@@ -748,7 +748,7 @@ export const businessUnits = [
     },
     overview: {
       purpose: {
-        en: 'Founded by Pich Chetra and Chan Davy in January 2023 at Koh Slaket, Kou Preng Pret — Harmony Development Center shares real couple and family stories and delivers applied education, coaching, retreats and community programmes.',
+        en: 'Founded by Pich Chetra and Chan Davy in January 2023 at Koh Slaket, KouPrenGPret — Harmony Development Center shares real couple and family stories and delivers applied education, coaching, retreats and community programmes.',
         km: 'បង្កើតឡើងដោយលោក ពេជ្រ ចិត្រា និងលោកស្រី ចាន់ ដាវី ក្នុងខែមករា ឆ្នាំ ២០២៣ នៅកោះស្លាកែត គូព្រេងព្រឹទ្ធចែករំលែករឿងរ៉ាវពិត និងរៀបចំវគ្គអប់រំ ការប្រឹក្សា និងសិក្ខាសាលាសម្រាប់គ្រួសារ។',
       },
       audiences: {
@@ -756,8 +756,8 @@ export const businessUnits = [
         km: 'គូស្វាមីភរិយា គូដណ្តឹង មាតាបិតា គ្រួសារ បុគ្គលិក និងដៃគូសង្គម។',
       },
       groupRole: {
-        en: 'Social-impact and human-harmony unit of Koh Slaket Group, with its dedicated public story & programme platform at KouPrengPret.com.',
-        km: 'អង្គភាពអភិវឌ្ឍន៍សុខដុមរមនាសង្គមរបស់ក្រុមអាជីវកម្មកោះស្លាកែត ដែលមានគេហទំព័រផ្ទាល់ខ្លួន KouPrengPret.com។',
+        en: 'Social-impact and human-harmony unit of Koh Slaket Group, with its dedicated public story & programme platform at KouPrenGPret.com.',
+        km: 'អង្គភាពអភិវឌ្ឍន៍សុខដុមរមនាសង្គមរបស់ក្រុមអាជីវកម្មកោះស្លាកែត ដែលមានគេហទំព័រផ្ទាល់ខ្លួន KouPrenGPret.com។',
       },
       differentiator: {
         en: 'Combines authentic Cambodian couple and family storytelling with safe, practical workshops where participants practise listening, resolving differences and planning together.',
@@ -801,7 +801,7 @@ export const businessUnits = [
         to: '/programmes/couple-family-harmony-retreat',
       },
       {
-        title: { en: 'Visit Official Platform: KouPrengPret.com', km: 'ចូលមើលគេហទំព័រផ្លូវការ KouPrengPret.com' },
+        title: { en: 'Visit Official Platform: KouPrenGPret.com', km: 'ចូលមើលគេហទំព័រផ្លូវការ KouPrenGPret.com' },
         meta: { en: 'Real Stories & Community Portal', km: 'រឿងរ៉ាវពិត និងសហគមន៍' },
         image: '/images/hero-koh-slaket.jpg',
         externalUrl: 'https://www.kouprengpret.com/',

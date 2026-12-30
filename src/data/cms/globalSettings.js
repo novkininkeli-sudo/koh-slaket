@@ -1,5 +1,5 @@
 import logoDavitraMedia from '@/assets/images/image1.png'
-import logoKouprengpret from '@/assets/images/logo-kouprengpret.jpg'
+import logoKouprengpret from '@/assets/images/logo-kouprengpret.webp'
 import logoDavitraInstitute from '@/assets/images/image8.png'
 import logoKohSlaketStudios from '@/assets/images/image9.png'
 import logoWellness from '@/assets/images/logo-wellness.png'
@@ -78,7 +78,7 @@ export const globalSettings = {
   },
   socials: [
     { label: 'Koh Slaket Studios', url: 'https://www.kohslaketstudios.com/' },
-    { label: 'KouPrengPret.com', url: 'https://www.kouprengpret.com/' },
+    { label: 'KouPrenGPret.com', url: 'https://www.kouprengpret.com/' },
     { label: 'Davitra Media (Facebook)', url: 'https://www.facebook.com/DVMCambodia' },
     { label: 'Davitra Media (Instagram)', url: 'https://www.instagram.com/davitra_media' },
   ],

@@ -77,7 +77,7 @@ const { isKhmer, t, lp } = useSiteLocale()
           </li>
           <li>
             <a href="https://www.kouprengpret.com/" target="_blank" rel="noopener noreferrer">
-              KouPrengPret.com ↗
+              KouPrenGPret.com ↗
             </a>
           </li>
         </ul>

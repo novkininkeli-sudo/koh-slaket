@@ -144,7 +144,7 @@ watchEffect(() => {
     <WellnessRetreatCollection />
   </div>
 
-  <!-- EXTERNAL WEBSITE UNIT (e.g., Kou Preng Pret — Direct External Link Only) -->
+  <!-- EXTERNAL WEBSITE UNIT (e.g., KouPrenGPret — Direct External Link Only) -->
   <div v-else-if="unit.externalUrl" class="unit-template unit-ext-page">
     <section class="section bg-white unit-ext-section">
       <div class="container unit-ext-box">
@@ -559,6 +559,13 @@ watchEffect(() => {
   flex-direction: column;
   align-items: center;
   gap: 14px;
+}
+
+.unit-ext-box .u-inline-logo {
+  height: clamp(128px, 28vw, 176px);
+  width: auto;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 12px 24px rgba(72, 29, 41, 0.14));
 }
 
 .unit-ext-box h1 {

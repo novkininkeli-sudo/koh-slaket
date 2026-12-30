@@ -1,5 +1,5 @@
 import logoDavitraMedia from '@/assets/images/image1.png'
-import logoKouprengpret from '@/assets/images/logo-kouprengpret.jpg'
+import logoKouprengpret from '@/assets/images/logo-kouprengpret.webp'
 import logoDavitraInstitute from '@/assets/images/image8.png'
 import logoKohSlaketStudios from '@/assets/images/image9.png'
 import logoWellness from '@/assets/images/logo-wellness.png'

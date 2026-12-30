@@ -89,7 +89,7 @@ export const programmes = [
   {
     slug: 'couple-family-harmony-retreat',
     unitSlug: 'harmony-development',
-    unitName: { en: 'Kou Preng Pret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
+    unitName: { en: 'KouPrenGPret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
     enquiryType: 'harmony',
     image: '/images/pillar-harmony.jpg',
     title: {
@@ -107,11 +107,11 @@ export const programmes = [
     outcomes: [
       { en: 'Practical communication habits couples can name and use at home immediately', km: 'ទម្លាប់ទំនាក់ទំនងជាក់ស្តែងដែលអាចយកទៅប្រើប្រាស់ភ្លាមៗក្នុងគ្រួសារ' },
       { en: 'Shared couple and family planning tools grounded in Cambodian cultural wisdom', km: 'វិធីសាស្ត្ររៀបចំផែនការជីវិតគូ និងគ្រួសារឈរលើតម្លៃវប្បធម៌ខ្មែរ' },
-      { en: 'Ongoing peer community and story connection via KouPrengPret.com', km: 'ការតភ្ជាប់សហគមន៍ និងរឿងរ៉ាវពិតតាមរយៈ KouPrengPret.com' },
+      { en: 'Ongoing peer community and story connection via KouPrenGPret.com', km: 'ការតភ្ជាប់សហគមន៍ និងរឿងរ៉ាវពិតតាមរយៈ KouPrenGPret.com' },
     ],
     duration: { en: '1-Day Workshop · 2-Day Couple Retreat · Private Coaching', km: 'សិក្ខាសាលា ១ ថ្ងៃ · កម្មវិធីគូ ២ ថ្ងៃ · ការប្រឹក្សាឯកជន' },
     schedule: { en: 'Monthly cohorts at Koh Slaket & private couple sessions', km: 'រៀបចំប្រចាំខែនៅកោះស្លាកែត និងតាមការណាត់ជួបឯកជន' },
-    facilitator: { en: 'Kou Preng Pret Facilitators & Coaches (founded by Pich Chetra & Chan Davy)', km: 'គ្រូបង្គោល និងអ្នកប្រឹក្សា គូព្រេងព្រឹទ្ធ' },
+    facilitator: { en: 'KouPrenGPret Facilitators & Coaches (founded by Pich Chetra & Chan Davy)', km: 'គ្រូបង្គោល និងអ្នកប្រឹក្សា គូព្រេងព្រឹទ្ធ' },
     inclusions: {
       en: 'Guided workshop sessions, confidential dialogue workbook, lakeside refreshments and follow-up resources.',
       km: 'វគ្គសិក្ខាសាលា សៀវភៅអនុវត្ត អាហារសម្រន់មាត់ទឹក និងឯកសារតាមដានបន្ថែម។',
@@ -192,9 +192,9 @@ export const partnershipSectors = [
     slug: 'social-impact',
     stakeholder: { en: 'Family-Development Partner', km: 'ដៃគូអភិវឌ្ឍន៍គ្រួសារ និងសង្គម' },
     linkedUnitSlug: 'harmony-development',
-    linkedUnitName: { en: 'Kou Preng Pret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
+    linkedUnitName: { en: 'KouPrenGPret — Harmony Development Center', km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' },
     summary: {
-      en: 'Partner with Kou Preng Pret to expand couple, career and family wellbeing programmes and positive community storytelling.',
+      en: 'Partner with KouPrenGPret to expand couple, career and family wellbeing programmes and positive community storytelling.',
       km: 'សហការជាមួយគូព្រេងព្រឹទ្ធ ដើម្បីពង្រីកកម្មវិធីអប់រំជីវិតគូ គ្រួសារ និងការផ្សព្វផ្សាយអំពើល្អក្នុងសង្គម។',
     },
     details: [
@@ -268,7 +268,7 @@ export const impactPillars = [
     slug: 'family-wellbeing',
     title: { en: 'Family Wellbeing', km: 'សុខុមាលភាពគ្រួសារ' },
     summary: {
-      en: 'Supporting stronger couples, purposeful careers and harmonious homes through Kou Preng Pret and Koh Slaket Wellness.',
+      en: 'Supporting stronger couples, purposeful careers and harmonious homes through KouPrenGPret and Koh Slaket Wellness.',
       km: 'គាំទ្រជីវិតគូដ៏រឹងមាំ អាជីពប្រកបដោយគោលដៅ និងសុខដុមរមនាគ្រួសារតាមរយៈគូព្រេងព្រឹទ្ធ និងសុខុមាលភាព កោះស្លាកែត។',
     },
     detail: {
@@ -451,7 +451,7 @@ export const aboutContent = {
           },
         },
         {
-          unit: 'Kou Preng Pret and Harmony Development Center',
+          unit: 'KouPrenGPret and Harmony Development Center',
           direction: {
             en: 'Stronger couples, families, careers, and communities.',
             km: 'ការពង្រឹងគូស្វាមីភរិយា គ្រួសារ អាជីព និងសហគមន៍។',
@@ -549,8 +549,8 @@ export const aboutContent = {
           km: 'សុខដុមរមនា និងការអភិវឌ្ឍគ្រួសារ',
         },
         body: {
-          en: 'Strengthen Kou Preng Pret and Harmony Development Center as platforms for developing couples, families, careers, and communities through education, counselling, training, role-model programmes, and support networks.',
-          km: 'ពង្រឹង Kou Preng Pret និង Harmony Development Center ឱ្យក្លាយជាវេទិកាអភិវឌ្ឍគូស្វាមីភរិយា គ្រួសារ អាជីព និងសហគមន៍ តាមរយៈការអប់រំ ការប្រឹក្សា ការបណ្តុះបណ្តាល កម្មវិធីគំរូ និងបណ្តាញគាំទ្រ។',
+          en: 'Strengthen KouPrenGPret and Harmony Development Center as platforms for developing couples, families, careers, and communities through education, counselling, training, role-model programmes, and support networks.',
+          km: 'ពង្រឹង KouPrenGPret និង Harmony Development Center ឱ្យក្លាយជាវេទិកាអភិវឌ្ឍគូស្វាមីភរិយា គ្រួសារ អាជីព និងសហគមន៍ តាមរយៈការអប់រំ ការប្រឹក្សា ការបណ្តុះបណ្តាល កម្មវិធីគំរូ និងបណ្តាញគាំទ្រ។',
         },
       },
     ],
@@ -611,7 +611,7 @@ export const aboutContent = {
           },
         },
         {
-          unit: 'Kou Preng Pret and HDC',
+          unit: 'KouPrenGPret and HDC',
           contribution: {
             en: 'Couple family and community development',
             km: 'ការអភិវឌ្ឍគូស្វាមីភរិយា គ្រួសារ និងសហគមន៍',
@@ -697,7 +697,7 @@ export const aboutContent = {
     },
     {
       year: 'Jan 2023',
-      title: { en: 'Kou Preng Pret Launched at Koh Slaket', km: 'សម្ពោធ គូព្រេងព្រឹទ្ធ នៅកោះស្លាកែត' },
+      title: { en: 'KouPrenGPret Launched at Koh Slaket', km: 'សម្ពោធ គូព្រេងព្រឹទ្ធ នៅកោះស្លាកែត' },
       detail: {
         en: 'Founded by Pich Chetra and Chan Davy to share real couple and family stories and strengthen Cambodian families.',
         km: 'បង្កើតឡើងដោយលោក ពេជ្រ ចិត្រា និងលោកស្រី ចាន់ ដាវី ដើម្បីចែករំលែករឿងរ៉ាវពិត និងពង្រឹងគ្រួសារខ្មែរ។',
@@ -730,7 +730,7 @@ export const aboutContent = {
       },
     },
     {
-      title: { en: 'Community Recognition through Kou Preng Pret', km: 'ការទទួលស្គាល់ពីសហគមន៍តាមរយៈ គូព្រេងព្រឹទ្ធ' },
+      title: { en: 'Community Recognition through KouPrenGPret', km: 'ការទទួលស្គាល់ពីសហគមន៍តាមរយៈ គូព្រេងព្រឹទ្ធ' },
       source: { en: 'Koh Slaket Group Community Records', km: 'កំណត់ត្រាសហគមន៍ ក្រុមអាជីវកម្ម កោះស្លាកែត' },
       summary: {
         en: 'Recognising positive actions and supporting thousands of Cambodian couples and families through authentic stories and workshops.',

@@ -424,7 +424,7 @@ watchEffect(() => {
                     <option>Khmer Traditional Wedding</option>
                     <option>Micro / Intimate Wedding</option>
                     <option>Pre-Wedding Shoot &amp; Engagement</option>
-                    <option>Wedding + Kou Preng Pret Marriage Support</option>
+                    <option>Wedding + KouPrenGPret Marriage Support</option>
                   </select>
                 </div>
                 <div class="field">
