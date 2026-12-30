@@ -52,7 +52,7 @@ import envPhoto1 from '@/assets/images/impact/environment/01.webp'
 import envPhoto2 from '@/assets/images/impact/environment/03.webp'
 
 // 13. Recognition
-import recognitionPhoto1 from '@/assets/images/recognition/min-of-culture-2025/20.webp'
+import recognitionPhoto1 from '@/assets/images/recognition/min-of-culture-2025/25.webp'
 import recognitionPhoto2 from '@/assets/images/recognition/min-of-info-2022/06.webp'
 
 const { isKhmer, t, lp } = useSiteLocale()
