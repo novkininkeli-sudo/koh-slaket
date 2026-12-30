@@ -5,7 +5,8 @@ import { davitraInstituteContent, davitraPhotos } from './davitraInstituteConten
 import { davitraMediaAssets } from './davitraMediaContent'
 import lifestyleResortHero from '@/assets/images/lifestyle-resort/pavilion-garden-hero.webp'
 import lifestyleResortCourtyard from '@/assets/images/lifestyle-resort/pavilion-courtyard-hero.webp'
-import logoLifestyleResort from '@/assets/images/lifestyle-resort/koh-slaket-studios-circle-logo.webp'
+import logoLifestyleResort from '@/assets/images/lifestyle-resort/koh-slaket-lifestyle-resort-logo.webp'
+import logoWellnessHero from '@/assets/images/wellness/koh-slaket-wellness-hero-logo.webp'
 import logoDavitraMediaNew from '@/assets/images/media-entertainment/logo-davitra-media.webp'
 import logoKohSlaketStudiosNew from '@/assets/images/media-entertainment/logo-koh-slaket-studios.webp'
 
@@ -21,6 +22,7 @@ export const businessUnits = [
     unitNumber: '01',
     accentColor: '#481D29',
     logo: logoLifestyleResort,
+    heroLogoPosition: 'left',
     name: {
       en: 'Koh Slaket Lifestyle Resort',
       km: 'រមណីយដ្ឋាន កោះស្លាកែត',
@@ -174,7 +176,8 @@ export const businessUnits = [
     slug: 'wellness',
     unitNumber: '02',
     accentColor: '#481D29',
-    logo: mediaAssets.logoWellness,
+    logo: logoWellnessHero,
+    heroLogoPosition: 'left',
     name: {
       en: 'Koh Slaket Wellness',
       km: 'សុខុមាលភាព កោះស្លាកែត',
@@ -305,7 +308,7 @@ export const businessUnits = [
     slug: 'davitra-institute',
     unitNumber: '03',
     accentColor: '#481D29',
-    logo: mediaAssets.logoDavitraInstitute,
+    logo: davitraInstituteContent.logo,
     name: {
       en: 'Davitra Institute',
       km: 'វិទ្យាស្ថាន ដាវីត្រា',

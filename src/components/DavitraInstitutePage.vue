@@ -23,7 +23,7 @@ function photoAt(index) {
 <template>
   <div ref="pageRoot" class="di-page" :class="{ 'reveal-ready': revealReady }">
     <!-- HERO -->
-    <section class="di-hero">
+    <section class="di-hero has-hero-logo-left">
       <div class="di-hero-bg" aria-hidden="true">
         <img :src="di.heroImage" :alt="t(di.name)" />
         <div class="di-hero-scrim"></div>
@@ -40,8 +40,17 @@ function photoAt(index) {
           <span>{{ t(di.name) }}</span>
         </nav>
 
-        <h1>{{ t(di.name) }}</h1>
-        <p class="di-motto">{{ t(di.motto) }}</p>
+        <div class="di-hero-lockup">
+          <div v-if="di.logo" class="di-hero-logo-wrap">
+            <img :src="di.logo" :alt="t(di.name)" class="di-hero-logo-img" />
+          </div>
+
+          <h1 class="di-hero-title">{{ t(di.name) }}</h1>
+
+          <div class="di-hero-details">
+            <p class="di-motto">{{ t(di.motto) }}</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -49,7 +58,6 @@ function photoAt(index) {
     <section class="section bg-white">
       <div class="container">
         <header class="di-profile-head" data-reveal>
-          <img v-if="di.logo" :src="di.logo" :alt="t(di.name)" class="di-inline-logo" />
           <span class="di-eyebrow">{{ t(di.name) }}</span>
           <h2 class="di-sec-title">{{ t(di.profileSectionTitle) }}</h2>
           <p class="di-head-motto">{{ t(di.motto) }}</p>
@@ -237,7 +245,7 @@ function photoAt(index) {
   min-height: min(78svh, max(340px, 46vw));
   display: flex;
   align-items: flex-end;
-  padding: 64px 0 52px;
+  padding: calc(var(--header-offset, 74px) + 28px) 0 52px;
   background-color: #2f121a;
   color: #ffffff;
   border-bottom: 3px solid #a67c35;
@@ -261,17 +269,54 @@ function photoAt(index) {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(24, 10, 15, 0.14) 0%,
-    rgba(24, 10, 15, 0.06) 44%,
-    rgba(36, 14, 21, 0.58) 100%
+    rgba(24, 10, 15, 0.16) 0%,
+    rgba(24, 10, 15, 0.28) 44%,
+    rgba(32, 11, 18, 0.78) 100%
   );
 }
 
 .di-hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 820px;
+  max-width: 1120px;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.di-hero-lockup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'logo title'
+    'logo details';
+  column-gap: clamp(22px, 3.2vw, 44px);
+  row-gap: 4px;
+  align-items: center;
+}
+
+.di-hero-logo-wrap {
+  grid-area: logo;
+  align-self: center;
+  width: clamp(128px, 13.5vw, 178px);
+  flex-shrink: 0;
+}
+
+.di-hero-logo-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter:
+    drop-shadow(0 14px 28px rgba(10, 4, 8, 0.72))
+    drop-shadow(0 0 14px rgba(255, 250, 236, 0.34));
+}
+
+.di-hero-title {
+  grid-area: title;
+}
+
+.di-hero-details {
+  grid-area: details;
+  max-width: 720px;
 }
 
 .di-breadcrumb {
@@ -696,23 +741,55 @@ html[lang='km'] .di-dl-row dt {
     color: rgba(255, 248, 236, 0.92);
     margin-bottom: 10px;
   }
+
+  .di-hero-lockup {
+    column-gap: 20px;
+  }
+
+  .di-hero-logo-wrap {
+    width: clamp(98px, 15vw, 130px);
+  }
 }
 
 @media (max-width: 640px) {
   .di-hero {
     min-height: clamp(270px, 44svh, 350px);
-    padding: 40px 0 30px;
+    padding: calc(var(--header-offset, 58px) + 20px) 0 30px;
   }
 
-  .di-hero h1 {
-    font-size: clamp(1.48rem, 6vw, 2.02rem);
-    line-height: 1.24;
+  .di-hero-lockup {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'logo title'
+      'details details';
+    column-gap: 14px;
+    row-gap: 12px;
+    align-items: center;
   }
 
-  html[lang='km'] .di-hero h1 {
-    font-size: clamp(1.2rem, 4.9vw, 1.54rem);
-    line-height: 1.62;
+  .di-hero-logo-wrap {
+    width: clamp(72px, 20vw, 90px);
+  }
+
+  .di-hero-lockup .di-hero-title {
+    margin-bottom: 0;
+    font-size: clamp(1.36rem, 5.5vw, 1.84rem);
+    line-height: 1.22;
+  }
+
+  html[lang='km'] .di-hero-lockup .di-hero-title {
+    font-size: clamp(1.18rem, 4.8vw, 1.5rem);
+    line-height: 1.54;
     text-wrap: normal;
+  }
+
+  .di-hero-details {
+    max-width: 100%;
+  }
+
+  .di-motto {
+    font-size: 0.94rem;
+    color: #f3d697;
   }
 
   .di-profile-head {

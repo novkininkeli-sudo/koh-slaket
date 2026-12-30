@@ -2,6 +2,12 @@
 import { computed, ref, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
 import kohSlaketHubLogo from '@/assets/images/koh-slaket-hub-logo.webp'
+import logoStudios from '@/assets/images/landing-logos/studios.webp'
+import logoResort from '@/assets/images/landing-logos/resort.webp'
+import logoWellness from '@/assets/images/landing-logos/wellness.webp'
+import logoInstitute from '@/assets/images/landing-logos/institute.webp'
+import logoMedia from '@/assets/images/landing-logos/media.webp'
+import logoHarmony from '@/assets/images/landing-logos/harmony.webp'
 
 function getInitialLang() {
   if (typeof window !== 'undefined') {
@@ -39,8 +45,10 @@ watchEffect(() => {
 const businesses = [
   {
     id: 'studios',
-    num: '01',
     slot: 'top',
+    mobileOrder: 1,
+    logo: logoStudios,
+    logoKind: 'circle',
     line1: { en: 'Koh Slaket', km: 'កោះស្លាកែត' },
     line2: { en: 'Studios', km: 'ស្ទូឌីយោ' },
     to: '/business-units/media-entertainment',
@@ -50,8 +58,10 @@ const businesses = [
   },
   {
     id: 'resort',
-    num: '02',
     slot: 'top-right',
+    mobileOrder: 2,
+    logo: logoResort,
+    logoKind: 'circle',
     line1: { en: 'Koh Slaket', km: 'កោះស្លាកែត' },
     line2: { en: 'Lifestyle Resort', km: 'រមណីយដ្ឋាន' },
     to: '/business-units/lifestyle-resort',
@@ -61,8 +71,10 @@ const businesses = [
   },
   {
     id: 'wellness',
-    num: '03',
     slot: 'bottom-right',
+    mobileOrder: 5,
+    logo: logoWellness,
+    logoKind: 'wide',
     line1: { en: 'Koh Slaket', km: 'កោះស្លាកែត' },
     line2: { en: 'Wellness', km: 'វែលណេស' },
     to: '/business-units/wellness',
@@ -72,8 +84,10 @@ const businesses = [
   },
   {
     id: 'institute',
-    num: '04',
     slot: 'bottom',
+    mobileOrder: 3,
+    logo: logoInstitute,
+    logoKind: 'emblem',
     line1: { en: 'Davitra', km: 'វិទ្យាស្ថាន' },
     line2: { en: 'Institute', km: 'ដាវីត្រា' },
     to: '/business-units/davitra-institute',
@@ -83,8 +97,10 @@ const businesses = [
   },
   {
     id: 'media',
-    num: '05',
     slot: 'bottom-left',
+    mobileOrder: 6,
+    logo: logoMedia,
+    logoKind: 'wide',
     line1: { en: 'Davitra', km: 'ដាវីត្រា' },
     line2: { en: 'Media', km: 'មីឌា' },
     to: '/business-units/media-entertainment',
@@ -94,8 +110,10 @@ const businesses = [
   },
   {
     id: 'harmony',
-    num: '06',
     slot: 'top-left',
+    mobileOrder: 4,
+    logo: logoHarmony,
+    logoKind: 'emblem',
     line1: { en: 'KouPrenGPret', km: 'គូព្រេងព្រឹទ្ធ' },
     line2: { en: 'Harmony Center', km: 'មជ្ឈមណ្ឌលសុខដុមរមនា' },
     to: '/business-units/harmony-development',
@@ -104,6 +122,8 @@ const businesses = [
     delay: '380ms',
   },
 ]
+
+const mobileBusinesses = [...businesses].sort((a, b) => a.mobileOrder - b.mobileOrder)
 
 const isBusinessHovered = computed(
   () => Boolean(hoveredId.value) && hoveredId.value !== 'hub',
@@ -236,9 +256,13 @@ const isBusinessHovered = computed(
           @focus="hoveredId = biz.id"
           @blur="hoveredId = null"
         >
-          <span class="ks-node-kicker">
-            <span class="ks-node-diamond" aria-hidden="true"></span>
-            <span class="ks-node-num">{{ biz.num }}</span>
+          <span class="ks-node-logo-wrap" :class="`is-${biz.logoKind}`">
+            <img
+              :src="biz.logo"
+              :alt="`${biz.line1.en} ${biz.line2.en}`"
+              class="ks-node-logo-img"
+              decoding="async"
+            />
           </span>
           <strong class="ks-node-line1">{{ isKhmer ? biz.line1.km : biz.line1.en }}</strong>
           <span class="ks-node-line2">{{ isKhmer ? biz.line2.km : biz.line2.en }}</span>
@@ -263,15 +287,19 @@ const isBusinessHovered = computed(
 
         <div class="ks-mobile-grid">
           <RouterLink
-            v-for="biz in businesses"
+            v-for="(biz, idx) in mobileBusinesses"
             :key="`m-${biz.id}`"
             :to="lp(biz.to)"
             class="ks-mobile-node"
-            :style="{ '--node-delay': biz.delay }"
+            :style="{ '--node-delay': `${80 + idx * 55}ms` }"
           >
-            <span class="ks-node-kicker">
-              <span class="ks-node-diamond" aria-hidden="true"></span>
-              <span class="ks-node-num">{{ biz.num }}</span>
+            <span class="ks-node-logo-wrap" :class="`is-${biz.logoKind}`">
+              <img
+                :src="biz.logo"
+                :alt="`${biz.line1.en} ${biz.line2.en}`"
+                class="ks-node-logo-img"
+                decoding="async"
+              />
             </span>
             <strong class="ks-node-line1">{{ isKhmer ? biz.line1.km : biz.line1.en }}</strong>
             <span class="ks-node-line2">{{ isKhmer ? biz.line2.km : biz.line2.en }}</span>
@@ -623,9 +651,9 @@ html[lang='km'] .ks-mark-text small {
 .ks-node-card {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: clamp(188px, 23.8%, 242px);
-  min-height: clamp(88px, 14%, 104px);
-  padding: 13px 18px 14px;
+  width: clamp(192px, 24.4%, 248px);
+  min-height: clamp(104px, 16.5%, 118px);
+  padding: 11px 16px 12px;
   border-radius: 16px;
   background: linear-gradient(165deg, rgba(251, 247, 239, 0.96) 0%, rgba(241, 229, 206, 0.93) 100%);
   border: 1px solid rgba(72, 29, 41, 0.18);
@@ -684,28 +712,51 @@ html[lang='km'] .ks-mark-text small {
   right: 10%;
 }
 
-.ks-node-kicker {
-  display: inline-flex;
+.ks-node-logo-wrap {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  margin-bottom: 4px;
+  justify-content: center;
+  height: 44px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
 }
 
-.ks-node-diamond {
-  width: 5px;
-  height: 5px;
-  background-color: #a67c35;
-  transform: rotate(45deg);
-  display: inline-block;
+.ks-node-logo-wrap.is-circle .ks-node-logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 4px 10px rgba(72, 29, 41, 0.2),
+    0 0 0 1.5px rgba(166, 124, 53, 0.42);
 }
 
-.ks-node-num {
-  font-family: var(--font-display-en);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #8a6424;
-  line-height: 1;
+.ks-node-logo-wrap.is-emblem .ks-node-logo-img {
+  max-height: 44px;
+  max-width: 54px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(72, 29, 41, 0.14));
+}
+
+.ks-node-logo-wrap.is-wide .ks-node-logo-img {
+  max-height: 36px;
+  max-width: 122px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 4px rgba(72, 29, 41, 0.1));
+}
+
+.ks-node-logo-img {
+  display: block;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ks-node-card:hover .ks-node-logo-img,
+.ks-node-card.is-highlighted .ks-node-logo-img {
+  transform: scale(1.06);
 }
 
 .ks-node-line1 {
@@ -890,14 +941,14 @@ html[lang='km'] .ks-landing-hint {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
+    gap: 18px;
     width: 100%;
-    padding: 8px 0 4px;
+    padding: 4px 0 4px;
   }
 
   .ks-mobile-hub {
-    width: 176px;
-    height: 176px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
     overflow: hidden;
     padding: 0;
@@ -918,13 +969,13 @@ html[lang='km'] .ks-landing-hint {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 11px;
   }
 
   .ks-mobile-node {
     position: relative;
-    min-height: 92px;
-    padding: 13px 11px 14px;
+    min-height: 108px;
+    padding: 11px 10px 12px;
     border-radius: 15px;
     background: linear-gradient(165deg, rgba(251, 247, 239, 0.96) 0%, rgba(241, 229, 206, 0.93) 100%);
     border: 1px solid rgba(72, 29, 41, 0.18);
@@ -939,6 +990,26 @@ html[lang='km'] .ks-landing-hint {
     text-decoration: none;
     overflow: hidden;
     animation: ksMobileIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--node-delay, 100ms) both;
+  }
+
+  .ks-mobile-node .ks-node-logo-wrap {
+    height: 40px;
+    margin-bottom: 6px;
+  }
+
+  .ks-mobile-node .ks-node-logo-wrap.is-circle .ks-node-logo-img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ks-mobile-node .ks-node-logo-wrap.is-emblem .ks-node-logo-img {
+    max-height: 40px;
+    max-width: 48px;
+  }
+
+  .ks-mobile-node .ks-node-logo-wrap.is-wide .ks-node-logo-img {
+    max-height: 34px;
+    max-width: 112px;
   }
 
   .ks-mobile-node::before {

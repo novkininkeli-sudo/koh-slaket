@@ -1,5 +1,5 @@
 import davitraHeroPhoto from '@/assets/images/davitra insitute photo/10.webp'
-import { mediaAssets } from './globalSettings'
+import davitraHeroLogo from '@/assets/images/davitra-institute/davitra-institute-hero-logo.webp'
 
 const davitraPhotoModules = import.meta.glob(
   '../../assets/images/davitra insitute photo/*.webp',
@@ -34,7 +34,7 @@ export const davitraPhotoCategories = [
 ]
 
 export const davitraInstituteContent = {
-  logo: mediaAssets.logoDavitraInstitute,
+  logo: davitraHeroLogo,
   heroImage: davitraHeroPhoto,
   name: {
     en: 'Davitra Institute',

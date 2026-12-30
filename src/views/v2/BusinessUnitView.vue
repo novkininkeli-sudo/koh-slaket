@@ -96,7 +96,7 @@ watchEffect(() => {
     class="unit-template"
     :style="{ '--unit-accent': unit.accentColor }"
   >
-    <section class="u-hero u-hero-video-section">
+    <section class="u-hero u-hero-video-section has-hero-logo-left is-wellness-hero">
       <div class="u-hero-bg" aria-hidden="true">
         <img :src="unit.hero.image" :alt="t(unit.name)" class="u-hero-poster-fallback" />
         <video
@@ -127,12 +127,21 @@ watchEffect(() => {
           <span>{{ t(unit.name) }}</span>
         </nav>
 
-        <h1>{{ t(wellnessRetreatCollection.title) }}</h1>
-        <p class="u-positioning">{{ t(wellnessRetreatCollection.subtitle) }}</p>
+        <div class="u-hero-lockup is-wide-logo">
+          <div v-if="unit.logo" class="u-hero-logo-plaque">
+            <img :src="unit.logo" :alt="t(unit.name)" class="u-hero-logo-wide" />
+          </div>
+
+          <h1 class="u-hero-title">{{ t(wellnessRetreatCollection.title) }}</h1>
+
+          <div class="u-hero-details">
+            <p class="u-positioning">{{ t(wellnessRetreatCollection.subtitle) }}</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <WellnessRetreatCollection :logo="unit.logo" :logo-alt="t(unit.name)" />
+    <WellnessRetreatCollection />
   </div>
 
   <!-- EXTERNAL WEBSITE UNIT (e.g., Kou Preng Pret — Direct External Link Only) -->
@@ -164,7 +173,10 @@ watchEffect(() => {
     :style="{ '--unit-accent': unit.accentColor }"
   >
     <!-- MODULE 1: HERO -->
-    <section class="u-hero">
+    <section
+      class="u-hero"
+      :class="{ 'has-hero-logo-left': unit.logo && unit.heroLogoPosition === 'left' }"
+    >
       <div class="u-hero-bg" aria-hidden="true">
         <img :src="unit.hero.image" :alt="t(unit.hero.alt)" />
         <div class="u-hero-scrim"></div>
@@ -181,24 +193,54 @@ watchEffect(() => {
           <span>{{ t(unit.shortName) }}</span>
         </nav>
 
-        <h1>{{ t(unit.name) }}</h1>
-        <p class="u-positioning">{{ t(unit.descriptor) }}</p>
-        <p class="u-value-prop">{{ t(unit.hero.valueProp) }}</p>
+        <div v-if="unit.logo && unit.heroLogoPosition === 'left'" class="u-hero-lockup">
+          <div class="u-hero-logo-wrap">
+            <img :src="unit.logo" :alt="t(unit.name)" class="u-hero-logo" />
+          </div>
 
-        <div class="u-hero-actions">
-          <a
-            v-if="unit.externalUrl"
-            :href="unit.externalUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-gold"
-          >
-            {{ t(unit.ctaLabel) }} ↗
-          </a>
-          <RouterLink v-else :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
-            {{ t(unit.ctaLabel) }} →
-          </RouterLink>
+          <h1 class="u-hero-title">{{ t(unit.name) }}</h1>
+
+          <div class="u-hero-details">
+            <p class="u-positioning">{{ t(unit.descriptor) }}</p>
+            <p class="u-value-prop">{{ t(unit.hero.valueProp) }}</p>
+
+            <div class="u-hero-actions">
+              <a
+                v-if="unit.externalUrl"
+                :href="unit.externalUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold"
+              >
+                {{ t(unit.ctaLabel) }} ↗
+              </a>
+              <RouterLink v-else :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
+                {{ t(unit.ctaLabel) }} →
+              </RouterLink>
+            </div>
+          </div>
         </div>
+
+        <template v-else>
+          <h1>{{ t(unit.name) }}</h1>
+          <p class="u-positioning">{{ t(unit.descriptor) }}</p>
+          <p class="u-value-prop">{{ t(unit.hero.valueProp) }}</p>
+
+          <div class="u-hero-actions">
+            <a
+              v-if="unit.externalUrl"
+              :href="unit.externalUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold"
+            >
+              {{ t(unit.ctaLabel) }} ↗
+            </a>
+            <RouterLink v-else :to="lp(`/contact/${unit.enquiryType}`)" class="btn btn-gold">
+              {{ t(unit.ctaLabel) }} →
+            </RouterLink>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -206,7 +248,12 @@ watchEffect(() => {
     <section class="section bg-white">
       <div class="container">
         <header class="u-ov-head" data-reveal>
-          <img v-if="unit.logo" :src="unit.logo" :alt="t(unit.name)" class="u-inline-logo" />
+          <img
+            v-if="unit.logo && unit.heroLogoPosition !== 'left'"
+            :src="unit.logo"
+            :alt="t(unit.name)"
+            class="u-inline-logo"
+          />
           <span class="u-center-eyebrow">{{ t(unit.name) }}</span>
           <h2 class="u-sec-title">
             {{ isKhmer ? 'តួនាទី និងគុណតម្លៃក្នុងក្រុមអាជីវកម្ម កោះស្លាកែត' : 'Purpose, audiences and role inside Koh Slaket Group' }}
@@ -346,6 +393,7 @@ watchEffect(() => {
             v-for="(stat, pIdx) in unit.proof"
             :key="stat.value"
             class="proof-item"
+            :class="{ 'is-long-val': String(stat.value || '').length > 12 }"
             data-reveal
             :style="{ '--reveal-delay': `${pIdx * 80}ms` }"
           >
@@ -620,6 +668,105 @@ watchEffect(() => {
   z-index: 2;
   max-width: 820px;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.u-hero.has-hero-logo-left .u-hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 8, 12, 0.14) 0%,
+    rgba(20, 8, 12, 0.28) 46%,
+    rgba(22, 8, 13, 0.78) 100%
+  );
+}
+
+.u-hero.has-hero-logo-left .u-hero-inner {
+  max-width: 1120px;
+}
+
+.u-hero-lockup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'logo title'
+    'logo details';
+  column-gap: clamp(24px, 3.4vw, 46px);
+  row-gap: 4px;
+  align-items: start;
+}
+
+.u-hero-logo-wrap {
+  grid-area: logo;
+  align-self: center;
+  width: clamp(134px, 15vw, 196px);
+  height: clamp(134px, 15vw, 196px);
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(
+    145deg,
+    rgba(248, 228, 174, 0.96) 0%,
+    rgba(182, 136, 56, 0.86) 52%,
+    rgba(232, 202, 137, 0.94) 100%
+  );
+  box-shadow:
+    0 18px 42px rgba(12, 4, 8, 0.56),
+    0 0 0 6px rgba(232, 202, 137, 0.16),
+    0 0 28px rgba(226, 190, 118, 0.24);
+  flex-shrink: 0;
+}
+
+.u-hero-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.u-hero-lockup.is-wide-logo {
+  align-items: center;
+}
+
+.u-hero-logo-plaque {
+  grid-area: logo;
+  align-self: center;
+  width: clamp(192px, 21vw, 272px);
+  padding: 15px 20px;
+  border-radius: 16px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 252, 245, 0.96) 0%,
+    rgba(246, 237, 220, 0.93) 100%
+  );
+  border: 1.5px solid rgba(232, 202, 137, 0.88);
+  box-shadow:
+    0 18px 42px rgba(12, 4, 8, 0.48),
+    0 0 0 5px rgba(232, 202, 137, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  flex-shrink: 0;
+}
+
+.u-hero-logo-wide {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.is-wellness-hero .u-hero-title {
+  margin-bottom: 6px;
+}
+
+.is-wellness-hero .u-positioning {
+  margin-bottom: 0;
+}
+
+.u-hero-title {
+  grid-area: title;
+}
+
+.u-hero-details {
+  grid-area: details;
+  max-width: 740px;
 }
 
 .u-breadcrumb {
@@ -970,6 +1117,12 @@ html[lang='km'] .feat-body span {
   line-height: 1.15;
 }
 
+.proof-item.is-long-val strong {
+  font-size: clamp(1.08rem, 1.45vw, 1.38rem);
+  white-space: nowrap;
+  line-height: 1.35;
+}
+
 .proof-item span {
   display: block;
   font-size: 0.9rem;
@@ -1212,6 +1365,30 @@ html[lang='km'] .rel-body p {
     text-shadow: 0 2px 16px rgba(12, 4, 8, 0.86), 0 1px 3px rgba(0, 0, 0, 0.72);
   }
 
+  .u-hero.has-hero-logo-left .u-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(32, 12, 18, 0.42) 0%,
+      rgba(30, 11, 17, 0.68) 44%,
+      rgba(22, 8, 13, 0.92) 100%
+    );
+  }
+
+  .u-hero-lockup {
+    column-gap: 20px;
+  }
+
+  .u-hero-logo-wrap {
+    width: clamp(104px, 16vw, 132px);
+    height: clamp(104px, 16vw, 132px);
+  }
+
+  .u-hero-logo-plaque {
+    width: clamp(150px, 24vw, 198px);
+    padding: 11px 14px;
+    border-radius: 13px;
+  }
+
   .u-hero-inner .btn {
     text-shadow: none;
   }
@@ -1247,6 +1424,60 @@ html[lang='km'] .rel-body p {
   .u-hero {
     min-height: clamp(280px, 46svh, 370px);
     padding: 40px 0 30px;
+  }
+
+  .u-hero-lockup {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'logo title'
+      'details details';
+    column-gap: 14px;
+    row-gap: 12px;
+    align-items: center;
+  }
+
+  .u-hero-logo-wrap {
+    width: clamp(78px, 21vw, 96px);
+    height: clamp(78px, 21vw, 96px);
+    padding: 3px;
+    box-shadow:
+      0 10px 24px rgba(12, 4, 8, 0.56),
+      0 0 0 4px rgba(232, 202, 137, 0.16);
+  }
+
+  .u-hero-logo-plaque {
+    width: clamp(112px, 31vw, 136px);
+    padding: 9px 11px;
+    border-radius: 12px;
+    box-shadow:
+      0 10px 24px rgba(12, 4, 8, 0.48),
+      0 0 0 3px rgba(232, 202, 137, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .u-hero-lockup .u-hero-title {
+    margin-bottom: 0;
+    font-size: clamp(1.36rem, 5.5vw, 1.84rem);
+    line-height: 1.22;
+  }
+
+  .u-hero-lockup.is-wide-logo .u-hero-title {
+    font-size: clamp(1.26rem, 5.1vw, 1.68rem);
+  }
+
+  html[lang='km'] .u-hero-lockup .u-hero-title {
+    font-size: clamp(1.16rem, 4.7vw, 1.48rem);
+    line-height: 1.56;
+    text-wrap: normal;
+  }
+
+  html[lang='km'] .u-hero-lockup.is-wide-logo .u-hero-title {
+    font-size: clamp(1.06rem, 4.2vw, 1.38rem);
+    line-height: 1.52;
+  }
+
+  .u-hero-details {
+    max-width: 100%;
   }
 
   .u-hero h1 {
@@ -1321,6 +1552,15 @@ html[lang='km'] .rel-body p {
 
   .proof-item {
     padding-top: 14px;
+  }
+
+  .proof-item.is-long-val {
+    grid-column: 1 / -1;
+  }
+
+  .proof-item.is-long-val strong {
+    font-size: clamp(1.22rem, 5.4vw, 1.65rem);
+    white-space: nowrap;
   }
 
   .unit-contact-box {
