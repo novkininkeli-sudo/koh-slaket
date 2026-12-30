@@ -53,7 +53,7 @@ export const businessUnits = [
         km: 'សាលាឈើប្រពៃណីខ្មែរហ៊ុមព័ទ្ធដោយសួនផ្កាធម្មជាតិនៅរមណីយដ្ឋាន កោះស្លាកែត',
       },
       valueProp: {
-        en: 'A 100,000 m² Cambodian lakeside destination in Kien Svay — 20 minutes from Phnom Penh — where families dine, couples celebrate and teams gather in nature.',
+        en: 'A 100,000 square meters Cambodian lakeside destination in Kien Svay — 20 minutes from Phnom Penh — where families dine, couples celebrate and teams gather in nature.',
         km: 'គោលដៅធម្មជាតិមាត់ទឹកលើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅស្រុកកៀនស្វាយ ចម្ងាយប្រមាណ ២០ នាទីពីភ្នំពេញ សម្រាប់គ្រួសារ គូស្វាមីភរិយា និងស្ថាប័ន។',
       },
     },

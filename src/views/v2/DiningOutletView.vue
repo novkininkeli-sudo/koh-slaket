@@ -10,12 +10,48 @@ import TheShoreCafeMenuShowcase from '@/components/TheShoreCafeMenuShowcase.vue'
 import LertekMenuShowcase from '@/components/LertekMenuShowcase.vue'
 import BokLeakMenuShowcase from '@/components/BokLeakMenuShowcase.vue'
 import KampingPouyMenuShowcase from '@/components/KampingPouyMenuShowcase.vue'
+import RestaurantAmbienceShowcase from '@/components/RestaurantAmbienceShowcase.vue'
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
 
 const outlet = computed(() => getDiningOutletBySlug(route.params.slug) || diningOutlets[0])
 const activeOutletTab = ref('menu')
+
+const OUTLET_TAB_META = {
+  'lotus-pond': {
+    menu: { en: 'Food Menu (47)', km: 'ម៉ឺនុយមុខម្ហូប (៤៧)' },
+    ambience: { en: 'Ambience (24)', km: 'បរិយាកាស (២៤)' },
+  },
+  'the-shore-cafe': {
+    menu: { en: 'Food & Drinks Menu (24)', km: 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (២៤)' },
+    ambience: { en: 'Ambience (18)', km: 'បរិយាកាស (១៨)' },
+  },
+  lertek: {
+    menu: { en: 'Food & Drinks Menu (40)', km: 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (៤០)' },
+    ambience: { en: 'Ambience', km: 'បរិយាកាស' },
+  },
+  'bok-leak': {
+    menu: { en: 'Food & Drinks Menu (18)', km: 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (១៨)' },
+    ambience: { en: 'Ambience', km: 'បរិយាកាស' },
+  },
+  'kamping-pouy-ler': {
+    menu: { en: 'Food Menu (42)', km: 'ម៉ឺនុយមុខម្ហូប (៤២)' },
+    ambience: { en: 'Ambience (6)', km: 'បរិយាកាស (៦)' },
+  },
+  'kamping-pouy-krom': {
+    menu: { en: 'Food Menu (42)', km: 'ម៉ឺនុយមុខម្ហូប (៤២)' },
+    ambience: { en: 'Ambience (17)', km: 'បរិយាកាស (១៧)' },
+  },
+}
+
+const currentTabMeta = computed(
+  () =>
+    OUTLET_TAB_META[outlet.value?.slug] || {
+      menu: { en: 'Menu', km: 'ម៉ឺនុយ' },
+      ambience: { en: 'Ambience', km: 'បរិយាកាស' },
+    },
+)
 
 watch(
   () => outlet.value?.slug,
@@ -53,105 +89,45 @@ watchEffect(() => {
 
     <section class="section outlet-gallery-section">
       <div class="container">
-        <template v-if="outlet.slug === 'lotus-pond'">
-          <nav class="ks-editorial-tabs" :aria-label="isKhmer ? 'ផ្នែករបស់ Lotus Pond' : 'Lotus Pond sections'">
-            <button
-              type="button"
-              class="ks-editorial-tab"
-              :class="{ active: activeOutletTab === 'menu' }"
-              @click="activeOutletTab = 'menu'"
-            >
-              {{ isKhmer ? 'ម៉ឺនុយមុខម្ហូប (៤៧)' : 'Food Menu (47)' }}
-            </button>
-            <button
-              type="button"
-              class="ks-editorial-tab"
-              :class="{ active: activeOutletTab === 'space' }"
-              @click="activeOutletTab = 'space'"
-            >
-              {{ isKhmer ? 'បរិយាកាសភោជនីយដ្ឋាន' : 'Restaurant Ambience' }}
-            </button>
-          </nav>
-
-          <LotusPondMenuShowcase v-if="activeOutletTab === 'menu'" />
-          <FoodBeverageShowcase v-else :outlet-slug="outlet.slug" embedded show-all-by-default />
-        </template>
-
-        <template v-else-if="outlet.slug === 'the-shore-cafe'">
-          <nav class="ks-editorial-tabs" :aria-label="isKhmer ? 'ផ្នែករបស់ The Shore Café' : 'The Shore Café sections'">
-            <button
-              type="button"
-              class="ks-editorial-tab"
-              :class="{ active: activeOutletTab === 'menu' }"
-              @click="activeOutletTab = 'menu'"
-            >
-              {{ isKhmer ? 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (២៤)' : 'Food & Drinks Menu (24)' }}
-            </button>
-            <button
-              type="button"
-              class="ks-editorial-tab"
-              :class="{ active: activeOutletTab === 'space' }"
-              @click="activeOutletTab = 'space'"
-            >
-              {{ isKhmer ? 'បរិយាកាសហាងកាហ្វេ' : 'Café Ambience' }}
-            </button>
-          </nav>
-
-          <TheShoreCafeMenuShowcase v-if="activeOutletTab === 'menu'" />
-          <FoodBeverageShowcase v-else :outlet-slug="outlet.slug" embedded show-all-by-default />
-        </template>
-
-        <LertekMenuShowcase v-else-if="outlet.slug === 'lertek'" />
-
-        <BokLeakMenuShowcase v-else-if="outlet.slug === 'bok-leak'" />
-
-        <template v-else-if="outlet.slug === 'kamping-pouy-ler' || outlet.slug === 'kamping-pouy-krom'">
-          <nav
-            class="ks-editorial-tabs"
-            :aria-label="
-              outlet.slug === 'kamping-pouy-krom'
-                ? isKhmer
-                  ? 'ផ្នែករបស់ កំពីងពួយក្រោម'
-                  : 'Kamping Pouy Krom sections'
-                : isKhmer
-                  ? 'ផ្នែករបស់ កំពីងពួយលើ'
-                  : 'Kamping Pouy Ler sections'
-            "
+        <nav
+          class="ks-editorial-tabs"
+          :aria-label="`${t(outlet.name)} ${isKhmer ? 'ផ្នែក' : 'sections'}`"
+        >
+          <button
+            type="button"
+            class="ks-editorial-tab"
+            :class="{ active: activeOutletTab === 'menu' }"
+            @click="activeOutletTab = 'menu'"
           >
-            <button
-              type="button"
-              class="ks-editorial-tab"
-              :class="{ active: activeOutletTab === 'menu' }"
-              @click="activeOutletTab = 'menu'"
-            >
-              {{ isKhmer ? 'ម៉ឺនុយមុខម្ហូប (៤២)' : 'Food Menu (42)' }}
-            </button>
-            <button
-              type="button"
-              class="ks-editorial-tab"
-              :class="{ active: activeOutletTab === 'space' }"
-              @click="activeOutletTab = 'space'"
-            >
-              {{
-                outlet.slug === 'kamping-pouy-krom'
-                  ? isKhmer
-                    ? 'បរិយាកាសមាត់ទឹក'
-                    : 'Water-Edge Ambience'
-                  : isKhmer
-                    ? 'បរិយាកាសភោជនីយដ្ឋាន'
-                    : 'Lakeside Ambience'
-              }}
-            </button>
-          </nav>
+            {{ t(currentTabMeta.menu) }}
+          </button>
+          <button
+            type="button"
+            class="ks-editorial-tab"
+            :class="{ active: activeOutletTab === 'space' }"
+            @click="activeOutletTab = 'space'"
+          >
+            {{ t(currentTabMeta.ambience) }}
+          </button>
+        </nav>
 
+        <template v-if="activeOutletTab === 'menu'">
+          <LotusPondMenuShowcase v-if="outlet.slug === 'lotus-pond'" />
+          <TheShoreCafeMenuShowcase v-else-if="outlet.slug === 'the-shore-cafe'" />
+          <LertekMenuShowcase v-else-if="outlet.slug === 'lertek'" />
+          <BokLeakMenuShowcase v-else-if="outlet.slug === 'bok-leak'" />
           <KampingPouyMenuShowcase
-            v-if="activeOutletTab === 'menu'"
+            v-else-if="outlet.slug === 'kamping-pouy-ler' || outlet.slug === 'kamping-pouy-krom'"
             :variant="outlet.slug === 'kamping-pouy-krom' ? 'krom' : 'ler'"
           />
           <FoodBeverageShowcase v-else :outlet-slug="outlet.slug" embedded show-all-by-default />
         </template>
 
-        <FoodBeverageShowcase v-else :outlet-slug="outlet.slug" embedded show-all-by-default />
+        <RestaurantAmbienceShowcase
+          v-else
+          :outlet="outlet"
+          @switch-menu="activeOutletTab = 'menu'"
+        />
       </div>
     </section>
   </div>
@@ -191,9 +167,9 @@ watchEffect(() => {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(18, 10, 14, 0.14) 0%,
-    rgba(18, 10, 14, 0.08) 44%,
-    rgba(28, 12, 18, 0.6) 100%
+    rgba(24, 9, 14, 0.28) 0%,
+    rgba(24, 9, 14, 0.34) 44%,
+    rgba(28, 10, 16, 0.78) 100%
   );
 }
 
@@ -207,15 +183,21 @@ watchEffect(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.84rem;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background-color: rgba(34, 12, 19, 0.56);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(232, 202, 137, 0.35);
+  font-size: 0.82rem;
   font-weight: 700;
-  color: #e2be76;
-  margin-bottom: 6px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  color: #f4d694;
+  margin-bottom: 12px;
+  text-shadow: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .outlet-back-link:hover {
-  opacity: 0.9;
+  background-color: rgba(34, 12, 19, 0.78);
   transform: translateX(-2px);
 }
 
