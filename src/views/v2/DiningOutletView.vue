@@ -21,11 +21,11 @@ const activeOutletTab = ref('menu')
 const OUTLET_TAB_META = {
   'lotus-pond': {
     menu: { en: 'Food Menu (47)', km: 'ម៉ឺនុយមុខម្ហូប (៤៧)' },
-    ambience: { en: 'Ambience (24)', km: 'បរិយាកាស (២៤)' },
+    ambience: { en: 'Ambience (5)', km: 'បរិយាកាស (៥)' },
   },
   'the-shore-cafe': {
     menu: { en: 'Food & Drinks Menu (24)', km: 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (២៤)' },
-    ambience: { en: 'Ambience (18)', km: 'បរិយាកាស (១៨)' },
+    ambience: { en: 'Ambience (10)', km: 'បរិយាកាស (១០)' },
   },
   lertek: {
     menu: { en: 'Food & Drinks Menu (40)', km: 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (៤០)' },

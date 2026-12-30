@@ -1,5 +1,5 @@
-import realLotusDinner from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/DJI_20260508192540_0097_D.webp'
-import realLotusFood from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_8448.webp'
+import realLotusDinner from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_0031.webp'
+import realLotusFood from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_4563.webp'
 import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
 import realWellnessOvernight from '@/assets/images/wellness/overnight-reset.webp'
 import realRecordingStudio from '@/assets/images/6-Recording Studio/studio2.webp'
