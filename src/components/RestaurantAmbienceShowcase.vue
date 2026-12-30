@@ -5,6 +5,76 @@ import { foodBeverageCategories } from '@/data/cms/lifestyleResortFoodBeverage'
 import { useSiteLocale } from '@/composables/useSiteLocale'
 import BaseVerticalImageViewer from '@/components/BaseVerticalImageViewer.vue'
 
+const lertekAmbienceModules = import.meta.glob('../assets/images/lertek-ambience/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+const lertekAmbiencePhotos = Object.entries(lertekAmbienceModules)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+  .map(([path, src], idx) => {
+    const captions = [
+      {
+        en: 'LERTEK Overwater Restaurant — Wooden Bridge & Lakeside Exterior',
+        km: 'ភោជនីយដ្ឋានលើទឹក (LERTEK) — ស្ពានឈើ និងទេសភាពខាងក្រៅលើផ្ទៃទឹក',
+      },
+      {
+        en: 'LERTEK — Bright Air-Conditioned Dining Hall with Panoramic Windows',
+        km: 'ភោជនីយដ្ឋានលើទឹក (LERTEK) — បន្ទប់ទទួលទានអាហារម៉ាស៊ីនត្រជាក់ដ៏ស្រឡះ',
+      },
+      {
+        en: 'LERTEK — Warm Family & Group Dining Surrounded by Greenery',
+        km: 'ភោជនីយដ្ឋានលើទឹក (LERTEK) — បរិយាកាសជួបជុំគ្រួសារ និងមិត្តភក្តិជិតស្និទ្ធធម្មជាតិ',
+      },
+    ]
+    return {
+      id: `lertek-ambience-${idx + 1}-${path.split('/').pop()}`,
+      src,
+      group: 'space',
+      label: captions[idx] || {
+        en: `LERTEK Restaurant — Ambience #${idx + 1}`,
+        km: `ភោជនីយដ្ឋានលើទឹក (LERTEK) — បរិយាកាស #${idx + 1}`,
+      },
+    }
+  })
+
+const bokLeakAmbienceModules = import.meta.glob('../assets/images/bok-leak-ambience/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+const bokLeakAmbiencePhotos = Object.entries(bokLeakAmbienceModules)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+  .map(([path, src], idx) => {
+    const captions = [
+      {
+        en: 'Bok Leak — Traditional Wooden Live-Cooking Kiosk Under Banyan Shade',
+        km: 'បុកល័ក្ត — តូបឈើចម្អិនម្ហូបភ្លាមៗក្រោមម្លប់ដើមឈើធម្មជាតិ',
+      },
+      {
+        en: 'Bok Leak — Sun-Dappled Garden Umbrellas & Courtyard Tables',
+        km: 'បុកល័ក្ត — ទីធ្លាអង្គុយក្រោមឆ័ត្រ និងម្លប់សួនច្បារដ៏ត្រជាក់ចិត្ត',
+      },
+      {
+        en: 'Bok Leak — Joyful Family & Friends Gathering Around Khmer Specialties',
+        km: 'បុកល័ក្ត — ការជួបជុំគ្រួសារ និងមិត្តភក្តិពិសាម្ហូបប្រពៃណីខ្មែរ',
+      },
+      {
+        en: 'Bok Leak — Shaded Timber Deck Beside Heritage Laterite Wall',
+        km: 'បុកល័ក្ត — រានហាលឈើក្រោមម្លប់ឈើក្បែរជញ្ជាំងថ្មបាយក្រៀម',
+      },
+    ]
+    return {
+      id: `bok-leak-ambience-${idx + 1}-${path.split('/').pop()}`,
+      src,
+      group: 'space',
+      label: captions[idx] || {
+        en: `Bok Leak — Ambience #${idx + 1}`,
+        km: `បុកល័ក្ត — បរិយាកាស #${idx + 1}`,
+      },
+    }
+  })
+
 const props = defineProps({
   outlet: {
     type: Object,
@@ -110,38 +180,37 @@ const AMBIENCE_PROFILES = {
   lertek: {
     eyebrow: { en: 'Overwater Ambience · À la Carte Dining', km: 'បរិយាកាសលើផ្ទៃទឹក · ជ្រើសម្ហូបតាមមុខ' },
     headline: {
-      en: 'Overwater Timber Deck & Golden-Hour Lake Views',
-      km: 'រានហាលឈើលើផ្ទៃទឹក និងទេសភាពថ្ងៃលិចដ៏ត្រជាក់ចិត្ត',
+      en: 'Overwater Timber Bridge & Bright Lakeside Dining Hall',
+      km: 'ស្ពានឈើលើផ្ទៃទឹក និងសាលទទួលទានអាហារម៉ាស៊ីនត្រជាក់ដ៏ស្រឡះ',
     },
     story: {
-      en: 'Poised directly above Koh Slaket’s calm lake waters, LERTEK offers an open-air overwater deck cooled by natural breezes and glowing with woven rattan lanterns at sunset — crafted for memorable à la carte dining above the water.',
-      km: 'សាងសង់ឡើងលើផ្ទៃទឹកផ្ទាល់ ភោជនីយដ្ឋានលើទឹក (LERTEK) ផ្តល់ជូនបរិយាកាសបើកចំហដ៏ត្រជាក់ចិត្ត អមដោយខ្យល់បក់ពីផ្ទៃបឹង និងពន្លឺចង្កៀងពេលល្ងាចដ៏កក់ក្តៅ សម្រាប់ការជ្រើសម្ហូបតាមមុខដ៏សម្បូរបែប។',
+      en: 'Reached across a charming arched wooden bridge over calm waters and surrounded by lush tropical trees, LERTEK pairs an overwater terrace with a bright, air-conditioned dining hall framed by panoramic garden windows — crafted for comfortable à la carte dining all day.',
+      km: 'ឆ្លងកាត់ស្ពានឈើដ៏ស្រស់ស្អាតលើផ្ទៃទឹក និងហ៊ុមព័ទ្ធដោយដើមឈើបៃតងខ្ចី ភោជនីយដ្ឋានលើទឹក (LERTEK) រួមបញ្ចូលរានហាលមាត់ទឹក ជាមួយបន្ទប់ទទួលទានអាហារម៉ាស៊ីនត្រជាក់ដ៏ស្រឡះ មើលឃើញទេសភាពធម្មជាតិជុំវិញ សម្រាប់ការជ្រើសម្ហូបតាមមុខដ៏ផាសុកភាព។',
     },
     seating: {
-      en: 'Overwater Open-Air Deck · Sunset & Evening Dining',
-      km: 'រានហាលបើកចំហលើផ្ទៃទឹក · ពិសាអាហារថ្ងៃត្រង់ និងថ្ងៃលិច',
+      en: 'Air-Conditioned Overwater Dining Hall & Outdoor Waterside Deck',
+      km: 'បន្ទប់ទទួលទានអាហារម៉ាស៊ីនត្រជាក់ និងរានហាលឈើលើផ្ទៃទឹក',
     },
-    featuredFallback: '/images/fb-lertek.jpg',
     pillars: [
       {
-        title: { en: 'Overwater Setting', km: 'ទីតាំងលើផ្ទៃទឹក' },
+        title: { en: 'Overwater Bridge & Setting', km: 'ស្ពានឈើ និងទីតាំងលើផ្ទៃទឹក' },
         text: {
-          en: 'Broad timber boardwalks and waterfront tables directly above the tranquil lake with unobstructed horizon views.',
-          km: 'រានហាលឈើធំទូលាយសង់ផ្ទាល់លើផ្ទៃទឹក ដែលអាចគយគន់ទេសភាពបឹង និងព្រៃបៃតងជុំវិញ។',
+          en: 'Cross the wooden footbridge over calm waters into a red-roofed Khmer timber pavilion tucked among tall green trees.',
+          km: 'ឆ្លងកាត់ស្ពានឈើលើផ្ទៃទឹកចូលទៅកាន់ភោជនីយដ្ឋានដំបូលក្រហមដ៏លេចធ្លោ ក្រោមម្លប់ដើមឈើបៃតងជុំវិញ។',
         },
       },
       {
-        title: { en: 'Golden Hour & Evening', km: 'ពេលថ្ងៃលិច និងពេលល្ងាច' },
+        title: { en: 'Cool Indoor Comfort', km: 'ផាសុកភាពម៉ាស៊ីនត្រជាក់' },
         text: {
-          en: 'Glowing sunset reflections on the water paired with warm hanging lanterns and gentle lakeside breezes.',
-          km: 'ពន្លឺថ្ងៃលិចឆ្លុះលើផ្ទៃទឹក អមដោយភ្លើងចង្កៀងដ៏ស្រទន់ និងខ្យល់ធម្មជាតិដ៏ល្អបរិសុទ្ធ។',
+          en: 'Spacious air-conditioned seating with natural timber tables, cushioned booths and wide windows overlooking nature.',
+          km: 'ទីធ្លាខាងក្នុងធំទូលាយមានម៉ាស៊ីនត្រជាក់ តុឈើផាសុកភាព និងកញ្ចក់ធំៗមើលឃើញធម្មជាតិស្រស់បំព្រង។',
         },
       },
       {
         title: { en: 'Ideal For', km: 'ស័ក្តិសមសម្រាប់' },
         text: {
-          en: 'À la carte lunches, sunset dinners, couple evenings and joyful gatherings with friends and colleagues.',
-          km: 'ការជ្រើសម្ហូបតាមមុខពេលថ្ងៃត្រង់ អាហារថ្ងៃលិច គូស្វាមីភរិយា និងការជួបជុំមិត្តភក្តិ។',
+          en: 'À la carte family lunches, relaxed meals with friends, weekend visits and comfortable all-weather dining.',
+          km: 'ការជ្រើសម្ហូបតាមមុខជាលក្ខណៈគ្រួសារ ការជួបជុំមិត្តភក្តិ និងការទទួលទានអាហារប្រកបដោយផាសុកភាពគ្រប់រដូវកាល។',
         },
       },
     ],
@@ -160,7 +229,6 @@ const AMBIENCE_PROFILES = {
       en: 'Shaded Open-Air Garden Food Court & Live-Cooking Counter',
       km: 'សាលាបើកចំហក្នុងសួនច្បារ និងតូបចម្អិនភ្លាមៗ',
     },
-    featuredFallback: '/images/fb-bokleak.jpg',
     pillars: [
       {
         title: { en: 'Live Culinary Energy', km: 'បរិយាកាសចម្អិនភ្លាមៗ' },
@@ -270,6 +338,12 @@ const profile = computed(
 // Pure space/ambience photographs only (excludes menu posters)
 const ambiencePhotos = computed(() => {
   const slug = props.outlet?.slug
+  if (slug === 'lertek') {
+    return lertekAmbiencePhotos
+  }
+  if (slug === 'bok-leak') {
+    return bokLeakAmbiencePhotos
+  }
   const cat = foodBeverageCategories.find((c) => c.slug === slug)
   if (!cat) return []
   if (slug === 'the-shore-cafe' || slug === 'kamping-pouy-ler' || slug === 'kamping-pouy-krom') {

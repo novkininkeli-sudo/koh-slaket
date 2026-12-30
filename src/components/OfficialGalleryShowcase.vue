@@ -20,8 +20,8 @@ import lotusDish1 from '@/assets/images/Food & Beverage/2. LotusPond (done)/Lotu
 import lotusDish2 from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_0025.webp'
 import kampingLerDish1 from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/6.webp'
 import kampingLerDish2 from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/4.webp'
-import kampingKromDish1 from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/23.webp'
-import kampingKromDish2 from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/22.webp'
+import kampingKromDish1 from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/6.webp'
+import kampingKromDish2 from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/4.webp'
 
 // 2. Wedding
 import weddingPhoto1 from '@/assets/images/press/28-nov-2026/06.webp'

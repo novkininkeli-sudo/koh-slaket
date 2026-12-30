@@ -1,7 +1,7 @@
 import realDavitraCampus from '@/assets/images/davitra insitute photo/10.webp'
 import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
 import realWellnessBoat from '@/assets/images/wellness/wellness-boat-cruise.webp'
-import realCommunityGathering from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/IMG_2511.webp'
+import realCommunityGathering from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/4.webp'
 import realKhmerCulture from '@/assets/images/impact/khmer-culture.webp'
 import { peopleSkillsHeroImage } from './peopleSkillsData'
 import { familyWellbeingHeroImage } from './familyWellbeingData'

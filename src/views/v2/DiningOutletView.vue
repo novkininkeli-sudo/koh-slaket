@@ -25,23 +25,23 @@ const OUTLET_TAB_META = {
   },
   'the-shore-cafe': {
     menu: { en: 'Food & Drinks Menu (24)', km: 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (២៤)' },
-    ambience: { en: 'Ambience (10)', km: 'បរិយាកាស (១០)' },
+    ambience: { en: 'Ambience (9)', km: 'បរិយាកាស (៩)' },
   },
   lertek: {
     menu: { en: 'Food & Drinks Menu (40)', km: 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (៤០)' },
-    ambience: { en: 'Ambience', km: 'បរិយាកាស' },
+    ambience: { en: 'Ambience (3)', km: 'បរិយាកាស (៣)' },
   },
   'bok-leak': {
     menu: { en: 'Food & Drinks Menu (18)', km: 'ម៉ឺនុយម្ហូប និងភេសជ្ជៈ (១៨)' },
-    ambience: { en: 'Ambience', km: 'បរិយាកាស' },
+    ambience: { en: 'Ambience (4)', km: 'បរិយាកាស (៤)' },
   },
   'kamping-pouy-ler': {
     menu: { en: 'Food Menu (42)', km: 'ម៉ឺនុយមុខម្ហូប (៤២)' },
-    ambience: { en: 'Ambience (6)', km: 'បរិយាកាស (៦)' },
+    ambience: { en: 'Ambience (5)', km: 'បរិយាកាស (៥)' },
   },
   'kamping-pouy-krom': {
     menu: { en: 'Food Menu (42)', km: 'ម៉ឺនុយមុខម្ហូប (៤២)' },
-    ambience: { en: 'Ambience (17)', km: 'បរិយាកាស (១៧)' },
+    ambience: { en: 'Ambience (6)', km: 'បរិយាកាស (៦)' },
   },
 }
 
