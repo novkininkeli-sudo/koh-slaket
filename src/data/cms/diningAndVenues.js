@@ -20,11 +20,32 @@ import logoLertek from '@/assets/images/dining-logos/lertek.webp'
 import logoBokLeak from '@/assets/images/dining-logos/bok-leak.webp'
 import logoKampingPouy from '@/assets/images/dining-logos/kamping-pouy.webp'
 import logoLotusPond from '@/assets/images/dining-logos/lotus-pond.webp'
+import ccMartDir01 from '@/assets/images/cc-mart-directory/01.webp'
+import ccMartDir02 from '@/assets/images/cc-mart-directory/02.webp'
+import ccMartDir03 from '@/assets/images/cc-mart-directory/03.webp'
+import maxsClubDir01 from '@/assets/images/maxs-club-directory/01.webp'
+import maxsClubDir02 from '@/assets/images/maxs-club-directory/02.webp'
+import maxsClubDir03 from '@/assets/images/maxs-club-directory/03.webp'
+import playHouseDir01 from '@/assets/images/play-house-directory/01.webp'
+import playHouseDir02 from '@/assets/images/play-house-directory/02.webp'
+import playHouseDir03 from '@/assets/images/play-house-directory/03.webp'
+import pcRestDir01 from '@/assets/images/pc-restaurant-directory/01.webp'
+import pcRestDir02 from '@/assets/images/pc-restaurant-directory/02.webp'
+import pcRestDir03 from '@/assets/images/pc-restaurant-directory/03.webp'
+import splashPoolDir01 from '@/assets/images/splash-pool-directory/01.webp'
+import splashPoolDir02 from '@/assets/images/splash-pool-directory/02.webp'
+import splashPoolDir03 from '@/assets/images/splash-pool-directory/03.webp'
+import cookingDemoDir01 from '@/assets/images/cooking-demo-directory/01.webp'
+import cookingDemoDir02 from '@/assets/images/cooking-demo-directory/02.webp'
+import cookingDemoDir03 from '@/assets/images/cooking-demo-directory/03.webp'
 import realMiceHero from '@/assets/images/mice/mice-hero.webp'
 import realHarmonyHall from '@/assets/images/mice/harmony-hall.webp'
-import { realExperienceCovers } from './resortExperiencesMedia'
+import { realExperienceCovers, retailsCategories } from './resortExperiencesMedia'
 import { davitraMediaAssets } from './davitraMediaContent'
 import { accommodationHeroImage } from './accommodationData'
+
+const romduolBoutiqueItems =
+  retailsCategories.find((c) => c.id === 'romdoul-malis-rout')?.items || []
 
 export const realDiningMedia = {
   shoreCafe: realShoreCafeCover,
@@ -284,9 +305,70 @@ export const diningOutlets = [
   },
 ]
 
+export const masterVenueZones = [
+  {
+    key: 'lifestyle-resort',
+    label: { en: 'Lifestyle Resort', km: 'រមណីយដ្ឋាន កោះស្លាកែត' },
+    desc: {
+      en: 'Signature dining pavilions, culinary demonstrations, family recreation and resort retail.',
+      km: 'ភោជនីយដ្ឋានល្បីៗ ផ្ទះបាយបង្ហាញការចម្អិន កន្លែងកម្សាន្តគ្រួសារ និងហាងទំនិញក្នុងរមណីយដ្ឋាន។',
+    },
+  },
+  {
+    key: 'wellness',
+    label: { en: 'Wellness', km: 'សុខុមាលភាព' },
+    desc: {
+      en: 'Holistic healthspan center, mindfulness pavilions, scenic tower, wellness dining and themed Khmer bungalows.',
+      km: 'មជ្ឈមណ្ឌលសុខុមាលភាព រោងសមាធិ ប៉មទេសភាព ភោជនីយដ្ឋានសុខភាព និងផ្ទះស្នាក់ប្រណីតទាំង ៥ រចនាបថ។',
+    },
+  },
+  {
+    key: 'heritage-culture',
+    label: { en: 'Heritage, Culture & Nature', km: 'បេតិកភណ្ឌ វប្បធម៌ និងធម្មជាតិ' },
+    desc: {
+      en: 'Traditional Khmer heritage house, costume studio, architectural landmarks, bridges and scenic lakes.',
+      km: 'ភូមិគ្រឹះបុរាណ ស្ទូឌីយោហូលផាមួង ស្ថាបត្យកម្មប្រពៃណី ស្ពាន ស្រះឈូក និងបឹងធម្មជាតិ។',
+    },
+  },
+  {
+    key: 'spiritual',
+    label: { en: 'Spiritual Landmarks', km: 'ទីតាំងសក្ការៈ និងវប្បធម៌' },
+    desc: {
+      en: 'Revered spiritual statues and memorial shrine honouring Khmer heritage and guardianship of the land.',
+      km: 'រូបសំណាកសក្ការៈ និងទីសក្ការៈរំលឹកគុណម្ចាស់ទឹកម្ចាស់ដីតាមប្រពៃណីខ្មែរ។',
+    },
+  },
+  {
+    key: 'wedding',
+    label: { en: 'Wedding', km: 'ពិធីមង្គលការ' },
+    desc: {
+      en: 'Dedicated traditional Khmer wedding preparation suites, bridal styling studio and ceremonial pavilion.',
+      km: 'ទីតាំងរៀបចំពិធីមង្គលការប្រពៃណីខ្មែរ ស្ទូឌីយោកូនក្រមុំ និងរោងសម្អាងកេសា។',
+    },
+  },
+  {
+    key: 'mice-events',
+    label: { en: 'MICE & Events', km: 'កិច្ចប្រជុំ សន្និសីទ និងកម្មវិធី' },
+    desc: {
+      en: 'Multipurpose indoor event hall and dedicated exhibition grounds for conferences, banquets and trade shows.',
+      km: 'សាលកម្មវិធីពហុបំណងក្នុងអគារ និងទីតាំងពិព័រណ៍សម្រាប់សិក្ខាសាលា ពិធីជប់លៀង និងការតាំងពិព័រណ៍។',
+    },
+  },
+  {
+    key: 'media-entertainment',
+    label: { en: 'Media & Entertainment', km: 'ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត' },
+    desc: {
+      en: 'Professional acoustic recording studios and music production hub on the resort grounds.',
+      km: 'ស្ទូឌីយោថតសំឡេង និងផលិតតន្ត្រីស្តង់ដារវិជ្ជាជីវៈនៅក្នុងបរិវេណកោះស្លាកែត។',
+    },
+  },
+]
+
 export const lifestyleResortVenueDirectory = [
+  /* A. LIFESTYLE RESORT (12 Venues) */
   {
     id: 'lertek',
+    zone: 'lifestyle-resort',
     group: 'dining',
     name: { en: 'LERTEK Restaurant', km: 'ភោជនីយដ្ឋានលើទឹក (LERTEK)' },
     subtitle: { en: 'Overwater Restaurant', km: 'ភោជនីយដ្ឋានលើទឹក' },
@@ -296,6 +378,7 @@ export const lifestyleResortVenueDirectory = [
   },
   {
     id: 'bok-leak',
+    zone: 'lifestyle-resort',
     group: 'dining',
     name: { en: 'Bok Leak', km: 'បុកល័ក្ត' },
     subtitle: { en: 'Live-Cooking Food Court', km: 'ទីលានម្ហូបបុកល័ក្ត' },
@@ -305,6 +388,7 @@ export const lifestyleResortVenueDirectory = [
   },
   {
     id: 'kamping-pouy-ler',
+    zone: 'lifestyle-resort',
     group: 'dining',
     name: { en: 'Kamping Pouy LER', km: 'កំពីងពួយលើ' },
     subtitle: { en: 'Upper Family Pavilion', km: 'សាលាគ្រួសារខាងលើ' },
@@ -314,6 +398,7 @@ export const lifestyleResortVenueDirectory = [
   },
   {
     id: 'kamping-pouy-krom',
+    zone: 'lifestyle-resort',
     group: 'dining',
     name: { en: 'Kamping Pouy KROM', km: 'កំពីងពួយក្រោម' },
     subtitle: { en: 'Floating-Hut Sanctuary', km: 'កញ្ចុះលើទឹក' },
@@ -323,6 +408,7 @@ export const lifestyleResortVenueDirectory = [
   },
   {
     id: 'the-shore-cafe',
+    zone: 'lifestyle-resort',
     group: 'dining',
     name: { en: 'The Shore Café', km: 'The Shore Café' },
     subtitle: { en: 'Waterfront Terrace', km: 'កាហ្វេមាត់ទឹក' },
@@ -332,68 +418,509 @@ export const lifestyleResortVenueDirectory = [
   },
   {
     id: 'cooking-demo-kitchen',
+    zone: 'lifestyle-resort',
     group: 'dining',
     name: { en: 'Cooking Demo Kitchen', km: 'ផ្ទះបាយបង្ហាញការចម្អិន' },
     subtitle: { en: 'Located at Bok Leak', km: 'នៅបុកល័ក្ត' },
     identity: { en: 'Culinary Demonstration', km: 'ការបង្ហាញការចម្អិនម្ហូប' },
     note: { en: 'Live Cambodian culinary demonstrations and interactive cooking sessions at Bok Leak.', km: 'ផ្ទះបាយបង្ហាញការចម្អិនម្ហូបខ្មែរ ស្ថិតនៅបុកល័ក្ត។' },
-    to: '/dining/bok-leak',
+    photos: [
+      {
+        src: cookingDemoDir01,
+        pos: 'center 26%',
+        caption: {
+          en: 'International guests in Khmer attire enjoying hands-on Cambodian cooking at Bok Leak',
+          km: 'ភ្ញៀវអន្តរជាតិក្នុងឈុតប្រពៃណីខ្មែរ រីករាយនឹងវគ្គបង្ហាញការចម្អិនម្ហូបខ្មែរនៅបុកល័ក្ត',
+        },
+      },
+      {
+        src: cookingDemoDir02,
+        pos: 'center 22%',
+        caption: {
+          en: 'Tasting freshly steamed banana-leaf Fish Amok crafted at Cooking Demo Kitchen',
+          km: 'ភ្លក់រសជាតិអាម៉ុកត្រីចំហុយស្លឹកចេកដែលចម្អិនផ្ទាល់ដៃនៅផ្ទះបាយបង្ហាញការចម្អិន',
+        },
+      },
+      {
+        src: cookingDemoDir03,
+        pos: 'center 22%',
+        caption: {
+          en: 'Live culinary demonstration over traditional Cambodian clay stoves',
+          km: 'ការបង្ហាញការចម្អិនម្ហូបផ្ទាល់លើចង្ក្រានដីប្រពៃណីខ្មែរ',
+        },
+      },
+    ],
   },
   {
     id: 'pc-restaurant',
+    zone: 'lifestyle-resort',
     group: 'dining',
     name: { en: 'PC Restaurant', km: 'ភោជនីយដ្ឋាន PC' },
-    subtitle: { en: 'Between Cooking Demo & Lotus Pond Wellness Restaurant', km: 'នៅចន្លោះ Cooking Demo និងភោជនីយដ្ឋានស្រះឈូក' },
+    subtitle: { en: 'Between Cooking Demo & Lotus Pond Restaurant', km: 'នៅចន្លោះ Cooking Demo និងភោជនីយដ្ឋានស្រះឈូក' },
     identity: { en: 'Exclusive Private Dining', km: 'អាហារឯកជនពិសេស' },
     note: { en: 'Intimate, exclusive private dining nestled between Cooking Demo Kitchen and Lotus Pond Wellness Restaurant.', km: 'ភោជនីយដ្ឋានអាហារឯកជនពិសេស នៅចន្លោះផ្ទះបាយបង្ហាញការចម្អិន និងភោជនីយដ្ឋានស្រះឈូក។' },
-    to: '/contact/restaurant',
+    photos: [
+      {
+        src: pcRestDir01,
+        caption: {
+          en: 'Exclusive wood-accented private dining room for VIP guests at PC Restaurant',
+          km: 'បន្ទប់ពិសាអាហារឯកជនដ៏ប្រណីតសម្រាប់ភ្ញៀវពិសេសនៅភោជនីយដ្ឋាន PC',
+        },
+      },
+      {
+        src: pcRestDir02,
+        caption: {
+          en: 'Dedicated chef service and attentive tableside hospitality',
+          km: 'សេវាកម្មចុងភៅ និងការបម្រើអាហារដ៏យកចិត្តទុកដាក់ផ្ទាល់តុ',
+        },
+      },
+      {
+        src: pcRestDir03,
+        caption: {
+          en: 'Executive private dining and delegation meeting setup with presentation screen',
+          km: 'ការរៀបចំកិច្ចប្រជុំថ្នាក់ដឹកនាំ និងពិសាអាហារឯកជនជាមួយអេក្រង់បង្ហាញ',
+        },
+      },
+    ],
   },
   {
     id: 'maxs-club-playground',
+    zone: 'lifestyle-resort',
     group: 'leisure',
     name: { en: 'The Max’s Club Playground', km: 'The Max’s Club Playground' },
     subtitle: { en: 'Family Play Area', km: 'ទីលានកម្សាន្ត' },
     identity: { en: 'Recreational Playground', km: 'ទីលានកម្សាន្ត' },
-    note: { en: 'Safe, joyful open-air recreational playground for children and families.', km: 'ទីលានកម្សាន្តប្រកបដោយសុវត្ថិភាព និងភាពរីករាយសម្រាប់កុមារ និងគ្រួសារ។' },
-    to: '/experiences/recreation',
+    note: { en: 'Safe, colourful air-conditioned kids playground with ball pit, slides, ride-on cars and cushioned soft-play mats.', km: 'ទីលានកម្សាន្តកុមារប្រកបដោយសុវត្ថិភាព និងភាពរីករាយ មានអាងបាល់ចម្រុះពណ៌ ស្លាយ រថយន្តកុមារ និងកម្រាលទន់។' },
+    photos: [
+      {
+        src: maxsClubDir01,
+        caption: {
+          en: 'Colourful ball pit, playhouse and slide zone at The Max’s Club Playground',
+          km: 'អាងបាល់ចម្រុះពណ៌ ផ្ទះលេង និងស្លាយកុមារនៅ The Max’s Club Playground',
+        },
+      },
+      {
+        src: maxsClubDir02,
+        caption: {
+          en: 'Ride-on cars, cushioned mats and family-friendly activity space',
+          km: 'រថយន្តកុមារ កម្រាលទន់សុវត្ថិភាព និងទីធ្លាកម្សាន្តសម្រាប់គ្រួសារ',
+        },
+      },
+      {
+        src: maxsClubDir03,
+        caption: {
+          en: 'Bright, air-conditioned indoor soft-play hall for children and families',
+          km: 'សាលកម្សាន្តកុមារក្នុងអគារម៉ាស៊ីនត្រជាក់ដ៏ស្រស់ស្អាត និងធំទូលាយ',
+        },
+      },
+    ],
   },
   {
     id: 'play-house',
+    zone: 'lifestyle-resort',
     group: 'leisure',
     name: { en: 'Play House', km: 'ផ្ទះកម្សាន្ត' },
     subtitle: { en: 'Archery · Billiards · Games', km: 'បាញ់ព្រួញ បុកប៊ីយ៉ា និងហ្គេម' },
     identity: { en: 'Youth Recreation', km: 'ការកម្សាន្តសម្រាប់យុវវ័យ' },
     note: { en: 'Youth recreation hub featuring archery, billiards and indoor-outdoor games.', km: 'ផ្ទះកម្សាន្តសម្រាប់យុវវ័យ រួមមានបាញ់ព្រួញ បុកប៊ីយ៉ា និងហ្គេម។' },
-    to: '/experiences/recreation',
+    photos: [
+      {
+        src: playHouseDir01,
+        caption: {
+          en: 'Billiards, foosball, darts and indoor games inside Play House',
+          km: 'លេងប៊ីយ៉ា បាល់ទាត់តុ និងហ្គេមកម្សាន្តក្នុងផ្ទះកម្សាន្ត (Play House)',
+        },
+      },
+      {
+        src: playHouseDir02,
+        caption: {
+          en: 'Outdoor recreational archery experience amidst resort greenery',
+          km: 'សកម្មភាពបាញ់ព្រួញកម្សាន្តក្រោមម្លប់ធម្មជាតិដ៏រីករាយ',
+        },
+      },
+      {
+        src: playHouseDir03,
+        caption: {
+          en: 'Friendly archery challenges for families, friends and groups',
+          km: 'ការប្រកួតបាញ់ព្រួញកម្សាន្តសម្រាប់គ្រួសារ មិត្តភក្តិ និងក្រុមការងារ',
+        },
+      },
+    ],
   },
   {
     id: 'cc-mart',
+    zone: 'lifestyle-resort',
     group: 'leisure',
     name: { en: 'C&C Mart', km: 'C&C Mart' },
     subtitle: { en: 'Resort Convenience', km: 'ហាងលក់ទំនិញប្រចាំថ្ងៃ' },
     identity: { en: 'Convenience Store', km: 'ហាងលក់ទំនិញប្រចាំថ្ងៃ' },
     note: { en: 'Everyday essentials, refreshments, snacks and travel conveniences on site.', km: 'ហាងលក់ទំនិញប្រចាំថ្ងៃ ភេសជ្ជៈ និងសម្ភារៈប្រើប្រាស់ចាំបាច់។' },
-    to: '#cc-mart-gallery',
+    photos: [
+      {
+        src: ccMartDir01,
+        caption: {
+          en: 'Warm counter service, snacks and travel essentials inside C&C Mart',
+          km: 'សេវាកម្មរួសរាយ ភេសជ្ជៈ និងទំនិញប្រចាំថ្ងៃនៅ C&C Mart',
+        },
+      },
+      {
+        src: ccMartDir02,
+        caption: {
+          en: 'Chilled drinks, snacks, swimwear and everyday necessities for visitors',
+          km: 'ភេសជ្ជៈត្រជាក់ អាហារសម្រន់ សម្លៀកបំពាក់ហែលទឹក និងសម្ភារៈចាំបាច់',
+        },
+      },
+      {
+        src: ccMartDir03,
+        caption: {
+          en: 'Shaded garden terrace seating right outside C&C Mart',
+          km: 'ទីធ្លាអង្គុយលំហែក្រោមម្លប់ឆ័ត្រខាងមុខហាង C&C Mart',
+        },
+      },
+    ],
   },
   {
     id: 'the-shore-splash-pool',
+    zone: 'lifestyle-resort',
     group: 'leisure',
     name: { en: 'The Shore Splash Pool', km: 'The Shore Splash Pool' },
     subtitle: { en: 'Pool & Poolside Parties', km: 'អាងហែលទឹកគ្រួសារ និងពិធីជប់លៀងមាត់អាង' },
     identity: { en: 'Family Swimming & Water Recreation', km: 'អាងហែលទឹកគ្រួសារ និង Poolside Parties' },
     note: { en: 'Family swimming, water recreation and lively poolside parties beside The Shore.', km: 'អាងហែលទឹកគ្រួសារ និង Poolside Parties (ពិធីជប់លៀងនៅមាត់អាងហែលទឹក)។' },
-    to: '/experiences/recreation',
+    photos: [
+      {
+        src: splashPoolDir01,
+        caption: {
+          en: 'Aerial view of The Shore Splash Pool framed by lush tropical gardens',
+          km: 'ទិដ្ឋភាពពីលើអាកាសនៃអាងហែលទឹកគ្រួសារ The Shore Splash Pool ហ៊ុមព័ទ្ធដោយធម្មជាតិបៃតង',
+        },
+      },
+      {
+        src: splashPoolDir02,
+        caption: {
+          en: 'Shaded poolside cabanas, sun umbrellas and lounge seating for poolside parties',
+          km: 'កញ្ចុះសម្រាក និងកៅអីលំហែមាត់អាងសម្រាប់ពិធីជប់លៀង និងគ្រួសារ',
+        },
+      },
+      {
+        src: splashPoolDir03,
+        caption: {
+          en: 'Joyful family swimming and refreshing water recreation for kids',
+          km: 'ភាពរីករាយនៃការហែលទឹក និងកម្សាន្តសម្រាប់កុមារ និងគ្រួសារ',
+        },
+      },
+    ],
   },
   {
     id: 'romduol-mlis-ruot',
+    zone: 'lifestyle-resort',
     group: 'leisure',
     name: { en: 'Romduol Mlis Ruot Souvenir Shop', km: 'រំដួលម្លិះរួត' },
     subtitle: { en: 'Cambodian Craft Boutique', km: 'ហាងវត្ថុអនុស្សាវរីយ៍' },
     identity: { en: 'Souvenirs, Gifts & Cultural Keepsakes', km: 'វត្ថុអនុស្សាវរីយ៍' },
     note: { en: 'Curated Khmer handicrafts, thoughtful gifts and cultural keepsakes to remember Koh Slaket.', km: 'វត្ថុអនុស្សាវរីយ៍ កាដូ និងស្នាដៃសិប្បកម្មវប្បធម៌ខ្មែរ។' },
+    photoLayout: 'posters-2',
+    photos: romduolBoutiqueItems.slice(0, 2).map((item, idx) => ({
+      src: item.src,
+      srcByLang: item.srcByLang,
+      pos: 'center top',
+      caption:
+        idx === 0
+          ? {
+              en: 'Romduol Mlis Ruot — Authentic Khmer jewelry, keepsakes and artisan gifts',
+              km: 'រំដួលម្លិះរួត — គ្រឿងអលង្ការប្រពៃណីខ្មែរ វត្ថុអនុស្សាវរីយ៍ និងកាដូសិប្បកម្ម',
+            }
+          : {
+              en: 'Romduol Mlis Ruot — Handwoven Cambodian silk and exquisite cultural craft',
+              km: 'រំដួលម្លិះរួត — សូត្រខ្មែរត្បាញដោយដៃ និងស្នាដៃសិប្បកម្មវប្បធម៌ដ៏ប្រណីត',
+            },
+    })),
+  },
+
+  /* B. WELLNESS (10 Venues) */
+  {
+    id: 'zell-v-luxeville',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Zéll-V Luxeville', km: 'Zéll-V Luxeville' },
+    subtitle: { en: 'Health Screening & Doctor Consultations', km: 'ពិនិត្យសុខភាព និងប្រឹក្សាជាមួយវេជ្ជបណ្ឌិត' },
+    identity: { en: 'Wellness Center', km: 'មជ្ឈមណ្ឌលសុខុមាលភាព' },
+    note: { en: 'Dedicated wellness center offering preventative health checks and personalized consultations with doctors.', km: 'មជ្ឈមណ្ឌលសុខុមាលភាពផ្តល់សេវាពិនិត្យសុខភាព និងប្រឹក្សាផ្ទាល់ជាមួយវេជ្ជបណ្ឌិត។' },
+    to: '/business-units/wellness',
+  },
+  {
+    id: 'rong-phka-sla',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Rong Phka Sla', km: 'រោងផ្កាស្លា' },
+    subtitle: { en: 'Meditation · Nature · Pre-Wedding Photos', km: 'សមាធិ ធម្មជាតិ និងថតរូបមុនរៀបការ' },
+    identity: { en: 'Open-Air Mindfulness Pavilion', km: 'សាលាសមាធិបើកចំហក្នុងធម្មជាតិ' },
+    note: { en: 'Tranquil open-air mindfulness pavilion surrounded by nature — cherished for meditation and pre-wedding photography.', km: 'រោងផ្កាស្លាបើកចំហក្នុងធម្មជាតិ សម្រាប់ការធ្វើសមាធិ សម្រាកលំហែ និងថតរូបមុនរៀបការ។' },
+    to: '/business-units/wellness',
+  },
+  {
+    id: 'sunrise-sunset-tower',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Koh Slaket Sunrise & Sunset Tower', km: 'ប៉មថ្ងៃរះថ្ងៃលិច' },
+    subtitle: { en: 'Three Levels & Refreshments', km: 'បីជាន់ និងភេសជ្ជៈ' },
+    identity: { en: 'Open-Air Scenic Lounge & Observation Deck', km: 'ប៉មទស្សនាទេសភាព និងលំហែបើកចំហ' },
+    note: { en: 'Three-story open-air scenic lounge and observation deck serving refreshing drinks with panoramic sunrise and sunset views.', km: 'ប៉មទស្សនាទេសភាពបីជាន់បើកចំហ បម្រើភេសជ្ជៈស្រស់ៗ អមដោយទិដ្ឋភាពថ្ងៃរះ និងថ្ងៃលិចដ៏ស្រស់ស្អាត។' },
+    to: '/business-units/wellness',
+  },
+  {
+    id: 'lotus-pond-wellness-restaurant',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Lotus Pond Wellness Restaurant', km: 'ភោជនីយដ្ឋានស្រះឈូក' },
+    subtitle: { en: 'Overlooking the Lotus Pond', km: 'មាត់ស្រះឈូកដ៏ស្ងប់ស្ងាត់' },
+    identity: { en: 'Wellness Dining', km: 'អាហារសុខុមាលភាព' },
+    note: { en: 'Nourishing Cambodian wellness cuisine crafted with fresh botanical ingredients beside the serene lotus waters.', km: 'ភោជនីយដ្ឋានបម្រើអាហារសុខុមាលភាពបែបខ្មែរចម្អិនពីគ្រឿងផ្សំធម្មជាតិស្រស់ៗ នៅមាត់ស្រះឈូក។' },
+    to: '/dining/lotus-pond',
+  },
+  {
+    id: 'rosewood-gym',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Rosewood Gym', km: 'Rosewood Gym' },
+    subtitle: { en: 'Active Sanctuary Training', km: 'កន្លែងហាត់ប្រាណ' },
+    identity: { en: 'Fitness & Physical Wellbeing', km: 'សុខភាពកាយ និងការហាត់ប្រាណ' },
+    note: { en: 'Dedicated fitness and physical wellbeing studio supporting strength, mobility and active healthspan routines.', km: 'កន្លែងហាត់ប្រាណសម្រាប់ថែទាំសុខភាពរាងកាយ និងពង្រឹងកាយសម្បទាប្រចាំថ្ងៃ។' },
+    to: '/business-units/wellness',
+  },
+  {
+    id: 'khmer-bali-bungalow',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Khmer Bali Bungalow', km: 'ផ្ទះខ្មែរបាលី' },
+    subtitle: { en: 'Wellness Sanctuary Stay', km: 'បឹងហ្គាឡូស្នាក់នៅ' },
+    identity: { en: 'Balinese Interior Design', km: 'រចនាបថខាងក្នុងបែបបាលី' },
+    note: { en: 'Private Khmer bungalow styled with warm tropical Balinese interior design for unhurried rest.', km: 'ផ្ទះខ្មែររចនាផ្ទៃខាងក្នុងបែបបាលីដ៏កក់ក្តៅ សម្រាប់ការសម្រាកលំហែប្រកបដោយឯកជនភាព។' },
+    to: '/experiences/stays',
+  },
+  {
+    id: 'khmer-french-bungalow',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Khmer French Bungalow', km: 'ផ្ទះខ្មែរបារាំង' },
+    subtitle: { en: 'Wellness Sanctuary Stay', km: 'បឹងហ្គាឡូស្នាក់នៅ' },
+    identity: { en: 'Western Interior Design', km: 'រចនាបថខាងក្នុងបែបបស្ចិមប្រទេស' },
+    note: { en: 'Khmer timber architecture paired with classic Western interior design and graceful natural light.', km: 'ផ្ទះឈើខ្មែរផ្សំជាមួយការរចនាផ្ទៃខាងក្នុងបែបបារាំង-បស្ចិមប្រទេសដ៏ប្រណីត។' },
+    to: '/experiences/stays',
+  },
+  {
+    id: 'khmer-longvek-bungalow',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Khmer Longvek Bungalow', km: 'ផ្ទះខ្មែរលង្វែក' },
+    subtitle: { en: 'Wellness Sanctuary Stay', km: 'បឹងហ្គាឡូស្នាក់នៅ' },
+    identity: { en: 'Longvek-Era Interior Design', km: 'រចនាបថខាងក្នុងសម័យលង្វែក' },
+    note: { en: 'Heritage bungalow honouring Cambodia’s Longvek-era craftsmanship, timber artistry and timeless serenity.', km: 'ផ្ទះខ្មែររចនាផ្ទៃខាងក្នុងតាមប្រពៃណីសម័យលង្វែក ដែលបង្ហាញពីសិល្បៈឈើខ្មែរដ៏ល្អប្រណីត។' },
+    to: '/experiences/stays',
+  },
+  {
+    id: 'khmer-japanese-bungalow',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Khmer Japanese Bungalow', km: 'ផ្ទះខ្មែរជប៉ុន' },
+    subtitle: { en: 'Wellness Sanctuary Stay', km: 'បឹងហ្គាឡូស្នាក់នៅ' },
+    identity: { en: 'Japanese Interior Design', km: 'រចនាបថខាងក្នុងបែបជប៉ុន' },
+    note: { en: 'Calm minimalist Japanese interior design woven harmoniously into traditional Cambodian architecture.', km: 'ផ្ទះខ្មែររចនាផ្ទៃខាងក្នុងបែបជប៉ុនដ៏ស្ងប់ស្ងាត់ សាមញ្ញ និងប្រកបដោយសុខដុមរមនា។' },
+    to: '/experiences/stays',
+  },
+  {
+    id: 'khmer-chic-bungalow',
+    zone: 'wellness',
+    group: 'wellness',
+    name: { en: 'Khmer Chic Bungalow', km: 'ផ្ទះខ្មែរឈីក' },
+    subtitle: { en: 'Wellness Sanctuary Stay', km: 'បឹងហ្គាឡូស្នាក់នៅ' },
+    identity: { en: 'Moroccan-Inspired Interior Design', km: 'រចនាបថខាងក្នុងបែបម៉ារ៉ុក' },
+    note: { en: 'Artistic Moroccan-inspired interior design with warm textures, arches and boutique comfort.', km: 'ផ្ទះខ្មែររចនាផ្ទៃខាងក្នុងបំផុសគំនិតពីរចនាបថម៉ារ៉ុកដ៏ទាក់ទាញ និងកក់ក្តៅ។' },
+    to: '/experiences/stays',
+  },
+
+  /* C. HERITAGE, CULTURE & NATURE (8 Venues) */
+  {
+    id: 'lveng-chan',
+    zone: 'heritage-culture',
+    group: 'culture',
+    name: { en: 'LVENG CHAN', km: 'ភូមិគ្រឹះល្វែងច័ន្ទ' },
+    subtitle: { en: 'Flagship Heritage Residence', km: 'ភូមិគ្រឹះបុរាណខ្មែរ' },
+    identity: { en: 'Khmer Heritage House & Cultural Experience', km: 'ផ្ទះបុរាណខ្មែរ និងបទពិសោធន៍វប្បធម៌' },
+    note: { en: 'Grand traditional Khmer wooden heritage house hosting authentic cultural immersions and hospitality.', km: 'ភូមិគ្រឹះឈើប្រពៃណីខ្មែរដ៏ធំស្កឹមស្កៃ សម្រាប់ស្វែងយល់ពីវប្បធម៌ និងស្ថាបត្យកម្មបុរាណ។' },
     to: '/experiences/cultural-experiences',
   },
+  {
+    id: 'hol-pamoung-studio',
+    zone: 'heritage-culture',
+    group: 'culture',
+    name: { en: 'Hol Pamoung Studio', km: 'ស្ទូឌីយោហូលផាមួង' },
+    subtitle: { en: 'Located beneath LVENG CHAN', km: 'នៅក្រោមល្វែងច័ន្ទ' },
+    identity: { en: 'Traditional Khmer Costume Rental', km: 'ជួលឈុតប្រពៃណីខ្មែរ' },
+    note: { en: 'Silk hol and pamoung traditional Cambodian costume rental and styling located beneath LVENG CHAN.', km: 'ស្ទូឌីយោជួលឈុតហូលផាមួង និងសម្លៀកបំពាក់ប្រពៃណីខ្មែរ ស្ថិតនៅក្រោមភូមិគ្រឹះល្វែងច័ន្ទ។' },
+    to: '/experiences/cultural-experiences',
+  },
+  {
+    id: 'khmer-heritage-gateway',
+    zone: 'heritage-culture',
+    group: 'culture',
+    name: { en: 'Khmer Heritage Gateway', km: 'ខ្លោងទ្វារបុរាណ' },
+    subtitle: { en: 'Ceremonial Arrival Landmark', km: 'សំណង់ស្ថាបត្យកម្មបុរាណ' },
+    identity: { en: 'Khmer Architectural Landmark', km: 'ស្ថាបត្យកម្មបុរាណខ្មែរ' },
+    note: { en: 'Iconic traditional Khmer architectural gateway welcoming guests into Koh Slaket’s heritage grounds.', km: 'ខ្លោងទ្វារស្ថាបត្យកម្មបុរាណខ្មែរដ៏ប្រណីត ដែលស្វាគមន៍ភ្ញៀវចូលមកកាន់ទឹកដីកោះស្លាកែត។' },
+    to: '/experiences/cultural-experiences',
+  },
+  {
+    id: 'twin-columns-heritage-walk',
+    zone: 'heritage-culture',
+    group: 'culture',
+    name: { en: 'Twin Columns Heritage Walk', km: 'សសរភ្លោះ' },
+    subtitle: { en: 'Scenic Heritage Promenade', km: 'ផ្លូវដើរអនុស្សាវរីយ៍' },
+    identity: { en: 'Photo Landmark', km: 'ទីតាំងថតរូបអនុស្សាវរីយ៍' },
+    note: { en: 'Signature twin-columned heritage promenade cherished by visitors and couples as a timeless photo landmark.', km: 'ផ្លូវដើរសសរភ្លោះដ៏ស្រស់ស្អាត ជាទីតាំងថតរូបអនុស្សាវរីយ៍ដ៏ពេញនិយមសម្រាប់ភ្ញៀវ និងគូស្នេហ៍។' },
+    to: '/experiences/cultural-experiences',
+  },
+  {
+    id: 'ancient-heritage-posts',
+    zone: 'heritage-culture',
+    group: 'culture',
+    name: { en: 'Ancient Heritage Posts', km: 'បង្គោលបុរាណជុំវិញស្រះឈូក' },
+    subtitle: { en: 'Surrounding the Lotus Pond', km: 'ជុំវិញស្រះឈូក' },
+    identity: { en: 'Heritage Landscape Feature', km: 'ទេសភាពបេតិកភណ្ឌជុំវិញស្រះឈូក' },
+    note: { en: 'Carved ancient-style heritage posts framing the tranquil waters and pathways around the Lotus Pond.', km: 'បង្គោលបុរាណរចនាយ៉ាងប្រណីតតម្រៀបជុំវិញស្រះឈូក បង្កើនសោភ័ណភាពធម្មជាតិ និងវប្បធម៌។' },
+    to: '/experiences/cultural-experiences',
+  },
+  {
+    id: 'champa-pring-bridge',
+    zone: 'heritage-culture',
+    group: 'culture',
+    name: { en: 'Champa Pring Bridge', km: 'ស្ពានចំប៉ាព្រីង' },
+    subtitle: { en: 'Connecting Bungalows, Twin Columns & Bok Leak', km: 'ភ្ជាប់ bungalow សសរភ្លោះ និងបុកល័ក្ត' },
+    identity: { en: 'The Rainbow Heritage Walk', km: 'ស្ពានបេតិកភណ្ឌឥន្ទធនូ' },
+    note: { en: 'The Rainbow Heritage Walk gracefully linking the wellness bungalows, Twin Columns Heritage Walk and Bok Leak.', km: 'ស្ពានចំប៉ាព្រីងដ៏ស្រស់ស្អាត ដែលតភ្ជាប់តំបន់ bungalow សសរភ្លោះ និងទីលានបុកល័ក្ត។' },
+    to: '/experiences/cultural-experiences',
+  },
+  {
+    id: 'lotus-pond-landmark',
+    zone: 'heritage-culture',
+    group: 'culture',
+    name: { en: 'Lotus Pond', km: 'ស្រះឈូក' },
+    subtitle: { en: 'Distinct from Lotus Pond Restaurant', km: 'ដាច់ពីភោជនីយដ្ឋាន' },
+    identity: { en: 'Scenic Natural Landmark', km: 'ទេសភាពធម្មជាតិស្រះឈូក' },
+    note: { en: 'Blooming natural lotus sanctuary — a serene scenic natural landmark separate from Lotus Pond Wellness Restaurant.', km: 'ស្រះឈូកធម្មជាតិដ៏ស្រស់ត្រកាល ជាទីតាំងទេសភាពធម្មជាតិដាច់ដោយឡែកពីភោជនីយដ្ឋានស្រះឈូក។' },
+    to: '/experiences/cultural-experiences',
+  },
+  {
+    id: 'lok-yeay-osat-pong-lake',
+    zone: 'heritage-culture',
+    group: 'culture',
+    name: { en: 'Lok Yeay O’Sat Pong Lake', km: 'បឹងលោកយាយ អូរសត្វពង' },
+    subtitle: { en: 'Heart of the Lakeside Grounds', km: 'បឹងធម្មជាតិកោះស្លាកែត' },
+    identity: { en: 'Scenic & Heritage Lake', km: 'បឹងទេសភាព និងបេតិកភណ្ឌ' },
+    note: { en: 'Expansive scenic and heritage lake anchoring Koh Slaket’s calm waters, boat rides and golden-hour reflections.', km: 'បឹងធម្មជាតិ និងបេតិកភណ្ឌដ៏ធំល្វឹងល្វើយ ជាដួងចិត្តនៃទេសភាពមាត់ទឹកកោះស្លាកែត។' },
+    to: '/experiences/cultural-experiences',
+  },
+
+  /* D. SPIRITUAL LANDMARKS (3 Venues) */
+  {
+    id: 'lord-brahma-statue',
+    zone: 'spiritual',
+    group: 'spiritual',
+    name: { en: 'Lord Brahma Statue', km: 'រូបសំណាកព្រះព្រហ្ម' },
+    subtitle: { en: 'Revered Sanctuary Landmark', km: 'ទីតាំងសក្ការៈបូជា' },
+    identity: { en: 'Spiritual & Cultural Landmark', km: 'ទីតាំងវប្បធម៌ និងសក្ការៈ' },
+    note: { en: 'Revered Lord Brahma statue honouring traditional Khmer spiritual blessings and cultural harmony.', km: 'រូបសំណាកព្រះព្រហ្មដ៏ស័ក្តិសិទ្ធិ សម្រាប់ការគោរពបូជា និងសុំសេចក្តីសុខចម្រើន។' },
+    to: '/experiences/cultural-experiences',
+  },
+  {
+    id: 'preah-ganesha-statue',
+    zone: 'spiritual',
+    group: 'spiritual',
+    name: { en: 'Preah Ganesha Statue', km: 'រូបសំណាកព្រះគណេស' },
+    subtitle: { en: 'Symbol of Wisdom & Arts', km: 'និមិត្តរូបនៃប្រាជ្ញា និងសិល្បៈ' },
+    identity: { en: 'Spiritual & Cultural Landmark', km: 'ទីតាំងវប្បធម៌ និងសក្ការៈ' },
+    note: { en: 'Sacred Preah Ganesha statue representing wisdom, artistic inspiration and auspicious new beginnings.', km: 'រូបសំណាកព្រះគណេស ជាទីសក្ការៈតំណាងឱ្យប្រាជ្ញា សិល្បៈ និងភាពចម្រុងចម្រើន។' },
+    to: '/experiences/cultural-experiences',
+  },
+  {
+    id: 'lok-yeay-ou-sat-phong-shrine',
+    zone: 'spiritual',
+    group: 'spiritual',
+    name: { en: 'Lok Yeay Ou Sat Phong Memorial Shrine', km: 'ទីសក្ការៈលោកយាយ អូរសត្វពង' },
+    subtitle: { en: 'Honouring Guardians of Land & Water', km: 'រំលឹកគុណម្ចាស់ទឹកម្ចាស់ដី' },
+    identity: { en: 'Memorial Shrine', km: 'ទីសក្ការៈរំលឹកគុណ' },
+    note: { en: 'Dedicated memorial shrine paying respectful gratitude to the ancestral guardians of the land and waters.', km: 'ទីសក្ការៈដ៏គោរព ដើម្បីរំលឹកគុណដល់ម្ចាស់ទឹកម្ចាស់ដី និងបុព្វការីជនក្នុងតំបន់។' },
+    to: '/experiences/cultural-experiences',
+  },
+
+  /* E. WEDDING (3 Venues) */
+  {
+    id: 'grooms-house',
+    zone: 'wedding',
+    group: 'wedding',
+    name: { en: 'Groom’s House', km: 'ផ្ទះកូនកំលោះ' },
+    subtitle: { en: 'Located inside the Wellness Zone', km: 'ស្ថិតក្នុងតំបន់ Wellness' },
+    identity: { en: 'Traditional Khmer Wedding Preparation', km: 'រៀបចំពិធីមង្គលការប្រពៃណីខ្មែរ' },
+    note: { en: 'Dedicated traditional Khmer wedding preparation house for the groom and procession, nestled in the Wellness zone.', km: 'ផ្ទះកូនកំលោះសម្រាប់រៀបចំក្បួនហែជំនូន និងពិធីមង្គលការប្រពៃណីខ្មែរ ស្ថិតក្នុងតំបន់សុខុមាលភាព។' },
+    to: '/weddings-events',
+  },
+  {
+    id: 'bridal-studio',
+    zone: 'wedding',
+    group: 'wedding',
+    name: { en: 'Bridal Studio', km: 'ស្ទូឌីយោកូនក្រមុំ' },
+    subtitle: { en: 'Private Bridal Preparation Suite', km: 'បន្ទប់តុបតែងកូនក្រមុំឯកជន' },
+    identity: { en: 'Makeup, Hair Styling & Bridal Dressing', km: 'ផាត់មុខ ធ្វើសក់ និងតុបតែងកូនក្រមុំ' },
+    note: { en: 'Refined private bridal studio equipped for professional makeup, hair styling and traditional Khmer bridal dressing.', km: 'ស្ទូឌីយោឯកជនសម្រាប់ផាត់មុខ ធ្វើសក់ និងស្លៀកពាក់ឈុតប្រពៃណីកូនក្រមុំយ៉ាងប្រណីត។' },
+    to: '/weddings-events',
+  },
+  {
+    id: 'sam-ang-kesa-pavilion',
+    zone: 'wedding',
+    group: 'wedding',
+    name: { en: 'Sam Ang Kesa Pavilion', km: 'រោងសម្អាងកេសា' },
+    subtitle: { en: 'Ceremonial Wedding Pavilion', km: 'រោងពិធីកាត់សក់បង្កក់សិរី' },
+    identity: { en: 'Traditional Khmer Wedding Hair Ceremony', km: 'ពិធីកាត់សក់ប្រពៃណីខ្មែរ' },
+    note: { en: 'Graceful ceremonial pavilion designed specifically for Cambodia’s joyous traditional wedding hair-cutting ceremony.', km: 'រោងសម្អាងកេសាប្រពៃណីខ្មែរ រចនាឡើងយ៉ាងស្រស់ស្អាតសម្រាប់ពិធីកាត់សក់បង្កក់សិរី។' },
+    to: '/weddings-events',
+  },
+
+  /* F. MICE & EVENTS (2 Venues) */
+  {
+    id: 'sala-sokdom',
+    zone: 'mice-events',
+    group: 'mice',
+    name: { en: 'Sala Sokdom', km: 'សាលសុខុដុម' },
+    subtitle: { en: 'Up to 200 Guests · Seminars, Parties & Birthdays', km: 'ដល់ ២០០ នាក់ · សិក្ខាសាលា ជប់លៀង ខួបកំណើត' },
+    identity: { en: 'Indoor Multipurpose Event Hall', km: 'សាលកម្មវិធីពហុបំណងក្នុងអគារ' },
+    note: { en: 'Air-conditioned indoor multipurpose event hall for up to 200 guests — ideal for seminars, staff parties and birthdays.', km: 'សាលកម្មវិធីក្នុងអគារទទួលភ្ញៀវដល់ ២០០ នាក់ ស័ក្តិសមសម្រាប់សិក្ខាសាលា ជប់លៀង និងខួបកំណើត។' },
+    to: '/venues/harmony-hall',
+  },
+  {
+    id: 'exhibition-space',
+    zone: 'mice-events',
+    group: 'mice',
+    name: { en: 'Exhibition Space', km: 'ទីតាំងពិព័រណ៍' },
+    subtitle: { en: 'Open Showcase & Fair Grounds', km: 'ទីធ្លាតាំងបង្ហាញផលិតផល' },
+    identity: { en: 'Product Exhibitions & Trade Shows', km: 'ពិព័រណ៍ផលិតផល និងពាណិជ្ជកម្ម' },
+    note: { en: 'Flexible dedicated exhibition grounds welcoming product launches, cultural showcases, brand booths and trade shows.', km: 'ទីតាំងពិព័រណ៍ធំទូលាយសម្រាប់ការតាំងបង្ហាញផលិតផល ពិព័រណ៍វប្បធម៌ និងពាណិជ្ជកម្ម។' },
+    to: '/experiences/mice-events',
+  },
+
+  /* G. MEDIA & ENTERTAINMENT (1 Venue) */
+  {
+    id: 'davitra-sound-recording-studios',
+    zone: 'media-entertainment',
+    group: 'media',
+    name: { en: 'Davitra Sound Recording Studios', km: 'ស្ទូឌីយោថតសំឡេងដាវីត្រា' },
+    subtitle: { en: 'Acoustic Studio & Production Desk', km: 'បន្ទប់ថតសំឡេងស្តង់ដារវិជ្ជាជីវៈ' },
+    identity: { en: 'Sound Recording & Music Production', km: 'ថតសំឡេង និងផលិតតន្ត្រី' },
+    note: { en: 'Purpose-built acoustic sound recording and music production studio supporting original Cambodian music and audio.', km: 'ស្ទូឌីយោថតសំឡេង និងផលិតតន្ត្រីវិជ្ជាជីវៈ សម្រាប់ផលិតបទចម្រៀងដើម និងស្នាដៃសោតទស្សន៍ខ្មែរ។' },
+    to: '/business-units/media-entertainment',
+  },
 ]
+
+export const masterVenueDirectory = lifestyleResortVenueDirectory
 
 export const venues = [
   {

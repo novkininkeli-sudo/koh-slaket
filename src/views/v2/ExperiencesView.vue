@@ -36,7 +36,6 @@ const photoCountByOutlet = Object.fromEntries(
   foodBeverageCategories.map((c) => [c.slug, c.items.length]),
 )
 
-const ccMartCategories = retailsCategories.filter((c) => c.id === 'cc-mart')
 const romdoulCategories = retailsCategories.filter((c) => c.id === 'romdoul-malis-rout')
 
 const activeCategory = computed(() =>
@@ -171,17 +170,9 @@ watchEffect(() => {
           </div>
         </div>
 
-        <!-- MASTER VENUE DIRECTORY — LIFESTYLE RESORT (12 MEMORABLE VENUE IDENTITIES) -->
+        <!-- MASTER VENUE DIRECTORY — ALL 7 ZONES (39 VENUES) -->
         <div v-if="activeCategory?.slug === 'dining'" class="exp-block">
           <MasterVenueDirectory />
-        </div>
-
-        <!-- C&C MART (Dining Tab) -->
-        <div v-if="activeCategory?.slug === 'dining'" id="cc-mart-gallery" class="exp-block">
-          <MediaCategoryGallery
-            :title="{ en: 'C&C Mart — Convenience Store', km: 'C&C Mart — ហាងលក់ទំនិញប្រចាំថ្ងៃ' }"
-            :categories="ccMartCategories"
-          />
         </div>
 
         <!-- MICE VENUES (ALL EXPERIENCES OVERVIEW ONLY) -->
