@@ -70,7 +70,7 @@ const rawPhotos = [
     id: 'env-07',
     file: '07.webp',
     caption: {
-      en: 'Living tree-tunnel pathways preserving biodiversity across our 100,000 m² sanctuary',
+      en: 'Living tree-tunnel pathways preserving biodiversity across our 100,000 square meters sanctuary',
       km: 'ផ្លូវដើរក្រោមម្លប់ឈើធម្មជាតិដែលជួយថែរក្សាជីវចម្រុះលើផ្ទៃដី ១០០,០០០ ម៉ែត្រការ៉េ',
     },
   },

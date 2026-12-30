@@ -55,7 +55,7 @@ export const newsArticles = [
     },
     body: [
       {
-        en: 'Across our 100,000 m² Kien Svay sanctuary, guests can choose between six culinary spaces — LERTEK, Lotus Pond, The Shore Café, Bok Leak Food Court, Kamping Pouy Ler and Kamping Pouy Krom.',
+        en: 'Across our 100,000 square meters Kien Svay sanctuary, guests can choose between six culinary spaces — LERTEK, Lotus Pond, The Shore Café, Bok Leak Food Court, Kamping Pouy Ler and Kamping Pouy Krom.',
         km: 'លើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅកៀនស្វាយ ភ្ញៀវអាចជ្រើសរើសភោជនីយដ្ឋានទាំង ៦ តាមចំណង់ចំណូលចិត្តសម្រាប់ការជួបជុំគ្រួសារ។',
       },
     ],

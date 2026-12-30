@@ -480,15 +480,11 @@ watchEffect(() => {
             {{
               isKhmer
                 ? 'ស្ថិតនៅស្រុកកៀនស្វាយ ខេត្តកណ្តាល លើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ (ចម្ងាយប្រមាណ ២០ នាទីពីភ្នំពេញ) រួមមានខ្ចូសលើទឹក សាលប្រារព្ធពិធី ភោជនីយដ្ឋានទាំង ៦ ការស្នាក់នៅ ទីធ្លាបៃតង និងសុខុមាលភាព។'
-                : 'Located in Kien Svay, Kandal across approximately 100,000 m² (approx. 20 minutes from Phnom Penh), featuring floating huts, Khmer architecture, ceremony halls, recreation lawns, lakeside accommodation and wellness spaces.'
+                : 'Located in Kien Svay, Kandal across approximately 100,000 square meters (approx. 20 minutes from Phnom Penh), featuring floating huts, Khmer architecture, ceremony halls, recreation lawns, lakeside accommodation and wellness spaces.'
             }}
           </p>
 
           <div class="flagship-stats">
-            <div>
-              <strong>~100,000 m²</strong>
-              <span>{{ isKhmer ? 'ផ្ទៃដីធម្មជាតិ និងទឹក' : 'Nature & Waterways' }}</span>
-            </div>
             <div>
               <strong>~20 min</strong>
               <span>{{ isKhmer ? 'ពីរាជធានីភ្នំពេញ' : 'From Phnom Penh' }}</span>
@@ -2013,7 +2009,7 @@ html[lang='km'] .unit-split-desc {
 
 .flagship-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   padding: 18px 0;
   border-top: 1px solid rgba(226, 190, 118, 0.25);

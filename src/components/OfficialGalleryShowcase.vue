@@ -53,7 +53,7 @@ import envPhoto2 from '@/assets/images/impact/environment/03.webp'
 
 // 13. Recognition
 import recognitionPhoto1 from '@/assets/images/recognition/min-of-culture-2025/20.webp'
-import recognitionPhoto2 from '@/assets/images/recognition/min-of-info-2022/05.webp'
+import recognitionPhoto2 from '@/assets/images/recognition/min-of-info-2022/06.webp'
 
 const { isKhmer, t, lp } = useSiteLocale()
 
@@ -470,7 +470,7 @@ const galleryPlaces = [
     route: '/impact/environment',
     title: { en: 'Environment', km: 'បរិស្ថាន' },
     subtitle: {
-      en: '100,000 m² of waterways, shaded green canopy and natural architecture',
+      en: '100,000 square meters of waterways, shaded green canopy and natural architecture',
       km: 'ផ្ទៃដីធម្មជាតិ ១០០,០០០ ម៉ែត្រការ៉េ ផ្ទៃទឹក និងគម្របដើមឈើបៃតង',
     },
     photos: [

@@ -153,7 +153,7 @@ export const partnershipSectors = [
       km: 'កិច្ចសហការជាមួយភ្នាក់ងារទេសចរណ៍ ក្រុមហ៊ុនរៀបចំសន្និសីទ (MICE) និងអ្នករៀបចំកម្មវិធី។',
     },
     details: [
-      { en: '100,000 m² Kien Svay destination approx. 20 minutes from Phnom Penh', km: 'គោលដៅទំហំប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅកៀនស្វាយ ចម្ងាយប្រមាណ ២០ នាទីពីភ្នំពេញ' },
+      { en: '100,000 square meters Kien Svay destination approx. 20 minutes from Phnom Penh', km: 'គោលដៅទំហំប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅកៀនស្វាយ ចម្ងាយប្រមាណ ២០ នាទីពីភ្នំពេញ' },
       { en: 'Six dining brands, Harmony Hall, floating huts and cultural attractions', km: 'ភោជនីយដ្ឋានទាំង ៦ សាលសុខដុមរមនា ខ្ចូសលើទឹក និងសកម្មភាពវប្បធម៌' },
       { en: 'Group tour packages, corporate retreat rates and seasonal co-marketing', km: 'កញ្ចប់ទេសចរណ៍ជាក្រុម តម្លៃសម្រាប់ស្ថាប័ន និងការផ្សព្វផ្សាយរួមគ្នា' },
     ],
@@ -213,7 +213,7 @@ export const partnershipSectors = [
       km: 'ស្វែងយល់ពីឱកាសវិនិយោគយុទ្ធសាស្ត្រលើអង្គភាពអាជីវកម្មទាំង ៥ របស់ក្រុមអាជីវកម្មកោះស្លាកែត។',
     },
     details: [
-      { en: 'Integrated five-unit ecosystem anchored by 100,000 m² flagship destination', km: 'ប្រព័ន្ធអង្គភាពអាជីវកម្មទាំង ៥ ដែលមានគោលដៅធំទំហំ ១០០,០០០ ម៉ែត្រការ៉េ' },
+      { en: 'Integrated five-unit ecosystem anchored by 100,000 square meters flagship destination', km: 'ប្រព័ន្ធអង្គភាពអាជីវកម្មទាំង ៥ ដែលមានគោលដៅធំទំហំ ១០០,០០០ ម៉ែត្រការ៉េ' },
       { en: 'Clear governance, verified indicators and phased destination expansion', km: 'អភិបាលកិច្ចច្បាស់លាស់ និងផែនការពង្រីកគោលដៅជាដំណាក់កាល' },
       { en: 'Confidential executive briefing and site-visit arrangement on request', km: 'ការណាត់ជួបបង្ហាញព័ត៌មានសម្ងាត់ និងទស្សនកិច្ចទីតាំងផ្ទាល់' },
     ],
@@ -296,7 +296,7 @@ export const impactPillars = [
     slug: 'environment',
     title: { en: 'Environment', km: 'បរិស្ថាន' },
     summary: {
-      en: 'Stewarding 100,000 m² of waterways, lotus ponds, shaded trees and low-rise natural timber architecture.',
+      en: 'Stewarding 100,000 square meters of waterways, lotus ponds, shaded trees and low-rise natural timber architecture.',
       km: 'ថែរក្សាផ្ទៃដីធម្មជាតិ ១០០,០០០ ម៉ែត្រការ៉េ ផ្ទៃទឹក ស្រះឈូក ដើមឈើបៃតង និងស្ថាបត្យកម្មឈើជិតស្និទ្ធធម្មជាតិ។',
     },
     detail: {
@@ -691,7 +691,7 @@ export const aboutContent = {
       year: '2020',
       title: { en: 'Koh Slaket Studios Established', km: 'បង្កើតកោះស្លាកែតស្ទូឌីយោ' },
       detail: {
-        en: 'The creative and 100,000 m² lakeside destination foundation opened in Kien Svay, Kandal.',
+        en: 'The creative and 100,000 square meters lakeside destination foundation opened in Kien Svay, Kandal.',
         km: 'ចាប់ផ្ដើមអភិវឌ្ឍន៍គោលដៅច្នៃប្រឌិត និងធម្មជាតិលើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅស្រុកកៀនស្វាយ ខេត្តកណ្តាល។',
       },
     },

@@ -34,7 +34,7 @@ export const businessUnits = [
       km: 'រួមបញ្ចូលវប្បធម៌ ធម្មជាតិ និងបទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែប។',
     },
     benefitSummary: {
-      en: 'Hospitality, tourism, destination dining, weddings, MICE, leisure and accommodation on 100,000 m² in Kien Svay, Kandal.',
+      en: 'Hospitality, tourism, destination dining, weddings, MICE, leisure and accommodation on 100,000 square meters in Kien Svay, Kandal.',
       km: 'បដិសណ្ឋារកិច្ច ទេសចរណ៍ ភោជនីយដ្ឋាន ពិធីមង្គលការ MICE ការកម្សាន្ត និងការស្នាក់នៅលើផ្ទៃដីប្រមាណ ១០០,០០០ ម៉ែត្រការ៉េ នៅស្រុកកៀនស្វាយ។',
     },
     ctaLabel: {
@@ -155,7 +155,7 @@ export const businessUnits = [
       },
     ],
     proof: [
-      { value: '~100,000 m²', label: { en: 'Lakeside nature & cultural grounds in Kien Svay', km: 'ផ្ទៃដីធម្មជាតិ និងវប្បធម៌នៅកៀនស្វាយ' } },
+      { value: '~100,000 square meters', label: { en: 'Lakeside nature & cultural grounds in Kien Svay', km: 'ផ្ទៃដីធម្មជាតិ និងវប្បធម៌នៅកៀនស្វាយ' } },
       { value: '6', label: { en: 'Distinct culinary outlets across the resort', km: 'ភោជនីយដ្ឋាន និងកាហ្វេទាំង ៦' } },
       { value: '~20 min', label: { en: 'Approximate travel time from Phnom Penh', km: 'ចម្ងាយប្រមាណ ២០ នាទីពីភ្នំពេញ' } },
       { value: '2020', label: { en: 'Destination foundation established', km: 'ឆ្នាំចាប់ផ្ដើមអភិវឌ្ឍន៍គោលដៅ' } },

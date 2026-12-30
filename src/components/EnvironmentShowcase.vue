@@ -48,7 +48,7 @@ function openPhoto(idx) {
           {{
             isKhmer
               ? 'ថែរក្សាផ្ទៃដីធម្មជាតិ ១០០,០០០ ម៉ែត្រការ៉េ ផ្ទៃទឹក ស្រះឈូក ដើមឈើបៃតង និងស្ថាបត្យកម្មឈើជិតស្និទ្ធធម្មជាតិ។'
-              : 'Stewarding 100,000 m² of waterways, lotus ponds, shaded trees and low-rise natural timber architecture.'
+              : 'Stewarding 100,000 square meters of waterways, lotus ponds, shaded trees and low-rise natural timber architecture.'
           }}
         </p>
         <p class="env-body">
