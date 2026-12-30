@@ -61,7 +61,7 @@ function tick() {
 }
 
 function onScroll() {
-  if (reducedMotion) return
+  if (reducedMotion || window.innerWidth <= 768) return
   targetY = window.scrollY || window.pageYOffset || 0
   if (rafId === null) {
     rafId = window.requestAnimationFrame(tick)
@@ -81,7 +81,7 @@ onMounted(() => {
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   targetY = window.scrollY || window.pageYOffset || 0
   currentY = targetY
-  if (!reducedMotion) {
+  if (!reducedMotion && window.innerWidth > 768) {
     applyTransforms(currentY)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
@@ -305,6 +305,23 @@ onBeforeUnmount(() => {
   }
   100% {
     transform: translate3d(38px, -24px, 0) scaleY(1.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .ks-ambient-glow {
+    filter: none;
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .ks-bg-layer,
+  .ks-glow-parallax,
+  .ks-float-facets,
+  .ks-float-wave-primary,
+  .ks-float-wave-secondary {
+    animation: none !important;
+    will-change: auto;
   }
 }
 

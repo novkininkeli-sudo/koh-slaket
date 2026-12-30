@@ -706,10 +706,8 @@ html[lang='km'] .ev-pager-dir {
   font-weight: 600;
   color: #481d29;
   line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow: visible;
+  overflow-wrap: break-word;
 }
 
 html[lang='km'] .ev-pager-title {

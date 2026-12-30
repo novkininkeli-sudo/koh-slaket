@@ -8,17 +8,22 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 export function useScrollReveal(rootRef, options = {}) {
   const {
     watchSource = null,
-    threshold = 0.14,
-    rootMargin = '0px 0px -48px 0px',
+    threshold = 0.01,
+    rootMargin = '0px 0px 40px 0px',
     repeat = false,
   } = options
 
   const revealReady = ref(false)
   let observer = null
+  let fallbackTimer = null
 
   function disconnect() {
     observer?.disconnect()
     observer = null
+    if (fallbackTimer !== null) {
+      window.clearTimeout(fallbackTimer)
+      fallbackTimer = null
+    }
   }
 
   function bind() {
@@ -60,10 +65,30 @@ export function useScrollReveal(rootRef, options = {}) {
       { threshold, rootMargin },
     )
 
+    const viewportH = window.innerHeight || 800
     targets.forEach((el) => {
-      el.classList.remove('is-visible')
-      observer.observe(el)
+      const rect = el.getBoundingClientRect()
+      if (rect.top < viewportH + 40 && rect.bottom > -40) {
+        el.classList.add('is-visible')
+      } else {
+        el.classList.remove('is-visible')
+        observer.observe(el)
+      }
     })
+
+    // Safety fallback for mobile WebViews where IntersectionObserver can miss tall blocks
+    if (!repeat) {
+      fallbackTimer = window.setTimeout(() => {
+        const vh = window.innerHeight || 800
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect()
+          if (rect.top < vh + 120) {
+            el.classList.add('is-visible')
+            observer?.unobserve(el)
+          }
+        })
+      }, 900)
+    }
   }
 
   onMounted(() => {

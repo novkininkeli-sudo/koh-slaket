@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
 import { davitraMediaAssets, recordingStudioPhotos } from '@/data/cms/davitraMediaContent'
 import { useSiteLocale } from '@/composables/useSiteLocale'
@@ -17,6 +17,8 @@ const props = defineProps({
 })
 
 const { isKhmer, t, lp } = useSiteLocale()
+const route = useRoute()
+const isDavitraMediaView = computed(() => route.query.brand === 'davitra-media')
 const pageRoot = ref(null)
 const { revealReady } = useScrollReveal(pageRoot)
 
@@ -187,7 +189,15 @@ function openStudioPhoto(idx) {
         </div>
 
         <span class="cin-hero-kicker">
-          {{ isKhmer ? 'ដាវីត្រា មេឌា · កោះស្លាកែតស្ទូឌីយោ' : 'DAVITRA MEDIA · KOH SLAKET STUDIOS' }}
+          {{
+            isDavitraMediaView
+              ? isKhmer
+                ? 'ដាវីត្រា ចម្រៀង'
+                : 'DAVITRA MEDIA'
+              : isKhmer
+                ? 'កោះស្លាកែតស្ទូឌីយោ'
+                : 'KOH SLAKET STUDIOS'
+          }}
         </span>
 
         <h1 class="cin-hero-title">{{ t(unit.name) }}</h1>

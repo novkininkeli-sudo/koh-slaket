@@ -149,7 +149,6 @@ watchEffect(() => {
     <section class="section bg-white unit-ext-section">
       <div class="container unit-ext-box">
         <img v-if="unit.logo" :src="unit.logo" :alt="t(unit.name)" class="u-inline-logo" />
-        <span class="u-center-eyebrow">{{ t(globalSettings.brand.name) }}</span>
         <h1>{{ t(unit.name) }}</h1>
         <p class="unit-ext-url">{{ unit.externalUrl }}</p>
         <a
@@ -793,6 +792,7 @@ watchEffect(() => {
   text-align: center;
   max-width: 780px;
   margin: 0 auto 64px;
+  overflow: visible;
 }
 
 .u-inline-logo {
@@ -840,9 +840,14 @@ html[lang='km'] .u-ov-head .u-sec-title {
 }
 
 .u-ov-subtitle {
+  display: block;
   font-size: clamp(1rem, 1.7vw, 1.14rem);
   font-weight: 700;
+  line-height: 1.58;
   color: #8f6823;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
 }
 
 html[lang='km'] .u-ov-subtitle {
@@ -1511,9 +1516,11 @@ html[lang='km'] .rel-body p {
 
   .u-center-eyebrow {
     gap: 0;
-    font-size: clamp(0.64rem, 2.9vw, 0.74rem);
+    font-size: clamp(0.66rem, 2.9vw, 0.74rem);
     letter-spacing: 0.08em;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.5;
+    text-wrap: balance;
   }
 
   .u-center-eyebrow::before,
@@ -1566,7 +1573,7 @@ html[lang='km'] .rel-body p {
   }
 
   .proof-item.is-long-val strong {
-    font-size: clamp(1.22rem, 5.4vw, 1.65rem);
+    font-size: clamp(1.06rem, 5.1vw, 1.65rem);
     white-space: nowrap;
   }
 

@@ -20,7 +20,7 @@ const activeOutletTab = ref('menu')
 
 const OUTLET_TAB_META = {
   'lotus-pond': {
-    menu: { en: 'Food Menu (47)', km: 'ម៉ឺនុយមុខម្ហូប (៤៧)' },
+    menu: { en: 'Food Menu (9)', km: 'ម៉ឺនុយមុខម្ហូប (៩)' },
     ambience: { en: 'Ambience (5)', km: 'បរិយាកាស (៥)' },
   },
   'the-shore-cafe': {
@@ -78,11 +78,20 @@ watchEffect(() => {
         />
         <div class="outlet-hero-scrim"></div>
       </div>
-      <div class="container outlet-hero-inner">
+      <div class="container outlet-hero-inner" :class="{ 'has-outlet-logo': Boolean(outlet.logo) }">
         <RouterLink :to="lp('/experiences/dining')" class="outlet-back-link">
           ← {{ isKhmer ? 'ត្រឡប់ទៅភោជនីយដ្ឋានទាំង ៦' : 'Back to All Dining Outlets' }}
         </RouterLink>
-        <h1>{{ t(outlet.name) }}</h1>
+
+        <div
+          v-if="outlet.logo"
+          class="outlet-hero-logo-plaque"
+          :class="[`is-${outlet.logoTone || 'ivory'}`, `is-${outlet.logoShape || 'wide'}`]"
+        >
+          <img :src="outlet.logo" :alt="t(outlet.name)" class="outlet-hero-logo-img" />
+        </div>
+
+        <h1 class="outlet-hero-title">{{ t(outlet.name) }}</h1>
         <p v-if="outlet.cuisine" class="outlet-hero-sub">{{ t(outlet.cuisine) }}</p>
       </div>
     </section>
@@ -179,6 +188,108 @@ watchEffect(() => {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
+.outlet-hero-inner.has-outlet-logo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'back logo'
+    'title logo'
+    'sub logo';
+  column-gap: clamp(20px, 3.2vw, 44px);
+  align-items: start;
+}
+
+.outlet-hero-inner.has-outlet-logo .outlet-back-link {
+  grid-area: back;
+  justify-self: start;
+}
+
+.outlet-hero-inner.has-outlet-logo .outlet-hero-title {
+  grid-area: title;
+}
+
+.outlet-hero-inner.has-outlet-logo .outlet-hero-sub {
+  grid-area: sub;
+}
+
+.outlet-hero-logo-plaque {
+  grid-area: logo;
+  justify-self: end;
+  align-self: start;
+  margin-top: -14px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-shadow: none;
+}
+
+.outlet-hero-logo-plaque.is-ivory {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 252, 245, 0.96) 0%,
+    rgba(246, 237, 220, 0.93) 100%
+  );
+  border: 1.5px solid rgba(232, 202, 137, 0.9);
+  box-shadow:
+    0 16px 36px rgba(12, 4, 8, 0.48),
+    0 0 0 4px rgba(232, 202, 137, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.outlet-hero-logo-plaque.is-burgundy {
+  background: linear-gradient(
+    155deg,
+    rgba(62, 22, 34, 0.92) 0%,
+    rgba(36, 12, 20, 0.95) 100%
+  );
+  border: 1.5px solid rgba(232, 202, 137, 0.84);
+  box-shadow:
+    0 16px 36px rgba(10, 3, 6, 0.58),
+    0 0 0 4px rgba(232, 202, 137, 0.16),
+    inset 0 1px 0 rgba(255, 235, 190, 0.18);
+}
+
+.outlet-hero-logo-plaque.is-square {
+  width: clamp(128px, 14vw, 174px);
+  padding: 12px 15px;
+}
+
+.outlet-hero-logo-plaque.is-wide {
+  width: clamp(188px, 22vw, 272px);
+  padding: 13px 20px;
+}
+
+.outlet-hero-logo-plaque.is-circle {
+  width: clamp(134px, 15vw, 184px);
+  height: clamp(134px, 15vw, 184px);
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  box-shadow:
+    0 16px 38px rgba(10, 3, 6, 0.56),
+    0 0 0 5px rgba(232, 202, 137, 0.2),
+    0 0 26px rgba(226, 190, 118, 0.26);
+}
+
+.outlet-hero-logo-plaque.is-circle .outlet-hero-logo-img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.outlet-hero-logo-img {
+  width: 100%;
+  height: auto;
+  max-height: 142px;
+  object-fit: contain;
+  display: block;
+}
+
 .outlet-back-link {
   display: inline-flex;
   align-items: center;
@@ -233,6 +344,85 @@ watchEffect(() => {
   .outlet-back-link {
     font-size: 0.8rem;
     color: #f3d697;
+  }
+
+  .outlet-hero-logo-plaque {
+    margin-top: -8px;
+    border-radius: 13px;
+  }
+
+  .outlet-hero-logo-plaque.is-square {
+    width: clamp(96px, 16vw, 126px);
+    padding: 9px 11px;
+  }
+
+  .outlet-hero-logo-plaque.is-wide {
+    width: clamp(142px, 26vw, 188px);
+    padding: 10px 14px;
+  }
+
+  .outlet-hero-logo-plaque.is-circle {
+    width: clamp(102px, 17vw, 134px);
+    height: clamp(102px, 17vw, 134px);
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 640px) {
+  .outlet-hero-banner {
+    min-height: clamp(240px, 38svh, 320px);
+    padding: 34px 0 28px;
+  }
+
+  .outlet-hero-inner.has-outlet-logo {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'back logo'
+      'title title'
+      'sub sub';
+    column-gap: 12px;
+    row-gap: 6px;
+  }
+
+  .outlet-hero-inner.has-outlet-logo .outlet-back-link {
+    align-self: start;
+    margin-top: 2px;
+    margin-bottom: 0;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .outlet-hero-logo-plaque {
+    margin-top: -6px;
+    border-radius: 12px;
+    box-shadow:
+      0 10px 24px rgba(10, 3, 6, 0.5),
+      0 0 0 3px rgba(232, 202, 137, 0.16);
+  }
+
+  .outlet-hero-logo-plaque.is-square {
+    width: clamp(82px, 23vw, 102px);
+    padding: 7px 9px;
+  }
+
+  .outlet-hero-logo-plaque.is-wide {
+    width: clamp(122px, 35vw, 152px);
+    padding: 8px 11px;
+  }
+
+  .outlet-hero-logo-plaque.is-circle {
+    width: clamp(86px, 24vw, 108px);
+    height: clamp(86px, 24vw, 108px);
+    border-radius: 50%;
+    box-shadow:
+      0 10px 24px rgba(10, 3, 6, 0.52),
+      0 0 0 3px rgba(232, 202, 137, 0.2);
+  }
+
+  .outlet-hero-inner.has-outlet-logo .outlet-hero-title {
+    margin-top: 8px;
+    margin-bottom: 2px;
   }
 }
 </style>

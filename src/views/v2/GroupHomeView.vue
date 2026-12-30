@@ -1564,14 +1564,13 @@ html[lang='km'] .unit-split-desc {
   transition:
     opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-ready .story-header[data-reveal].is-visible,
 .reveal-ready .story-actions[data-reveal].is-visible,
 .reveal-ready .units-head[data-reveal].is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: none;
 }
 
 .reveal-ready .story-columns[data-reveal] .story-col {
@@ -1580,7 +1579,6 @@ html[lang='km'] .unit-split-desc {
   transition:
     opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-ready .story-columns[data-reveal] .story-col:nth-child(2) {
@@ -1589,7 +1587,7 @@ html[lang='km'] .unit-split-desc {
 
 .reveal-ready .story-columns[data-reveal].is-visible .story-col {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: none;
 }
 
 .reveal-ready .units-head[data-reveal] .units-head-divider {
@@ -1610,7 +1608,6 @@ html[lang='km'] .unit-split-desc {
   transition:
     opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-ready .unit-split[data-reveal]:not(.is-visible) .unit-split-content {
@@ -1630,7 +1627,6 @@ html[lang='km'] .unit-split-desc {
   transition:
     opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
     transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
-  will-change: opacity, transform;
 }
 
 .reveal-ready .unit-split[data-reveal]:not(.is-visible) .unit-split-media {

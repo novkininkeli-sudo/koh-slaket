@@ -474,10 +474,8 @@ html[lang='km'] .ec-row-title {
   font-size: 0.92rem;
   color: #52464c;
   line-height: 1.82;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow: visible;
+  overflow-wrap: break-word;
 }
 
 html[lang='km'] .ec-row-excerpt {

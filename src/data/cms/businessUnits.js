@@ -590,8 +590,8 @@ export const businessUnits = [
       km: 'ដាវីត្រា មេឌា និងកោះស្លាកែតស្ទូឌីយោ',
     },
     shortName: {
-      en: 'Media & Entertainment',
-      km: 'ប្រព័ន្ធផ្សព្វផ្សាយ និងកម្សាន្ត',
+      en: 'Film & Entertainment',
+      km: 'ភាពយន្ត និងកម្សាន្ត',
     },
     descriptor: {
       en: 'Film, music, cultural storytelling, content and production services.',

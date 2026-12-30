@@ -4,7 +4,7 @@ import realShoreCafeAlt2 from '@/assets/images/Food & Beverage/1.The Shore Cafe 
 import realLotusPondCover from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_4563.webp'
 import realLotusPondAerial from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/5.webp'
 import realLotusPondDinner from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_0031.webp'
-import realLertekCover from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/Poster-1.webp'
+import realLertekCover from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/Poster-7.webp'
 import realLertekBrochure from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/front-and-back-page.webp'
 import realLertekMenu from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/inside-page.webp'
 import realLertekSpecial from '@/assets/images/Food & Beverage/3. LERTEK  (done)/LERTEK/LerTekchristmas01.webp'
@@ -15,6 +15,11 @@ import realKampingLerCover from '@/assets/images/Food & Beverage/5. Kompingpouy 
 import realKampingLerDining from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/4.webp'
 import realKampingKromCover from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/1.webp'
 import realKampingKromAerial from '@/assets/images/Food & Beverage/6. Kompingpouy Krom (done)/Kamping Pouy/3.webp'
+import logoTheShoreCafe from '@/assets/images/dining-logos/the-shore-cafe.webp'
+import logoLertek from '@/assets/images/dining-logos/lertek.webp'
+import logoBokLeak from '@/assets/images/dining-logos/bok-leak.webp'
+import logoKampingPouy from '@/assets/images/dining-logos/kamping-pouy.webp'
+import logoLotusPond from '@/assets/images/dining-logos/lotus-pond.webp'
 import realMiceHero from '@/assets/images/mice/mice-hero.webp'
 import realHarmonyHall from '@/assets/images/mice/harmony-hall.webp'
 import { realExperienceCovers } from './resortExperiencesMedia'
@@ -42,6 +47,9 @@ export const diningOutlets = [
   {
     slug: 'the-shore-cafe',
     order: '01',
+    logo: logoTheShoreCafe,
+    logoTone: 'ivory',
+    logoShape: 'square',
     name: { en: 'The Shore Café', km: 'The Shore Café' },
     concept: {
       en: 'Waterfront Café & Fast-Casual Dining — freshly brewed coffee, pastries and fast-casual plates beside the water.',
@@ -79,6 +87,9 @@ export const diningOutlets = [
   {
     slug: 'lotus-pond',
     order: '02',
+    logo: logoLotusPond,
+    logoTone: 'circle',
+    logoShape: 'circle',
     name: { en: 'Lotus Pond Wellness Restaurant', km: 'ភោជនីយដ្ឋានស្រះឈូក (Lotus Pond Wellness Restaurant)' },
     concept: {
       en: 'Wellness Dining — nourishing Khmer wellness cuisine overlooking the tranquil lotus pond.',
@@ -116,6 +127,9 @@ export const diningOutlets = [
   {
     slug: 'lertek',
     order: '03',
+    logo: logoLertek,
+    logoTone: 'ivory',
+    logoShape: 'wide',
     name: { en: 'LERTEK Restaurant — Overwater Restaurant', km: 'ភោជនីយដ្ឋានលើទឹក (LERTEK)' },
     concept: {
       en: 'Overwater Restaurant · À la Carte Dining — select handcrafted dishes above the calm lake waters.',
@@ -130,7 +144,7 @@ export const diningOutlets = [
     location: { en: 'Over-water Deck, Koh Slaket Lifestyle Resort, Kien Svay', km: 'រានហាលលើផ្ទៃទឹក រមណីយដ្ឋាន កោះស្លាកែត' },
     reservationMethod: { en: 'Online reservation enquiry or telephone', km: 'កក់តាមទម្រង់គេហទំព័រ ឬទូរស័ព្ទ' },
     image: realLertekCover,
-    imagePosition: 'center 62%',
+    imagePosition: 'center 58%',
     description: {
       en: 'Poised directly above open lake waters, LERTEK invites guests to enjoy panoramic golden-hour views, grilled platters and botanical refreshments with family and friends.',
       km: 'សាងសង់ឡើងលើផ្ទៃទឹកផ្ទាល់ LERTEK ផ្តល់ជូនទេសភាពថ្ងៃលិចដ៏ស្រស់ស្អាត អាហារអាំង និងភេសជ្ជៈធម្មជាតិសម្រាប់ការជួបជុំ។',
@@ -153,6 +167,9 @@ export const diningOutlets = [
   {
     slug: 'bok-leak',
     order: '04',
+    logo: logoBokLeak,
+    logoTone: 'burgundy',
+    logoShape: 'wide',
     name: { en: 'Bok Leak', km: 'បុកល័ក្ត (Bok Leak)' },
     concept: {
       en: 'Live-Cooking Food Court — vibrant pounded salads, traditional snacks and local favourites prepared fresh on the spot.',
@@ -190,6 +207,9 @@ export const diningOutlets = [
   {
     slug: 'kamping-pouy-ler',
     order: '05',
+    logo: logoKampingPouy,
+    logoTone: 'burgundy',
+    logoShape: 'wide',
     name: { en: 'Kamping Pouy LER', km: 'កំពីងពួយលើ (Kamping Pouy LER)' },
     concept: {
       en: 'Cambodian Family-Style Table Dining — authentic regional Khmer dishes served around welcoming family tables.',
@@ -226,6 +246,9 @@ export const diningOutlets = [
   {
     slug: 'kamping-pouy-krom',
     order: '06',
+    logo: logoKampingPouy,
+    logoTone: 'burgundy',
+    logoShape: 'wide',
     name: { en: 'Kamping Pouy KROM', km: 'កំពីងពួយក្រោម (Kamping Pouy KROM)' },
     concept: {
       en: 'Cambodian Family-Style Floating-Hut Dining — relaxed family dining inside shaded overwater floating huts.',
