@@ -29,6 +29,8 @@ import maxsClubDir03 from '@/assets/images/maxs-club-directory/03.webp'
 import playHouseDir01 from '@/assets/images/play-house-directory/01.webp'
 import playHouseDir02 from '@/assets/images/play-house-directory/02.webp'
 import playHouseDir03 from '@/assets/images/play-house-directory/03.webp'
+import playHouseDir04 from '@/assets/images/play-house-directory/04.webp'
+import playHouseDir05 from '@/assets/images/play-house-directory/05.webp'
 import pcRestDir01 from '@/assets/images/pc-restaurant-directory/01.webp'
 import pcRestDir02 from '@/assets/images/pc-restaurant-directory/02.webp'
 import pcRestDir03 from '@/assets/images/pc-restaurant-directory/03.webp'
@@ -61,6 +63,17 @@ import lvengChanDir02 from '@/assets/images/lveng-chan-directory/02.webp'
 import lvengChanDir03 from '@/assets/images/lveng-chan-directory/03.webp'
 import bridalStudioDir01 from '@/assets/images/bridal-studio-directory/01.webp'
 import bridalStudioDir02 from '@/assets/images/bridal-studio-directory/02.webp'
+import samAngKesaDir01 from '@/assets/images/sam-ang-kesa-directory/01.webp'
+import samAngKesaDir02 from '@/assets/images/sam-ang-kesa-directory/02.webp'
+import groomsHouseDir01 from '@/assets/images/grooms-house-directory/01.webp'
+import groomsHouseDir02 from '@/assets/images/grooms-house-directory/02.webp'
+import heritageGatewayDir01 from '@/assets/images/heritage-gateway-directory/01.webp'
+import heritageGatewayDir02 from '@/assets/images/heritage-gateway-directory/02.webp'
+import heritageGatewayDir03 from '@/assets/images/heritage-gateway-directory/03.webp'
+import champaPringDir01 from '@/assets/images/champa-pring-bridge-directory/01.webp'
+import champaPringDir02 from '@/assets/images/champa-pring-bridge-directory/02.webp'
+import heritagePostsDir01 from '@/assets/images/heritage-posts-directory/01.webp'
+import heritagePostsDir02 from '@/assets/images/heritage-posts-directory/02.webp'
 import realMiceHero from '@/assets/images/mice/mice-hero.webp'
 import realHarmonyHall from '@/assets/images/mice/harmony-hall.webp'
 import { realExperienceCovers, retailsCategories } from './resortExperiencesMedia'
@@ -563,9 +576,26 @@ export const lifestyleResortVenueDirectory = [
       },
       {
         src: playHouseDir03,
+        pos: 'center 35%',
         caption: {
-          en: 'Friendly archery challenges for families, friends and groups',
-          km: 'ការប្រកួតបាញ់ព្រួញកម្សាន្តសម្រាប់គ្រួសារ មិត្តភក្តិ និងក្រុមការងារ',
+          en: 'Youth enjoying foosball, Jenga and darts inside Play House',
+          km: 'យុវជនរីករាយនឹងការលេងបាល់ទាត់តុ ហ្គេម Jenga និងព្រួញគប់ក្នុងផ្ទះកម្សាន្ត',
+        },
+      },
+      {
+        src: playHouseDir04,
+        pos: 'center 42%',
+        caption: {
+          en: 'Indoor cornhole toss, archery mural and table games zone at Play House',
+          km: 'ទីធ្លាលេងហ្គេមកម្សាន្ត បោះបាវខ្សាច់ និងផ្ទាំងគំនូរបាញ់ព្រួញក្នុងផ្ទះកម្សាន្ត',
+        },
+      },
+      {
+        src: playHouseDir05,
+        pos: 'center 40%',
+        caption: {
+          en: 'Vibrant youth recreation hall featuring billiards, chess and group games',
+          km: 'សាលកម្សាន្តយុវវ័យដ៏រស់រវើក មានតុប៊ីយ៉ា អុក និងហ្គេមជួបជុំមិត្តភក្តិ',
         },
       },
     ],
@@ -844,6 +874,32 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Khmer Architectural Landmark', km: 'ស្ថាបត្យកម្មបុរាណខ្មែរ' },
     note: { en: 'Iconic traditional Khmer architectural gateway welcoming guests into Koh Slaket’s heritage grounds.', km: 'ខ្លោងទ្វារស្ថាបត្យកម្មបុរាណខ្មែរដ៏ប្រណីត ដែលស្វាគមន៍ភ្ញៀវចូលមកកាន់ទឹកដីកោះស្លាកែត។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: heritageGatewayDir01,
+        pos: 'center 52%',
+        caption: {
+          en: 'Symmetrical Khmer Heritage Gateway framed by laterite walls, carved stone lintel and guardian lions',
+          km: 'ខ្លោងទ្វារស្ថាបត្យកម្មបុរាណខ្មែរ លម្អដោយក្បាច់ចម្លាក់ផ្ដែរ ជញ្ជាំងថ្មបាយក្រៀម និងរូបសិង្ហ',
+        },
+      },
+      {
+        src: heritageGatewayDir02,
+        pos: '46% 42%',
+        caption: {
+          en: 'Graceful stroll in traditional Cambodian silk attire passing through the Khmer Heritage Gateway',
+          km: 'សម្រស់សម្លៀកបំពាក់ប្រពៃណីខ្មែរដើរឆ្លងកាត់ខ្លោងទ្វារបុរាណដ៏ល្អផូរផង់',
+        },
+      },
+      {
+        src: heritageGatewayDir03,
+        pos: 'center 42%',
+        caption: {
+          en: 'Respected Khmer elders with traditional parasols and betel trays before the carved stone archway',
+          km: 'ចាស់ព្រឹទ្ធាចារ្យក្នុងឈុតប្រពៃណីខ្មែរកាន់ឆ័ត្រ និងប្រអប់ស្លានៅមុខខ្លោងទ្វារបុរាណ',
+        },
+      },
+    ],
   },
   {
     id: 'twin-columns-heritage-walk',
@@ -890,6 +946,24 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Heritage Landscape Feature', km: 'ទេសភាពបេតិកភណ្ឌជុំវិញស្រះឈូក' },
     note: { en: 'Carved ancient-style heritage posts framing the tranquil waters and pathways around the Lotus Pond.', km: 'បង្គោលបុរាណរចនាយ៉ាងប្រណីតតម្រៀបជុំវិញស្រះឈូក បង្កើនសោភ័ណភាពធម្មជាតិ និងវប្បធម៌។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: heritagePostsDir01,
+        pos: 'center 52%',
+        caption: {
+          en: 'Carved lotus-finial Ancient Heritage Posts bordering the sunlit walkway beside the blooming Lotus Pond',
+          km: 'បង្គោលបុរាណក្បាច់ផ្កាឈូកតម្រៀបយ៉ាងស្អាតតាមដងផ្លូវដើរមាត់ស្រះឈូក',
+        },
+      },
+      {
+        src: heritagePostsDir02,
+        pos: 'center 62%',
+        caption: {
+          en: 'Traditional Khmer silk portrait along the intricately carved heritage posts and garden vines',
+          km: 'រូបភាពឈុតប្រពៃណីខ្មែរដ៏ប្រណីតអមដោយបង្គោលបុរាណ និងសួនផ្កាបៃតង',
+        },
+      },
+    ],
   },
   {
     id: 'champa-pring-bridge',
@@ -900,6 +974,24 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'The Rainbow Heritage Walk', km: 'ស្ពានបេតិកភណ្ឌឥន្ទធនូ' },
     note: { en: 'The Rainbow Heritage Walk gracefully linking the wellness bungalows, Twin Columns Heritage Walk and Bok Leak.', km: 'ស្ពានចំប៉ាព្រីងដ៏ស្រស់ស្អាត ដែលតភ្ជាប់តំបន់ bungalow សសរភ្លោះ និងទីលានបុកល័ក្ត។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: champaPringDir01,
+        pos: 'center 62%',
+        caption: {
+          en: 'Orchid-adorned arched wooden Champa Pring Bridge spanning the tranquil pine-bordered waterway',
+          km: 'ស្ពានឈើកោងចំប៉ាព្រីង លម្អដោយផ្កាអ័រគីដេចម្រុះពណ៌ឆ្លងកាត់ផ្ទៃទឹកដ៏ស្ងប់ស្ងាត់',
+        },
+      },
+      {
+        src: champaPringDir02,
+        pos: 'center 58%',
+        caption: {
+          en: 'Guests crossing Champa Pring Bridge beside LERTEK overwater restaurant and lush greenery',
+          km: 'ភ្ញៀវទេសចរដើរឆ្លងកាត់ស្ពានចំប៉ាព្រីងក្បែរភោជនីយដ្ឋានលើទឹក LERTEK និងធម្មជាតិបៃតង',
+        },
+      },
+    ],
   },
   {
     id: 'lotus-pond-landmark',
@@ -1070,6 +1162,24 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Traditional Khmer Wedding Preparation', km: 'រៀបចំពិធីមង្គលការប្រពៃណីខ្មែរ' },
     note: { en: 'Dedicated traditional Khmer wedding preparation house for the groom and procession, nestled in the Wellness zone.', km: 'ផ្ទះកូនកំលោះសម្រាប់រៀបចំក្បួនហែជំនូន និងពិធីមង្គលការប្រពៃណីខ្មែរ ស្ថិតក្នុងតំបន់សុខុមាលភាព។' },
     to: '/weddings-events',
+    photos: [
+      {
+        src: groomsHouseDir01,
+        pos: '38% 45%',
+        caption: {
+          en: 'Ceremonial groom’s wooden boat procession departing from lakeside Groom’s House at golden hour',
+          km: 'ក្បួនទូកកូនកំលោះចេញដំណើរពីផ្ទះកូនកំលោះមាត់ទឹកក្រោមពន្លឺថ្ងៃដ៏ស្រស់ស្អាត',
+        },
+      },
+      {
+        src: groomsHouseDir02,
+        pos: '26% 45%',
+        caption: {
+          en: 'Aerial view of traditional timber Groom’s House and private lakeside boat pier',
+          km: 'ទិដ្ឋភាពពីលើអាកាសនៃផ្ទះឈើកូនកំលោះ និងកំពង់ផែទូកឯកជនមាត់បឹង',
+        },
+      },
+    ],
   },
   {
     id: 'bridal-studio',
@@ -1108,6 +1218,24 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Traditional Khmer Wedding Hair Ceremony', km: 'ពិធីកាត់សក់ប្រពៃណីខ្មែរ' },
     note: { en: 'Graceful ceremonial pavilion designed specifically for Cambodia’s joyous traditional wedding hair-cutting ceremony.', km: 'រោងសម្អាងកេសាប្រពៃណីខ្មែរ រចនាឡើងយ៉ាងស្រស់ស្អាតសម្រាប់ពិធីកាត់សក់បង្កក់សិរី។' },
     to: '/weddings-events',
+    photos: [
+      {
+        src: samAngKesaDir01,
+        pos: 'center 42%',
+        caption: {
+          en: 'Traditional Khmer wedding hair-cutting ceremony inside greenery-draped Sam Ang Kesa Pavilion',
+          km: 'ពិធីសម្អាងកេសា និងកាត់សក់បង្កក់សិរីប្រពៃណីខ្មែរក្នុងរោងសម្អាងកេសាដ៏ស្រស់ស្អាត',
+        },
+      },
+      {
+        src: samAngKesaDir02,
+        pos: '42% 48%',
+        caption: {
+          en: 'Aerial golden-hour view of lakeside Sam Ang Kesa Pavilion welcoming the ceremonial wedding boat procession',
+          km: 'ទិដ្ឋភាពពីលើអាកាសនៃរោងសម្អាងកេសាមាត់ទឹក ទទួលស្វាគមន៍ក្បួនទូកពិធីមង្គលការ',
+        },
+      },
+    ],
   },
 
   /* F. MICE & EVENTS (2 Venues) */
