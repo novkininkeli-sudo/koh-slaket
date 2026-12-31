@@ -2,8 +2,9 @@
 import { watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
-import { venues } from '@/data/cms/diningAndVenues'
+import { preWeddingCategories } from '@/data/cms/resortExperiencesMedia'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
 
 import heroWeddingImg from '@/assets/images/press/28-nov-2026/06.webp'
 import catWeddingImg from '@/assets/images/press/28-nov-2026/08.webp'
@@ -11,11 +12,6 @@ import catCorporateImg from '@/assets/images/mice/mice-hero.webp'
 import catBirthdayImg from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_0031.webp'
 import catFamilyImg from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/6.webp'
 import catBanquetImg from '@/assets/images/harmony-hall/hall-01.webp'
-
-import diningBuffetImg from '@/assets/images/harmony-hall/hall-04.webp'
-import diningSetMenuImg from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_4563.webp'
-import diningFamilyImg from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/4.webp'
-import diningCustomImg from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_0025.webp'
 
 const { isKhmer, t, lp } = useSiteLocale()
 
@@ -84,57 +80,6 @@ const eventCategories = [
       km: 'សាលពិធីដ៏ធំទូលាយ និងទីធ្លាធម្មជាតិ សម្រាប់ពិធីលៀងសាយភោជន៍ផ្លូវការ ពិធីស្វាគមន៍ស្ថាប័ន និងកម្មវិធីវប្បធម៌។',
     },
     to: '/contact/event',
-  },
-]
-
-const diningOptions = [
-  {
-    id: 'buffet-dining',
-    image: diningBuffetImg,
-    title: {
-      en: 'Buffet Dining',
-      km: 'អាហារប៊ូហ្វេ (Buffet Dining)',
-    },
-    desc: {
-      en: 'Generous multi-station Khmer and international spreads ideal for large receptions, conferences and staff parties.',
-      km: 'ជម្រើសមុខម្ហូបខ្មែរ និងអន្តរជាតិដ៏សម្បូរបែប ស័ក្តិសមបំផុតសម្រាប់ពិធីជប់លៀងធំៗ សន្និសីទ និងកម្មវិធីបុគ្គលិក។',
-    },
-  },
-  {
-    id: 'set-menu-dining',
-    image: diningSetMenuImg,
-    title: {
-      en: 'Set Menu Dining',
-      km: 'អាហារជាឈុត (Set Menu Dining)',
-    },
-    desc: {
-      en: 'Curated multi-course banquet tables served with attentive Khmer hospitality for weddings and formal occasions.',
-      km: 'មុខម្ហូបរៀបចំជាឈុតសម្រាប់តុពិធី ជាមួយសេវាបដិសណ្ឋារកិច្ចដ៏យកចិត្តទុកដាក់ សម្រាប់ពិធីមង្គលការ និងពិធីផ្លូវការ។',
-    },
-  },
-  {
-    id: 'cambodian-family-style',
-    image: diningFamilyImg,
-    title: {
-      en: 'Cambodian Family-Style Dining',
-      km: 'អាហារបែបគ្រួសារខ្មែរ',
-    },
-    desc: {
-      en: 'Authentic shared Khmer dishes prepared fresh from our kitchens, bringing warmth and togetherness to every table.',
-      km: 'មុខម្ហូបខ្មែរប្រពៃណីចម្អិនថ្មីៗសម្រាប់ពិសាជុំគ្នា នាំមកនូវភាពកក់ក្តៅ និងភាពស្និទ្ធស្នាលគ្រប់តុអាហារ។',
-    },
-  },
-  {
-    id: 'customized-menus',
-    image: diningCustomImg,
-    title: {
-      en: 'Customized Menus',
-      km: 'ម៉ឺនុយតាមតម្រូវការពិសេស',
-    },
-    desc: {
-      en: 'Bespoke culinary selections created in collaboration with our chefs to match your theme, dietary needs and budget.',
-      km: 'ការរៀបចំមុខម្ហូបពិសេសសហការជាមួយចុងភៅរបស់យើង ដើម្បីឱ្យស៊ីគ្នានឹងប្រធានបទ របបអាហារ និងថវិការបស់អ្នក។',
-    },
   },
 ]
 
@@ -265,90 +210,18 @@ watchEffect(() => {
       </div>
     </section>
 
-    <!-- 4. DINING & CATERING OPTIONS -->
-    <section class="section we-dining-section">
+    <!-- 4. PRE-WEDDING & COMMERCIAL PHOTOGRAPHY -->
+    <section id="pre-wedding-photography" class="section we-prewedding-section">
       <div class="container">
-        <header class="we-sec-head">
-          <span class="we-section-eyebrow">
-            {{ isKhmer ? 'ជម្រើសម្ហូបអាហារ និងសេវាកម្មបម្រើអាហារ' : 'Dining & Catering Options' }}
-          </span>
-          <h2>
-            {{
-              isKhmer
-                ? 'ការរៀបចំម្ហូបអាហារដ៏បត់បែនសម្រាប់គ្រប់កម្មវិធី'
-                : 'Flexible Culinary Arrangements'
-            }}
-          </h2>
-        </header>
-
-        <div class="we-dining-grid">
-          <article
-            v-for="opt in diningOptions"
-            :key="opt.id"
-            class="we-dining-card"
-          >
-            <div class="we-dining-media">
-              <img :src="opt.image" :alt="t(opt.title)" loading="lazy" decoding="async" />
-            </div>
-            <div class="we-dining-body">
-              <h3>{{ t(opt.title) }}</h3>
-              <p>{{ t(opt.desc) }}</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="we-dining-note">
-          <span class="we-dining-note-dot" aria-hidden="true"></span>
-          <p>
-            {{
-              isKhmer
-                ? 'ម៉ឺនុយអាហាររបស់យើងអាចកែសម្រួលទៅតាមប្រភេទកម្មវិធី ចំណង់ចំណូលចិត្តភ្ញៀវ និងកញ្ចប់ថវិការបស់អ្នក។'
-                : 'Our menus can be tailored to suit each occasion, guest preference and budget.'
-            }}
-          </p>
-        </div>
+        <MediaCategoryGallery
+          :eyebrow="{ en: 'Photography & Heritage Backdrops', km: 'វិចិត្រសាលរូបភាពពិធីមង្គលការ និងពាណិជ្ជកម្ម' }"
+          :title="{ en: 'Pre-Wedding & Commercial Photography', km: 'ការថតរូប Pre-Wedding និងពាណិជ្ជកម្ម' }"
+          :categories="preWeddingCategories"
+        />
       </div>
     </section>
 
-    <!-- 5. DISTINCTIVE RESORT VENUES -->
-    <section v-if="venues.length" class="section we-venues-section">
-      <div class="container">
-        <header class="we-sec-head">
-          <span class="we-section-eyebrow">
-            {{ isKhmer ? 'ទីតាំងរៀបចំកម្មវិធី' : 'Signature Resort Venues' }}
-          </span>
-          <h2>
-            {{
-              isKhmer
-                ? 'ស្វែងយល់ពីសាល និងទីធ្លាប្រារព្ធពិធីរបស់យើង'
-                : 'Explore Our Distinctive Venues'
-            }}
-          </h2>
-        </header>
-
-        <div class="we-venues-grid">
-          <RouterLink
-            v-for="venue in venues"
-            :key="venue.slug"
-            :to="lp(`/venues/${venue.slug}`)"
-            class="we-venue-card"
-          >
-            <div class="we-venue-media">
-              <img :src="venue.image" :alt="t(venue.name)" loading="lazy" decoding="async" />
-            </div>
-            <div class="we-venue-body">
-              <span class="we-venue-cat">{{ t(venue.category) }}</span>
-              <h3>{{ t(venue.name) }}</h3>
-              <span class="we-venue-more">
-                {{ isKhmer ? 'មើលទីតាំង' : 'View Venue' }} →
-              </span>
-            </div>
-          </RouterLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. CALL-TO-ACTION BANNER (ALL 3 REQUIRED CTAs) -->
+    <!-- 7. CALL-TO-ACTION BANNER (ALL 3 REQUIRED CTAs) -->
     <section class="section we-cta-section">
       <div class="container">
         <div class="we-cta-box">
@@ -664,159 +537,11 @@ html[lang='km'] .we-cat-body h3 {
   transform: translateX(2px);
 }
 
-/* DINING & CATERING OPTIONS (4 CARDS) */
-.we-dining-section {
-  background-color: #faf6ee;
-}
-
-.we-dining-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.we-dining-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 16px;
-  overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid #e6dac3;
-  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.06);
-  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
-}
-
-.we-dining-card:hover {
-  transform: translateY(-3px);
-  border-color: #c59b49;
-  box-shadow: 0 18px 38px rgba(72, 29, 41, 0.12);
-}
-
-.we-dining-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background-color: #ede4d3;
-}
-
-.we-dining-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.we-dining-body {
-  padding: 18px 18px 20px;
-  flex: 1;
-}
-
-.we-dining-body h3 {
-  font-size: 1.05rem;
-  color: #481d29;
-  margin: 0 0 8px;
-  line-height: 1.35;
-}
-
-.we-dining-body p {
-  font-size: 0.88rem;
-  color: #52464c;
-  line-height: 1.68;
-  margin: 0;
-}
-
-.we-dining-note {
-  margin-top: 28px;
-  padding: 18px 24px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #ffffff 0%, #f5ebd7 100%);
-  border: 1.5px solid #d9be89;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  text-align: center;
-}
-
-.we-dining-note-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: #a67c35;
-  flex-shrink: 0;
-}
-
-.we-dining-note p {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: #481d29;
-  line-height: 1.65;
-}
-
-/* VENUES STRIP */
-.we-venues-section {
-  background-color: #ffffff;
-}
-
-.we-venues-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.we-venue-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 16px;
-  overflow: hidden;
-  background-color: #faf6ee;
-  border: 1px solid #e6dac3;
-  text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.we-venue-card:hover {
-  transform: translateY(-4px);
-  border-color: #c59b49;
-  box-shadow: 0 18px 40px rgba(72, 29, 41, 0.12);
-}
-
-.we-venue-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.we-venue-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.we-venue-body {
-  padding: 18px 20px 20px;
-}
-
-.we-venue-cat {
-  display: block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #8a6424;
-  margin-bottom: 4px;
-}
-
-.we-venue-body h3 {
-  font-size: 1.12rem;
-  color: #481d29;
-  margin: 0 0 8px;
-}
-
-.we-venue-more {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #481d29;
+/* PRE-WEDDING & COMMERCIAL PHOTOGRAPHY */
+.we-prewedding-section {
+  background-color: #f6efe2;
+  border-top: 1px solid rgba(166, 124, 53, 0.2);
+  border-bottom: 1px solid rgba(166, 124, 53, 0.2);
 }
 
 /* CTA BANNER */
@@ -881,16 +606,6 @@ html[lang='km'] .we-cta-box h2 {
 }
 
 /* RESPONSIVE */
-@media (max-width: 1024px) {
-  .we-dining-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .we-venues-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 768px) {
   .we-cat-grid {
     grid-template-columns: 1fr;
@@ -903,20 +618,9 @@ html[lang='km'] .we-cta-box h2 {
     grid-column: span 1;
   }
 
-  .we-dining-grid,
-  .we-venues-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
   .we-section-eyebrow::before,
   .we-section-eyebrow::after {
     display: none;
-  }
-
-  .we-dining-note {
-    flex-direction: column;
-    padding: 16px 18px;
   }
 
   .we-hero-actions .btn,

@@ -94,7 +94,7 @@ export const businessUnits = [
           en: 'Traditional Khmer weddings, micro weddings, pre-wedding shoots and marriage-support value paired with KouPrenGPret.',
           km: 'ពិធីមង្គលការប្រពៃណីខ្មែរ ពិធីខ្នាតតូច ការថតរូប Pre-wedding និងការគាំទ្រជីវិតអាពាហ៍ពិពាហ៍។',
         },
-        to: '/experiences/weddings',
+        to: '/weddings-events',
       },
       {
         code: '03',

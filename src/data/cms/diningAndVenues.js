@@ -38,6 +38,29 @@ import splashPoolDir03 from '@/assets/images/splash-pool-directory/03.webp'
 import cookingDemoDir01 from '@/assets/images/cooking-demo-directory/01.webp'
 import cookingDemoDir02 from '@/assets/images/cooking-demo-directory/02.webp'
 import cookingDemoDir03 from '@/assets/images/cooking-demo-directory/03.webp'
+import holPamoungDir01 from '@/assets/images/hol-pamoung-directory/01.webp'
+import holPamoungDir02 from '@/assets/images/hol-pamoung-directory/02.webp'
+import holPamoungDir03 from '@/assets/images/hol-pamoung-directory/03.webp'
+import twinColumnsDir01 from '@/assets/images/twin-columns-directory/01.webp'
+import twinColumnsDir02 from '@/assets/images/twin-columns-directory/02.webp'
+import twinColumnsDir03 from '@/assets/images/twin-columns-directory/03.webp'
+import osatPongLakeDir01 from '@/assets/images/osat-pong-lake-directory/01.webp'
+import osatPongLakeDir02 from '@/assets/images/osat-pong-lake-directory/02.webp'
+import osatPongLakeDir03 from '@/assets/images/osat-pong-lake-directory/03.webp'
+import memorialShrineDir01 from '@/assets/images/memorial-shrine-directory/01.webp'
+import lordBrahmaDir01 from '@/assets/images/lord-brahma-directory/01.webp'
+import lordBrahmaDir02 from '@/assets/images/lord-brahma-directory/02.webp'
+import preahGaneshaDir01 from '@/assets/images/preah-ganesha-directory/01.webp'
+import preahGaneshaDir02 from '@/assets/images/preah-ganesha-directory/02.webp'
+import preahGaneshaDir03 from '@/assets/images/preah-ganesha-directory/03.webp'
+import lotusPondLandmarkDir01 from '@/assets/images/lotus-pond-landmark-directory/01.webp'
+import lotusPondLandmarkDir02 from '@/assets/images/lotus-pond-landmark-directory/02.webp'
+import lotusPondLandmarkDir03 from '@/assets/images/lotus-pond-landmark-directory/03.webp'
+import lvengChanDir01 from '@/assets/images/lveng-chan-directory/01.webp'
+import lvengChanDir02 from '@/assets/images/lveng-chan-directory/02.webp'
+import lvengChanDir03 from '@/assets/images/lveng-chan-directory/03.webp'
+import bridalStudioDir01 from '@/assets/images/bridal-studio-directory/01.webp'
+import bridalStudioDir02 from '@/assets/images/bridal-studio-directory/02.webp'
 import realMiceHero from '@/assets/images/mice/mice-hero.webp'
 import realHarmonyHall from '@/assets/images/mice/harmony-hall.webp'
 import { realExperienceCovers, retailsCategories } from './resortExperiencesMedia'
@@ -749,6 +772,32 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Khmer Heritage House & Cultural Experience', km: 'ផ្ទះបុរាណខ្មែរ និងបទពិសោធន៍វប្បធម៌' },
     note: { en: 'Grand traditional Khmer wooden heritage house hosting authentic cultural immersions and hospitality.', km: 'ភូមិគ្រឹះឈើប្រពៃណីខ្មែរដ៏ធំស្កឹមស្កៃ សម្រាប់ស្វែងយល់ពីវប្បធម៌ និងស្ថាបត្យកម្មបុរាណ។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: lvengChanDir01,
+        pos: 'center 52%',
+        caption: {
+          en: 'Grand facade of LVENG CHAN Khmer wooden heritage residence adorned with floral garlands and lotus blossoms',
+          km: 'ទិដ្ឋភាពខាងមុខដ៏ស្កឹមស្កៃនៃភូមិគ្រឹះឈើបុរាណខ្មែរ ល្វែងច័ន្ទ អមដោយផ្កាឈូក និងកម្រងផ្កាប្រពៃណី',
+        },
+      },
+      {
+        src: lvengChanDir02,
+        pos: 'center 48%',
+        caption: {
+          en: 'Authentic Khmer cultural immersion and silk heritage gathering on the open timber veranda',
+          km: 'បរិយាកាសវប្បធម៌ខ្មែរ និងការជ្រើសរើសសូត្រហូលផាមួងលើរានហាលឈើភូមិគ្រឹះល្វែងច័ន្ទ',
+        },
+      },
+      {
+        src: lvengChanDir03,
+        pos: 'center 42%',
+        caption: {
+          en: 'Ceremonial hardwood salon inside LVENG CHAN beneath the gilded KouPrenGPret emblem',
+          km: 'សាលទទួលភ្ញៀវឈើប្រណីតក្នុងភូមិគ្រឹះល្វែងច័ន្ទ ក្រោមស្លាកមាស «គូព្រេងព្រឹទ្ធ»',
+        },
+      },
+    ],
   },
   {
     id: 'hol-pamoung-studio',
@@ -759,6 +808,32 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Traditional Khmer Costume Rental', km: 'ជួលឈុតប្រពៃណីខ្មែរ' },
     note: { en: 'Silk hol and pamoung traditional Cambodian costume rental and styling located beneath LVENG CHAN.', km: 'ស្ទូឌីយោជួលឈុតហូលផាមួង និងសម្លៀកបំពាក់ប្រពៃណីខ្មែរ ស្ថិតនៅក្រោមភូមិគ្រឹះល្វែងច័ន្ទ។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: holPamoungDir01,
+        pos: 'center 38%',
+        caption: {
+          en: 'Hol Pamoung Studio entrance beneath the grand timber columns of LVENG CHAN',
+          km: 'ច្រកចូលស្ទូឌីយោហូលផាមួង ស្ថិតនៅក្រោមសសរឈើដ៏ធំស្កឹមស្កៃនៃភូមិគ្រឹះល្វែងច័ន្ទ',
+        },
+      },
+      {
+        src: holPamoungDir02,
+        pos: 'center 52%',
+        caption: {
+          en: 'Traditional Cambodian wooden silk loom and heritage costume portrait gallery',
+          km: 'កីត្បាញសូត្រប្រពៃណីខ្មែរ និងវិចិត្រសាលរូបភាពឈុតប្រពៃណីខ្មែរ',
+        },
+      },
+      {
+        src: holPamoungDir03,
+        pos: 'center 42%',
+        caption: {
+          en: 'Traditional Khmer silk hol and pamoung couple styling on LVENG CHAN staircase',
+          km: 'ឈុតសម្លៀកបំពាក់ហូលផាមួងប្រពៃណីខ្មែរដ៏ប្រណីតនៅលើជណ្តើរឈើភូមិគ្រឹះល្វែងច័ន្ទ',
+        },
+      },
+    ],
   },
   {
     id: 'khmer-heritage-gateway',
@@ -779,6 +854,32 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Photo Landmark', km: 'ទីតាំងថតរូបអនុស្សាវរីយ៍' },
     note: { en: 'Signature twin-columned heritage promenade cherished by visitors and couples as a timeless photo landmark.', km: 'ផ្លូវដើរសសរភ្លោះដ៏ស្រស់ស្អាត ជាទីតាំងថតរូបអនុស្សាវរីយ៍ដ៏ពេញនិយមសម្រាប់ភ្ញៀវ និងគូស្នេហ៍។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: twinColumnsDir01,
+        pos: 'center 52%',
+        caption: {
+          en: 'Golden-draped Twin Columns Heritage Walk adorned with shimmering crystal strands',
+          km: 'ផ្លូវដើរសសរភ្លោះតុបតែងដោយវាំងននពណ៌មាស និងអង្កាំភ្លឺផ្លេកដ៏ប្រណីត',
+        },
+      },
+      {
+        src: twinColumnsDir02,
+        pos: 'center 50%',
+        caption: {
+          en: 'Sunlit heritage colonnade framed by lush tropical foliage along the stone steps',
+          km: 'សសរឈើភ្លោះក្រោមពន្លឺថ្ងៃ និងម្លប់រុក្ខជាតិបៃតងដ៏ស្រស់ត្រកាល',
+        },
+      },
+      {
+        src: twinColumnsDir03,
+        pos: 'center 62%',
+        caption: {
+          en: 'Couple in traditional crimson-and-gold Khmer attire capturing timeless portraits at Twin Columns Heritage Walk',
+          km: 'គូស្វាមីភរិយាក្នុងឈុតប្រពៃណីខ្មែរពណ៌ក្រហម-មាស ថតរូបអនុស្សាវរីយ៍នៅសសរភ្លោះ',
+        },
+      },
+    ],
   },
   {
     id: 'ancient-heritage-posts',
@@ -809,6 +910,32 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Scenic Natural Landmark', km: 'ទេសភាពធម្មជាតិស្រះឈូក' },
     note: { en: 'Blooming natural lotus sanctuary — a serene scenic natural landmark separate from Lotus Pond Wellness Restaurant.', km: 'ស្រះឈូកធម្មជាតិដ៏ស្រស់ត្រកាល ជាទីតាំងទេសភាពធម្មជាតិដាច់ដោយឡែកពីភោជនីយដ្ឋានស្រះឈូក។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: lotusPondLandmarkDir01,
+        pos: 'center 48%',
+        caption: {
+          en: 'Visitors strolling along the sunlit overwater promenade overlooking the soaring Lotus Pond fountain',
+          km: 'ភ្ញៀវទេសចរដើរកម្សាន្តលើស្ពានឈើមាត់ទឹក គយគន់ទឹកបាញ់ដ៏ស្រស់ស្អាតកណ្តាលស្រះឈូក',
+        },
+      },
+      {
+        src: lotusPondLandmarkDir02,
+        pos: 'center 46%',
+        caption: {
+          en: 'Aerial view of the sparkling Lotus Pond fountain framed by red-roofed heritage pavilions',
+          km: 'ទិដ្ឋភាពពីលើអាកាសនៃទឹកបាញ់ស្រះឈូក អមដោយសាលឈើដំបូលក្បឿងក្រហមដ៏ប្រណីត',
+        },
+      },
+      {
+        src: lotusPondLandmarkDir03,
+        pos: 'center 44%',
+        caption: {
+          en: 'Panoramic view of Lotus Pond, pine-bordered Khmer bungalows and the lakeside boat pier',
+          km: 'ទិដ្ឋភាពទូលាយនៃស្រះឈូក ជួរដើមស្រល់ ផ្ទះបឹងហ្គាឡូ និងកំពង់ផែទូកកម្សាន្ត',
+        },
+      },
+    ],
   },
   {
     id: 'lok-yeay-osat-pong-lake',
@@ -819,6 +946,32 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Scenic & Heritage Lake', km: 'បឹងទេសភាព និងបេតិកភណ្ឌ' },
     note: { en: 'Expansive scenic and heritage lake anchoring Koh Slaket’s calm waters, boat rides and golden-hour reflections.', km: 'បឹងធម្មជាតិ និងបេតិកភណ្ឌដ៏ធំល្វឹងល្វើយ ជាដួងចិត្តនៃទេសភាពមាត់ទឹកកោះស្លាកែត។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: osatPongLakeDir01,
+        pos: 'center 56%',
+        caption: {
+          en: 'Traditional Khmer wooden boat procession gliding across mirror-calm Lok Yeay O’Sat Pong Lake',
+          km: 'ក្បួនទូកឈើប្រពៃណីខ្មែរចែវឆ្លងកាត់ផ្ទៃទឹកដ៏ស្ងប់ស្ងាត់នៃបឹងលោកយាយ អូរសត្វពង',
+        },
+      },
+      {
+        src: osatPongLakeDir02,
+        pos: 'center 58%',
+        caption: {
+          en: 'Aerial panorama of Lok Yeay O’Sat Pong Lake, overwater huts, fountain and lakeside pavilions',
+          km: 'ទិដ្ឋភាពពីលើអាកាសនៃបឹងលោកយាយ អូរសត្វពង កញ្ចុះលើទឹក ទឹកបាញ់ និងសាលមាត់ទឹក',
+        },
+      },
+      {
+        src: osatPongLakeDir03,
+        pos: 'center 46%',
+        caption: {
+          en: 'Joyful cultural boat ride in traditional Cambodian attire across the heritage waters',
+          km: 'ការជិះទូកកម្សាន្តបែបវប្បធម៌ក្នុងឈុតប្រពៃណីខ្មែរដ៏រីករាយលើផ្ទៃបឹងប្រវត្តិសាស្ត្រ',
+        },
+      },
+    ],
   },
 
   /* D. SPIRITUAL LANDMARKS (3 Venues) */
@@ -831,6 +984,24 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Spiritual & Cultural Landmark', km: 'ទីតាំងវប្បធម៌ និងសក្ការៈ' },
     note: { en: 'Revered Lord Brahma statue honouring traditional Khmer spiritual blessings and cultural harmony.', km: 'រូបសំណាកព្រះព្រហ្មដ៏ស័ក្តិសិទ្ធិ សម្រាប់ការគោរពបូជា និងសុំសេចក្តីសុខចម្រើន។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: lordBrahmaDir01,
+        pos: 'center center',
+        caption: {
+          en: 'Golden-canopied Lord Brahma Statue sanctuary amidst sunlit lakeside greenery',
+          km: 'បុស្បុកមាសដ៏ប្រណីតនៃរូបសំណាកព្រះព្រហ្ម ក្រោមម្លប់ដើមឈើមាត់ទឹកដ៏ស្ងប់ស្ងាត់',
+        },
+      },
+      {
+        src: lordBrahmaDir02,
+        pos: 'center 32%',
+        caption: {
+          en: 'Respectful Khmer devotional offering of lotus buds and jasmine garlands before Lord Brahma',
+          km: 'ការបួងសួងគោរពបូជាដោយផ្កាឈូក និងផ្កាម្លិះនៅមុខរូបសំណាកព្រះព្រហ្ម',
+        },
+      },
+    ],
   },
   {
     id: 'preah-ganesha-statue',
@@ -841,6 +1012,32 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Spiritual & Cultural Landmark', km: 'ទីតាំងវប្បធម៌ និងសក្ការៈ' },
     note: { en: 'Sacred Preah Ganesha statue representing wisdom, artistic inspiration and auspicious new beginnings.', km: 'រូបសំណាកព្រះគណេស ជាទីសក្ការៈតំណាងឱ្យប្រាជ្ញា សិល្បៈ និងភាពចម្រុងចម្រើន។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: preahGaneshaDir01,
+        pos: 'center 45%',
+        caption: {
+          en: 'Sacred sandstone Preah Ganesha Statue adorned with jasmine garland and fresh white and pink lotus blossoms',
+          km: 'រូបសំណាកព្រះគណេសដ៏ស័ក្តិសិទ្ធិ អមដោយផ្កាម្លិះ និងផ្កាឈូកស្រស់ពណ៌ស-ផ្កាឈូក',
+        },
+      },
+      {
+        src: preahGaneshaDir02,
+        pos: '64% 50%',
+        caption: {
+          en: 'Traditional Khmer timber shrine pavilion nestled along the lush tropical garden walkway',
+          km: 'សាលឈើបុរាណតម្កល់រូបសំណាកព្រះគណេស ស្ថិតក្នុងសួនធម្មជាតិដ៏បៃតងស្រស់បំព្រង',
+        },
+      },
+      {
+        src: preahGaneshaDir03,
+        pos: 'center 42%',
+        caption: {
+          en: 'Preah Ganesha Statue enthroned on an ornate gilded lotus pedestal inside the timber shrine',
+          km: 'រូបសំណាកព្រះគណេសគង់លើបល្ល័ង្កក្បាច់ពណ៌មាសដ៏ប្រណីតក្នុងសាលឈើ',
+        },
+      },
+    ],
   },
   {
     id: 'lok-yeay-ou-sat-phong-shrine',
@@ -851,6 +1048,16 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Memorial Shrine', km: 'ទីសក្ការៈរំលឹកគុណ' },
     note: { en: 'Dedicated memorial shrine paying respectful gratitude to the ancestral guardians of the land and waters.', km: 'ទីសក្ការៈដ៏គោរព ដើម្បីរំលឹកគុណដល់ម្ចាស់ទឹកម្ចាស់ដី និងបុព្វការីជនក្នុងតំបន់។' },
     to: '/experiences/cultural-experiences',
+    photos: [
+      {
+        src: memorialShrineDir01,
+        pos: 'center center',
+        caption: {
+          en: 'Golden riverside Lok Yeay Ou Sat Phong Memorial Shrine overlooking the heritage lake',
+          km: 'ទីសក្ការៈលោកយាយ អូរសត្វពង ពណ៌មាសដ៏ស័ក្តិសិទ្ធិនៅមាត់បឹងធម្មជាតិ',
+        },
+      },
+    ],
   },
 
   /* E. WEDDING (3 Venues) */
@@ -873,6 +1080,24 @@ export const lifestyleResortVenueDirectory = [
     identity: { en: 'Makeup, Hair Styling & Bridal Dressing', km: 'ផាត់មុខ ធ្វើសក់ និងតុបតែងកូនក្រមុំ' },
     note: { en: 'Refined private bridal studio equipped for professional makeup, hair styling and traditional Khmer bridal dressing.', km: 'ស្ទូឌីយោឯកជនសម្រាប់ផាត់មុខ ធ្វើសក់ និងស្លៀកពាក់ឈុតប្រពៃណីកូនក្រមុំយ៉ាងប្រណីត។' },
     to: '/weddings-events',
+    photos: [
+      {
+        src: bridalStudioDir01,
+        pos: 'center 42%',
+        caption: {
+          en: 'Bridal Studio (Kon Kromom Studio) storefront with elegant white-and-gold styling interior',
+          km: 'ស្ទូឌីយោកូនក្រមុំ រចនាផ្ទៃខាងក្នុងពណ៌ស-មាសដ៏ប្រណីតសម្រាប់ផាត់មុខ និងតុបតែងកូនក្រមុំ',
+        },
+      },
+      {
+        src: bridalStudioDir02,
+        pos: '46% 42%',
+        caption: {
+          en: 'Private garden-shaded Bridal Studio pavilion framed by lush tropical vines',
+          km: 'បរិយាកាសស្ងប់ស្ងាត់ក្រោមម្លប់ដើមឈើនៃស្ទូឌីយោកូនក្រមុំ',
+        },
+      },
+    ],
   },
   {
     id: 'sam-ang-kesa-pavilion',
@@ -1021,17 +1246,6 @@ export const experienceCategories = [
     image: realLotusPondAerial,
     enquiryType: 'restaurant',
     ctaLabel: { en: 'Reserve a Table', km: 'កក់តុអាហារ' },
-  },
-  {
-    slug: 'weddings',
-    title: { en: 'Weddings', km: 'ពិធីមង្គលការ' },
-    shortDesc: {
-      en: 'Khmer weddings, micro weddings, pre-wedding shoots and marriage-support value with KouPrenGPret.',
-      km: 'ពិធីមង្គលការខ្មែរ ពិធីខ្នាតតូច ថតរូប Pre-wedding និងកម្មវិធីគាំទ្រជីវិតអាពាហ៍ពិពាហ៍។',
-    },
-    image: realExperienceCovers.preWedding,
-    enquiryType: 'wedding',
-    ctaLabel: { en: 'Book Wedding Consultation', km: 'សាកសួរអំពីពិធីមង្គលការ' },
   },
   {
     slug: 'mice-events',

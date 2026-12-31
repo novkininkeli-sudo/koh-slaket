@@ -189,7 +189,13 @@ function clearFilters() {
               <div class="mvd-card-top">
                 <span class="mvd-identity-pill">{{ t(item.identity) }}</span>
                 <span class="mvd-photo-count-pill">
-                  {{ isKhmer ? `${item.photos.length} រូបភាព` : `${item.photos.length} Photos` }}
+                  {{
+                    isKhmer
+                      ? `${item.photos.length} រូបភាព`
+                      : item.photos.length === 1
+                        ? '1 Photo'
+                        : `${item.photos.length} Photos`
+                  }}
                 </span>
               </div>
               <h4>{{ t(item.name) }}</h4>
@@ -199,6 +205,7 @@ function clearFilters() {
               <div
                 class="mvd-photo-collage"
                 :class="{
+                  'is-one': item.photos.length === 1,
                   'is-two': item.photos.length === 2 && item.photoLayout !== 'posters-2',
                   'is-posters-two': item.photoLayout === 'posters-2',
                 }"
@@ -224,6 +231,15 @@ function clearFilters() {
                   </span>
                 </button>
               </div>
+
+              <RouterLink
+                v-if="item.to && !item.to.startsWith('#')"
+                :to="lp(item.to)"
+                class="mvd-gallery-more-link"
+              >
+                <span>{{ isKhmer ? 'ស្វែងយល់បន្ថែម' : 'Explore Experience' }}</span>
+                <span aria-hidden="true">→</span>
+              </RouterLink>
             </article>
 
             <a
@@ -652,12 +668,25 @@ html[lang='km'] .mvd-card h4 {
   margin-top: 14px;
 }
 
-.mvd-photo-collage.is-two {
-  grid-template-columns: 1.25fr 1fr;
+.mvd-photo-collage.is-one {
+  grid-template-columns: 1fr;
 }
 
-.mvd-photo-collage.is-two .mvd-collage-tile {
-  aspect-ratio: 4 / 3.6;
+.mvd-photo-collage.is-one .mvd-collage-tile {
+  aspect-ratio: 3 / 2;
+}
+
+.mvd-photo-collage.is-two {
+  grid-template-columns: 1.25fr 1fr;
+  align-items: stretch;
+}
+
+.mvd-photo-collage.is-two .mvd-collage-tile:first-child {
+  aspect-ratio: 5 / 4;
+}
+
+.mvd-photo-collage.is-two .mvd-collage-tile:last-child {
+  aspect-ratio: 1 / 1;
 }
 
 .mvd-photo-collage.is-posters-two {
@@ -712,6 +741,24 @@ html[lang='km'] .mvd-card h4 {
   font-weight: 700;
   letter-spacing: 0.02em;
   pointer-events: none;
+}
+
+.mvd-gallery-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #7c5618;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.mvd-gallery-more-link:hover {
+  color: #481d29;
+  transform: translateX(2px);
 }
 
 .mvd-empty {

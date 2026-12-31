@@ -39,6 +39,10 @@ const router = createRouter({
       component: () => import('../views/v2/BusinessUnitView.vue'),
     },
     {
+      path: '/:lang(en|kh)/experiences/weddings',
+      redirect: (to) => `/${to.params.lang}/weddings-events#pre-wedding-photography`,
+    },
+    {
       path: '/:lang(en|kh)/experiences/:category?',
       name: 'experiences',
       component: () => import('../views/v2/ExperiencesView.vue'),

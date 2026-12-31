@@ -12,7 +12,6 @@ import { foodBeverageCategories } from '@/data/cms/lifestyleResortFoodBeverage'
 import {
   recreationCategories,
   retailsCategories,
-  preWeddingCategories,
   wellnessRetreatCollection,
 } from '@/data/cms/resortExperiencesMedia'
 import { useSiteLocale } from '@/composables/useSiteLocale'
@@ -24,6 +23,61 @@ import AccommodationShowcase from '@/components/AccommodationShowcase.vue'
 import RecreationShowcase from '@/components/RecreationShowcase.vue'
 import MiceMondulkiriShowcase from '@/components/MiceMondulkiriShowcase.vue'
 import MasterVenueDirectory from '@/components/MasterVenueDirectory.vue'
+import diningBuffetImg from '@/assets/images/harmony-hall/hall-04.webp'
+import diningSetMenuImg from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_4563.webp'
+import diningFamilyImg from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/4.webp'
+import diningCustomImg from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_0025.webp'
+
+const diningCateringOptions = [
+  {
+    id: 'buffet-dining',
+    image: diningBuffetImg,
+    title: {
+      en: 'Buffet Dining',
+      km: 'អាហារប៊ូហ្វេ (Buffet Dining)',
+    },
+    desc: {
+      en: 'Generous multi-station Khmer and international spreads ideal for large receptions, conferences and staff parties.',
+      km: 'ជម្រើសមុខម្ហូបខ្មែរ និងអន្តរជាតិដ៏សម្បូរបែប ស័ក្តិសមបំផុតសម្រាប់ពិធីជប់លៀងធំៗ សន្និសីទ និងកម្មវិធីបុគ្គលិក។',
+    },
+  },
+  {
+    id: 'set-menu-dining',
+    image: diningSetMenuImg,
+    title: {
+      en: 'Set Menu Dining',
+      km: 'អាហារជាឈុត (Set Menu Dining)',
+    },
+    desc: {
+      en: 'Curated multi-course banquet tables served with attentive Khmer hospitality for weddings and formal occasions.',
+      km: 'មុខម្ហូបរៀបចំជាឈុតសម្រាប់តុពិធី ជាមួយសេវាបដិសណ្ឋារកិច្ចដ៏យកចិត្តទុកដាក់ សម្រាប់ពិធីមង្គលការ និងពិធីផ្លូវការ។',
+    },
+  },
+  {
+    id: 'cambodian-family-style',
+    image: diningFamilyImg,
+    title: {
+      en: 'Cambodian Family-Style Dining',
+      km: 'អាហារបែបគ្រួសារខ្មែរ',
+    },
+    desc: {
+      en: 'Authentic shared Khmer dishes prepared fresh from our kitchens, bringing warmth and togetherness to every table.',
+      km: 'មុខម្ហូបខ្មែរប្រពៃណីចម្អិនថ្មីៗសម្រាប់ពិសាជុំគ្នា នាំមកនូវភាពកក់ក្តៅ និងភាពស្និទ្ធស្នាលគ្រប់តុអាហារ។',
+    },
+  },
+  {
+    id: 'customized-menus',
+    image: diningCustomImg,
+    title: {
+      en: 'Customized Menus',
+      km: 'ម៉ឺនុយតាមតម្រូវការពិសេស',
+    },
+    desc: {
+      en: 'Bespoke culinary selections created in collaboration with our chefs to match your theme, dietary needs and budget.',
+      km: 'ការរៀបចំមុខម្ហូបពិសេសសហការជាមួយចុងភៅរបស់យើង ដើម្បីឱ្យស៊ីគ្នានឹងប្រធានបទ របបអាហារ និងថវិការបស់អ្នក។',
+    },
+  },
+]
 
 const route = useRoute()
 const { isKhmer, t, lp } = useSiteLocale()
@@ -87,7 +141,7 @@ watchEffect(() => {
           {{ t(wellnessRetreatCollection.subtitle) }}
         </p>
         <p
-          v-else-if="!activeCategory || !['dining', 'weddings', 'recreation', 'stays'].includes(activeCategory.slug)"
+          v-else-if="!activeCategory || !['dining', 'recreation', 'stays'].includes(activeCategory.slug)"
           class="lead"
         >
           {{
@@ -170,6 +224,93 @@ watchEffect(() => {
           </div>
         </div>
 
+        <!-- DINING & CATERING OPTIONS (FLEXIBLE CULINARY ARRANGEMENTS) -->
+        <section
+          v-if="activeCategory?.slug === 'dining'"
+          id="dining-catering-options"
+          class="exp-block exp-catering-block"
+        >
+          <header class="exp-catering-head">
+            <span class="exp-catering-eyebrow">
+              {{ isKhmer ? 'ជម្រើសម្ហូបអាហារ និងសេវាកម្មបម្រើអាហារ' : 'Dining & Catering Options' }}
+            </span>
+            <h2>
+              {{
+                isKhmer
+                  ? 'ការរៀបចំម្ហូបអាហារដ៏បត់បែនសម្រាប់គ្រប់កម្មវិធី'
+                  : 'Flexible Culinary Arrangements'
+              }}
+            </h2>
+          </header>
+
+          <div class="exp-catering-grid">
+            <article
+              v-for="opt in diningCateringOptions"
+              :key="opt.id"
+              class="exp-catering-card"
+            >
+              <div class="exp-catering-media">
+                <img :src="opt.image" :alt="t(opt.title)" loading="lazy" decoding="async" />
+              </div>
+              <div class="exp-catering-body">
+                <h3>{{ t(opt.title) }}</h3>
+                <p>{{ t(opt.desc) }}</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="exp-catering-note">
+            <span class="exp-catering-note-dot" aria-hidden="true"></span>
+            <p>
+              {{
+                isKhmer
+                  ? 'ម៉ឺនុយអាហាររបស់យើងអាចកែសម្រួលទៅតាមប្រភេទកម្មវិធី ចំណង់ចំណូលចិត្តភ្ញៀវ និងកញ្ចប់ថវិការបស់អ្នក។'
+                  : 'Our menus can be tailored to suit each occasion, guest preference and budget.'
+              }}
+            </p>
+          </div>
+        </section>
+
+        <!-- SIGNATURE RESORT VENUES -->
+        <section
+          v-if="activeCategory?.slug === 'dining' && venues.length"
+          id="signature-resort-venues"
+          class="exp-block exp-venues-block"
+        >
+          <header class="exp-catering-head">
+            <span class="exp-catering-eyebrow">
+              {{ isKhmer ? 'ទីតាំងរៀបចំកម្មវិធី' : 'Signature Resort Venues' }}
+            </span>
+            <h2>
+              {{
+                isKhmer
+                  ? 'ស្វែងយល់ពីសាល និងទីធ្លាប្រារព្ធពិធីរបស់យើង'
+                  : 'Explore Our Distinctive Venues'
+              }}
+            </h2>
+          </header>
+
+          <div class="exp-venues-grid">
+            <RouterLink
+              v-for="venue in venues"
+              :key="venue.slug"
+              :to="lp(`/venues/${venue.slug}`)"
+              class="exp-venue-card"
+            >
+              <div class="exp-venue-media">
+                <img :src="venue.image" :alt="t(venue.name)" loading="lazy" decoding="async" />
+              </div>
+              <div class="exp-venue-body">
+                <span class="exp-venue-cat">{{ t(venue.category) }}</span>
+                <h3>{{ t(venue.name) }}</h3>
+                <span class="exp-venue-more">
+                  {{ isKhmer ? 'មើលទីតាំង' : 'View Venue' }} →
+                </span>
+              </div>
+            </RouterLink>
+          </div>
+        </section>
+
         <!-- MASTER VENUE DIRECTORY — ALL 7 ZONES (39 VENUES) -->
         <div v-if="activeCategory?.slug === 'dining'" class="exp-block">
           <MasterVenueDirectory />
@@ -220,14 +361,6 @@ watchEffect(() => {
         <!-- STAYS / ACCOMMODATION & RETREAT VILLAS (7 Architectural Residences) -->
         <div v-if="activeCategory?.slug === 'stays'" class="exp-block">
           <AccommodationShowcase />
-        </div>
-
-        <!-- PRE-WEDDING & COMMERCIAL PHOTOGRAPHY (Weddings Tab — Photos Only) -->
-        <div v-if="activeCategory?.slug === 'weddings'" class="exp-block">
-          <MediaCategoryGallery
-            :title="{ en: 'Pre-Wedding & Commercial Photography', km: 'ការថតរូប Pre-Wedding និងពាណិជ្ជកម្ម' }"
-            :categories="preWeddingCategories"
-          />
         </div>
 
         <!-- RETREATS (Wellness PDF Content Only) -->
@@ -487,6 +620,231 @@ watchEffect(() => {
   color: #481d29;
 }
 
+/* DINING & CATERING OPTIONS (FLEXIBLE CULINARY ARRANGEMENTS) */
+.exp-catering-block {
+  padding: clamp(28px, 4vw, 44px) clamp(18px, 3vw, 32px);
+  border-radius: 22px;
+  background-color: #faf6ee;
+  border: 1px solid #e6dac3;
+}
+
+.exp-catering-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 32px;
+}
+
+.exp-catering-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8a6424;
+  margin-bottom: 10px;
+}
+
+.exp-catering-eyebrow::before,
+.exp-catering-eyebrow::after {
+  content: '';
+  width: 22px;
+  height: 1.5px;
+  background-color: #a67c35;
+}
+
+html[lang='km'] .exp-catering-eyebrow {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.88rem;
+}
+
+.exp-catering-head h2 {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  color: #481d29;
+  line-height: 1.24;
+  margin: 0;
+}
+
+html[lang='km'] .exp-catering-head h2 {
+  line-height: 1.54;
+}
+
+.exp-catering-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.exp-catering-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #e6dac3;
+  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.06);
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+
+.exp-catering-card:hover {
+  transform: translateY(-3px);
+  border-color: #c59b49;
+  box-shadow: 0 18px 38px rgba(72, 29, 41, 0.12);
+}
+
+.exp-catering-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #ede4d3;
+}
+
+.exp-catering-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.exp-catering-body {
+  padding: 18px 18px 20px;
+  flex: 1;
+}
+
+.exp-catering-body h3 {
+  font-size: 1.05rem;
+  color: #481d29;
+  margin: 0 0 8px;
+  line-height: 1.38;
+}
+
+.exp-catering-body p {
+  font-size: 0.88rem;
+  color: #52464c;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.exp-catering-note {
+  margin-top: 26px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffffff 0%, #f5ebd7 100%);
+  border: 1.5px solid #d9be89;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.exp-catering-note-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #a67c35;
+  flex-shrink: 0;
+}
+
+.exp-catering-note p {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #481d29;
+  line-height: 1.65;
+}
+
+/* SIGNATURE RESORT VENUES */
+.exp-venues-block {
+  padding: clamp(28px, 4vw, 44px) clamp(18px, 3vw, 32px);
+  border-radius: 22px;
+  background-color: #faf6ee;
+  border: 1px solid #e6dac3;
+}
+
+.exp-venues-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.exp-venue-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #e6dac3;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.exp-venue-card:hover {
+  transform: translateY(-4px);
+  border-color: #c59b49;
+  box-shadow: 0 18px 40px rgba(72, 29, 41, 0.12);
+}
+
+.exp-venue-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #ede4d3;
+}
+
+.exp-venue-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.exp-venue-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.exp-venue-cat {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8a6424;
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+html[lang='km'] .exp-venue-cat {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.8rem;
+}
+
+.exp-venue-body h3 {
+  font-size: 1.12rem;
+  color: #481d29;
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.exp-venue-more {
+  margin-top: auto;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #481d29;
+}
+
+@media (max-width: 1024px) {
+  .exp-catering-grid,
+  .exp-venues-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .card-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -546,8 +904,21 @@ watchEffect(() => {
 }
 
 @media (max-width: 640px) {
-  .card-grid-3 {
+  .card-grid-3,
+  .exp-catering-grid,
+  .exp-venues-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .exp-catering-eyebrow::before,
+  .exp-catering-eyebrow::after {
+    display: none;
+  }
+
+  .exp-catering-note {
+    flex-direction: column;
+    padding: 15px 16px;
   }
 
   .exp-block {

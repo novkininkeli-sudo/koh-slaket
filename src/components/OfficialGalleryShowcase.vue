@@ -235,7 +235,7 @@ const galleryPlaces = [
   },
   {
     id: 'wedding',
-    route: '/experiences/weddings',
+    route: '/weddings-events',
     title: { en: 'Wedding', km: 'ពិធីមង្គលការ' },
     subtitle: {
       en: 'Sacred Khmer wedding rituals and timeless heritage celebrations',

@@ -154,6 +154,7 @@ export const mainNavigation = [
     label: { en: 'Experiences', km: 'បទពិសោធន៍' },
     children: [
       { path: '/experiences/dining', label: { en: 'Dining', km: 'ភោជនីយដ្ឋាន និងកាហ្វេ' } },
+      { path: '/experiences/mice-events', label: { en: 'MICE & Events', km: 'កិច្ចប្រជុំ សន្និសីទ និងកម្មវិធី' } },
       { path: '/experiences/stays', label: { en: 'Stays', km: 'ការស្នាក់នៅ' } },
       { path: '/experiences/recreation', label: { en: 'Recreation', km: 'ការកម្សាន្ត និងលំហែកាយ' } },
       { path: '/experiences/retreats', label: { en: 'Retreats', km: 'កម្មវិធីសម្រាកស្ដារសុខភាព' } },
