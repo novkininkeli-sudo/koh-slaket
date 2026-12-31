@@ -75,7 +75,7 @@ export function buildLocalBusinessSchema() {
     '@context': 'https://schema.org',
     '@type': 'Resort',
     name: 'Koh Slaket Lifestyle Resort',
-    url: `${SITE_URL}/en/destinations/lifestyle-resort`,
+    url: `${SITE_URL}/en/business-units/lifestyle-resort`,
     image: `${SITE_URL}/images/hero-koh-slaket.jpg`,
     description: groupBrand.destinationStatement.en,
     telephone: '+855-16-818-424',
@@ -151,4 +151,55 @@ export function applyPageSeo({
 
   setJsonLd('ks-schema-org', buildOrganizationSchema())
   setJsonLd('ks-schema-page', schema)
+}
+
+/**
+ * Keeps robots, canonical, hreflang alternates, and og:url in sync on every route navigation.
+ * Marks SPA 404 catch-all routes as noindex, nofollow to prevent Soft-404 issues in Search Console.
+ */
+export function syncRouteSeo(to) {
+  if (typeof document === 'undefined') return
+
+  const isNotFound = to.name === 'not-found' || to.name === 'not-found-localized'
+  if (isNotFound) {
+    upsertMeta('meta[name="robots"]', { name: 'robots', content: 'noindex, nofollow' })
+    document.head
+      .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]')
+      .forEach((el) => el.remove())
+    return
+  }
+
+  upsertMeta('meta[name="robots"]', { name: 'robots', content: 'index, follow' })
+
+  const rawPath = to.path || '/'
+  const cleanPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath
+
+  let canonicalUrl
+  let enUrl
+  let khUrl
+  let defaultUrl
+
+  if (cleanPath === '/') {
+    canonicalUrl = `${SITE_URL}/`
+    enUrl = `${SITE_URL}/en`
+    khUrl = `${SITE_URL}/kh`
+    defaultUrl = `${SITE_URL}/`
+  } else {
+    const langPrefix = to.params?.lang === 'kh' ? 'kh' : 'en'
+    const subPath = cleanPath.replace(/^\/(en|kh)(?=\/|$)/, '')
+    canonicalUrl = `${SITE_URL}/${langPrefix}${subPath}`
+    enUrl = `${SITE_URL}/en${subPath}`
+    khUrl = `${SITE_URL}/kh${subPath}`
+    defaultUrl = enUrl
+  }
+
+  upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl })
+  upsertLink('link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl })
+  upsertLink('link[rel="alternate"][hreflang="en"]', { rel: 'alternate', hreflang: 'en', href: enUrl })
+  upsertLink('link[rel="alternate"][hreflang="km"]', { rel: 'alternate', hreflang: 'km', href: khUrl })
+  upsertLink('link[rel="alternate"][hreflang="x-default"]', {
+    rel: 'alternate',
+    hreflang: 'x-default',
+    href: defaultUrl,
+  })
 }

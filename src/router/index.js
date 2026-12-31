@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import LandingView from '../views/v2/LandingView.vue'
 import GroupHomeView from '../views/v2/GroupHomeView.vue'
+import { syncRouteSeo } from '../utils/seo'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -125,6 +126,10 @@ const router = createRouter({
     if (to.hash) return { el: to.hash, behavior: 'smooth', top: 90 }
     return { top: 0, behavior: 'smooth' }
   },
+})
+
+router.afterEach((to) => {
+  syncRouteSeo(to)
 })
 
 export default router

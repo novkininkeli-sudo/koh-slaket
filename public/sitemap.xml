@@ -1,27 +1,1145 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/en</loc></url>
-  <url><loc>/kh</loc></url>
-  <url><loc>/en/about/our-story</loc></url>
-  <url><loc>/kh/about/our-story</loc></url>
-  <url><loc>/en/business-units</loc></url>
-  <url><loc>/en/business-units/lifestyle-resort</loc></url>
-  <url><loc>/en/business-units/wellness</loc></url>
-  <url><loc>/en/business-units/davitra-institute</loc></url>
-  <url><loc>/en/business-units/media-entertainment</loc></url>
-  <url><loc>/en/business-units/harmony-development</loc></url>
-  <url><loc>/en/experiences/dining</loc></url>
-  <url><loc>/en/experiences/weddings</loc></url>
-  <url><loc>/en/experiences/mice-events</loc></url>
-  <url><loc>/en/dining/lertek</loc></url>
-  <url><loc>/en/dining/lotus-pond</loc></url>
-  <url><loc>/en/dining/the-shore-cafe</loc></url>
-  <url><loc>/en/dining/bok-leak</loc></url>
-  <url><loc>/en/dining/kamping-pouy-ler</loc></url>
-  <url><loc>/en/dining/kamping-pouy-krom</loc></url>
-  <url><loc>/en/venues/harmony-hall</loc></url>
-  <url><loc>/en/impact</loc></url>
-  <url><loc>/en/news-media</loc></url>
-  <url><loc>/en/partnerships</loc></url>
-  <url><loc>/en/contact</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kohslaket.com/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/about/our-story</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/our-story" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/our-story" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/our-story" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/about/our-story</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/our-story" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/our-story" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/our-story" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/about/leadership</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/leadership" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/leadership" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/leadership" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/about/leadership</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/leadership" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/leadership" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/leadership" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/about/vision-values</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/vision-values" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/vision-values" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/vision-values" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/about/vision-values</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/vision-values" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/vision-values" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/vision-values" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/about/milestones</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/milestones" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/milestones" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/milestones" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/about/milestones</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/milestones" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/milestones" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/milestones" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/about/recognition</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/recognition" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/recognition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/recognition" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/about/recognition</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/about/recognition" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/about/recognition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/about/recognition" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units/lifestyle-resort</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/lifestyle-resort" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/lifestyle-resort" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/lifestyle-resort" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units/lifestyle-resort</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/lifestyle-resort" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/lifestyle-resort" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/lifestyle-resort" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units/wellness</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/wellness" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/wellness" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/wellness" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units/wellness</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/wellness" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/wellness" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/wellness" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units/davitra-institute</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/davitra-institute" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/davitra-institute" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/davitra-institute" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units/davitra-institute</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/davitra-institute" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/davitra-institute" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/davitra-institute" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units/media-entertainment</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/media-entertainment" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/media-entertainment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/media-entertainment" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units/media-entertainment</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/media-entertainment" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/media-entertainment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/media-entertainment" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units/media-entertainment/all</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/media-entertainment/all" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/media-entertainment/all" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/media-entertainment/all" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units/media-entertainment/all</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/media-entertainment/all" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/media-entertainment/all" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/media-entertainment/all" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units/media-entertainment/song-mv</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/media-entertainment/song-mv" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/media-entertainment/song-mv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/media-entertainment/song-mv" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units/media-entertainment/song-mv</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/media-entertainment/song-mv" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/media-entertainment/song-mv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/media-entertainment/song-mv" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units/media-entertainment/educational-funny-clip</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/media-entertainment/educational-funny-clip" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/media-entertainment/educational-funny-clip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/media-entertainment/educational-funny-clip" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units/media-entertainment/educational-funny-clip</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/media-entertainment/educational-funny-clip" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/media-entertainment/educational-funny-clip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/media-entertainment/educational-funny-clip" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/business-units/harmony-development</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/harmony-development" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/harmony-development" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/harmony-development" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/business-units/harmony-development</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/business-units/harmony-development" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/business-units/harmony-development" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/business-units/harmony-development" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/weddings-events</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/weddings-events" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/weddings-events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/weddings-events" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/weddings-events</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/weddings-events" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/weddings-events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/weddings-events" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/experiences</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/experiences</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/experiences/dining</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/dining" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/dining" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/dining" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/experiences/dining</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/dining" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/dining" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/dining" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/experiences/mice-events</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/mice-events" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/mice-events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/mice-events" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/experiences/mice-events</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/mice-events" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/mice-events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/mice-events" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/experiences/stays</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/stays" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/stays" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/stays" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/experiences/stays</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/stays" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/stays" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/stays" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/experiences/recreation</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/recreation" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/recreation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/recreation" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/experiences/recreation</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/recreation" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/recreation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/recreation" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/experiences/retreats</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/retreats" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/retreats" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/retreats" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/experiences/retreats</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/retreats" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/retreats" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/retreats" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/experiences/cultural-experiences</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/cultural-experiences" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/cultural-experiences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/cultural-experiences" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/experiences/cultural-experiences</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/experiences/cultural-experiences" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/experiences/cultural-experiences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/experiences/cultural-experiences" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/dining/the-shore-cafe</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/the-shore-cafe" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/the-shore-cafe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/the-shore-cafe" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/dining/the-shore-cafe</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/the-shore-cafe" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/the-shore-cafe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/the-shore-cafe" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/dining/lotus-pond</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/lotus-pond" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/lotus-pond" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/lotus-pond" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/dining/lotus-pond</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/lotus-pond" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/lotus-pond" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/lotus-pond" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/dining/lertek</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/lertek" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/lertek" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/lertek" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/dining/lertek</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/lertek" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/lertek" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/lertek" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/dining/bok-leak</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/bok-leak" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/bok-leak" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/bok-leak" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/dining/bok-leak</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/bok-leak" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/bok-leak" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/bok-leak" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/dining/kamping-pouy-ler</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/kamping-pouy-ler" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/kamping-pouy-ler" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/kamping-pouy-ler" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/dining/kamping-pouy-ler</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/kamping-pouy-ler" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/kamping-pouy-ler" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/kamping-pouy-ler" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/dining/kamping-pouy-krom</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/kamping-pouy-krom" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/kamping-pouy-krom" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/kamping-pouy-krom" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/dining/kamping-pouy-krom</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/dining/kamping-pouy-krom" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/dining/kamping-pouy-krom" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/dining/kamping-pouy-krom" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/venues/harmony-hall</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/venues/harmony-hall" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/venues/harmony-hall" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/venues/harmony-hall" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/venues/harmony-hall</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/venues/harmony-hall" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/venues/harmony-hall" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/venues/harmony-hall" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/venues/lotus-pavilion</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/venues/lotus-pavilion" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/venues/lotus-pavilion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/venues/lotus-pavilion" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/venues/lotus-pavilion</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/venues/lotus-pavilion" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/venues/lotus-pavilion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/venues/lotus-pavilion" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/venues/floating-huts</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/venues/floating-huts" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/venues/floating-huts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/venues/floating-huts" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/venues/floating-huts</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/venues/floating-huts" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/venues/floating-huts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/venues/floating-huts" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/programmes/healthspan-sanctuary-retreat</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/programmes/healthspan-sanctuary-retreat" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/programmes/healthspan-sanctuary-retreat" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/programmes/healthspan-sanctuary-retreat" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/programmes/healthspan-sanctuary-retreat</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/programmes/healthspan-sanctuary-retreat" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/programmes/healthspan-sanctuary-retreat" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/programmes/healthspan-sanctuary-retreat" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/programmes/hospitality-service-excellence</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/programmes/hospitality-service-excellence" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/programmes/hospitality-service-excellence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/programmes/hospitality-service-excellence" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/programmes/hospitality-service-excellence</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/programmes/hospitality-service-excellence" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/programmes/hospitality-service-excellence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/programmes/hospitality-service-excellence" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/programmes/couple-family-harmony-retreat</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/programmes/couple-family-harmony-retreat" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/programmes/couple-family-harmony-retreat" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/programmes/couple-family-harmony-retreat" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/programmes/couple-family-harmony-retreat</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/programmes/couple-family-harmony-retreat" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/programmes/couple-family-harmony-retreat" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/programmes/couple-family-harmony-retreat" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/impact</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/impact</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/impact/culture</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/culture" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/culture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/culture" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/impact/culture</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/culture" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/culture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/culture" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/impact/people-skills</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/people-skills" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/people-skills" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/people-skills" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/impact/people-skills</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/people-skills" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/people-skills" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/people-skills" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/impact/family-wellbeing</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/family-wellbeing" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/family-wellbeing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/family-wellbeing" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/impact/family-wellbeing</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/family-wellbeing" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/family-wellbeing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/family-wellbeing" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/impact/community</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/community" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/community" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/community" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/impact/community</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/community" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/community" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/community" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/impact/environment</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/environment" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/environment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/environment" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/impact/environment</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/impact/environment" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/impact/environment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/impact/environment" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news-media</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news-media</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news-media/news</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/news" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/news" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news-media/news</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/news" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/news" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news-media/events</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/events" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/events" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news-media/events</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/events" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/events" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news-media/press</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/press" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/press" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/press" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news-media/press</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/press" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/press" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/press" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news-media/gallery</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/gallery" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/gallery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/gallery" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news-media/gallery</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/gallery" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/gallery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/gallery" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news-media/media-kit</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/media-kit" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/media-kit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/media-kit" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news-media/media-kit</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news-media/media-kit" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news-media/media-kit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news-media/media-kit" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news/ministry-of-culture-mou-cultural-promotion</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news/ministry-of-culture-mou-cultural-promotion" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news/ministry-of-culture-mou-cultural-promotion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news/ministry-of-culture-mou-cultural-promotion" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news/ministry-of-culture-mou-cultural-promotion</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news/ministry-of-culture-mou-cultural-promotion" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news/ministry-of-culture-mou-cultural-promotion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news/ministry-of-culture-mou-cultural-promotion" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news/six-culinary-destinations-koh-slaket-resort</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news/six-culinary-destinations-koh-slaket-resort" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news/six-culinary-destinations-koh-slaket-resort" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news/six-culinary-destinations-koh-slaket-resort" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news/six-culinary-destinations-koh-slaket-resort</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news/six-culinary-destinations-koh-slaket-resort" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news/six-culinary-destinations-koh-slaket-resort" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news/six-culinary-destinations-koh-slaket-resort" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/news/natural-wellness-sanctuary-and-healthspan-launch</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news/natural-wellness-sanctuary-and-healthspan-launch" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news/natural-wellness-sanctuary-and-healthspan-launch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news/natural-wellness-sanctuary-and-healthspan-launch" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/news/natural-wellness-sanctuary-and-healthspan-launch</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/news/natural-wellness-sanctuary-and-healthspan-launch" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/news/natural-wellness-sanctuary-and-healthspan-launch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/news/natural-wellness-sanctuary-and-healthspan-launch" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/brand-leadership-2027</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/brand-leadership-2027" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/brand-leadership-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/brand-leadership-2027" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/brand-leadership-2027</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/brand-leadership-2027" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/brand-leadership-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/brand-leadership-2027" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/new-year-couple-family-harmony-retreat-2027</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/new-year-couple-family-harmony-retreat-2027" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/new-year-couple-family-harmony-retreat-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/new-year-couple-family-harmony-retreat-2027" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/new-year-couple-family-harmony-retreat-2027</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/new-year-couple-family-harmony-retreat-2027" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/new-year-couple-family-harmony-retreat-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/new-year-couple-family-harmony-retreat-2027" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/khmer-cultural-lantern-evening-2027</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/khmer-cultural-lantern-evening-2027" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/khmer-cultural-lantern-evening-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/khmer-cultural-lantern-evening-2027" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/khmer-cultural-lantern-evening-2027</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/khmer-cultural-lantern-evening-2027" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/khmer-cultural-lantern-evening-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/khmer-cultural-lantern-evening-2027" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/past-autumn-wellness-gathering-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/past-autumn-wellness-gathering-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/past-autumn-wellness-gathering-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/past-autumn-wellness-gathering-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/past-autumn-wellness-gathering-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/past-autumn-wellness-gathering-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/past-autumn-wellness-gathering-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/past-autumn-wellness-gathering-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/24-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/24-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/24-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/24-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/24-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/24-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/24-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/24-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/21-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/21-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/21-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/21-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/21-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/21-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/21-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/21-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/17-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/17-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/17-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/17-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/17-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/17-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/17-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/17-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/05-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/05-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/05-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/05-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/05-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/05-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/05-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/05-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/03-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/03-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/03-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/03-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/03-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/03-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/03-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/03-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/02-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/02-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/02-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/02-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/02-dec-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/02-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/02-dec-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/02-dec-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/28-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/28-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/28-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/28-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/28-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/28-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/28-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/28-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/24-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/24-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/24-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/24-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/24-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/24-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/24-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/24-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/23-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/23-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/23-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/23-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/23-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/23-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/23-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/23-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/22-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/22-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/22-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/22-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/22-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/22-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/22-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/22-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/17-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/17-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/17-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/17-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/17-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/17-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/17-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/17-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/16-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/16-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/16-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/16-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/16-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/16-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/16-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/16-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/15-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/15-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/15-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/15-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/15-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/15-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/15-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/15-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/14-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/14-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/14-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/14-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/14-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/14-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/14-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/14-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/12-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/12-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/12-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/12-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/12-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/12-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/12-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/12-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/07-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/07-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/07-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/07-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/07-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/07-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/07-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/07-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/03-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/03-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/03-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/03-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/03-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/03-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/03-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/03-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/events/01-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/01-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/01-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/01-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/events/01-nov-2026</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/events/01-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/events/01-nov-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/events/01-nov-2026" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/partnerships</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/partnerships</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/partnerships/education</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/education" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/education" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/education" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/partnerships/education</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/education" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/education" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/education" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/partnerships/corporate</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/corporate" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/corporate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/corporate" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/partnerships/corporate</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/corporate" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/corporate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/corporate" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/partnerships/production</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/production" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/production" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/production" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/partnerships/production</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/production" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/production" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/production" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/partnerships/wellness</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/wellness" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/wellness" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/wellness" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/partnerships/wellness</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/wellness" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/wellness" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/wellness" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/partnerships/social-impact</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/social-impact" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/social-impact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/social-impact" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/partnerships/social-impact</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/social-impact" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/social-impact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/social-impact" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/partnerships/investment</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/investment" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/investment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/investment" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/partnerships/investment</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/investment" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/investment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/investment" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/partnerships/government-culture</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/government-culture" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/government-culture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/government-culture" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/partnerships/government-culture</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/partnerships/government-culture" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/partnerships/government-culture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/partnerships/government-culture" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/en/contact</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/contact" />
+  </url>
+  <url>
+    <loc>https://kohslaket.com/kh/contact</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohslaket.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://kohslaket.com/kh/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohslaket.com/en/contact" />
+  </url>
 </urlset>
