@@ -20,6 +20,11 @@ const preWeddingModules = import.meta.glob('../../assets/images/5. Pre-wedding *
   import: 'default',
 })
 
+const weddingCeremonyModules = import.meta.glob('../../assets/images/press/28-nov-2026/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
 const harmonyHallModules = import.meta.glob('../../assets/images/harmony-hall/*.webp', {
   eager: true,
   import: 'default',
@@ -186,6 +191,17 @@ export const retailsCategories = [
  * PRE-WEDDING & COMMERCIAL PHOTOGRAPHY
  * (5. Pre-wedding & Commercial Photography (done))
  * ============================================================================ */
+const cheatChornayOrder = [
+  'snr-0285-edit.webp',
+  'dsc09788-copy.webp',
+  'dsc08769-copy.webp',
+  'dsc-2688.webp',
+  'dsc08808-copy.webp',
+  'dsc08943-copy.webp',
+  'dsc09106.webp',
+  'dsc09604-copy.webp',
+]
+
 const cheatChornayPhotos = collectFromGlob(
   preWeddingModules,
   '/Pre-wedding/Cheat & Chornay/',
@@ -193,6 +209,21 @@ const cheatChornayPhotos = collectFromGlob(
   'ថតរូប Pre-Wedding — Cheat & Chornay',
   'portrait-safe',
 )
+  .sort((a, b) => {
+    const idxA = cheatChornayOrder.findIndex((f) => a.id.endsWith(`-${f}`))
+    const idxB = cheatChornayOrder.findIndex((f) => b.id.endsWith(`-${f}`))
+    if (idxA !== -1 && idxB !== -1) return idxA - idxB
+    if (idxA !== -1) return -1
+    if (idxB !== -1) return 1
+    return naturalCompare(a.id, b.id)
+  })
+  .map((item, idx) => ({
+    ...item,
+    label: {
+      en: `Pre-Wedding — Cheat & Chornay #${idx + 1}`,
+      km: `ថតរូប Pre-Wedding — Cheat & Chornay #${idx + 1}`,
+    },
+  }))
 const reachNataPhotos = collectFromGlob(
   preWeddingModules,
   '/Pre-wedding/Reach & Nata/',
@@ -203,10 +234,46 @@ const reachNataPhotos = collectFromGlob(
 const commercialPhotos = collectFromGlob(
   preWeddingModules,
   '/Pre-wedding & commercial photos/',
-  'Pre-Wedding & Commercial Photography',
-  'ថតរូប Pre-Wedding និងពាណិជ្ជកម្ម',
+  'Commercial Photography',
+  'ការថតរូបពាណិជ្ជកម្ម',
   'portrait-safe',
 )
+
+const weddingCeremonyOrder = [
+  '06.webp',
+  '08.webp',
+  '12.webp',
+  '07.webp',
+  '09.webp',
+  '05.webp',
+  '11.webp',
+  '02.webp',
+  '01.webp',
+  '03.webp',
+  '04.webp',
+  '10.webp',
+]
+
+const weddingCeremonyPhotos = Object.entries(weddingCeremonyModules)
+  .sort(([a], [b]) => {
+    const fileA = a.split('/').pop() || ''
+    const fileB = b.split('/').pop() || ''
+    const idxA = weddingCeremonyOrder.indexOf(fileA)
+    const idxB = weddingCeremonyOrder.indexOf(fileB)
+    if (idxA !== -1 && idxB !== -1) return idxA - idxB
+    if (idxA !== -1) return -1
+    if (idxB !== -1) return 1
+    return naturalCompare(a, b)
+  })
+  .map(([path, src], idx) => ({
+    id: `wedding-ceremony-${idx}-${path.split('/').pop()}`,
+    src,
+    frame: 'portrait-safe',
+    label: {
+      en: `Traditional Khmer Wedding Photography #${idx + 1}`,
+      km: `ការថតរូបពិធីមង្គលការប្រពៃណីខ្មែរ #${idx + 1}`,
+    },
+  }))
 
 export const preWeddingCategories = [
   {
@@ -221,7 +288,69 @@ export const preWeddingCategories = [
   },
   {
     id: 'commercial-shoot',
-    label: { en: 'Pre-Wedding & Commercial Grounds', km: 'ទីតាំងថត Pre-Wedding និងពាណិជ្ជកម្ម' },
+    label: { en: 'Commercial Photography', km: 'ការថតរូបពាណិជ្ជកម្ម' },
+    items: commercialPhotos,
+  },
+]
+
+export const weddingPhotographySections = [
+  {
+    id: 'pre-wedding',
+    title: {
+      en: 'Pre-Wedding Photography',
+      km: 'ការថតរូប Pre-Wedding',
+    },
+    tagline: {
+      en: 'Romantic lakeside, lotus pond and heritage couple portraits.',
+      km: 'ការថតរូបគូស្វាមីភរិយាដ៏រ៉ូមែនទិក នៅមាត់ទឹក ស្រះឈូក និងស្ថាបត្យកម្មបុរាណខ្មែរ។',
+    },
+    cover: cheatChornayPhotos[0]?.src || reachNataPhotos[0]?.src || '',
+    coverPos: 'center 25%',
+    albums: [
+      {
+        id: 'all-pre-wedding',
+        label: { en: 'All Couples', km: 'រូបភាពទាំងអស់' },
+        items: [...cheatChornayPhotos, ...reachNataPhotos],
+      },
+      {
+        id: 'cheat-chornay',
+        label: { en: 'Cheat & Chornay', km: 'គូស្វាមីភរិយា Cheat & Chornay' },
+        items: cheatChornayPhotos,
+      },
+      {
+        id: 'reach-nata',
+        label: { en: 'Reach & Nata', km: 'គូស្វាមីភរិយា Reach & Nata' },
+        items: reachNataPhotos,
+      },
+    ],
+    items: [...cheatChornayPhotos, ...reachNataPhotos],
+  },
+  {
+    id: 'wedding',
+    title: {
+      en: 'Wedding Photography',
+      km: 'ការថតរូបពិធីមង្គលការ',
+    },
+    tagline: {
+      en: 'Sacred Khmer wedding rituals, processions and LVENG CHAN celebrations.',
+      km: 'ពិធីមង្គលការប្រពៃណីខ្មែរ ក្បួនហែជំនូន ពិធីកាត់សក់ និងអនុស្សាវរីយ៍នៅល្វែងច័ន្ទ។',
+    },
+    cover: weddingCeremonyPhotos[0]?.src || '',
+    coverPos: 'center 22%',
+    items: weddingCeremonyPhotos,
+  },
+  {
+    id: 'commercial',
+    title: {
+      en: 'Commercial Photography',
+      km: 'ការថតរូបពាណិជ្ជកម្ម',
+    },
+    tagline: {
+      en: 'Editorial fashion, brand campaigns and architectural heritage backdrops.',
+      km: 'ការថតរូបផ្សព្វផ្សាយពាណិជ្ជកម្ម ម៉ូដសម្លៀកបំពាក់ និងទីតាំងបេតិកភណ្ឌខ្មែរ។',
+    },
+    cover: commercialPhotos[0]?.src || '',
+    coverPos: 'center 25%',
     items: commercialPhotos,
   },
 ]

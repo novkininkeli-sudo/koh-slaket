@@ -2,9 +2,9 @@
 import { watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
 import { globalSettings } from '@/data/cms/globalSettings'
-import { preWeddingCategories } from '@/data/cms/resortExperiencesMedia'
+import { weddingPhotographySections } from '@/data/cms/resortExperiencesMedia'
 import { useSiteLocale } from '@/composables/useSiteLocale'
-import MediaCategoryGallery from '@/components/MediaCategoryGallery.vue'
+import WeddingPhotographyShowcase from '@/components/WeddingPhotographyShowcase.vue'
 
 import heroWeddingImg from '@/assets/images/press/28-nov-2026/06.webp'
 import catWeddingImg from '@/assets/images/press/28-nov-2026/08.webp'
@@ -210,14 +210,10 @@ watchEffect(() => {
       </div>
     </section>
 
-    <!-- 4. PRE-WEDDING & COMMERCIAL PHOTOGRAPHY -->
+    <!-- 4. PRE-WEDDING, WEDDING & COMMERCIAL PHOTOGRAPHY (3 SUBSECTIONS) -->
     <section id="pre-wedding-photography" class="section we-prewedding-section">
       <div class="container">
-        <MediaCategoryGallery
-          :eyebrow="{ en: 'Photography & Heritage Backdrops', km: 'វិចិត្រសាលរូបភាពពិធីមង្គលការ និងពាណិជ្ជកម្ម' }"
-          :title="{ en: 'Pre-Wedding & Commercial Photography', km: 'ការថតរូប Pre-Wedding និងពាណិជ្ជកម្ម' }"
-          :categories="preWeddingCategories"
-        />
+        <WeddingPhotographyShowcase :sections="weddingPhotographySections" />
       </div>
     </section>
 
