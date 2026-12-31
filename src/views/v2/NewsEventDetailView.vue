@@ -84,6 +84,24 @@ const entry = computed(() => {
   return getNewsBySlug(route.params.slug) || newsArticles[0]
 })
 
+const entryViewerItems = computed(() => {
+  if (!entry.value || !entry.value.image) return []
+  return [
+    {
+      id: entry.value.slug,
+      src: entry.value.image,
+      alt: t(entry.value.title),
+      caption: t(entry.value.title),
+      eyebrow:
+        props.kind === 'event'
+          ? entry.value.dateLabel
+            ? t(entry.value.dateLabel)
+            : `${entry.value.startDate} · ${t(entry.value.organiser)}`
+          : `${t(entry.value.category)} · ${entry.value.date}`,
+    },
+  ]
+})
+
 watchEffect(() => {
   if (typeof document === 'undefined') return
   const activeTitle = pressEvent.value
@@ -297,24 +315,100 @@ watchEffect(() => {
     />
   </div>
 
-  <!-- LEGACY NEWS / EVENT DETAIL VIEW -->
+  <!-- LEGACY NEWS / EVENT DETAIL VIEW (AND PORTRAIT POSTER EVENTS) -->
   <div v-else class="v2-page">
     <section class="page-hero">
       <div class="container">
+        <nav v-if="kind === 'event' && entry.isPoster" class="ev-breadcrumb poster-bc" aria-label="Breadcrumb">
+          <RouterLink :to="lp('/news-media')">
+            {{ isKhmer ? 'ព័ត៌មាន និងផ្សព្វផ្សាយ' : 'News & Media' }}
+          </RouterLink>
+          <span>/</span>
+          <RouterLink :to="lp('/news-media/events')">
+            {{ isKhmer ? 'ព្រឹត្តិការណ៍' : 'Events' }}
+          </RouterLink>
+        </nav>
         <span class="eyebrow">
           {{
             kind === 'event'
-              ? `${entry.startDate} · ${t(entry.organiser)}`
+              ? entry.dateLabel
+                ? t(entry.dateLabel)
+                : `${entry.startDate} · ${t(entry.organiser)}`
               : `${t(entry.category)} · ${entry.date}`
           }}
         </span>
         <h1>{{ t(entry.title) }}</h1>
-        <p class="lead">{{ t(entry.summary) }}</p>
+        <p class="lead">{{ t(entry.subtitle || entry.summary) }}</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="container reader-wrap">
+      <!-- PORTRAIT POSTER EVENT LAYOUT (NO CROPPING) -->
+      <div v-if="kind === 'event' && entry.isPoster" class="container poster-event-layout">
+        <button
+          type="button"
+          class="poster-event-card"
+          :aria-label="isKhmer ? `ពង្រីករូបភាព ${t(entry.title)}` : `Expand poster for ${t(entry.title)}`"
+          @click="openPressPhoto(0)"
+        >
+          <img :src="entry.image" :alt="t(entry.title)" loading="eager" decoding="async" />
+          <span class="ev-hover-veil" aria-hidden="true"></span>
+          <span class="ev-hover-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M9 21H3v-6" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+            </svg>
+          </span>
+        </button>
+
+        <div class="poster-event-info">
+          <div v-if="entry.statusBadge" class="poster-status-pill">
+            <span class="poster-status-dot" aria-hidden="true"></span>
+            <span>{{ t(entry.statusBadge) }}</span>
+          </div>
+
+          <div class="poster-event-body">
+            <p
+              v-for="(p, idx) in entry.body || [entry.summary]"
+              :key="idx"
+            >
+              {{ t(p) }}
+            </p>
+          </div>
+
+          <div class="event-meta-box poster-meta-box">
+            <p>
+              <strong>{{ isKhmer ? 'ស្ថានភាព / កាលបរិច្ឆេទ៖' : 'Status / Dates:' }}</strong>
+              {{ entry.dateLabel ? t(entry.dateLabel) : `${entry.startDate} → ${entry.endDate}` }}
+            </p>
+            <p>
+              <strong>{{ isKhmer ? 'រៀបចំដោយ៖' : 'Organized by:' }}</strong>
+              {{ t(entry.organiser) }}
+            </p>
+            <p>
+              <strong>{{ isKhmer ? 'ទីតាំង៖' : 'Venue:' }}</strong>
+              {{ t(entry.venue) }}
+            </p>
+          </div>
+
+          <div class="poster-event-actions">
+            <RouterLink
+              :to="{ path: lp(`/contact/${entry.enquiryType}`), query: { event: entry.title.en } }"
+              class="btn btn-burgundy"
+            >
+              {{ isKhmer ? 'ចុះឈ្មោះចំណាប់អារម្មណ៍ទុកមុន →' : 'Register Early Interest →' }}
+            </RouterLink>
+            <RouterLink :to="lp('/news-media/events')" class="btn btn-outline-burgundy">
+              {{ isKhmer ? '← ត្រឡប់ទៅព្រឹត្តិការណ៍ទាំងអស់' : '← Back to All Events' }}
+            </RouterLink>
+          </div>
+        </div>
+      </div>
+
+      <!-- STANDARD READER LAYOUT -->
+      <div v-else class="container reader-wrap">
         <img :src="entry.image" :alt="t(entry.title)" class="reader-img" />
 
         <div v-if="kind === 'event'" class="event-meta-box">
@@ -352,6 +446,16 @@ watchEffect(() => {
         </div>
       </div>
     </section>
+
+    <BaseVerticalImageViewer
+      v-if="kind === 'event' && entry.isPoster"
+      :open="viewerOpen"
+      :items="entryViewerItems"
+      :initial-index="viewerIndex"
+      :title="t(entry.title)"
+      @close="viewerOpen = false"
+      @update:index="viewerIndex = $event"
+    />
   </div>
 </template>
 
@@ -717,6 +821,133 @@ html[lang='km'] .ev-pager-title {
   line-height: 1.62;
 }
 
+/* PORTRAIT POSTER EVENT LAYOUT */
+.poster-bc {
+  color: rgba(247, 242, 232, 0.8);
+}
+
+.poster-event-layout {
+  max-width: 1020px;
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+.poster-event-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #081730;
+  box-shadow: 0 22px 50px rgba(38, 11, 20, 0.18);
+  cursor: pointer;
+}
+
+.poster-event-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-event-card:hover img {
+  transform: scale(1.025);
+}
+
+.poster-event-card:hover .ev-hover-veil,
+.poster-event-card:hover .ev-hover-icon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.poster-event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.poster-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(166, 124, 53, 0.14);
+  color: #7a5518;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[lang='km'] .poster-status-pill {
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.poster-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a67c35;
+  box-shadow: 0 0 0 4px rgba(166, 124, 53, 0.22);
+}
+
+.poster-event-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.poster-event-body p {
+  margin: 0;
+  font-size: 1rem;
+  color: #3f2b32;
+  line-height: 1.88;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+}
+
+html[lang='km'] .poster-event-body p {
+  font-size: 0.96rem;
+  line-height: 2;
+  text-align: left;
+}
+
+.poster-meta-box {
+  background: var(--card-surface);
+  border: none;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  gap: 12px;
+}
+
+.poster-meta-box p {
+  margin: 0;
+  color: #3a232b;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.poster-meta-box strong {
+  color: #481d29;
+  margin-right: 6px;
+}
+
+.poster-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* LEGACY READER STYLES */
 .reader-wrap {
   max-width: 820px;
@@ -755,6 +986,18 @@ html[lang='km'] .ev-pager-title {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  .poster-event-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .poster-event-card {
+    max-width: 420px;
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 820px) {
@@ -829,11 +1072,14 @@ html[lang='km'] .ev-pager-title {
 
 @media (max-width: 480px) {
   .event-meta-box .btn,
+  .poster-event-actions,
+  .poster-event-actions .btn,
   .reader-actions,
   .reader-actions .btn {
     width: 100%;
   }
 
+  .poster-event-actions,
   .reader-actions {
     flex-direction: column;
   }

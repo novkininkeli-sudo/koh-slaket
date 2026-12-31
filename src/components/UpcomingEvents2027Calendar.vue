@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import realBrandLeadership2027 from '@/assets/images/events/brand-leadership-2027.webp'
 
 const { isKhmer, t, lp } = useSiteLocale()
 
@@ -35,11 +36,13 @@ const upcomingEvents2027 = [
     title: { en: 'Brand Leadership 2027', km: 'ភាពជាអ្នកដឹកនាំម៉ាកយីហោ ២០២៧' },
     category: { en: 'Brand & Vision', km: 'ម៉ាកយីហោ និងចក្ខុវិស័យ' },
     summary: {
-      en: 'New Year brand leadership gathering aligning Koh Slaket’s six businesses, partners and community around Harmony in Life for 2027.',
-      km: 'ការជួបជុំដើមឆ្នាំស្តីពីភាពជាអ្នកដឹកនាំម៉ាកយីហោ ដើម្បីរួមចក្ខុវិស័យនៃអាជីវកម្មទាំង ៦ និងដៃគូសម្រាប់ឆ្នាំ ២០២៧។',
+      en: 'From Khmer Products to Global Brands — Building Cambodian Brands for the World. Registration opens soon, organized by Kou Preng Pret – Harmony Development Center.',
+      km: 'ពីផលិតផលខ្មែរ ឆ្ពោះទៅកាន់ម៉ាកយីហោសកល — កសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក។ បើកទទួលចុះឈ្មោះឆាប់ៗនេះ រៀបចំដោយ គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។',
     },
-    location: { en: 'Sala Sokdom · Indoor Multipurpose Event Hall', km: 'សាលសុខុដុម · សាលកម្មវិធីក្នុងអគារ' },
-    enquiryPath: '/contact/event',
+    location: { en: 'Koh Slaket Studios', km: 'កោះស្លាកែតស្ទូឌីយោ (Koh Slaket Studios)' },
+    enquiryPath: '/contact/harmony',
+    detailPath: '/events/brand-leadership-2027',
+    poster: realBrandLeadership2027,
   },
   {
     id: '2027-02',
@@ -348,28 +351,50 @@ function clickDayCell(cell) {
       </div>
 
       <!-- RIGHT: SELECTED EVENT SPOTLIGHT CARD -->
-      <article v-if="activeEvent" class="cal27-spotlight">
-        <div class="cal27-spot-top">
-          <span class="cal27-spot-date">{{ t(activeEvent.dateBadge) }} · 2027</span>
-          <span class="cal27-spot-cat">{{ t(activeEvent.category) }}</span>
+      <article
+        v-if="activeEvent"
+        class="cal27-spotlight"
+        :class="{ 'has-poster': Boolean(activeEvent.poster) }"
+      >
+        <div class="cal27-spot-main">
+          <div class="cal27-spot-top">
+            <span class="cal27-spot-date">{{ t(activeEvent.dateBadge) }} · 2027</span>
+            <span class="cal27-spot-cat">{{ t(activeEvent.category) }}</span>
+          </div>
+
+          <h3>{{ t(activeEvent.title) }}</h3>
+          <p class="cal27-spot-desc">{{ t(activeEvent.summary) }}</p>
+
+          <div class="cal27-spot-meta">
+            <span class="cal27-meta-label">{{ isKhmer ? 'ទីតាំង៖' : 'Venue:' }}</span>
+            <strong>{{ t(activeEvent.location) }}</strong>
+          </div>
+
+          <div class="cal27-spot-actions">
+            <RouterLink
+              :to="{ path: lp(activeEvent.enquiryPath), query: { event: activeEvent.title.en } }"
+              class="btn btn-gold"
+            >
+              {{ isKhmer ? 'ចុះឈ្មោះ ឬសាកសួរព័ត៌មាន' : 'Register / Enquire' }} →
+            </RouterLink>
+            <RouterLink
+              v-if="activeEvent.detailPath"
+              :to="lp(activeEvent.detailPath)"
+              class="btn cal27-btn-details"
+            >
+              {{ isKhmer ? 'មើលព័ត៌មានលម្អិត' : 'View Event Details' }}
+            </RouterLink>
+          </div>
         </div>
 
-        <h3>{{ t(activeEvent.title) }}</h3>
-        <p class="cal27-spot-desc">{{ t(activeEvent.summary) }}</p>
-
-        <div class="cal27-spot-meta">
-          <span class="cal27-meta-label">{{ isKhmer ? 'ទីតាំង៖' : 'Venue:' }}</span>
-          <strong>{{ t(activeEvent.location) }}</strong>
-        </div>
-
-        <div class="cal27-spot-actions">
-          <RouterLink
-            :to="{ path: lp(activeEvent.enquiryPath), query: { event: activeEvent.title.en } }"
-            class="btn btn-gold"
-          >
-            {{ isKhmer ? 'ចុះឈ្មោះ ឬសាកសួរព័ត៌មាន' : 'Register / Enquire' }} →
-          </RouterLink>
-        </div>
+        <RouterLink
+          v-if="activeEvent.poster"
+          :to="lp(activeEvent.detailPath || activeEvent.enquiryPath)"
+          class="cal27-spot-poster"
+          :aria-label="t(activeEvent.title)"
+        >
+          <img :src="activeEvent.poster" :alt="t(activeEvent.title)" loading="lazy" />
+        </RouterLink>
       </article>
     </div>
 
@@ -722,6 +747,64 @@ html[lang='km'] .cal27-spotlight h3 {
 .cal27-spot-meta strong {
   color: #ffffff;
   font-weight: 600;
+}
+
+.cal27-spotlight.has-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(136px, 168px);
+  align-items: center;
+  gap: 20px;
+}
+
+.cal27-spot-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.cal27-spot-poster {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #081730;
+  box-shadow: 0 14px 32px rgba(10, 4, 8, 0.36);
+  transition: transform 0.3s ease;
+}
+
+.cal27-spot-poster:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.cal27-spot-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cal27-btn-details {
+  background: rgba(247, 242, 232, 0.08);
+  border: 1px solid rgba(232, 202, 137, 0.5);
+  color: #f3dc9f;
+}
+
+.cal27-btn-details:hover {
+  background: rgba(198, 154, 74, 0.24);
+  border-color: #e8ca89;
+  color: #fff6e0;
+}
+
+@media (max-width: 560px) {
+  .cal27-spotlight.has-poster {
+    grid-template-columns: 1fr;
+  }
+
+  .cal27-spot-poster {
+    max-width: 240px;
+    margin: 0 auto;
+    order: -1;
+  }
 }
 
 .cal27-spot-actions {

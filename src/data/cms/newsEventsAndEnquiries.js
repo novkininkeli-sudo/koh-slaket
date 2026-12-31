@@ -4,6 +4,7 @@ import realWellnessGarden from '@/assets/images/wellness/day-tripper.webp'
 import realWellnessOvernight from '@/assets/images/wellness/overnight-reset.webp'
 import realRecordingStudio from '@/assets/images/6-Recording Studio/studio2.webp'
 import realHarmonyRetreat2027 from '@/assets/images/events/harmony-retreat-2027.webp'
+import realBrandLeadership2027 from '@/assets/images/events/brand-leadership-2027.webp'
 
 /**
  * Reusable CMS Content Types: News/Stories, Events (with auto-archival),
@@ -91,6 +92,53 @@ export const newsArticles = [
  * Any event whose archiveDate is before today leaves Upcoming automatically.
  */
 export const eventsList = [
+  {
+    slug: 'brand-leadership-2027',
+    startDate: '2027-01-01',
+    endDate: '2027-01-01',
+    archiveDate: '2027-12-31',
+    isPoster: true,
+    dateLabel: {
+      en: '2027 · Registration Opens Soon',
+      km: 'ឆ្នាំ ២០២៧ · បើកទទួលចុះឈ្មោះឆាប់ៗនេះ',
+    },
+    statusBadge: {
+      en: 'Registration Opens Soon',
+      km: 'បើកទទួលចុះឈ្មោះឆាប់ៗនេះ',
+    },
+    subtitle: {
+      en: 'From Khmer Products to Global Brands — Building Cambodian Brands for the World',
+      km: 'ពីផលិតផលខ្មែរ ឆ្ពោះទៅកាន់ម៉ាកយីហោសកល — កសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក',
+    },
+    organiser: {
+      en: 'Kou Preng Pret – Harmony Development Center',
+      km: 'គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
+    },
+    venue: {
+      en: 'Koh Slaket Studios',
+      km: 'កោះស្លាកែតស្ទូឌីយោ (Koh Slaket Studios)',
+    },
+    image: realBrandLeadership2027,
+    title: {
+      en: 'Brand Leadership 2027',
+      km: 'ភាពជាអ្នកដឹកនាំម៉ាកយីហោ ២០២៧',
+    },
+    summary: {
+      en: 'From Khmer Products to Global Brands — Building Cambodian Brands for the World. Registration opens soon at Koh Slaket Studios, organized by Kou Preng Pret – Harmony Development Center.',
+      km: 'ពីផលិតផលខ្មែរ ឆ្ពោះទៅកាន់ម៉ាកយីហោសកល — កសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក។ បើកទទួលចុះឈ្មោះឆាប់ៗនេះ នៅកោះស្លាកែតស្ទូឌីយោ រៀបចំដោយ គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។',
+    },
+    body: [
+      {
+        en: 'Brand Leadership 2027 brings together Cambodian entrepreneurs, founders, creative leaders, and strategic partners around one shared ambition: transforming authentic Khmer products into respected, trusted global brands.',
+        km: 'ព្រឹត្តិការណ៍ «ភាពជាអ្នកដឹកនាំម៉ាកយីហោ ២០២៧» ប្រមូលផ្តុំសហគ្រិនខ្មែរ ស្ថាបនិក អ្នកដឹកនាំច្នៃប្រឌិត និងដៃគូយុទ្ធសាស្ត្រ ជុំវិញគោលដៅរួមមួយ គឺការលើកកម្ពស់ផលិតផលខ្មែរឱ្យក្លាយជាម៉ាកយីហោសកលដែលមានទំនុកចិត្ត និងកិត្យានុភាព។',
+      },
+      {
+        en: 'Hosted at Koh Slaket Studios and organized by Kou Preng Pret – Harmony Development Center, this signature 2027 gathering will open registration soon. Submit your early interest now to receive priority schedule announcements and registration updates.',
+        km: 'ព្រឹត្តិការណ៍ពិសេសប្រចាំឆ្នាំ ២០២៧ នេះរៀបចំឡើងដោយ គូព្រេងព្រឹទ្ធ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នៅកោះស្លាកែតស្ទូឌីយោ ហើយនឹងបើកទទួលចុះឈ្មោះឆាប់ៗនេះ។ សូមចុះឈ្មោះចំណាប់អារម្មណ៍ទុកមុន ដើម្បីទទួលបានព័ត៌មានអំពីកាលវិភាគ និងការចុះឈ្មោះមុនគេ។',
+      },
+    ],
+    enquiryType: 'harmony',
+  },
   {
     slug: 'new-year-couple-family-harmony-retreat-2027',
     startDate: '2027-01-16',

@@ -19,6 +19,14 @@ const activeSlug = computed(() => {
 
 const currentEnquiryConfig = computed(() => getEnquiryType(activeSlug.value))
 
+function buildInitialEventMessage() {
+  const ev = typeof route.query.event === 'string' ? route.query.event.trim() : ''
+  if (!ev) return ''
+  return isKhmer.value
+    ? `ចុះឈ្មោះចំណាប់អារម្មណ៍ទុកមុនសម្រាប់ព្រឹត្តិការណ៍៖ ${ev}`
+    : `Registering early interest for: ${ev}`
+}
+
 function createEmptyForm() {
   return {
     name: '',
@@ -47,7 +55,7 @@ function createEmptyForm() {
     role: '',
     opportunity: typeof route.query.sector === 'string' ? route.query.sector : 'Strategic Partnership',
     attachmentName: '',
-    message: '',
+    message: buildInitialEventMessage(),
     consent: false,
     /* Accessible spam honeypot field */
     websiteTrap: '',
@@ -95,6 +103,16 @@ watch(
     submittedRecord.value = null
     errorMsg.value = ''
     topicMenuOpen.value = false
+  },
+)
+
+watch(
+  () => route.query.event,
+  () => {
+    if (!form.value.message.trim()) {
+      const prefill = buildInitialEventMessage()
+      if (prefill) form.value.message = prefill
+    }
   },
 )
 

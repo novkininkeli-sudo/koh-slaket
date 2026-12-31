@@ -135,11 +135,11 @@ watchEffect(() => {
               data-reveal="media"
               :style="{ '--reveal-delay': `${eIdx * 85}ms` }"
             >
-              <div class="nm-media">
+              <div class="nm-media" :class="{ 'is-poster': ev.isPoster }">
                 <img :src="ev.image" :alt="t(ev.title)" loading="lazy" />
               </div>
               <div class="nm-body">
-                <span class="nm-meta">{{ ev.startDate }} · {{ t(ev.organiser) }}</span>
+                <span class="nm-meta">{{ ev.dateLabel ? t(ev.dateLabel) : ev.startDate }} · {{ t(ev.organiser) }}</span>
                 <h3>{{ t(ev.title) }}</h3>
                 <p>{{ t(ev.summary) }}</p>
               </div>
@@ -240,6 +240,14 @@ watchEffect(() => {
   object-fit: cover;
   display: block;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nm-media.is-poster {
+  background: radial-gradient(circle at 50% 35%, #132d54 0%, #081529 100%);
+}
+
+.nm-media.is-poster img {
+  object-fit: contain;
 }
 
 .nm-item:hover .nm-media img {

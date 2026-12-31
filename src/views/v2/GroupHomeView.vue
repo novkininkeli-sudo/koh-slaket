@@ -8,6 +8,7 @@ import { davitraMediaAssets } from '@/data/cms/davitraMediaContent'
 import { impactPillars, aboutContent, partnershipSectors } from '@/data/cms/programmesAndPartnerships'
 import { newsArticles, getUpcomingEvents } from '@/data/cms/newsEventsAndEnquiries'
 import { useSiteLocale } from '@/composables/useSiteLocale'
+import HomeEventPopup from '@/components/HomeEventPopup.vue'
 
 const { isKhmer, t, lp } = useSiteLocale()
 const homeRoot = ref(null)
@@ -87,6 +88,8 @@ const latestUpdates = computed(() => {
     key: `event-${ev.slug}`,
     badge: { en: 'Upcoming Event', km: 'ព្រឹត្តិការណ៍ខាងមុខ' },
     date: ev.startDate,
+    dateLabel: ev.dateLabel ? t(ev.dateLabel) : ev.startDate,
+    isPoster: Boolean(ev.isPoster),
     title: ev.title,
     summary: ev.summary,
     image: ev.image,
@@ -96,6 +99,8 @@ const latestUpdates = computed(() => {
     key: `news-${art.slug}`,
     badge: art.category,
     date: art.date,
+    dateLabel: art.date,
+    isPoster: false,
     title: art.title,
     summary: art.summary,
     image: art.image,
@@ -883,14 +888,14 @@ watchEffect(() => {
             data-reveal="media"
             :style="{ '--reveal-delay': `${nIdx * 85}ms` }"
           >
-            <div class="news-img">
+            <div class="news-img" :class="{ 'is-poster': item.isPoster }">
               <img :src="item.image" :alt="t(item.title)" loading="lazy" />
             </div>
             <div class="news-body">
               <div class="news-meta">
                 <span>{{ t(item.badge) }}</span>
                 <span>·</span>
-                <time>{{ item.date }}</time>
+                <time>{{ item.dateLabel || item.date }}</time>
               </div>
               <h3>{{ t(item.title) }}</h3>
               <p>{{ t(item.summary) }}</p>
@@ -930,6 +935,8 @@ watchEffect(() => {
         </div>
       </div>
     </section>
+
+    <HomeEventPopup />
   </div>
 </template>
 
@@ -2833,6 +2840,14 @@ html[lang='km'] .partner-entry-card h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.news-img.is-poster {
+  background: radial-gradient(circle at 50% 35%, #132d54 0%, #081529 100%);
+}
+
+.news-img.is-poster img {
+  object-fit: contain;
 }
 
 .news-body {
