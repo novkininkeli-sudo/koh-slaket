@@ -21,6 +21,30 @@ const activeAlbumId = ref('all-pre-wedding')
 const showAll = ref(false)
 const lightboxOpen = ref(false)
 const lightboxIndex = ref(0)
+const videoPlaying = ref(false)
+
+function computeReelWidth() {
+  if (typeof window === 'undefined') return 315
+  return Math.max(230, Math.min(315, Math.floor(window.innerWidth - 92)))
+}
+
+const videoPlayerWidth = ref(computeReelWidth())
+
+const videoPlayerHeight = computed(() => Math.round((videoPlayerWidth.value * 16) / 9))
+
+const activeVideoEmbedSrc = computed(() => {
+  const url = activeSection.value?.featuredVideo?.url
+  if (!url) return ''
+  const w = videoPlayerWidth.value
+  const h = videoPlayerHeight.value
+  const href = encodeURIComponent(url)
+  return `https://www.facebook.com/plugins/video.php?href=${href}&width=${w}&height=${h}&show_text=false&autoplay=true`
+})
+
+function startFeaturedVideo() {
+  videoPlayerWidth.value = computeReelWidth()
+  videoPlaying.value = true
+}
 
 const activeSection = computed(
   () => props.sections.find((s) => s.id === activeSectionId.value) || props.sections[0] || null,
@@ -62,6 +86,7 @@ function selectSection(id) {
   const next = props.sections.find((s) => s.id === id)
   activeAlbumId.value = next?.albums?.[0]?.id || ''
   showAll.value = false
+  videoPlaying.value = false
 }
 
 function selectAlbum(id) {
@@ -219,6 +244,96 @@ function openLightbox(idx) {
             {{ isKhmer ? 'បង្ហាញតិចជាងមុន' : 'Show Fewer Photos' }}
           </template>
         </button>
+      </div>
+
+      <!-- FEATURED FACEBOOK REEL VIDEO (CLICK TO PLAY INLINE IMMEDIATELY) -->
+      <div v-if="activeSection.featuredVideo" class="wps-video-showcase">
+        <div class="wps-video-copy">
+          <span class="wps-video-eyebrow">
+            {{ t(activeSection.featuredVideo.eyebrow) }}
+          </span>
+          <h4 class="wps-video-title">
+            {{ t(activeSection.featuredVideo.title) }}
+          </h4>
+          <p class="wps-video-desc">
+            {{ t(activeSection.featuredVideo.desc) }}
+          </p>
+
+          <div class="wps-video-actions">
+            <button
+              v-if="!videoPlaying"
+              type="button"
+              class="wps-video-play-btn"
+              @click="startFeaturedVideo"
+            >
+              <span class="wps-video-play-icon" aria-hidden="true">▶</span>
+              <span>{{ isKhmer ? 'ចាក់វីដេអូមើលភ្លាម' : 'Play Video Now' }}</span>
+            </button>
+            <button
+              v-else
+              type="button"
+              class="wps-video-stop-btn"
+              @click="videoPlaying = false"
+            >
+              {{ isKhmer ? 'បិទវីដេអូ' : 'Close Player' }}
+            </button>
+
+            <a
+              :href="activeSection.featuredVideo.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wps-video-ext-link"
+            >
+              {{ isKhmer ? 'បើកមើលលើ Facebook ↗' : 'Watch on Facebook ↗' }}
+            </a>
+          </div>
+        </div>
+
+        <div class="wps-video-stage">
+          <div
+            class="wps-reel-frame"
+            :style="{
+              width: `${videoPlayerWidth}px`,
+              height: `${videoPlayerHeight}px`,
+            }"
+          >
+            <iframe
+              v-if="videoPlaying"
+              :src="activeVideoEmbedSrc"
+              :width="videoPlayerWidth"
+              :height="videoPlayerHeight"
+              class="wps-reel-iframe"
+              :title="t(activeSection.featuredVideo.title)"
+              style="border: none; overflow: hidden"
+              scrolling="no"
+              frameborder="0"
+              allowfullscreen="true"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            />
+
+            <button
+              v-else
+              type="button"
+              class="wps-reel-poster-btn"
+              :aria-label="isKhmer ? 'ចាក់វីដេអូពិធីមង្គលការ' : 'Play wedding highlight video'"
+              @click="startFeaturedVideo"
+            >
+              <img
+                :src="activeSection.featuredVideo.poster"
+                :alt="t(activeSection.featuredVideo.title)"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="wps-reel-scrim" aria-hidden="true" />
+              <span class="wps-reel-center-cta" aria-hidden="true">
+                <span class="wps-reel-ring">▶</span>
+                <span class="wps-reel-hint">
+                  {{ isKhmer ? 'ចុចដើម្បីចាក់មើលភ្លាម' : 'Tap to Play Reel' }}
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -568,6 +683,237 @@ html[lang='km'] .wps-panel-title {
   color: #f7f2e8;
 }
 
+/* FEATURED FACEBOOK REEL VIDEO SHOWCASE (ANTIQUE GOLD) */
+.wps-video-showcase {
+  margin-top: 32px;
+  padding: clamp(22px, 3.2vw, 34px);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #d7b46e 0%, #c19645 52%, #a67c35 100%);
+  border: 1.5px solid #946a25;
+  box-shadow:
+    0 18px 44px rgba(114, 80, 24, 0.24),
+    inset 0 0 0 1px rgba(255, 249, 235, 0.42);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  color: #2f0e17;
+}
+
+.wps-video-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.wps-video-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(58, 20, 31, 0.14);
+  border: 1px solid rgba(58, 20, 31, 0.34);
+  color: #38111c;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[lang='km'] .wps-video-eyebrow {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.84rem;
+}
+
+.wps-video-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  color: #2c0c15;
+  line-height: 1.32;
+}
+
+html[lang='km'] .wps-video-title {
+  line-height: 1.52;
+}
+
+.wps-video-desc {
+  margin: 0;
+  max-width: 540px;
+  font-size: 0.94rem;
+  color: #3d1a23;
+  font-weight: 500;
+  line-height: 1.72;
+}
+
+.wps-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.wps-video-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #3c1520;
+  background: linear-gradient(135deg, #4f1f2d 0%, #33111b 100%);
+  color: #f7e4b6;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(48, 16, 25, 0.28);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.wps-video-play-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.wps-video-play-icon {
+  font-size: 0.78rem;
+}
+
+.wps-video-stop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #3c1520;
+  background-color: #481d29;
+  color: #f7f2e8;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.wps-video-stop-btn:hover {
+  filter: brightness(1.1);
+}
+
+.wps-video-ext-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background-color: rgba(255, 250, 240, 0.36);
+  border: 1.5px solid rgba(64, 22, 34, 0.52);
+  color: #2c0c15;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.wps-video-ext-link:hover {
+  background-color: rgba(255, 250, 240, 0.58);
+  border-color: #3c1520;
+}
+
+.wps-video-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.wps-reel-frame {
+  position: relative;
+  max-width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #f7e4b6;
+  background-color: #f6ecda;
+  box-shadow: 0 16px 36px rgba(96, 62, 16, 0.22);
+}
+
+.wps-reel-iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+.wps-reel-poster-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #f6ecda;
+  cursor: pointer;
+  display: block;
+}
+
+.wps-reel-poster-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wps-reel-poster-btn:hover img {
+  transform: scale(1.04);
+}
+
+.wps-reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(215, 180, 110, 0.06) 0%, rgba(110, 74, 24, 0.22) 100%);
+}
+
+.wps-reel-center-cta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.wps-reel-ring {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  background: linear-gradient(135deg, #4f1f2d 0%, #33111b 100%);
+  border: 2px solid #f5da99;
+  color: #f7e4b6;
+  font-size: 1.4rem;
+  box-shadow:
+    0 0 0 8px rgba(247, 228, 182, 0.32),
+    0 12px 26px rgba(48, 16, 25, 0.32);
+  transition: transform 0.25s ease;
+}
+
+.wps-reel-poster-btn:hover .wps-reel-ring {
+  transform: scale(1.08);
+}
+
+.wps-reel-hint {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(250, 244, 232, 0.92);
+  border: 1px solid #c9a053;
+  color: #481d29;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .wps-grid {
@@ -631,6 +977,23 @@ html[lang='km'] .wps-panel-title {
   }
 
   .wps-more-btn {
+    width: 100%;
+  }
+
+  .wps-video-showcase {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .wps-video-actions {
+    width: 100%;
+  }
+
+  .wps-video-play-btn,
+  .wps-video-stop-btn,
+  .wps-video-ext-link {
     width: 100%;
   }
 }

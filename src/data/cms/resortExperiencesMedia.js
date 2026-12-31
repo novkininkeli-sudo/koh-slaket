@@ -25,6 +25,11 @@ const weddingCeremonyModules = import.meta.glob('../../assets/images/press/28-no
   import: 'default',
 })
 
+const weddingGalleryModules = import.meta.glob('../../assets/images/wedding-gallery/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
 const harmonyHallModules = import.meta.glob('../../assets/images/harmony-hall/*.webp', {
   eager: true,
   import: 'default',
@@ -200,6 +205,8 @@ const cheatChornayOrder = [
   'dsc08943-copy.webp',
   'dsc09106.webp',
   'dsc09604-copy.webp',
+  'night-lveng-chan-01.webp',
+  'night-lveng-chan-02.webp',
 ]
 
 const cheatChornayPhotos = collectFromGlob(
@@ -240,40 +247,60 @@ const commercialPhotos = collectFromGlob(
 )
 
 const weddingCeremonyOrder = [
-  '06.webp',
   '08.webp',
-  '12.webp',
   '07.webp',
   '09.webp',
-  '05.webp',
-  '11.webp',
   '02.webp',
-  '01.webp',
   '03.webp',
   '04.webp',
   '10.webp',
 ]
 
-const weddingCeremonyPhotos = Object.entries(weddingCeremonyModules)
+const weddingCheatChornayPhotos = Object.entries(weddingGalleryModules)
+  .filter(([path]) => (path.split('/').pop() || '').startsWith('cheat-chornay-'))
+  .sort(([a], [b]) => naturalCompare(a, b))
+  .map(([path, src], idx) => ({
+    id: `wedding-cheat-chornay-${idx}-${path.split('/').pop()}`,
+    src,
+    frame: 'portrait-safe',
+    label: {
+      en: `Wedding — Cheat & Chornay #${idx + 1}`,
+      km: `ពិធីមង្គលការ — Cheat & Chornay #${idx + 1}`,
+    },
+  }))
+
+const weddingReachNataNewPhotos = Object.entries(weddingGalleryModules)
+  .filter(([path]) => (path.split('/').pop() || '').startsWith('reach-nata-'))
+  .sort(([a], [b]) => naturalCompare(a, b))
+  .map(([path, src], idx) => ({
+    id: `wedding-reach-nata-new-${idx}-${path.split('/').pop()}`,
+    src,
+    frame: 'portrait-safe',
+    label: {
+      en: `Wedding — Reach & Nata #${idx + 1}`,
+      km: `ពិធីមង្គលការ — Reach & Nata #${idx + 1}`,
+    },
+  }))
+
+const weddingReachNataPressPhotos = Object.entries(weddingCeremonyModules)
+  .filter(([path]) => weddingCeremonyOrder.includes(path.split('/').pop() || ''))
   .sort(([a], [b]) => {
     const fileA = a.split('/').pop() || ''
     const fileB = b.split('/').pop() || ''
-    const idxA = weddingCeremonyOrder.indexOf(fileA)
-    const idxB = weddingCeremonyOrder.indexOf(fileB)
-    if (idxA !== -1 && idxB !== -1) return idxA - idxB
-    if (idxA !== -1) return -1
-    if (idxB !== -1) return 1
-    return naturalCompare(a, b)
+    return weddingCeremonyOrder.indexOf(fileA) - weddingCeremonyOrder.indexOf(fileB)
   })
   .map(([path, src], idx) => ({
     id: `wedding-ceremony-${idx}-${path.split('/').pop()}`,
     src,
     frame: 'portrait-safe',
     label: {
-      en: `Traditional Khmer Wedding Photography #${idx + 1}`,
-      km: `ការថតរូបពិធីមង្គលការប្រពៃណីខ្មែរ #${idx + 1}`,
+      en: `Wedding — Reach & Nata #${weddingReachNataNewPhotos.length + idx + 1}`,
+      km: `ពិធីមង្គលការ — Reach & Nata #${weddingReachNataNewPhotos.length + idx + 1}`,
     },
   }))
+
+const weddingReachNataPhotos = [...weddingReachNataNewPhotos, ...weddingReachNataPressPhotos]
+const weddingCeremonyPhotos = [...weddingCheatChornayPhotos, ...weddingReachNataPhotos]
 
 export const preWeddingCategories = [
   {
@@ -335,8 +362,41 @@ export const weddingPhotographySections = [
       en: 'Sacred Khmer wedding rituals, processions and LVENG CHAN celebrations.',
       km: 'ពិធីមង្គលការប្រពៃណីខ្មែរ ក្បួនហែជំនូន ពិធីកាត់សក់ និងអនុស្សាវរីយ៍នៅល្វែងច័ន្ទ។',
     },
-    cover: weddingCeremonyPhotos[0]?.src || '',
-    coverPos: 'center 22%',
+    cover: weddingReachNataPhotos[0]?.src || weddingCeremonyPhotos[0]?.src || '',
+    coverPos: 'center 26%',
+    featuredVideo: {
+      url: 'https://www.facebook.com/reel/894810157022703/',
+      poster: weddingReachNataPhotos[0]?.src || weddingCeremonyPhotos[0]?.src || '',
+      eyebrow: {
+        en: 'Wedding Film Highlight · Facebook Reel',
+        km: 'វីដេអូពិធីមង្គលការ · Facebook Reel',
+      },
+      title: {
+        en: 'Traditional Khmer Wedding Highlight Reel',
+        km: 'វីដេអូអនុស្សាវរីយ៍ពិធីមង្គលការប្រពៃណីខ្មែរ',
+      },
+      desc: {
+        en: 'Tap play to watch authentic Khmer wedding ceremony moments celebrated at Koh Slaket right here.',
+        km: 'ចុចប៊ូតុងចាក់ដើម្បីទស្សនាទិដ្ឋភាពដ៏ឧឡារិក និងកក់ក្តៅនៃពិធីមង្គលការប្រពៃណីខ្មែរនៅកោះស្លាកែតភ្លាមៗ។',
+      },
+    },
+    albums: [
+      {
+        id: 'all-wedding',
+        label: { en: 'All Couples', km: 'រូបភាពទាំងអស់' },
+        items: weddingCeremonyPhotos,
+      },
+      {
+        id: 'wedding-cheat-chornay',
+        label: { en: 'Cheat & Chornay', km: 'គូស្វាមីភរិយា Cheat & Chornay' },
+        items: weddingCheatChornayPhotos,
+      },
+      {
+        id: 'wedding-reach-nata',
+        label: { en: 'Reach & Nata', km: 'គូស្វាមីភរិយា Reach & Nata' },
+        items: weddingReachNataPhotos,
+      },
+    ],
     items: weddingCeremonyPhotos,
   },
   {
