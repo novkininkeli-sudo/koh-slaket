@@ -622,10 +622,10 @@ watchEffect(() => {
 
 /* DINING & CATERING OPTIONS (FLEXIBLE CULINARY ARRANGEMENTS) */
 .exp-catering-block {
-  padding: clamp(28px, 4vw, 44px) clamp(18px, 3vw, 32px);
-  border-radius: 22px;
-  background-color: #faf6ee;
-  border: 1px solid #e6dac3;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
 }
 
 .exp-catering-head {
@@ -682,16 +682,15 @@ html[lang='km'] .exp-catering-head h2 {
   flex-direction: column;
   border-radius: 16px;
   overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid #e6dac3;
-  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.06);
-  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+  background: var(--card-surface);
+  border: none;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
 }
 
 .exp-catering-card:hover {
   transform: translateY(-3px);
-  border-color: #c59b49;
-  box-shadow: 0 18px 38px rgba(72, 29, 41, 0.12);
+  box-shadow: var(--shadow-card);
 }
 
 .exp-catering-media {
@@ -730,8 +729,9 @@ html[lang='km'] .exp-catering-head h2 {
   margin-top: 26px;
   padding: 16px 22px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #ffffff 0%, #f5ebd7 100%);
-  border: 1.5px solid #d9be89;
+  background: var(--card-surface);
+  border: none;
+  box-shadow: var(--shadow-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -757,10 +757,10 @@ html[lang='km'] .exp-catering-head h2 {
 
 /* SIGNATURE RESORT VENUES */
 .exp-venues-block {
-  padding: clamp(28px, 4vw, 44px) clamp(18px, 3vw, 32px);
-  border-radius: 22px;
-  background-color: #faf6ee;
-  border: 1px solid #e6dac3;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
 }
 
 .exp-venues-grid {
@@ -774,17 +774,16 @@ html[lang='km'] .exp-catering-head h2 {
   flex-direction: column;
   border-radius: 16px;
   overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid #e6dac3;
+  background: var(--card-surface);
+  border: none;
   text-decoration: none;
-  box-shadow: 0 10px 26px rgba(72, 29, 41, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .exp-venue-card:hover {
   transform: translateY(-4px);
-  border-color: #c59b49;
-  box-shadow: 0 18px 40px rgba(72, 29, 41, 0.12);
+  box-shadow: var(--shadow-card);
 }
 
 .exp-venue-media {
