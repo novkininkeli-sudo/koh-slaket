@@ -11,7 +11,7 @@ import {
 import { foodBeverageCategories } from '@/data/cms/lifestyleResortFoodBeverage'
 import {
   recreationCategories,
-  retailsCategories,
+  culturalExperiencesCategories,
   wellnessRetreatCollection,
 } from '@/data/cms/resortExperiencesMedia'
 import { useSiteLocale } from '@/composables/useSiteLocale'
@@ -89,8 +89,6 @@ const { revealReady } = useScrollReveal(expRoot, {
 const photoCountByOutlet = Object.fromEntries(
   foodBeverageCategories.map((c) => [c.slug, c.items.length]),
 )
-
-const romdoulCategories = retailsCategories.filter((c) => c.id === 'romdoul-malis-rout')
 
 const activeCategory = computed(() =>
   route.params.category ? getExperienceBySlug(route.params.category) : null,
@@ -373,35 +371,18 @@ watchEffect(() => {
           <RecreationShowcase :categories="recreationCategories" />
         </div>
 
-        <!-- CULTURAL EXPERIENCES & RETAILS (C & C Mart + Romdoul Malis Rout) -->
-        <template v-if="activeCategory?.slug === 'cultural-experiences'">
-          <div class="exp-block">
-            <div class="spotlight-box">
-              <img :src="activeCategory.image" :alt="t(activeCategory.title)" />
-              <div class="spotlight-text">
-                <h2>{{ t(activeCategory.title) }}</h2>
-                <p>{{ t(activeCategory.shortDesc) }}</p>
-                <p>
-                  {{
-                    isKhmer
-                      ? 'ស្វែងយល់ពីការថតរូបឈុតប្រពៃណីខ្មែរ វគ្គចម្អិនម្ហូប តន្ត្រីបុរាណ និងស្ថាបត្យកម្មខ្មែរពិតប្រាកដនៅកោះស្លាកែត។'
-                      : 'Experience traditional Khmer costume sessions, Cambodian cooking classes, heritage architecture, live acoustic music and seasonal cultural showcases.'
-                  }}
-                </p>
-                <RouterLink :to="lp(`/contact/${activeCategory.enquiryType}`)" class="btn btn-burgundy">
-                  {{ t(activeCategory.ctaLabel) }} →
-                </RouterLink>
-              </div>
-            </div>
-          </div>
-
-          <div class="exp-block">
-            <MediaCategoryGallery
-              :title="{ en: 'Romduol Mlis Ruot Souvenir Shop', km: 'រំដួលម្លិះរួត — វត្ថុអនុស្សាវរីយ៍' }"
-              :categories="romdoulCategories"
-            />
-          </div>
-        </template>
+        <!-- CULTURAL EXPERIENCES (KHMER FOLK GAMES, TRADITIONAL DANCE & CELEBRATIONS) -->
+        <div v-if="activeCategory?.slug === 'cultural-experiences'" class="exp-block">
+          <MediaCategoryGallery
+            :eyebrow="{ en: 'Living Khmer Traditions', km: 'សកម្មភាពវប្បធម៌ និងប្រពៃណីខ្មែរ' }"
+            :title="{ en: 'Cultural Activities, Folk Games & Celebrations', km: 'ល្បែងប្រជាប្រិយ រាំវង់ និងបទពិសោធន៍វប្បធម៌' }"
+            :subtitle="{
+              en: 'Joyful traditional Khmer folk games, Romvong circle dances, heritage ox-cart parades, hands-on cooking and festive resort gatherings.',
+              km: 'រីករាយជាមួយល្បែងប្រជាប្រិយខ្មែរ រាំវង់ ក្បួនរទេះគោប្រពៃណី ការចម្អិនម្ហូបខ្មែរ និងកម្មវិធីជួបជុំដ៏សប្បាយរីករាយ។',
+            }"
+            :categories="culturalExperiencesCategories"
+          />
+        </div>
       </div>
     </section>
   </div>

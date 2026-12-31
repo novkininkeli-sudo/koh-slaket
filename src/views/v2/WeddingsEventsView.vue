@@ -8,7 +8,7 @@ import WeddingPhotographyShowcase from '@/components/WeddingPhotographyShowcase.
 
 import heroWeddingImg from '@/assets/images/press/28-nov-2026/06.webp'
 import catWeddingImg from '@/assets/images/press/28-nov-2026/08.webp'
-import catCorporateImg from '@/assets/images/mice/mice-hero.webp'
+import catCorporateImg from '@/assets/images/mice/corporate-events-card.webp'
 import catBirthdayImg from '@/assets/images/Food & Beverage/2. LotusPond (done)/LotusPond Restaurant/IMG_0031.webp'
 import catFamilyImg from '@/assets/images/Food & Beverage/5. Kompingpouy Ler (done)/Kamping Pouy/6.webp'
 import catBanquetImg from '@/assets/images/harmony-hall/hall-01.webp'

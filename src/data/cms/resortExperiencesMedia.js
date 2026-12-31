@@ -35,6 +35,14 @@ const harmonyHallModules = import.meta.glob('../../assets/images/harmony-hall/*.
   import: 'default',
 })
 
+const culturalGalleryModules = import.meta.glob(
+  '../../assets/images/cultural-experiences-gallery/*.webp',
+  {
+    eager: true,
+    import: 'default',
+  },
+)
+
 function naturalCompare(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
 }
@@ -434,6 +442,103 @@ export const harmonyHallCategories = [
       km: 'សាលសុខុដុម — សាលកម្មវិធីក្នុងអគារ (ដល់ ២០០ នាក់)',
     },
     items: harmonyHallPhotos,
+  },
+]
+
+/* ============================================================================
+ * CULTURAL EXPERIENCES — KHMER FOLK GAMES, TRADITIONAL DANCE & CELEBRATIONS
+ * ============================================================================ */
+const culturalPhotoCaptions = {
+  '01.webp': {
+    en: 'Traditional Cambodian clay-pot smashing folk game (Veay Ka-am)',
+    km: 'ល្បែងប្រជាប្រិយខ្មែរ «វាយក្អម» ដ៏សប្បាយរីករាយ',
+  },
+  '02.webp': {
+    en: 'Festive Khmer circle dance (Romvong) in front of LVENG CHAN heritage residence',
+    km: 'រាំវង់ប្រពៃណីខ្មែរក្រោមទង់ពណ៌ចម្រុះនៅមុខភូមិគ្រឹះល្វែងច័ន្ទ',
+  },
+  '03.webp': {
+    en: 'Traditional decorated Khmer ox-cart cultural parade at Koh Slaket',
+    km: 'ក្បួនដង្ហែរទេះគោប្រពៃណីខ្មែរដ៏រស់រវើកនៅកោះស្លាកែត',
+  },
+  '04.webp': {
+    en: 'International guest in traditional Khmer silk savoring freshly steamed Fish Amok',
+    km: 'ភ្ញៀវអន្តរជាតិក្នុងឈុតប្រពៃណីខ្មែរ រីករាយជាមួយអាម៉ុកត្រីចំហុយស្លឹកចេក',
+  },
+  '05.webp': {
+    en: 'Khmer New Year festive lane adorned with star lanterns and folk games',
+    km: 'បរិយាកាសសង្ក្រាន្ត និងផ្កាយគោមចម្រុះពណ៌នៅកោះស្លាកែត',
+  },
+  '06.webp': {
+    en: 'Energetic traditional sack race (Lot Bav) during resort cultural gatherings',
+    km: 'ល្បែងប្រជាប្រិយ «លោតបាវ» ដ៏រីករាយក្នុងកម្មវិធីជួបជុំ',
+  },
+  '07.webp': {
+    en: 'Synchronized wooden-ski team-building game beneath sparkling garden garlands',
+    km: 'សកម្មភាពហ្គេមសាមគ្គីភាពជាក្រុមដើរលើស្គីឈើក្រោមម្លប់ធម្មជាតិ',
+  },
+  '08.webp': {
+    en: 'Joyful group balloon dance and interactive festival challenge on stage',
+    km: 'សកម្មភាពរាំ និងលេងហ្គេមកម្សាន្តជាក្រុមលើឆាកធម្មជាតិ',
+  },
+  '09.webp': {
+    en: 'Traditional blindfolded clay-pot game beneath colorful hanging umbrellas',
+    km: 'ល្បែងវាយក្អមប្រពៃណីខ្មែរក្រោមម្លប់ឆ័ត្រចម្រុះពណ៌',
+  },
+  '10.webp': {
+    en: 'Vibrant evening poolside celebration and music showcase at The Shore Splash Pool',
+    km: 'ពិធីជប់លៀង និងកម្មវិធីតន្ត្រីពេលយប់ដ៏រីករាយនៅមាត់អាងហែលទឹក',
+  },
+  '11.webp': {
+    en: 'Interactive traditional Khmer dance workshop in front of LVENG CHAN heritage residence',
+    km: 'វគ្គបង្រៀនរាំប្រពៃណីខ្មែរដ៏រស់រវើកនៅមុខភូមិគ្រឹះល្វែងច័ន្ទ',
+  },
+}
+
+const culturalExperiencesPhotos = Object.entries(culturalGalleryModules)
+  .sort(([a], [b]) => naturalCompare(a, b))
+  .map(([path, src], idx) => {
+    const file = path.split('/').pop() || ''
+    return {
+      id: `cultural-exp-${idx}-${file}`,
+      src,
+      frame: 'portrait-safe',
+      label: culturalPhotoCaptions[file] || {
+        en: `Koh Slaket Cultural Experience #${idx + 1}`,
+        km: `បទពិសោធន៍វប្បធម៌កោះស្លាកែត #${idx + 1}`,
+      },
+    }
+  })
+
+const pickCulturalPhotos = (files) =>
+  files
+    .map((f) => culturalExperiencesPhotos.find((p) => p.id.endsWith(`-${f}`)))
+    .filter(Boolean)
+
+export const culturalExperiencesCategories = [
+  {
+    id: 'cultural-all',
+    label: { en: 'All Cultural Moments', km: 'ទិដ្ឋភាពវប្បធម៌ទាំងអស់' },
+    items: culturalExperiencesPhotos,
+  },
+  {
+    id: 'folk-games-dance',
+    label: { en: 'Folk Games & Traditional Dance', km: 'ល្បែងប្រជាប្រិយ និងរាំវង់' },
+    items: pickCulturalPhotos([
+      '01.webp',
+      '02.webp',
+      '11.webp',
+      '05.webp',
+      '06.webp',
+      '07.webp',
+      '08.webp',
+      '09.webp',
+    ]),
+  },
+  {
+    id: 'heritage-culinary-celebrations',
+    label: { en: 'Heritage, Culinary & Celebrations', km: 'វប្បធម៌ ម្ហូបអាហារ និងពិធីជប់លៀង' },
+    items: pickCulturalPhotos(['03.webp', '04.webp', '10.webp']),
   },
 ]
 
