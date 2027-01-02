@@ -59,7 +59,7 @@ export const globalSettings = {
       en: 'Subject to management confirmation before final production launch',
       km: 'ព័ត៌មានលេខទូរស័ព្ទផ្លូវការនឹងបញ្ជាក់ដោយថ្នាក់ដឹកនាំមុនដាក់ឱ្យប្រើប្រាស់',
     },
-    email: 'info@kohslaketgroup.com',
+    email: 'info@kohslaket.com',
     telegram: 'https://t.me/kohslaketgroup',
     officeHours: {
       en: 'Daily · 07:00 – 17:00 (Resort) | Mon–Fri · 08:00 – 17:30 (Group Office)',

@@ -220,7 +220,7 @@ watchEffect(() => {
       </div>
       <div class="container page-hero-inner">
         <span class="eyebrow">{{ isKhmer ? 'ប្រព័ន្ធទទួលសំណួរកណ្តាល' : 'Central Enquiry & Routing System' }}</span>
-        <h1>{{ isKhmer ? 'ទំនាក់ទំនង ក្រុមអាជីវកម្ម កោះស្លាកែត' : 'Contact Koh Slaket Group' }}</h1>
+        <h1>{{ isKhmer ? 'ទំនាក់ទំនង កោះស្លាកែត' : 'Contact Koh Slaket' }}</h1>
         <p class="lead">
           {{
             isKhmer
